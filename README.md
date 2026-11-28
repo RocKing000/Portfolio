@@ -1,7 +1,7 @@
 # Shubham Agarwal
 
-Founder, triNetra · New Delhi, India  
-research@trinetra.life · [LinkedIn](https://linkedin.com/in/shubham-agarwal-rocking)
+Founder, triNetra | New Delhi, India  
+research@trinetra.life | [LinkedIn](https://linkedin.com/in/shubham-agarwal-rocking)
 
 This repository covers work across machine learning engineering, enterprise software architecture, multi-agent systems, applied competition, and building an independent research company. Each project is a distinct phase of that work.
 
@@ -41,7 +41,7 @@ triNetra is an independent research company building structured knowledge produc
 
 One product built using this method is the Eagle Insight Platform, a seven-dimension structural assessment applied to AI and organisational intelligence. triNetra's commercial offering is Framework Building: applying PaaF directly so an organisation builds a durable analytical framework it can govern itself.
 
-Research: [trinetra.life](https://trinetra.life) · Venture: [trinetrarv.com](https://trinetrarv.com)
+[trinetra.life](https://trinetra.life) (research) and [trinetrarv.com](https://trinetrarv.com) (venture)
 
 ---
 
