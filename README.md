@@ -1,7 +1,7 @@
 # Shubham Agarwal
 
-Founder, triNetra | New Delhi, India  
-research@trinetra.life | [LinkedIn](https://linkedin.com/in/shubham-agarwal-rocking)
+Independent Work, triNetra Research | New Delhi, India  
+shubham@trinetra.life | [LinkedIn](https://linkedin.com/in/shubham-agarwal-rocking)
 
 This repository covers work across machine learning engineering, enterprise software architecture, multi-agent systems, applied competition, and building an independent research company. Each project is a distinct phase of that work.
 
