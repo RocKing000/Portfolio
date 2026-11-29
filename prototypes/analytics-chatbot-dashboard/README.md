@@ -2,6 +2,8 @@
 
 An Angular dashboard module for analytics with an integrated AI chat assistant. Combines a data-driven dashboard surface with a live chat interface that calls a remote AI backend, with an offline fallback for when the backend is unavailable.
 
+**Skills demonstrated:** Angular, component architecture, REST API integration, offline fallback patterns, modular frontend design
+
 ---
 
 ## Architecture
