@@ -1,41 +1,46 @@
-# triNetra
+# triNetra Research
 
-> Research begins where understanding ends.
+triNetra is an independent research company building structured knowledge products for institutional decision-making. Its analytical method, PaaF (Patterns as a Framework), reads any domain through four lenses: what the domain is (X), what scale it operates at (Y), what specific use case is in play (Z), and how the people making decisions actually perceive it (P).
 
-triNetra is a research ecosystem developing domain-specific Insight Platforms. Through independent research and structured methodologies, its platforms enable structured reasoning across complex systems, transforming structured evidence into decision-grade insights.
+Research: [trinetra.life](https://trinetra.life) | Venture: [trinetrarv.com](https://trinetrarv.com)
+
+---
+
+## tN Playground
+
+An MCP-based platform connecting external AI clients (Claude, ChatGPT) to structured reasoning workflows. Built and deployed independently.
+
+**Engineering:** Deno Edge Functions on Supabase, Vercel hosting, OAuth 2.1 with PKCE, MCP JSON-RPC 2.0 gateway with protocol negotiation serving both Claude (initialize handshake) and ChatGPT (stateless 2026-07-28 spec) from a single stateless function. Scoped authorization via product-level entitlement enforcement. Persistent artifact storage and retrieval.
+
+**Explorer** is the first live mode: a four-phase, prompt-driven reasoning workflow that structures how an AI thinks through a problem. Instead of a freeform response, the user gets a diagnosis of what the problem actually is, what pattern is driving it, and what needs to change first.
+
+**Stock Watchlist** is a user-configurable MCP tool built on React, Python FastAPI and PostgreSQL, with automated weekly watchlist retrieval based on user-defined criteria from NSE.
 
 ---
 
 ## Platforms
 
-Eagle Insight Platform was triNetra's first Insight Platform, applying PaaF and the Eagle Framework to AI and Organisational Intelligence. It is retired as a commercial offering and now stands as a reference knowledge asset: proof of what PaaF produces, not the primary offering.
+Eagle Insight Platform was triNetra's first research platform, applying PaaF to AI and Organisational Intelligence. It is retired as a commercial offering and stands as a reference knowledge asset.
 
 ```
 triNetra Research Ecosystem
-│
-├── Eagle Insight Platform          ← Reference knowledge asset (retired as a commercial offering)
-│   ├── Organisation Intelligence
-│   ├── Alignment Intelligence
-│   └── Portfolio Intelligence
-│
-├── Energy Insight Platform         ← Research phase
-├── Manufacturing Insight Platform  ← Research phase
-├── Infrastructure Insight Platform ← Research phase
-└── Defence Insight Platform        ← Research phase
-```
 
-See [ecosystem/](ecosystem/) for the full platform map and research directions.
-See [platforms/](platforms/) for full documentation of Eagle Insight Platform.
+Eagle Insight Platform          Reference knowledge asset (retired as commercial offering)
+    Organisation Intelligence
+    Alignment Intelligence
+    Portfolio Intelligence
+
+Energy Insight Platform         Research phase
+Manufacturing Insight Platform  Research phase
+Infrastructure Insight Platform Research phase
+Defence Insight Platform        Research phase
+```
 
 ---
 
 ## Current Commercial Offer: Framework Building
 
-Applying PaaF, triNetra's own research methodology, directly: an organisation builds a validated framework or plugin of its own — for example a governance framework or plugin for an internal LLM or agent system — rather than receiving the Eagle Framework as a fixed instrument. PaaF interprets a structure through the XYZP criteria (see [methodology/](methodology/)): Domain (X), Scale (Y), and Use Case (Z) define the structural context; Perception (P) is the binding element that interprets how they interact for the humans who have to decide.
-
-Available now. Terms are agreed per engagement, not fixed in advance.
-
-Contact: research@trinetra.life · [trinetrarv.com/engage](https://trinetrarv.com/engage)
+Applying PaaF directly so an organisation builds a validated framework of its own (for example a governance framework for an internal LLM or agent system) rather than receiving the Eagle Framework as a fixed instrument.
 
 ---
 
@@ -47,16 +52,13 @@ Contact: research@trinetra.life · [trinetrarv.com/engage](https://trinetrarv.co
 | [ecosystem/](ecosystem/) | All five platforms: reference and research-phase |
 | [architecture/](architecture/) | Why triNetra is built the way it is |
 | [research-philosophy/](research-philosophy/) | The principles governing the research and methodology |
-| [methodology/](methodology/) | Patterns as a Framework (PaaF), four phases, XYZP criteria, TPRS |
+| [methodology/](methodology/) | Patterns as a Framework (PaaF), four phases, XYZP criteria |
 | [research/](research/) | Active and submitted research studies |
-| [case-studies/](case-studies/) | Eagle assessment output: structural change and evolution scenarios |
+| [case-studies/](case-studies/) | Eagle assessment output |
 | [roadmap/](roadmap/) | Research directions |
-| [contact.md](contact.md) | research@trinetra.life |
 
 ---
 
 ## Contact
 
-Email: research@trinetra.life  
-WhatsApp: +91 95282 15988  
-Research: [trinetra.life](https://trinetra.life) · Venture: [trinetrarv.com](https://trinetrarv.com)
+shubham@trinetra.life

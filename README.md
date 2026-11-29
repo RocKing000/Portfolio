@@ -3,43 +3,54 @@
 Independent Work, triNetra Research | New Delhi, India  
 shubham@trinetra.life | [LinkedIn](https://linkedin.com/in/shubham-agarwal-rocking)
 
-This repository covers work across machine learning engineering, enterprise software architecture, multi-agent systems, applied competition, and building an independent research company. Each project is a distinct phase of that work.
+Software Engineer with 2+ years of production experience in Angular, ASP.NET Core and SQL across BFSI workflows, with hands-on independent work in MCP integrations, multi-agent systems, hybrid search, and backend architecture.
 
 ---
 
-## Data Science and Machine Learning
+## Skills
 
-**[LOS - Loan Portfolio Analytics](los/)**  
-A five-model ML pipeline for loan portfolio risk. Covers risk scoring, default prediction, collection prioritisation, bucket forecasting, and automated alerts. Backend in Python with FastAPI and scikit-learn. Frontend in Angular.
-
-**[KYC Document Classification](kyc-classification/)**  
-A research prototype for automatic document recognition. Handles three tasks: document type classification, face verification, and OCR (optical character recognition). Built as a labelled image dataset with a standard train/validation/test split pipeline.
-
----
-
-## Enterprise Engineering
-
-**[Solution Architecture - Enterprise AI Chatbot](solution-architecture/)**  
-A full-stack enterprise system with a Python FastAPI AI service, a C# .NET 8 REST API, an Angular frontend, and SQL Server for data. Features include hierarchy browsing, admin controls, and a dashboard builder. End-to-end test coverage with Cypress.
-
-**[SDLC Workflow - Multi-Agent Automation](sdlc-workflow/)**  
-An automation platform where four specialised agents (requirements, design, development, testing) coordinate over gRPC, routed through a C# .NET Ocelot API gateway. Infrastructure runs fully containerised: ELK stack for logging, Keycloak for identity, MinIO for object storage, RabbitMQ for messaging, Redis, and SQL Server.
+Python, C#, TypeScript, SQL, HTML, CSS  
+FastAPI, ASP.NET Core, Angular, React, LangGraph  
+SQL Server, PostgreSQL, Supabase  
+gRPC, RabbitMQ, Redis, Docker Compose  
+MCP, OAuth 2.1, REST APIs, Git
 
 ---
 
-## Competition
+## Engineering Projects
 
-**[DIRE-X - Dynamic Intelligence and Risk Engine](dire-x/)**  
-A supply chain and geopolitical risk simulation built independently on a problem statement from Smart India Hackathon 2025. Models country-to-company supply chain dependencies and scores entity risk across geopolitical, supply, demand, and environmental dimensions. Stack: React with Vite, Node.js, Python FastAPI, Supabase.
+**[LOS - Loan Portfolio Analytics](prototypes/los/)**  
+A five-model ML pipeline for loan portfolio risk analytics. Risk scoring, default prediction, collection prioritisation, bucket forecasting, and alert generation. Python FastAPI backend, scikit-learn, Angular frontend.
+
+**[SDLC Workflow - Multi-Agent Automation](prototypes/sdlc-workflow/)**  
+Multi-agent SDLC automation prototype with four LangGraph-based agents (requirements, design, development, testing) communicating over gRPC, routed through a C# .NET Ocelot API gateway. Multi-provider LLM gateway supporting Anthropic, OpenAI, Google and Mistral. Containerised infrastructure: ELK, Keycloak, MinIO, RabbitMQ, Redis, SQL Server.
+
+**[Solution Architecture - Enterprise AI Chatbot](prototypes/solution-architecture/)**  
+Full-stack enterprise implementation: Python FastAPI AI service with hybrid search, C# .NET 8 API, Angular frontend, SQL Server. Covers hierarchy browsing, admin controls, dashboard builder, and Cypress end-to-end test coverage.
+
+**[Analytics Dashboard with Chatbot](prototypes/analytics-chatbot-dashboard/)**  
+Angular dashboard module with an integrated AI chat assistant. Backend via REST with offline fallback. Modular component structure built for reuse across data contexts.
+
+**[Dashboard UI/UX Framework](prototypes/dashboard-ui-ux-framework/)**  
+A reusable Angular pattern for building filtered, multi-view analytics modules on top of a generic SQL Server dispatcher with zero new backend code per view.
+
+**[DIRE-X - Dynamic Intelligence and Risk Engine](prototypes/dire-x/)**  
+Supply chain and geopolitical risk simulation built independently on a Smart India Hackathon 2025 problem statement. Not submitted to the hackathon. Models country-to-company supply chain dependencies and scores risk across geopolitical, supply, demand, and environmental dimensions. Stack: React/Vite, Node.js, Python FastAPI, Supabase.
+
+**[KYC Document Classification](prototypes/doc-image-classifier/)**  
+Research prototype for multi-class document type recognition across three tasks: document classifier, face verification, and OCR. Labelled image dataset with a standard train/validation/test split pipeline.
+
+**[Location Tracking API](prototypes/location-tracking-api/)**  
+Next.js API service for GPS check-in ingestion, per-user compliance metrics, branch-level aggregation, and GPS spoofing detection.
 
 ---
 
-## Company
+## Independent R&D
 
-**[triNetra - Research Ecosystem](triNetra/)**  
+**[triNetra Research](triNetra/)**  
 triNetra is an independent research company building structured knowledge products for institutional decision-making. Its analytical method, PaaF (Patterns as a Framework), reads any domain through four lenses: what the domain is (X), what scale it operates at (Y), what specific use case is in play (Z), and how the people making decisions actually perceive it (P).
 
-One product built using this method is the Eagle Insight Platform, a seven-dimension structural assessment applied to AI and organisational intelligence. triNetra's commercial offering is Framework Building: applying PaaF directly so an organisation builds a durable analytical framework it can govern itself.
+Current engineering: tN Playground, an MCP-based platform connecting external AI clients (Claude, ChatGPT) to structured reasoning workflows, deployed on Deno Edge Functions and Supabase.
 
 [trinetra.life](https://trinetra.life) (research) and [trinetrarv.com](https://trinetrarv.com) (venture)
 
@@ -48,7 +59,7 @@ One product built using this method is the Eagle Insight Platform, a seven-dimen
 ## Authored
 
 **[Cycle of Coexistence](authored/)**  
-A philosophical work in two editions. Fiction and real-world business architecture run in parallel, chapter by chapter. Published in an international edition and as Srishti Mandala, a Vedic cosmology register dedicated to the Hindu community.
+A philosophical work in two editions. Fiction and real-world business architecture run in parallel, chapter by chapter. Published as an international edition and as Srishti Mandala, a Vedic cosmology register dedicated to the Hindu community.
 
 ---
 
