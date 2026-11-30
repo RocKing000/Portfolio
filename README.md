@@ -19,9 +19,6 @@ MCP, OAuth 2.1, REST APIs, Git
 
 ## Engineering Projects
 
-**[LOS - Loan Portfolio Analytics](prototypes/los/)**  
-A five-model ML pipeline for loan portfolio risk analytics. Risk scoring, default prediction, collection prioritisation, bucket forecasting, and alert generation. Python FastAPI backend, scikit-learn, Angular frontend.
-
 **[SDLC Workflow - Multi-Agent Automation](prototypes/sdlc-workflow/)**  
 Multi-agent SDLC automation prototype with four LangGraph-based agents (requirements, design, development, testing) communicating over gRPC, routed through a C# .NET Ocelot API gateway. Multi-provider LLM gateway supporting Anthropic, OpenAI, Google and Mistral. Containerised infrastructure: ELK, Keycloak, MinIO, RabbitMQ, Redis, SQL Server.
 
@@ -36,9 +33,6 @@ A reusable Angular pattern for building filtered, multi-view analytics modules o
 
 **[DIRE-X - Dynamic Intelligence and Risk Engine](prototypes/dire-x/)**  
 Supply chain and geopolitical risk simulation built independently on a Smart India Hackathon 2025 problem statement. Not submitted to the hackathon. Models country-to-company supply chain dependencies and scores risk across geopolitical, supply, demand, and environmental dimensions. Stack: React/Vite, Node.js, Python FastAPI, Supabase.
-
-**[KYC Document Classification](prototypes/doc-image-classifier/)**  
-Research prototype for multi-class document type recognition across three tasks: document classifier, face verification, and OCR. Labelled image dataset with a standard train/validation/test split pipeline.
 
 **[Location Tracking API](prototypes/location-tracking-api/)**  
 Next.js API service for GPS check-in ingestion, per-user compliance metrics, branch-level aggregation, and GPS spoofing detection.
