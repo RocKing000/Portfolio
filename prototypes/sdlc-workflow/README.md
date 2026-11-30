@@ -92,8 +92,11 @@ classes and the project's conventions.
     src/gateway/             C# .NET Ocelot gateway (deferred)
     src/services/            .NET services (deferred)
     src/frontend/            Angular dashboard (deferred)
-    infrastructure/          RabbitMQ, Redis, MinIO, SQL Server, Keycloak, ELK, Prometheus, Grafana
+    infrastructure/          RabbitMQ, Redis, MinIO, SQL Server, ELK, Prometheus, Grafana
     tests/
+
+The Keycloak realm file that `docker-compose.yml` expects in `infrastructure/keycloak/` is not
+included in this copy.
 
 ## Design documents
 
