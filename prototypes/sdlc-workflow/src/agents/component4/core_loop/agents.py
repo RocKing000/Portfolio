@@ -1,9 +1,10 @@
 """
-Component 4 core loop — 7 agents reused for all 5 test tracks.
+Component 4 core loop, 7 agents reused for all 5 test tracks.
 Each agent is track-aware via state['active_track'].
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import os
 from typing import Any
@@ -61,7 +62,7 @@ Return JSON:
         }]
 
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.ECONOMY, max_tokens=5000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"scenarios": []}
 
         return {**state, "scenario_batch": result.get("scenarios", []),
@@ -105,7 +106,7 @@ Return JSON:
         }]
 
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.ECONOMY, max_tokens=5000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"execution_results": [], "summary": {}}
 
         return {**state, "execution_results": result.get("execution_results", []),
@@ -150,7 +151,7 @@ Return JSON:
         }]
 
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.PREMIUM, max_tokens=5000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"failure_analyses": []}
 
         return {**state, "failure_analyses": result.get("failure_analyses", []),
@@ -207,7 +208,7 @@ Return JSON:
         }]
 
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.PREMIUM, max_tokens=6000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"fixes": []}
 
         return {**state, "fixes_applied": result.get("fixes", []),
@@ -230,7 +231,7 @@ class PerformanceImpactAgent(BaseAgent):
         non_security   = [f for f in fixes if f.get("fix_type") != "security"]
 
         if not non_security:
-            # Nothing to check — all fixes are security (exempt) or none applied
+            # Nothing to check, all fixes are security (exempt) or none applied
             return {**state, "performance_impact_report": {"status": "exempt", "violations": []},
                     "current_agent": "performance_impact"}
 
@@ -262,7 +263,7 @@ Return JSON:
         }]
 
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.STANDARD, max_tokens=3000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"performance_impact_report": {"status": "ok", "violations": []}}
 
         report = result.get("performance_impact_report", {})
@@ -312,7 +313,7 @@ Return JSON:
         }]
 
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.STANDARD, max_tokens=3000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"regressions": []}
 
         regressions = result.get("regressions", [])

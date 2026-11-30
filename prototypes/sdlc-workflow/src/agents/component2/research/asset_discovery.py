@@ -1,11 +1,12 @@
 """
-AssetDiscovery Agent — Component 2, Research Layer (Agent 2/7)
+AssetDiscovery Agent, Component 2, Research Layer (Agent 2/7)
 
 Catalogues existing codebases, APIs, design systems, and third-party services
 that can be reused or must be integrated. Reduces greenfield scope.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -94,7 +95,7 @@ Identify what already exists or can be reused before designing from scratch."""
         )
 
         try:
-            discovery = json.loads(response.content)
+            discovery = parse_llm_json(response.content)
         except json.JSONDecodeError:
             discovery = {"raw_discovery": response.content}
 

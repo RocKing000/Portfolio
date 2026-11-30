@@ -1,4 +1,4 @@
-# SDLC Automation Suite — Python Agent Dependencies
+# SDLC Automation Suite, Python Agent Dependencies
 
 # Agent orchestration
 langgraph>=0.1.0

@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json_or
 import json
 import re
 
-from ...shared.base_agent import BaseAgent
-from ...shared.llm_gateway import ModelTier
+from shared.base_agent import BaseAgent
+from shared.llm_gateway import ModelTier
 from ..state import Component1State
 
 
@@ -20,7 +21,7 @@ Rules:
 - Separate what you KNOW (from field names/types) from what you INFER (from context)
 - Every inference must have a confidence score (0.0-1.0)
 - Low confidence (<0.7) must appear in semantic_uncertainty_report
-- Never invent meaning — flag uncertainty instead
+- Never invent meaning, flag uncertainty instead
 """
 
 
@@ -52,8 +53,7 @@ Produce a JSON object with exactly these keys:
             max_tokens=8192,
         )
 
-        json_match = re.search(r"\{.*\}", response.content, re.DOTALL)
-        parsed = json.loads(json_match.group()) if json_match else {}
+        parsed = parse_llm_json_or(response.content, {})
 
         await self._emit_audit("AgentAction", {"action": "Completed"})
 

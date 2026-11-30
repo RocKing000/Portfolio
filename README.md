@@ -20,7 +20,7 @@ MCP, OAuth 2.1, REST APIs, Git
 ## Engineering Projects
 
 **[SDLC Workflow - Multi-Agent Automation](prototypes/sdlc-workflow/)**  
-Multi-agent SDLC automation prototype with four LangGraph-based agents (requirements, design, development, testing) communicating over gRPC, routed through a C# .NET Ocelot API gateway. Multi-provider LLM gateway supporting Anthropic, OpenAI, Google and Mistral. Containerised infrastructure: ELK, Keycloak, MinIO, RabbitMQ, Redis, SQL Server.
+Prototype that takes a software change through requirements, design, development and testing with human approval gates. A command line workflow in Python and LangGraph pauses and resumes, limits which parts of a repository a model may see, and works with a choice of model providers; development and testing are still placeholders. Includes early, deferred code for a platform version: four agents, a C# .NET Ocelot gateway, an Angular dashboard and containerised infrastructure.
 
 **[Solution Architecture - Enterprise AI Chatbot](prototypes/solution-architecture/)**  
 Full-stack enterprise implementation: Python FastAPI AI service with hybrid search, C# .NET 8 API, Angular frontend, SQL Server. Covers hierarchy browsing, admin controls, dashboard builder, and Cypress end-to-end test coverage.

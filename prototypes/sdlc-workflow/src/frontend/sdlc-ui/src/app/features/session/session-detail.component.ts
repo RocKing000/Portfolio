@@ -37,10 +37,10 @@ interface SessionDetail extends Session {
 }
 
 const GATE_LABELS: Record<string, string> = {
-  gate1: 'Gate 1 — Research & Requirements Review',
-  gate2: 'Gate 2 — Architecture & Design Review',
-  gate3: 'Gate 3 — Final Deliverable Review',
-  gate4: 'Gate 4 — Implementation Approval',
+  gate1: 'Gate 1, Research & Requirements Review',
+  gate2: 'Gate 2, Architecture & Design Review',
+  gate3: 'Gate 3, Final Deliverable Review',
+  gate4: 'Gate 4, Implementation Approval',
 };
 
 const COMPONENT_GATES: Record<number, string[]> = {
@@ -94,7 +94,7 @@ const COMPONENT_GATES: Record<number, string[]> = {
         </mat-card-content>
       </mat-card>
 
-      <!-- Gate decision panel — shown when a gate is pending -->
+      <!-- Gate decision panel, shown when a gate is pending -->
       <mat-card class="gate-panel" *ngIf="session.pendingGate">
         <mat-card-header>
           <mat-icon mat-card-avatar color="warn">pending_actions</mat-icon>
@@ -122,7 +122,7 @@ const COMPONENT_GATES: Record<number, string[]> = {
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Feedback / Corrections (optional for approval, required for rejection)</mat-label>
               <textarea matInput formControlName="feedback" rows="5"
-                        placeholder="Describe any required changes…"></textarea>
+                        placeholder="Describe any required changes..."></textarea>
             </mat-form-field>
 
             <div class="gate-actions">
@@ -159,7 +159,7 @@ const COMPONENT_GATES: Record<number, string[]> = {
         <mat-card-content>
           <div class="running-indicator">
             <mat-spinner diameter="24"></mat-spinner>
-            <span>{{ session.currentAgent || 'Initialising…' }}</span>
+            <span>{{ session.currentAgent || 'Initialising...' }}</span>
           </div>
         </mat-card-content>
       </mat-card>
@@ -178,7 +178,7 @@ const COMPONENT_GATES: Record<number, string[]> = {
                  entry.status === 'failed'    ? 'error'        : 'radio_button_unchecked' }}
             </mat-icon>
             <span class="log-agent">{{ entry.agentName }}</span>
-            <span class="log-summary" *ngIf="entry.outputSummary">— {{ entry.outputSummary }}</span>
+            <span class="log-summary" *ngIf="entry.outputSummary">- {{ entry.outputSummary }}</span>
           </div>
           <div *ngIf="!detail.agentLog?.length" class="log-empty">No log entries yet.</div>
         </div>
@@ -189,7 +189,7 @@ const COMPONENT_GATES: Record<number, string[]> = {
     <ng-template #loading>
       <div class="loading-state">
         <mat-spinner></mat-spinner>
-        <p>Loading session…</p>
+        <p>Loading session...</p>
       </div>
     </ng-template>
   `,
@@ -354,7 +354,7 @@ export class SessionDetailComponent implements OnInit, OnDestroy {
     // Optimistically clear form and show confirmation; effects handle the API call
     this.gateForm.reset();
     this.snackBar.open(
-      decision === 'approved' ? 'Gate approved — session continues.' : 'Revision requested — agents notified.',
+      decision === 'approved' ? 'Gate approved, session continues.' : 'Revision requested, agents notified.',
       'Close',
       { duration: 4000 },
     );

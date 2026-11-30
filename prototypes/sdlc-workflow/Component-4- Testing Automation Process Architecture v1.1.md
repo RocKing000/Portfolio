@@ -69,7 +69,7 @@ Component 1 Codebase fully analyzed and baseline established
 before any test runs
 Data first Component 1 Complete codebase understood before scenario
 generation begins
-Serial sequencing Component 2 Unit → Integration → System → Performance →
+Serial sequencing Component 2 Unit to Integration to System to Performance to 
 Security, strict order
 Client approval gates Component 1 Gate 1 for strategy/thresholds, per-iteration
 Yes/No decision
@@ -112,15 +112,15 @@ Component 4 operates entirely at the file and folder level. This is the fundamen
 constraint that shapes every agent design.
 
 Testing Type File-Level Approach
-Unit testing Read function/method code → analyze logic → generate test inputs
-→ verify outputs match spec
-Integration testing Read multiple module files → trace interface contracts → verify data
+Unit testing Read function/method code to analyze logic to generate test inputs
+ to verify outputs match spec
+Integration testing Read multiple module files to trace interface contracts to verify data
 shapes match across boundaries
-System testing Read complete codebase → trace end-to-end flows through files →
+System testing Read complete codebase to trace end-to-end flows through files to 
 verify journey logic is sound
-Performance testing Analyze code complexity, algorithm patterns, query structures →
+Performance testing Analyze code complexity, algorithm patterns, query structures to 
 identify anti-patterns in files
-Security testing Scan code files for OWASP vulnerability patterns → identify and fix
+Security testing Scan code files for OWASP vulnerability patterns to identify and fix
 in files directly
 
 ## 3.2 Autonomous Fix Engine
@@ -269,7 +269,7 @@ conditions, complexity ranges
 code quality
 - Research summary: complete picture for Approval Gate 1
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● APPROVAL GATE 1: Client reviews complete testing strategy before any test runs
 ● Client confirms performance thresholds: maximum acceptable degradation per fix
 (e.g. max 5% complexity increase)
@@ -431,7 +431,7 @@ diffs available, performance impact summary, unfixed issues log with full detail
 attention, recommendation (another iteration Yes/No with rationale)
 - System presents report in GUI then asks: "Run another iteration for this track? Yes / No"
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● ONLY HUMAN DECISION IN TESTING LOOP: "Run another iteration for this track?
 ## Yes / No"
 ● System displays complete iteration report before asking, client sees everything that
@@ -567,8 +567,8 @@ cannot see because they test parts, system testing tests the whole.
 
 ## System Track Property Definition
 Scope Complete end-to-end flows spanning all layers simultaneously
-Target flows Full user journeys traced through frontend files → backend files →
-database files → integration files
+Target flows Full user journeys traced through frontend files to backend files to 
+database files to integration files
 Scenario focus Unexpected journey sequences, concurrent operation scenarios,
 partial completion (flow interrupted midway), invalid state transitions,
 cross-feature interference, data consistency
@@ -786,7 +786,7 @@ quality assessment
 - Tested and repaired codebase: all files in final state after all fixes applied
 - Test evidence package: all iteration reports, all diffs, all logs
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● APPROVAL GATE 2: Client reviews complete final test report before handoff to
 ## Component 5
 ● Client reviews unfixed issues register, decides whether to resolve manually before
@@ -828,8 +828,8 @@ Confidential  |  Architecture Document 25 of 30
 ## 13. Complete Component 4 Flow
 
 ## Stage Agents Human Decision Output
-## Research Codebase Analysis → Testability
-## Analysis → Baseline Metrics → Test
+## Research Codebase Analysis to Testability
+## Analysis to Baseline Metrics to Test
 ## Strategy
 Gate 1: approve
 strategy and
@@ -839,10 +839,10 @@ baseline, test
 strategy
 ## Unit Track Iter
 ## 1
-## Random Generator → Execution →
-## Failure Analysis → Fix Generation →
-## Performance Impact → Regression
-## Check → Iteration Report
+## Random Generator to Execution to 
+## Failure Analysis to Fix Generation to 
+## Performance Impact to Regression
+## Check to Iteration Report
 Yes/No: another
 unit iteration?
 Fixed code files +
@@ -888,7 +888,7 @@ Complete test report
 + tested codebase
 Handoff Dispatch via RabbitMQ Triggered by Gate
 2 approval
-Tested codebase →
+Tested codebase to 
 ## Component 5
 
 
@@ -1002,8 +1002,8 @@ LLM Providers OpenAI / Anthropic / Google /
 ## Mistral
 Scenario generation, failure analysis, fix
 generation, online only
-Message Queue RabbitMQ Component 3 → 4 handoff, agent
-communication, Component 4 → 5 handoff
+Message Queue RabbitMQ Component 3 to 4 handoff, agent
+communication, Component 4 to 5 handoff
 Agent-Backend
 ## Comms
 gRPC + RabbitMQ Synchronous and asynchronous .NET to
@@ -1057,7 +1057,7 @@ iterations
 - Unfixed issues register passed to Component 5 with prominence, deployment team
 aware of outstanding issues
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client must provide explicit final sign-off at Approval Gate 2 before handoff to
 ## Component 5
 ● Client reviews unfixed issues register and decides whether to resolve before

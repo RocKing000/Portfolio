@@ -1,7 +1,5 @@
-# =============================================================================
-# SDLC Automation Suite — Python Agent Base Image
+# SDLC Automation Suite, Python Agent Base Image
 # All component agent Dockerfiles use this as their build base
-# =============================================================================
 FROM python:3.12-slim AS base
 
 WORKDIR /app

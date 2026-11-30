@@ -1,5 +1,5 @@
 #!/bin/sh
-# MinIO bucket initialization — SDLC Automation Suite
+# MinIO bucket initialization, SDLC Automation Suite
 
 set -e
 

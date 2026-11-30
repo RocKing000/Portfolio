@@ -5,8 +5,8 @@ from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import StateGraph, END
 
-from ..shared.base_agent import AgentContext
-from ..shared.gate_utils import make_gate_check
+from shared.base_agent import AgentContext
+from shared.gate_utils import make_gate_check
 from .research import (
     DesignInterpretationAgent, DependencyMappingAgent,
     SpecificationPlanningAgent, RiskGapAnalysisAgent,
@@ -38,6 +38,8 @@ from .layers import (
 
 
 class C3State(TypedDict, total=False):
+    operating_mode: str
+    client_feedback: str
     session_id: str
     project_id: str
     design_package: dict[str, Any]
@@ -211,7 +213,7 @@ def build_component3_graph(ctx: AgentContext) -> StateGraph:
     graph.add_node("gate2_check",      gates["gate2"])
     graph.add_node("safe_mode",        lambda s: {"current_agent": "safe_mode"})
 
-    # ---- Edges ----
+    # Edges
     graph.set_entry_point("design_interpretation")
 
     for a, b in zip(

@@ -1,4 +1,4 @@
-"""Component 3 gRPC servicer — Development Automation."""
+"""Component 3 gRPC servicer, Development Automation."""
 from __future__ import annotations
 
 import json
