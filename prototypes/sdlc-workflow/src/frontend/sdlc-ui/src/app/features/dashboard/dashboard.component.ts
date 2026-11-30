@@ -71,13 +71,13 @@ import * as SessionActions from '../../store/actions/session.actions';
                   [routerLink]="['/sessions', session.id]">
           <mat-card-header>
             <mat-card-title>Component {{session.component}}</mat-card-title>
-            <mat-card-subtitle>{{session.id | slice:0:8}}…</mat-card-subtitle>
+            <mat-card-subtitle>{{session.id | slice:0:8}}...</mat-card-subtitle>
           </mat-card-header>
           <mat-card-content>
             <span [class]="statusChipClass(session.status)">{{session.status}}</span>
             <p class="current-agent">
               <mat-icon>smart_toy</mat-icon>
-              {{session.currentAgent || 'Starting…'}}
+              {{session.currentAgent || 'Starting...'}}
             </p>
             <p *ngIf="session.pendingGate" class="gate-pending">
               <mat-icon color="warn">hourglass_top</mat-icon>

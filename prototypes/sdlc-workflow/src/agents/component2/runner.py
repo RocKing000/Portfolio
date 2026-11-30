@@ -1,4 +1,4 @@
-"""Component 2 execution runner — builds AgentContext and drives the LangGraph."""
+"""Component 2 execution runner, builds AgentContext and drives the LangGraph."""
 from __future__ import annotations
 
 import os
@@ -6,10 +6,10 @@ from typing import Any
 
 import redis.asyncio as aioredis
 
-from ..shared.base_agent import AgentContext
-from ..shared.llm_gateway import LLMGateway, ModelTier
-from ..shared.anonymization import AnonymizationService, MappingRegistry
-from ..shared.messaging import MessagingClient
+from shared.base_agent import AgentContext
+from shared.llm_gateway import LLMGateway, ModelTier
+from shared.anonymization import AnonymizationService, MappingRegistry
+from shared.messaging import MessagingClient
 from .graph import build_component2_graph
 
 

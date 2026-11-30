@@ -7,7 +7,7 @@ Protocol:
   - The gate_check node polls, consumes the value (resets to None), and returns it
     into graph state so the conditional router can route correctly.
   - session_registry[session_id]["pending_gate"] is set while waiting and cleared
-    when the decision is consumed — used by GetSessionStatus to report the pending gate.
+    when the decision is consumed, used by GetSessionStatus to report the pending gate.
 """
 from __future__ import annotations
 

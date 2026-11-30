@@ -58,7 +58,7 @@ import * as ReviewActions from '../../store/actions/review.actions';
           <ng-container matColumnDef="contextSummary">
             <th mat-header-cell *matHeaderCellDef>Summary</th>
             <td mat-cell *matCellDef="let item" class="summary-cell">
-              {{item.contextSummary | slice:0:120}}{{item.contextSummary.length > 120 ? '…' : ''}}
+              {{item.contextSummary | slice:0:120}}{{item.contextSummary.length > 120 ? '...' : ''}}
             </td>
           </ng-container>
 
@@ -144,7 +144,7 @@ export class ReviewQueueComponent implements OnInit {
   }
 
   openDecisionDialog(item: ReviewItem) {
-    // Inline decision — approve or reject with notes
+    // Inline decision, approve or reject with notes
     const notes = prompt(`Decision for item ${item.id}\nEnter notes (leave blank to approve):`) ?? '';
     const decision = confirm('Approve this artefact? (Cancel = Reject)') ? 'Approved' : 'Rejected';
     this.store.dispatch(ReviewActions.submitDecision({ itemId: item.id, decision, notes }));

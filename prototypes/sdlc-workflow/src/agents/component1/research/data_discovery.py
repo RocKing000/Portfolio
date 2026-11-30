@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json_or
 from typing import Any
 
-from ...shared.base_agent import BaseAgent, AgentContext
-from ...shared.llm_gateway import ModelTier
+from shared.base_agent import BaseAgent, AgentContext
+from shared.llm_gateway import ModelTier
 from ..state import Component1State
 
 
@@ -14,7 +15,7 @@ Your role is to analyze raw client data (Excel or database schema) and produce:
 3. A raw data inventory (volume, patterns, distributions)
 
 Rules:
-- Never assume meaning — report what you observe, not what you infer
+- Never assume meaning, report what you observe, not what you infer
 - Flag every anomaly, no matter how minor
 - All output must be structured JSON
 - Confidence scores (0.0-1.0) on every inference
@@ -51,9 +52,7 @@ Be exhaustive. Every table and every column must appear in schema_map."""
         )
 
         # Parse the structured response
-        import json, re
-        json_match = re.search(r"\{.*\}", response.content, re.DOTALL)
-        parsed = json.loads(json_match.group()) if json_match else {}
+        parsed = parse_llm_json_or(response.content, {})
 
         await self._emit_audit("AgentAction", {"action": "Completed",
                                                "output_keys": list(parsed.keys())})

@@ -2,9 +2,7 @@ using SessionService.Endpoints;
 
 namespace SessionService.Services;
 
-// ---------------------------------------------------------------------------
 // Session
-// ---------------------------------------------------------------------------
 public interface ISessionService
 {
     Task<SessionDto> CreateSessionAsync(CreateSessionRequest request);
@@ -13,9 +11,7 @@ public interface ISessionService
     Task EndSessionAsync(Guid id);
 }
 
-// ---------------------------------------------------------------------------
 // Review Queue
-// ---------------------------------------------------------------------------
 public interface IReviewQueueService
 {
     Task<IEnumerable<ReviewQueueItemDto>> GetAvailableItemsAsync();
@@ -25,9 +21,7 @@ public interface IReviewQueueService
     Task<IEnumerable<ReviewQueueItemDto>> GetSessionReviewHistoryAsync(Guid sessionId);
 }
 
-// ---------------------------------------------------------------------------
-// Repositories (data access interfaces — implemented with Dapper)
-// ---------------------------------------------------------------------------
+// Repositories (data access interfaces, implemented with Dapper)
 public interface ISessionRepository
 {
     Task<SessionDto> CreateAsync(CreateSessionRequest request);
@@ -61,9 +55,7 @@ public interface IApprovalGateRepository
     Task<IEnumerable<ApprovalGateDto>> GetPendingAsync(Guid sessionId);
 }
 
-// ---------------------------------------------------------------------------
 // DTOs
-// ---------------------------------------------------------------------------
 public record SessionDto(
     Guid Id, Guid ProjectId, int Component, string Status,
     string OperatingMode, DateTime StartedAt, DateTime? EndedAt

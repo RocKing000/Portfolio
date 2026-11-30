@@ -1,11 +1,12 @@
 """
-ScreenDesign Agent — Component 2, UI/UX Design Layer (Agent 3/7)
+ScreenDesign Agent, Component 2, UI/UX Design Layer (Agent 3/7)
 
 Produces screen-level wireframe specifications: layout, component placement,
 content hierarchy, and responsive breakpoint behaviour.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -90,7 +91,7 @@ Design every screen needed to satisfy the user journeys."""
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_screens": response.content}
 

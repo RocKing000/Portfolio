@@ -1,6 +1,7 @@
-"""Component 4 research layer — 4 agents."""
+"""Component 4 research layer, 4 agents."""
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 from typing import Any
 
@@ -40,7 +41,7 @@ Return JSON:
 }}"""
         }]
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.STANDARD, max_tokens=3000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"raw": resp.content}
         return {**state, "codebase_map": result.get("codebase_map", result),
                 "estimated_scenarios": result.get("estimated_test_scenarios_per_track", {}),
@@ -81,7 +82,7 @@ Return JSON:
 }}"""
         }]
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.STANDARD, max_tokens=3000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"raw": resp.content}
         return {**state, "testability_map": result.get("testability_map", {}),
                 "mock_registry": result.get("mock_registry", []),
@@ -125,7 +126,7 @@ Return JSON:
 }}"""
         }]
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.ECONOMY, max_tokens=2000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"raw": resp.content}
         return {**state, "baseline_metrics": result.get("baseline_metrics", {}),
                 "performance_thresholds": result.get("performance_thresholds", {}),
@@ -169,7 +170,7 @@ Return JSON:
 }}"""
         }]
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.STANDARD, max_tokens=3000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"raw": resp.content}
         return {**state, "test_strategy": result.get("test_strategy", {}),
                 "current_agent": "test_strategy"}

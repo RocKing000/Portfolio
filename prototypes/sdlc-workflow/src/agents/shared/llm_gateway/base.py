@@ -19,7 +19,7 @@ class LLMRequest:
     system: str | None = None
     model_tier: ModelTier = ModelTier.STANDARD
     max_tokens: int = 4096
-    temperature: float = 0.2
+    temperature: float | None = None
     session_id: str | None = None
     agent_name: str | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
@@ -43,7 +43,7 @@ class BaseLLMProvider(ABC):
 
     provider_name: str = "base"
 
-    # Cost per 1M tokens in USD — subclasses override per model
+    # Cost per 1M tokens in USD, subclasses override per model
     INPUT_COST_PER_1M: dict[str, float] = {}
     OUTPUT_COST_PER_1M: dict[str, float] = {}
 

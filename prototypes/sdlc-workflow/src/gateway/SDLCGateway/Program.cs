@@ -8,9 +8,7 @@ using Serilog.Events;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------------------------------------------------------------------------
-// Logging — Serilog → Elasticsearch (ELK stack)
-// ---------------------------------------------------------------------------
+// Logging, Serilog to Elasticsearch (ELK stack)
 builder.Host.UseSerilog((ctx, lc) => lc
     .MinimumLevel.Information()
     .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
@@ -26,9 +24,7 @@ builder.Host.UseSerilog((ctx, lc) => lc
     .Enrich.WithProperty("Service", "SDLCGateway")
 );
 
-// ---------------------------------------------------------------------------
-// Authentication — Keycloak OIDC
-// ---------------------------------------------------------------------------
+// Authentication, Keycloak OIDC
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
@@ -47,9 +43,7 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
-// ---------------------------------------------------------------------------
 // Health Checks
-// ---------------------------------------------------------------------------
 builder.Services.AddHealthChecks()
     .AddSqlServer(
         builder.Configuration.GetConnectionString("SqlServer") ?? "",
@@ -61,9 +55,7 @@ builder.Services.AddHealthChecks()
         rabbitConnectionString: builder.Configuration["RabbitMQ:Url"] ?? "amqp://rabbitmq",
         name: "rabbitmq", tags: ["messaging"]);
 
-// ---------------------------------------------------------------------------
 // Ocelot API Gateway
-// ---------------------------------------------------------------------------
 builder.Configuration
     .AddJsonFile("ocelot.json", optional: false, reloadOnChange: true)
     .AddJsonFile($"ocelot.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: true)
@@ -71,9 +63,7 @@ builder.Configuration
 
 builder.Services.AddOcelot(builder.Configuration);
 
-// ---------------------------------------------------------------------------
 // CORS
-// ---------------------------------------------------------------------------
 builder.Services.AddCors(opts =>
     opts.AddDefaultPolicy(policy =>
         policy.WithOrigins(

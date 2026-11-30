@@ -1,12 +1,13 @@
 """
-ArchitectureOptions Agent — Component 2, Research Layer (Agent 4/7)
+ArchitectureOptions Agent, Component 2, Research Layer (Agent 4/7)
 
-Generates 2–3 candidate architecture patterns and scores them against
+Generates 2-3 candidate architecture patterns and scores them against
 the quality attributes and constraints. Produces the recommended option
 that the technical design layer will elaborate.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -100,7 +101,7 @@ Produce 2-3 architecture patterns and recommend the best fit."""
         )
 
         try:
-            arch = json.loads(response.content)
+            arch = parse_llm_json(response.content)
         except json.JSONDecodeError:
             arch = {"raw_arch": response.content}
 

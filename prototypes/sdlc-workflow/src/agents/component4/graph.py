@@ -5,8 +5,8 @@ from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import StateGraph, END
 
-from ..shared.base_agent import AgentContext
-from ..shared.gate_utils import make_gate_check
+from shared.base_agent import AgentContext
+from shared.gate_utils import make_gate_check
 from .research import (
     CodebaseAnalysisAgent, TestabilityAnalysisAgent,
     BaselineMetricsAgent, TestStrategyAgent,
@@ -23,6 +23,8 @@ TRACKS = ("unit", "integration", "system", "performance", "security")
 
 
 class C4State(TypedDict, total=False):
+    operating_mode: str
+    client_feedback: str
     session_id: str
     project_id: str
     codebase_path: str
@@ -192,7 +194,7 @@ def build_component4_graph(ctx: AgentContext) -> StateGraph:
     graph.add_node("gate2_check",  gates["gate2"])
     graph.add_node("safe_mode",    lambda s: {"current_agent": "safe_mode"})
 
-    # ---- Edges ----
+    # Edges
     graph.set_entry_point("research_codebase_analysis")
 
     research_chain = [
@@ -208,7 +210,7 @@ def build_component4_graph(ctx: AgentContext) -> StateGraph:
         "safe_mode":                 "safe_mode",
     })
 
-    # track_router → loop or final
+    # track_router to loop or final
     graph.add_conditional_edges("track_router", _route_track_router, {
         "loop":         "loop_random_scenario_generator",
         "final_report": "final_report",

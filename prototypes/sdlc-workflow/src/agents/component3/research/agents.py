@@ -1,4 +1,4 @@
-"""Component 3 research layer — 4 agents."""
+"""Component 3 research layer, 4 agents."""
 from __future__ import annotations
 
 from typing import Any
