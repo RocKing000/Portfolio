@@ -1,6 +1,7 @@
-"""Component 4 — FinalReport agent: aggregates all 5 tracks into the testing report."""
+"""Component 4, FinalReport agent: aggregates all 5 tracks into the testing report."""
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -56,7 +57,7 @@ Return JSON:
         }]
 
         resp = await self.llm_call(messages=messages, model_tier=ModelTier.PREMIUM, max_tokens=6000)
-        try: result = json.loads(resp.content)
+        try: result = parse_llm_json(resp.content)
         except: result = {"final_report": {"raw": resp.content}}
 
         report = result.get("final_report", result)

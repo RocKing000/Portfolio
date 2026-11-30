@@ -1,5 +1,5 @@
 """
-DesignReview Agent — Component 2, UI/UX Design Layer (Agent 5/7)
+DesignReview Agent, Component 2, UI/UX Design Layer (Agent 5/7)
 
 Performs a structured self-review of all design artefacts against:
 - Original requirements and constraints
@@ -10,6 +10,7 @@ Produces a review report and flags any gaps before Gate 3.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -97,7 +98,7 @@ Review everything and identify any gaps or accessibility issues before Gate 3.""
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_review": response.content}
 

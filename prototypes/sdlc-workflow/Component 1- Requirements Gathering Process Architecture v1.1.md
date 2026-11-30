@@ -109,7 +109,7 @@ execution
 at any point
 - Full audit trail maintained regardless
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Operating mode selection is required at client onboarding
 ● Mode can be changed per project or per SDLC component, requires explicit client
 instruction
@@ -124,7 +124,7 @@ The following defines every point in the Requirements Gathering process where cl
 involvement is mandatory, regardless of operating mode.
 
 4.1 One-Time Setup (Onboarding)
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Operating mode selection: Human in the Loop OR Full Automation
 ● LLM provider selection: OpenAI, Anthropic, Google, Mistral, or other
 ● LLM model tier selection: Economy, Standard, or Premium
@@ -136,7 +136,7 @@ Maximum (all sensitive)
 ● Role assignment: who on client team handles which tasks
 
 4.2 Per Session (Every Process)
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Data source provision: Excel upload OR database connection credentials via GUI
 ● Expected outcome definition: what the client wants the system to achieve
 ● Data confirmation (Approval Gate 1): confirm the system correctly identified their data
@@ -156,7 +156,7 @@ their problem
 
 SDLC Automation Suite  |  Component 1: Requirements Gathering
 Confidential  |  Architecture Document 6 of 23
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Any decision that directly touches or modifies client data
 ● Any assumption the agent made about the meaning of data
 ● Any conflict between two or more requirements
@@ -167,7 +167,7 @@ Confidential  |  Architecture Document 6 of 23
 ● Any security anomaly detected in data or processing pipeline
 
 4.4 Exception Handling (Escalation Required)
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Agent fails to process or interpret client data
 ● LLM returns an unusable or incoherent response after retries
 ● Conflict cannot be resolved even with fallback logic
@@ -242,7 +242,7 @@ Confidential  |  Architecture Document 8 of 23
 - Assumption log: every assumption made by any research agent and its basis
 - Research summary: complete picture prepared for client approval gate
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● APPROVAL GATE 1: Client reviews full research summary before implementation
 begins
 ● Client confirms data was correctly identified and understood
@@ -296,7 +296,7 @@ assumptions
 - Updated structured requirements with auto-resolutions applied
 
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● All unresolved conflicts from Conflict Resolution Agent require client decision
 ● Agent only resolves conflicts that fall within basic functionality decisions
 ● Any conflict touching client data meaning or priority must go to client
@@ -354,7 +354,7 @@ Confidential  |  Architecture Document 11 of 23
 - Iteration instructions: exactly which agents must re-run and with what corrections
 - Full session audit trail: every decision, by whom, timestamp, reasoning
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● APPROVAL GATE 2 (mid-implementation): Client reviews requirements after
 extraction and structuring
 ● APPROVAL GATE 3: Client approves conflict resolutions before final package
@@ -370,7 +370,7 @@ in same pass
 SDLC Automation Suite  |  Component 1: Requirements Gathering
 Confidential  |  Architecture Document 12 of 23
 
-## 5.3 Internal Review Queue (Retroactive — Introduced in Component 2)
+## 5.3 Internal Review Queue (Retroactive: Introduced in Component 2)
 The Internal Review Queue was formally introduced in Component 2 and retroactively applies to the Implementation Layer of Component 1. Every agent output in the implementation layer enters the review queue before the next agent begins.
 
 ## Purpose
@@ -391,7 +391,7 @@ Timeout | Unclaimed after threshold | Auto-escalated to Project Lead
 Log | All actions recorded | Reviewer identity, decision, timestamp, comments
 
 ## Authorization Model
-Roles are configured at project setup. Any authorized team member can claim any review item within their authorized scope. Review is flexible — no fixed assignment per agent output.
+Roles are configured at project setup. Any authorized team member can claim any review item within their authorized scope. Review is flexible, no fixed assignment per agent output.
 
 Review Type | Authorized Roles | Notes
 Requirements Extraction review | Business Analyst, Project Lead | Requirements completeness and accuracy
@@ -401,11 +401,11 @@ Translation review | Project Lead | Correct language and framing per user role
 Final package review | Project Lead | Complete package sign-off before client gate
 
 ## Queue Management Rules
-- Unclaimed after configured threshold → auto-escalated to Project Lead
-- In-review too long → reminder notification sent to reviewer
-- Reviewer unavailable → can release item back to queue for others to claim
-- Disagreement between reviewers → Project Lead makes final decision
-- Request changes → agent receives specific feedback and re-runs targeted section
+- Unclaimed after configured threshold to auto-escalated to Project Lead
+- In-review too long to reminder notification sent to reviewer
+- Reviewer unavailable to can release item back to queue for others to claim
+- Disagreement between reviewers to Project Lead makes final decision
+- Request changes to agent receives specific feedback and re-runs targeted section
 - All escalations, timeouts, and decisions logged in audit trail
 
 ##  INTERNAL REVIEW REQUIRED
@@ -413,7 +413,7 @@ Final package review | Project Lead | Complete package sign-off before client ga
 ■ No agent proceeds to next step without internal approval
 ■ Internal reviewers have download/upload/diff capability same as client HITL flow
 ■ All internal review decisions are logged in audit trail with reviewer identity
-■ Review is flexible — any authorized team member can claim any item from the queue
+■ Review is flexible, any authorized team member can claim any item from the queue
 
 
 
@@ -464,7 +464,7 @@ readable)
 - Diff presented to client in GUI for confirmation before changes are applied
 - Confirmed changes fed back into the appropriate agent for re-processing
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client must confirm the diff is correct before modified plan is applied
 ● Any change that conflicts with a previously approved item requires explicit client re-
 approval
@@ -744,7 +744,7 @@ sign-off.
 - SafeMode suspends iteration: process frozen until client intervenes
 - Iteration terminates when client provides final sign-off at Approval Gate 4
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client feedback at every approval gate is the primary signal for iteration direction
 ● Client can request a full restart only at their explicit instruction, never auto-triggered
 ● Client approval at Gate 4 is the sole termination condition for the requirements
@@ -775,7 +775,7 @@ package and passes it to the Design Master Agent (Component 2).
 - Design Master Agent acknowledges receipt, handoff confirmed before session closes
 - Requirements package stored in MinIO for future reference by any authorized module
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client must provide explicit final sign-off (Gate 4) before handoff to Design module is
 initiated
 ● Client is notified when handoff is complete and Design module has acknowledged

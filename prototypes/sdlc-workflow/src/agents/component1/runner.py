@@ -6,10 +6,10 @@ from typing import Any
 
 import redis.asyncio as aioredis
 
-from ..shared.base_agent import AgentContext
-from ..shared.llm_gateway import LLMGateway, ModelTier
-from ..shared.anonymization import AnonymizationService, MappingRegistry
-from ..shared.messaging import MessagingClient
+from shared.base_agent import AgentContext
+from shared.llm_gateway import LLMGateway, ModelTier
+from shared.anonymization import AnonymizationService, MappingRegistry
+from shared.messaging import MessagingClient
 from .graph import build_component1_graph
 from .state import Component1State
 
@@ -29,12 +29,12 @@ async def run_component1(
     """
     Entry point for Component 1 execution.
     session_registry: shared dict owned by main(); gate nodes poll it for HITL decisions.
-    messaging: existing MessagingClient from main() — reused so we don't create a second connection.
+    messaging: existing MessagingClient from main(), reused so we don't create a second connection.
     """
     if session_registry is None:
         session_registry = {}
 
-    # --- Infrastructure clients ---
+    # Infrastructure clients
     redis_client = aioredis.from_url(
         os.getenv("REDIS_URL", "redis://localhost:6379"),
         decode_responses=False,
@@ -62,7 +62,7 @@ async def run_component1(
         session_registry=session_registry,
     )
 
-    # --- Build and compile graph ---
+    # Build and compile graph
     graph = build_component1_graph(ctx)
     compiled = graph.compile()
 

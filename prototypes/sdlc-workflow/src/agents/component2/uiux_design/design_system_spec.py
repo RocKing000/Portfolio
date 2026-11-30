@@ -1,11 +1,12 @@
 """
-DesignSystemSpec Agent — Component 2, UI/UX Design Layer (Agent 2/7)
+DesignSystemSpec Agent, Component 2, UI/UX Design Layer (Agent 2/7)
 
 Produces the full design system specification: component library catalogue,
 variant definitions, usage rules, and theming tokens.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -96,7 +97,7 @@ Define all atomic components, their variants, states, props, and accessibility r
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_ds_spec": response.content}
 

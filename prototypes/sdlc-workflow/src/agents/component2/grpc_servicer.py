@@ -1,4 +1,4 @@
-"""Component 2 gRPC servicer — Design Automation."""
+"""Component 2 gRPC servicer, Design Automation."""
 from __future__ import annotations
 
 import asyncio

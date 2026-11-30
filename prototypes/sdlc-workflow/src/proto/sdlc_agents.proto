@@ -4,15 +4,11 @@ package sdlc.agents.v1;
 
 option csharp_namespace = "SDLCAgents.Proto";
 
-// =============================================================================
 // SDLC Agent gRPC Service Contracts
-// Used for synchronous .NET → Python calls (approval gate checks, status)
+// Used for synchronous .NET to Python calls (approval gate checks, status)
 // Async agent work is done via RabbitMQ; gRPC is for request/response queries
-// =============================================================================
 
-// ---------------------------------------------------------------------------
 // Component 1: Requirements Gathering
-// ---------------------------------------------------------------------------
 service Component1Service {
   rpc StartSession       (StartSessionRequest)   returns (StartSessionResponse);
   rpc GetSessionStatus   (SessionStatusRequest)  returns (SessionStatusResponse);
@@ -21,9 +17,7 @@ service Component1Service {
   rpc UploadPlanDocument (UploadPlanRequest)     returns (UploadPlanResponse);
 }
 
-// ---------------------------------------------------------------------------
 // Component 2: Design Automation
-// ---------------------------------------------------------------------------
 service Component2Service {
   rpc StartSession       (StartSessionRequest)   returns (StartSessionResponse);
   rpc GetSessionStatus   (SessionStatusRequest)  returns (SessionStatusResponse);
@@ -32,9 +26,7 @@ service Component2Service {
   rpc GetPlanDocument    (PlanDocumentRequest)   returns (PlanDocumentResponse);
 }
 
-// ---------------------------------------------------------------------------
 // Component 3: Development Automation
-// ---------------------------------------------------------------------------
 service Component3Service {
   rpc StartSession          (StartSessionRequest)      returns (StartSessionResponse);
   rpc GetSessionStatus      (SessionStatusRequest)     returns (SessionStatusResponse);
@@ -44,9 +36,7 @@ service Component3Service {
   rpc AssignModule          (ModuleAssignmentRequest)  returns (ModuleAssignmentResponse);
 }
 
-// ---------------------------------------------------------------------------
 // Component 4: Testing Automation
-// ---------------------------------------------------------------------------
 service Component4Service {
   rpc StartSession         (StartSessionRequest)     returns (StartSessionResponse);
   rpc GetSessionStatus     (SessionStatusRequest)    returns (SessionStatusResponse);
@@ -55,9 +45,7 @@ service Component4Service {
   rpc SubmitIterationDecision (IterationDecisionRequest) returns (IterationDecisionResponse);
 }
 
-// ---------------------------------------------------------------------------
 // Shared Messages
-// ---------------------------------------------------------------------------
 message StartSessionRequest {
   string session_id      = 1;
   string project_id      = 2;

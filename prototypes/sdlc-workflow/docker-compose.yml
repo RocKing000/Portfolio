@@ -1,15 +1,12 @@
 version: "3.9"
 
-# =============================================================================
-# SDLC Automation Suite — Full Infrastructure Stack
-# =============================================================================
+# SDLC Automation Suite, Full Infrastructure Stack
 # Services:
 #   Core:         sqlserver, rabbitmq, redis, minio, keycloak
 #   Observability: elasticsearch, logstash, kibana, prometheus, grafana
 #   Application:  gateway, session-service, audit-service,
 #                 document-service, anonymization-service, frontend
 #   Agents:       agent-component1 ... agent-component4
-# =============================================================================
 
 x-logging: &default-logging
   driver: "json-file"
@@ -43,9 +40,7 @@ volumes:
 
 services:
 
-  # ===========================================================================
   # SQL SERVER
-  # ===========================================================================
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: sdlc_sqlserver
@@ -68,7 +63,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # SQL Server initializer — runs schema scripts after server is ready
+  # SQL Server initializer, runs schema scripts after server is ready
   sqlserver-init:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: sdlc_sqlserver_init
@@ -97,9 +92,7 @@ services:
       "
     restart: on-failure
 
-  # ===========================================================================
   # RABBITMQ
-  # ===========================================================================
   rabbitmq:
     image: rabbitmq:3.13-management
     container_name: sdlc_rabbitmq
@@ -122,9 +115,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # ===========================================================================
   # REDIS
-  # ===========================================================================
   redis:
     image: redis:7.2-alpine
     container_name: sdlc_redis
@@ -143,9 +134,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # ===========================================================================
   # MINIO (Object Storage)
-  # ===========================================================================
   minio:
     image: minio/minio:latest
     container_name: sdlc_minio
@@ -187,9 +176,7 @@ services:
     entrypoint: ["/bin/sh", "/init.sh"]
     restart: on-failure
 
-  # ===========================================================================
   # KEYCLOAK (Identity Server)
-  # ===========================================================================
   keycloak:
     image: quay.io/keycloak/keycloak:24.0
     container_name: sdlc_keycloak
@@ -212,9 +199,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # ===========================================================================
   # ELASTICSEARCH
-  # ===========================================================================
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:${ELASTIC_VERSION}
     container_name: sdlc_elasticsearch
@@ -242,9 +227,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # ===========================================================================
   # LOGSTASH
-  # ===========================================================================
   logstash:
     image: docker.elastic.co/logstash/logstash:${ELASTIC_VERSION}
     container_name: sdlc_logstash
@@ -266,9 +249,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # ===========================================================================
   # KIBANA
-  # ===========================================================================
   kibana:
     image: docker.elastic.co/kibana/kibana:${ELASTIC_VERSION}
     container_name: sdlc_kibana
@@ -293,9 +274,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # ===========================================================================
   # PROMETHEUS
-  # ===========================================================================
   prometheus:
     image: prom/prometheus:v2.51.0
     container_name: sdlc_prometheus
@@ -315,9 +294,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # ===========================================================================
   # GRAFANA
-  # ===========================================================================
   grafana:
     image: grafana/grafana:10.4.0
     container_name: sdlc_grafana
@@ -337,9 +314,7 @@ services:
     logging: *default-logging
     restart: unless-stopped
 
-  # ===========================================================================
   # APPLICATION SERVICES
-  # ===========================================================================
 
   session-service:
     build:
@@ -571,9 +546,7 @@ services:
       - app
     restart: unless-stopped
 
-  # ---------------------------------------------------------------------------
-  # Frontend — Angular SPA served via nginx
-  # ---------------------------------------------------------------------------
+  # Frontend, Angular SPA served via nginx
   frontend:
     build:
       context: ./src/frontend/sdlc-ui

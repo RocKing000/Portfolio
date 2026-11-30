@@ -1,5 +1,5 @@
 """
-FigmaWorkspace Agent — Component 2, UI/UX Design Layer (Agent 1/7)
+FigmaWorkspace Agent, Component 2, UI/UX Design Layer (Agent 1/7)
 
 Sets up the Figma workspace: creates pages for each user journey,
 initialises component pages, and seeds the design tokens from the
@@ -7,6 +7,7 @@ chosen design system. Outputs the Figma file URL stored in session state.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -95,7 +96,7 @@ Create a complete Figma workspace plan with design tokens derived from the desig
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_workspace": response.content}
 
