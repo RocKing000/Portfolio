@@ -1,0 +1,140 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  integrity-checks:
+    name: Repository integrity checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check prohibited terms not present in source
+        run: |
+          echo "Checking for prohibited internal codenames in src/ and app/..."
+          if grep -r --include="*.js" --include="*.jsx" --include="*.ts" --include="*.tsx" \
+               -i "usge" src/ app/ 2>/dev/null | grep -v "//.*usge"; then
+            echo "FAIL: Prohibited term 'usge' found in source files"
+            exit 1
+          fi
+          echo "PASS: No prohibited terms in source"
+
+      - name: Check prohibited terms not present in built dist
+        run: |
+          echo "Checking for prohibited internal codenames in dist/..."
+          if grep -r --include="*.js" --include="*.html" --include="*.json" \
+               -l "USGE\|usge" dist/ 2>/dev/null; then
+            echo "FAIL: Prohibited term 'usge'/'USGE' found in committed dist/ files"
+            exit 1
+          fi
+          echo "PASS: No prohibited terms in dist/"
+
+      - name: Check deterministic seeding - no Date.now() as seed
+        run: |
+          echo "Checking that Date.now() is not used as a generation seed..."
+          if grep -n "Date\.now()" \
+               src/monitor/pipeline.js \
+               src/monitor/report-exporter.js 2>/dev/null; then
+            echo "FAIL: Date.now() found in determinism-critical files"
+            exit 1
+          fi
+          echo "PASS: No Date.now() in determinism-critical files"
+
+      - name: Check RiskOpsBench corpus-generation infrastructure absent
+        run: |
+          echo "Checking RiskOpsBench-exclusive files remain fully removed..."
+          for f in \
+              src/monitor/utils.js \
+              src/monitor/core-generator.js \
+              src/monitor/schema-validator.js \
+              src/monitor/presets.js \
+              src/monitor/domain-registry.js \
+              src/monitor/AssessmentPage.jsx \
+              src/monitor/AIProdMonitorPage.jsx \
+              src/monitor/types/evaluation-core.js \
+              src/monitor/types/usge-core.js; do
+            if [ -f "$f" ]; then
+              echo "FAIL: $f exists (RiskOpsBench was fully removed; this file should not have returned)"
+              exit 1
+            fi
+          done
+          echo "PASS: RiskOpsBench corpus-generation infrastructure remains absent"
+
+      - name: Validate package.json is parseable JSON
+        run: |
+          echo "Validating package.json..."
+          node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"
+          echo "PASS: package.json is valid JSON"
+
+      - name: Check LICENSE file exists
+        run: |
+          if [ ! -f "LICENSE" ]; then
+            echo "FAIL: LICENSE file missing from repository root"
+            exit 1
+          fi
+          echo "PASS: LICENSE file present"
+
+      - name: Check CHANGELOG.md exists
+        run: |
+          if [ ! -f "CHANGELOG.md" ]; then
+            echo "FAIL: CHANGELOG.md missing from repository root"
+            exit 1
+          fi
+          echo "PASS: CHANGELOG.md present"
+
+      - name: Check CODE_OF_CONDUCT.md exists
+        run: |
+          if [ ! -f "CODE_OF_CONDUCT.md" ]; then
+            echo "FAIL: CODE_OF_CONDUCT.md missing from repository root"
+            exit 1
+          fi
+          echo "PASS: CODE_OF_CONDUCT.md present"
+
+      - name: Check audit-ready marketing language not present on application pages
+        run: |
+          echo "Checking for removed 'audit-ready for most regulatory contexts' marketing claim..."
+          if grep -rn "audit-ready for most regulatory contexts" app/ 2>/dev/null; then
+            echo "FAIL: Unqualified 'audit-ready' claim found in app/ pages"
+            exit 1
+          fi
+          echo "PASS: Audit-ready claim not present in app/ pages"
+
+      - name: Check no uncovered esm.sh CDN imports in edge functions
+        run: |
+          echo "Checking that all esm.sh imports in supabase/functions/ are covered by import_map.json..."
+          LIVE=$(grep -rh --include="*.ts" --include="*.js" \
+                   'esm\.sh/' supabase/functions/ \
+                   | grep -v '_vendor/' \
+                   | grep -oP 'https://esm\.sh/[^"'\'']+' | sort -u)
+          if [ -z "$LIVE" ]; then
+            echo "PASS: No esm.sh imports found in edge function source."
+            exit 0
+          fi
+          IMPORT_MAP="supabase/functions/import_map.json"
+          FAIL=0
+          while IFS= read -r url; do
+            if ! grep -qF "$url" "$IMPORT_MAP"; then
+              echo "FAIL: $url is imported from esm.sh but has no entry in $IMPORT_MAP"
+              FAIL=1
+            fi
+          done <<< "$LIVE"
+          if [ "$FAIL" -eq 0 ]; then
+            echo "PASS: All esm.sh imports are covered by $IMPORT_MAP"
+          fi
+          exit $FAIL
+
+      - name: Scan for committed secrets
+        uses: trufflesecurity/trufflehog@v3.99.9
+        with:
+          path: ./
+          base: ${{ github.event.pull_request.base.sha || github.event.before }}
+          head: ${{ github.sha }}
+          extra_args: --only-verified --exclude-paths .trufflehog-exclude.txt
+
+      - name: Summary
+        run: echo "All integrity checks passed."
