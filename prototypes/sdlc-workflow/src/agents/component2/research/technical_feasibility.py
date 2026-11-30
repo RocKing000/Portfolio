@@ -1,11 +1,12 @@
 """
-TechnicalFeasibility Agent — Component 2, Research Layer (Agent 3/7)
+TechnicalFeasibility Agent, Component 2, Research Layer (Agent 3/7)
 
 Assesses whether the desired system can be built within stated constraints.
 Flags blockers, proposes fallbacks, and provides confidence scores per requirement.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -102,7 +103,7 @@ Determine what is and isn't feasible. Recommend the technology stack."""
         )
 
         try:
-            feasibility = json.loads(response.content)
+            feasibility = parse_llm_json(response.content)
         except json.JSONDecodeError:
             feasibility = {"raw_feasibility": response.content}
 

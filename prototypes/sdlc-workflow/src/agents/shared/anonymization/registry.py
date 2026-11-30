@@ -6,7 +6,7 @@ import redis.asyncio as aioredis
 
 class MappingRegistry:
     """
-    Session-scoped token↔real-value registry backed by Redis.
+    Session-scoped tokenandreal-value registry backed by Redis.
     All mappings are cleared when the session ends.
 
     Properties:

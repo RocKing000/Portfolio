@@ -39,7 +39,7 @@ SDLC Position Component 3 of 5
 Primary Input Technical design document + Figma design file
 Primary Output Module specification package + generated code (where approved)
 ## Handoff Target Component 4: Testing Module
-Implementation Order Top-down: Database → Backend → Frontend → AI/ML →
+Implementation Order Top-down: Database to Backend to Frontend to AI/ML to 
 ## Integration
 Specification Approach Module-wise, one document per module, fully self-contained
 Code Generation Two-stage: specification first, then ask if code generation required
@@ -63,7 +63,7 @@ Component 1 Research layer defines all specifications before any
 code is written
 Data first Component 1 Design package fully interpreted before specification
 begins
-Serial sequencing Component 2 Database → Backend → Frontend → AI/ML →
+Serial sequencing Component 2 Database to Backend to Frontend to AI/ML to 
 Integration, strict order
 Client approval gates Component 1 Gate 1 post-research, plus per-layer code generation
 decisions
@@ -169,7 +169,7 @@ automated
 Granularity Layer level or per module Project lead can override layer default per
 individual module
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client confirms review configuration per layer at session start, this cannot be
 changed mid-layer
 ● Client decides per module whether code generation is approved or specification only
@@ -223,9 +223,9 @@ RESEARCH LAYER, 4 Agents
 - Traceability matrix (from Component 2)
 
 ## OUTPUTS
-- Code artifact map: every technical component → code module, every Figma screen →
-frontend component, every API → controller, every entity → database table, every integration
-→ adapter
+- Code artifact map: every technical component to code module, every Figma screen to 
+frontend component, every API to controller, every entity to database table, every integration
+ to adapter
 - Stack mapping: every artifact mapped to specific technology in client stack
 - Ambiguity log: anything in design that is unclear for implementation
 - Implementation scope: complete picture of what needs to be built
@@ -277,7 +277,7 @@ specified
 - Blocker log: anything that must be resolved before implementation can begin
 - Research summary: complete picture for Approval Gate 1
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● APPROVAL GATE 1: Client reviews complete research summary before any
 specification begins
 ● Client resolves all design-to-code gaps, agent cannot assume meaning
@@ -327,7 +327,7 @@ keys, foreign keys, unique constraints, check constraints, indexes with rational
 - Acceptance criteria per module
 - Code generation readiness checklist per module
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead or Senior Developer claims from
 review queue
 
@@ -347,7 +347,7 @@ spec (version, description, up/down scripts, dependencies), rollback strategy
 exactly
 
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead or Senior Developer claims
 
 
@@ -364,7 +364,7 @@ priority (critical/recommended/optional)
 - Acceptance criteria: critical queries meet performance targets
 
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured
 
 
@@ -388,7 +388,7 @@ return values, error handling, transaction requirements
 - Acceptance criteria per procedure
 
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, conditional agent, skip if not required
 
 
@@ -404,7 +404,7 @@ estimate, load order respecting foreign key constraints
 - Acceptance criteria: system functions correctly with seed data loaded
 
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, conditional agent, skip if not required
 
 
@@ -427,7 +427,7 @@ Confidential  |  Architecture Document 12 of 37
 explicitly
 ◇ Code review gate applies if configured, same flexible review queue
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client resolves any gap between Component 2 data model and implementable
 database schema
 ● Client confirms code generation decision per module: Yes (generate SQL) or No
@@ -473,7 +473,7 @@ BACKEND LAYER, 7 Agents
 (input/output models)
 - Acceptance criteria: every method behaves as specified, error scenarios handled correctly
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Senior Developer or Tech Lead claims
 
 
@@ -495,7 +495,7 @@ boundaries, external calls), input/output DTOs
 - Business rules reference: which requirement each rule satisfies
 - Acceptance criteria: business rules enforced, validation applied, errors handled
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Senior Developer or Tech Lead claims.
 Business logic correctness critical here.
 
@@ -514,7 +514,7 @@ service method called, request/response mapping)
 - Acceptance criteria: all endpoints respond correctly, auth enforced, validation rejects invalid
 requests
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead claims
 
 
@@ -538,7 +538,7 @@ definitions)
 - Acceptance criteria: unauthorized requests rejected, authorized succeed, token lifecycle
 correct
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead or Security Reviewer claims.
 Security decisions require expert review.
 
@@ -555,7 +555,7 @@ conditions, error responses on failure
 - Middleware pipeline order document: exact order all middleware runs with rationale
 - Acceptance criteria per middleware component
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured
 
 
@@ -576,12 +576,12 @@ status code mapping, error logging specification, global exception handler speci
 - Acceptance criteria: all error types return correct format, no raw exceptions exposed, all errors
 logged correctly
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured
 
 ## ⚙ CODE GENERATION (CONDITIONAL)
-◇ Dependency order for code generation: Auth → Middleware → Error Handling →
-## Repositories → Services → Controllers
+◇ Dependency order for code generation: Auth to Middleware to Error Handling to 
+## Repositories to Services to Controllers
 ◇ System asks per module: "Generate code from this specification? Yes / No"
 ◇ If Yes: Backend Code Generation Agent runs for that module only in dependency
 order
@@ -590,7 +590,7 @@ order
 explicitly
 ◇ Code review gate applies if configured
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client resolves any gap between Component 2 API design and implementable
 backend structure
 ● Client confirms all business logic rules in service specifications are correct
@@ -637,7 +637,7 @@ requirement, lazy loading, child routes), navigation guards (auth, role, unsaved
 route transition spec, 404 and error routes
 - Acceptance criteria: all routes load correct components, guards redirect correctly
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead or UI/UX Lead claims
 
 ## 3. State Management Specification Agent
@@ -654,11 +654,11 @@ Confidential  |  Architecture Document 18 of 37
 ## OUTPUTS
 - State Management Module Specification: state architecture (global, feature, local), per state
 slice spec (shape, initial state, actions, selectors, effects, lifecycle), state flow diagrams (user
-action → state change → UI update)
+action to state change to UI update)
 - Acceptance criteria: state updates trigger correct UI, async handled, state cleared correctly on
 session end
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Senior Developer or Tech Lead claims
 
 - API Integration Specification Agent
@@ -677,7 +677,7 @@ frontend model mapping)
 - Acceptance criteria: all API calls succeed, errors handled gracefully, auth attached, loading
 states correct
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Senior Developer or Tech Lead claims
 
 
@@ -699,7 +699,7 @@ states, responsive behavior), behavior specification (interactions, state transi
 accessibility, ARIA, keyboard, screen reader)
 - Acceptance criteria: all states render, all interactions behave, accessibility requirements met
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, UI/UX Lead or Senior Developer claims
 
 - Form and Validation Specification Agent
@@ -718,7 +718,7 @@ submission)
 - Acceptance criteria: validation rules enforced, error messages display, submission handled
 correctly
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Senior Developer claims
 
 
@@ -741,7 +741,7 @@ trigger conditions, navigation behavior
 - Acceptance criteria: all screens render, interactions work, states display, API integrations
 function
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead or Senior Developer claims. Most
 numerous specs, review queue will be active here.
 
@@ -760,12 +760,12 @@ class, styles following design system tokens
 - Code review package: generated code, Figma frame it implements, spec it was generated
 from, deviations flagged
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Code review gate if configured, UI/UX Lead or Senior Developer claims
 
 
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client resolves any gap between Figma design and implementable frontend structure
 ● Client confirms any UX behavior ambiguity in feature module specifications
 ● Client confirms code generation decision per module
@@ -782,8 +782,8 @@ stack.
 
 AI/ML LAYER, 6 Agents (CONDITIONAL, entire layer)
 
-Conditional check: AI/ML requirements present in requirements package? If No → skip entire
-layer and proceed to Integration Layer. If Yes → proceed with all 6 agents below.
+Conditional check: AI/ML requirements present in requirements package? If No to skip entire
+layer and proceed to Integration Layer. If Yes to proceed with all 6 agents below.
 
 - AI/ML Analysis Agent
 ## INPUTS
@@ -797,7 +797,7 @@ layer and proceed to Integration Layer. If Yes → proceed with all 6 agents bel
 - AI/ML module groupings: data pipeline, model, training pipeline, inference service, monitoring
 modules
 - Data availability assessment: what data exists vs what models need
-- Module dependency order: data pipeline → model → training → inference → monitoring
+- Module dependency order: data pipeline to model to training to inference to monitoring
 - AI/ML module list: complete list of all modules
 
 ## 2. Data Pipeline Specification Agent
@@ -818,7 +818,7 @@ performance meets volume requirements
 
 SDLC Automation Suite  |  Component 3: Development Automation
 Confidential  |  Architecture Document 22 of 37
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, ML Engineer or Data Engineer claims
 
 ## 3. Model Specification Agent
@@ -837,7 +837,7 @@ training data requirements, model versioning strategy
 - Acceptance criteria: meets performance targets, generalizes without overfitting, inference
 latency within requirements
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, ML Engineer or Data Scientist claims.
 Algorithm choices require expert validation.
 
@@ -856,7 +856,7 @@ model registry (storage, versioning, metadata), retraining strategy (triggers an
 model)
 - Acceptance criteria: training completes, best model identified and registered, all runs tracked
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, ML Engineer claims
 
 
@@ -878,7 +878,7 @@ input, fallback)
 - Acceptance criteria: predictions within latency target, correct predictions, error scenarios
 handled
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, ML Engineer or Tech Lead claims. Backend
 integration critical here.
 
@@ -896,12 +896,12 @@ prediction drift detection, retraining trigger specification, monitoring dashboa
 - Acceptance criteria: alerts fire at thresholds, drift detected within window, retraining triggered
 correctly
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured
 
 ## ⚙ CODE GENERATION (CONDITIONAL)
-◇ Dependency order: Data Pipeline → Model → Training Pipeline → Inference Service
-## → Monitoring
+◇ Dependency order: Data Pipeline to Model to Training Pipeline to Inference Service
+## to Monitoring
 ◇ System asks per module: "Generate code from this specification? Yes / No"
 
 SDLC Automation Suite  |  Component 3: Development Automation
@@ -912,7 +912,7 @@ specifications, notebook structures if required
 ◇ Code review gate applies if configured, ML Engineer reviews. ML code quality
 requires domain expertise.
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client confirms AI/ML performance targets are acceptable (accuracy, latency,
 retraining frequency)
 ● Client resolves any data availability gaps, if required training data does not exist
@@ -955,13 +955,13 @@ required), data syncs (if required)
 ## OUTPUTS
 - One module specification per external service: connection spec (auth mechanism, credential
 management, base URLs per environment, connection pooling), per-operation spec
-(request/response schemas, data mapping internal↔external, retry strategy, timeout), circuit
+(request/response schemas, data mapping internalandexternal, retry strategy, timeout), circuit
 breaker spec (failure threshold, recovery timeout, fallback behavior), rate limiting spec
 - Acceptance criteria: happy path succeeds, retry handles transient failures, circuit breaker
 functions, rate limits never exceeded
 
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 
 SDLC Automation Suite  |  Component 3: Development Automation
 Confidential  |  Architecture Document 26 of 37
@@ -984,7 +984,7 @@ acknowledgement strategy, error handling, dead letter and poison message handlin
 - Acceptance criteria: messages delivered reliably, duplicates handled, dead letters captured,
 system recovers from failures
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead or Senior Developer claims
 
 ## 4. Event Specification Agent
@@ -1002,7 +1002,7 @@ consuming services and reactions), event versioning strategy, event ordering req
 maintained where required
 
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead or Senior Developer claims. Event
 contracts are hard to change after implementation.
 
@@ -1022,7 +1022,7 @@ trigger condition, payload schema, delivery guarantee strategy, retry spec, fail
 - Acceptance criteria: inbound validated and processed, outbound delivered reliably, signature
 validation prevents spoofing
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead claims, conditional agent, skip if
 not required
 
@@ -1040,13 +1040,13 @@ checks, alert thresholds, dashboard)
 - Acceptance criteria: graceful degradation on failure, no cascading failures, all failures logged
 with context, alerts fire on threshold breach
 
-## ✅ REVIEW GATE (CONFIGURABLE)
+## Yes REVIEW GATE (CONFIGURABLE)
 ▶ Specification review gate if configured, Tech Lead claims. This applies to all
 integration modules.
 
 ## ⚙ CODE GENERATION (CONDITIONAL)
-◇ Dependency order: External Services → Message Queues → Events → Webhooks
-(if present) → Error Handling
+◇ Dependency order: External Services to Message Queues to Events to Webhooks
+(if present) to Error Handling
 ◇ System asks per module: "Generate code from this specification? Yes / No"
 ◇ If Yes: Integration Code Generation Agent runs for that module only
 
@@ -1057,7 +1057,7 @@ configuration templates with credential placeholders (never actual credentials)
 ◇ Code review gate applies if configured, Tech Lead or Integration Specialist claims.
 Integration code hardest to test without live external systems.
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client confirms external service credentials approach: client-owned API key or
 platform-managed
 ● Client resolves any external service gaps: services that cannot be integrated as
@@ -1100,10 +1100,10 @@ Confidential  |  Architecture Document 30 of 37
 
 ## Stage Layer Review Output
 ## Research Design Interpretation
-## → Dependency
-## Mapping →
+## to Dependency
+## Mapping to 
 ## Specification Planning
-→ Risk and Gap
+ to Risk and Gap
 ## Analysis
 ## Internal: Tech
 ## Lead
@@ -1117,51 +1117,51 @@ approval
 mandatory
 Approved implementation plan, review config
 per layer confirmed
-## Database Schema Analysis →
-## Schema Spec →
-## Migration Spec →
-Index Spec → (Stored
-Proc Spec) → (Seed
+## Database Schema Analysis to 
+## Schema Spec to 
+## Migration Spec to 
+Index Spec to (Stored
+Proc Spec) to (Seed
 ## Data Spec)
 ## Configurable
 per layer
 Schema module specs, migration spec, index
 spec, SQL scripts if approved
-## Backend Backend Analysis →
-## Repository Spec →
-## Service Spec →
-## Controller Spec →
-## Auth Spec →
-## Middleware Spec →
+## Backend Backend Analysis to 
+## Repository Spec to 
+## Service Spec to 
+## Controller Spec to 
+## Auth Spec to 
+## Middleware Spec to 
 ## Error Handling Spec
 ## Configurable
 per layer
 ## Repository/service/controller/auth/middleware
 specs, backend code if approved
-## Frontend Frontend Analysis →
-## Routing → State →
-API Integration →
+## Frontend Frontend Analysis to 
+## Routing to State to 
+API Integration to 
 ## Shared Components
-## → Forms → Feature
-## Modules → Code Gen
+## to Forms to Feature
+## Modules to Code Gen
 ## Configurable
 per layer
 All frontend module specs, frontend code if
 approved
 AI/ML Conditional: Data
-## Pipeline → Model →
-## Training Pipeline →
-## Inference Service →
+## Pipeline to Model to 
+## Training Pipeline to 
+## Inference Service to 
 ## Monitoring
 ## Configurable
 per layer
 AI/ML module specs, ML code if approved,
 skipped if not required
-## Integration Integration Analysis →
-## External Services →
-## Message Queues →
-Events → (Webhooks)
-## → Error Handling
+## Integration Integration Analysis to 
+## External Services to 
+## Message Queues to 
+Events to (Webhooks)
+## to Error Handling
 ## Configurable
 per layer
 Integration module specs, integration code if
@@ -1204,9 +1204,9 @@ Service Specification Controller Specification All service module specs
 Controller Specification Auth Specification All controller module specs
 Auth Specification Frontend Analysis Auth spec (consumed by routing and
 API integration)
-Frontend Analysis Routing → State → API
-## Integration → Shared →
-## Forms → Features
+Frontend Analysis Routing to State to API
+## Integration to Shared to 
+## Forms to Features
 Frontend module groupings, Figma-
 to-module mapping, API
 consumption map
@@ -1291,9 +1291,9 @@ generation calls
 Context Management Python (custom) Ensures each code generation call receives
 only the relevant module spec, never full
 solution
-Message Queue RabbitMQ Component 2 → 3 handoff, agent
+Message Queue RabbitMQ Component 2 to 3 handoff, agent
 communication, review queue events,
-Component 3 → 4 handoff
+Component 3 to 4 handoff
 Agent-Backend
 ## Comms
 gRPC + RabbitMQ Synchronous and asynchronous .NET to
@@ -1347,7 +1347,7 @@ event
 team throughout Component 4
 - Traceability matrix used by Component 4 to map test cases back to requirements
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client must provide final sign-off confirming all specification approvals are complete
 before handoff is initiated
 ● Client notified when handoff is complete and Component 4 has acknowledged receipt

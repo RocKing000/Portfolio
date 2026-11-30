@@ -1,7 +1,5 @@
-# =============================================================================
-# SDLC Automation Suite — Start Infrastructure
+# SDLC Automation Suite, Start Infrastructure
 # Starts all shared services (no application containers)
-# =============================================================================
 
 param(
     [switch]$WithApp,         # Also start application containers
@@ -21,7 +19,7 @@ if (-not (Test-Path ".env")) {
 }
 
 if ($Reset) {
-    Write-Host "Resetting — removing all volumes..." -ForegroundColor Red
+    Write-Host "Resetting, removing all volumes..." -ForegroundColor Red
     docker compose down -v --remove-orphans
 }
 

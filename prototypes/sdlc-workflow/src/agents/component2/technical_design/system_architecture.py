@@ -1,11 +1,12 @@
 """
-SystemArchitecture Agent — Component 2, Technical Design Layer (Agent 1/6)
+SystemArchitecture Agent, Component 2, Technical Design Layer (Agent 1/6)
 
 Elaborates the recommended architecture option into a full architectural blueprint:
 layers, services/modules, deployment topology, and cross-cutting concerns.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -108,7 +109,7 @@ Produce the full architectural blueprint with services, layers, and deployment t
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_architecture": response.content}
 

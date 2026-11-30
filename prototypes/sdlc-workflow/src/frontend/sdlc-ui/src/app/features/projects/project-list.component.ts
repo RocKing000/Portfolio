@@ -55,7 +55,7 @@ export interface Project {
       </div>
 
       <ng-template #loading>
-        <div class="empty-state"><p>Loading projects…</p></div>
+        <div class="empty-state"><p>Loading projects...</p></div>
       </ng-template>
     </div>
   `,

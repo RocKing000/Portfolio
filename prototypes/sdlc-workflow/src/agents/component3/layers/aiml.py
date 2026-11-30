@@ -1,4 +1,4 @@
-"""Component 3 — AI/ML layer agents (7 agents, conditional on aiml_required flag)."""
+"""Component 3, AI/ML layer agents (7 agents, conditional on aiml_required flag)."""
 from __future__ import annotations
 
 from shared.llm_gateway.base import ModelTier

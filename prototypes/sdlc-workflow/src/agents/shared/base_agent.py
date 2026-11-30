@@ -63,9 +63,7 @@ class BaseAgent(ABC):
             component=ctx.component,
         )
 
-    # ------------------------------------------------------------------
-    # LLM call — always anonymized
-    # ------------------------------------------------------------------
+    # LLM call, always anonymized
 
     async def llm_call(
         self,
@@ -113,9 +111,7 @@ class BaseAgent(ABC):
 
         return response
 
-    # ------------------------------------------------------------------
     # Audit
-    # ------------------------------------------------------------------
 
     async def _emit_audit(self, event_type: str, details: dict[str, Any]) -> None:
         try:
@@ -134,9 +130,7 @@ class BaseAgent(ABC):
         except Exception as e:
             self._log.warning("audit_emit_failed", error=str(e))
 
-    # ------------------------------------------------------------------
     # Plan download/upload support
-    # ------------------------------------------------------------------
 
     async def publish_plan_for_review(
         self,
@@ -157,9 +151,7 @@ class BaseAgent(ABC):
         })
         self._log.info("plan_posted_to_review_queue", minio_key=plan_minio_key)
 
-    # ------------------------------------------------------------------
     # SafeMode
-    # ------------------------------------------------------------------
 
     async def enter_safe_mode(self, reason: str) -> None:
         self._log.error("entering_safemode", reason=reason)
@@ -174,9 +166,7 @@ class BaseAgent(ABC):
         )
         await self._emit_audit("SystemEvent", {"action": "SafeModeEntered", "reason": reason})
 
-    # ------------------------------------------------------------------
     # Abstract interface
-    # ------------------------------------------------------------------
 
     @abstractmethod
     def build_graph(self) -> StateGraph:

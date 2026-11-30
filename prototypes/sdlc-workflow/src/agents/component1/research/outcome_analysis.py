@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json_or
 import json
 import re
 
-from ...shared.base_agent import BaseAgent
-from ...shared.llm_gateway import ModelTier
+from shared.base_agent import BaseAgent
+from shared.llm_gateway import ModelTier
 from ..state import Component1State
 
 
@@ -17,8 +18,8 @@ You produce:
 3. constraint_inference: implied constraints from the outcome statement, with confidence scores
 
 Rules:
-- Work only from what the client stated — do not add goals they did not imply
-- Measurable means testable — every success criterion must be verifiable
+- Work only from what the client stated, do not add goals they did not imply
+- Measurable means testable, every success criterion must be verifiable
 - Flag ambiguous outcome statements in constraint_inference with confidence < 0.7
 """
 
@@ -48,8 +49,7 @@ Produce a JSON object with exactly these keys:
             max_tokens=4096,
         )
 
-        json_match = re.search(r"\{.*\}", response.content, re.DOTALL)
-        parsed = json.loads(json_match.group()) if json_match else {}
+        parsed = parse_llm_json_or(response.content, {})
 
         await self._emit_audit("AgentAction", {"action": "Completed"})
 

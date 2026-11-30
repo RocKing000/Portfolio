@@ -1,11 +1,12 @@
 """
-RiskAnalysis Agent — Component 2, Research Layer (Agent 7/7)
+RiskAnalysis Agent, Component 2, Research Layer (Agent 7/7)
 
 Produces the research-layer risk register that feeds into Gate 1 review.
 Consolidates all risks from feasibility, integration, and architecture.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -86,7 +87,7 @@ Produce a complete risk register, identify top 5 risks, and recommend go/no-go."
         )
 
         try:
-            risks = json.loads(response.content)
+            risks = parse_llm_json(response.content)
         except json.JSONDecodeError:
             risks = {"raw_risks": response.content}
 

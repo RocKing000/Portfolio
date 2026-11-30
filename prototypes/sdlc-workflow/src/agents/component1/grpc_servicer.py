@@ -1,5 +1,5 @@
 """
-Component 1 gRPC servicer — handles sync calls from the .NET SessionService.
+Component 1 gRPC servicer, handles sync calls from the .NET SessionService.
 Async agent work is dispatched via RabbitMQ; this servicer only deals with
 session management and gate decisions.
 """
@@ -24,7 +24,6 @@ class Component1Servicer(BaseComponentServicer):
         super().__init__(session_registry)
         self._messaging = messaging_client
 
-    # ------------------------------------------------------------------
     async def StartSession(self, request, context):
         from generated import sdlc_agents_pb2 as pb2  # noqa: PLC0415
 
@@ -38,7 +37,7 @@ class Component1Servicer(BaseComponentServicer):
                 queue_name="",
             )
 
-        # Initialise state slot — graph populates this as it runs
+        # Initialise state slot, graph populates this as it runs
         self._sessions[session_id] = {
             "session_id":       session_id,
             "project_id":       project_id,

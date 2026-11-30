@@ -1,11 +1,12 @@
 """
-APIDesign Agent — Component 2, Technical Design Layer (Agent 4/6)
+APIDesign Agent, Component 2, Technical Design Layer (Agent 4/6)
 
 Produces a complete API contract: endpoints, request/response schemas,
 auth requirements, versioning, and rate limiting per endpoint.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -107,7 +108,7 @@ Design all API endpoints with schemas, auth, and error handling."""
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_api": response.content}
 

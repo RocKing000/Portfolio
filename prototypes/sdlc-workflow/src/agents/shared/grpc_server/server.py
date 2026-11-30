@@ -27,7 +27,6 @@ async def start_grpc_server(
     Starts an async gRPC server with the given servicer.
 
     Parameters
-    ----------
     servicer        : Instance of a proto-generated *Servicer class
     add_servicer_fn : The generated add_*Servicer_to_server function
     port            : TCP port to listen on (default 50051)

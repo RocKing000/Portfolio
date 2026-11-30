@@ -1,5 +1,5 @@
 """
-Component 4 Agent Service — Testing Automation entrypoint.
+Component 4 Agent Service, Testing Automation entrypoint.
 
 - Listens on RabbitMQ `component4.input`
 - Runs the Component 4 LangGraph (7-agent core loop × 5 tracks)
@@ -20,8 +20,8 @@ from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_
 
 from .grpc_servicer import Component4Servicer
 from .runner import run_component4
-from ..shared.messaging import MessagingClient
-from ..shared.grpc_server import start_grpc_server
+from shared.messaging import MessagingClient
+from shared.grpc_server import start_grpc_server
 
 logger = structlog.get_logger("component4.main")
 

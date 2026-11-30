@@ -1,8 +1,8 @@
 """
-Component 3 Agent Service — Development Automation entrypoint.
+Component 3 Agent Service, Development Automation entrypoint.
 
 - Listens on RabbitMQ `component3.input`
-- Runs the Component 3 LangGraph (35+ agents: Research → DB → Backend → Frontend → AI/ML → Integration)
+- Runs the Component 3 LangGraph (35+ agents: Research to DB to Backend to Frontend to AI/ML to Integration)
 - Exposes HTTP health/metrics on :8000
 - Exposes gRPC on :50051 (internal port; mapped to 50053 on host)
 """
@@ -20,8 +20,8 @@ from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_
 
 from .grpc_servicer import Component3Servicer
 from .runner import run_component3
-from ..shared.messaging import MessagingClient
-from ..shared.grpc_server import start_grpc_server
+from shared.messaging import MessagingClient
+from shared.grpc_server import start_grpc_server
 
 logger = structlog.get_logger("component3.main")
 

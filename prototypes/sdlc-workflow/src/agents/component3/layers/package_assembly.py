@@ -1,4 +1,4 @@
-"""Component 3 — Package Assembly agent: assembles all layers into the development package."""
+"""Component 3, Package Assembly agent: assembles all layers into the development package."""
 from __future__ import annotations
 
 import logging

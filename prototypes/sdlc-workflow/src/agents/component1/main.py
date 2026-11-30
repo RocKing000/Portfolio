@@ -1,5 +1,5 @@
 """
-Component 1 Agent Service — entrypoint.
+Component 1 Agent Service, entrypoint.
 
 Responsibilities:
 - Listen on RabbitMQ queue `component1.input` for incoming session requests
@@ -24,12 +24,12 @@ from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_
 
 from .runner import run_component1
 from .grpc_servicer import Component1Servicer
-from ..shared.messaging import MessagingClient
-from ..shared.grpc_server import start_grpc_server
+from shared.messaging import MessagingClient
+from shared.grpc_server import start_grpc_server
 
 logger = structlog.get_logger("component1.main")
 
-# --- Metrics ---
+# Metrics
 SESSION_COUNTER = Counter("c1_sessions_total", "Total Component 1 sessions processed")
 SESSION_ERRORS  = Counter("c1_session_errors_total", "Component 1 session errors")
 SESSION_DURATION = Histogram("c1_session_duration_seconds", "Component 1 session duration")
@@ -102,7 +102,7 @@ async def main() -> None:
     logger.info("component1_agent_starting",
                 rabbitmq_url=os.getenv("RABBITMQ_URL", "")[:30] + "...")
 
-    # Shared in-memory session registry (session_id → state dict)
+    # Shared in-memory session registry (session_id to state dict)
     session_registry: dict[str, Any] = {}
 
     # Start consuming from RabbitMQ

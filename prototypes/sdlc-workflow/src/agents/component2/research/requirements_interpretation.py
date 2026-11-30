@@ -1,11 +1,12 @@
 """
-RequirementsInterpretation Agent — Component 2, Research Layer (Agent 1/7)
+RequirementsInterpretation Agent, Component 2, Research Layer (Agent 1/7)
 
 Translates the Component 1 requirements package into design-ready specifications.
 Extracts design constraints, identifies ambiguities, and establishes design principles.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -17,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """
 You are a senior solution architect interpreting a finalized requirements package
-and extracting design-relevant insights. Your job is to bridge requirements → design.
+and extracting design-relevant insights. Your job is to bridge requirements to design.
 
 Your output must be a JSON object with:
 {
@@ -59,7 +60,7 @@ class RequirementsInterpretationAgent(BaseAgent):
         super().__init__(context)
 
     def build_graph(self):
-        raise NotImplementedError("Use run() directly — this agent is a single-step node")
+        raise NotImplementedError("Use run() directly, this agent is a single-step node")
 
     async def run(self, state: dict[str, Any]) -> dict[str, Any]:
         requirements_package = state.get("requirements_package", {})
@@ -91,7 +92,7 @@ Focus on:
         )
 
         try:
-            interpretation = json.loads(response.content)
+            interpretation = parse_llm_json(response.content)
         except json.JSONDecodeError:
             logger.warning("RequirementsInterpretation: JSON parse failed, wrapping raw")
             interpretation = {"raw_interpretation": response.content}

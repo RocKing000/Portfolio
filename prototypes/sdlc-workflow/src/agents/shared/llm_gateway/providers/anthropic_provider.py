@@ -11,12 +11,12 @@ class AnthropicProvider(BaseLLMProvider):
     INPUT_COST_PER_1M = {
         "claude-haiku-4-5-20251001": 1.00,
         "claude-sonnet-4-6":         3.00,
-        "claude-opus-4-7":           15.00,
+        "claude-opus-4-7":           5.00,
     }
     OUTPUT_COST_PER_1M = {
         "claude-haiku-4-5-20251001": 5.00,
         "claude-sonnet-4-6":         15.00,
-        "claude-opus-4-7":           75.00,
+        "claude-opus-4-7":           25.00,
     }
 
     def __init__(self, config: dict):
@@ -30,15 +30,16 @@ class AnthropicProvider(BaseLLMProvider):
         kwargs: dict = {
             "model": model,
             "max_tokens": request.max_tokens,
-            "temperature": request.temperature,
             "messages": request.messages,
         }
+        if request.temperature is not None:
+            kwargs["temperature"] = request.temperature
         if request.system:
             kwargs["system"] = request.system
 
         response = await self._client.messages.create(**kwargs)
 
-        content = response.content[0].text if response.content else ""
+        content = "".join(block.text for block in response.content if block.type == "text")
         prompt_tokens = response.usage.input_tokens
         completion_tokens = response.usage.output_tokens
 

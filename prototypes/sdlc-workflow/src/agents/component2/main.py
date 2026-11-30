@@ -1,8 +1,8 @@
 """
-Component 2 Agent Service — Design Automation entrypoint.
+Component 2 Agent Service, Design Automation entrypoint.
 
 - Listens on RabbitMQ `component2.input`
-- Runs the Component 2 LangGraph (20 agents: Research → Technical Design → UI/UX)
+- Runs the Component 2 LangGraph (20 agents: Research to Technical Design to UI/UX)
 - Exposes HTTP health/metrics on :8000
 - Exposes gRPC on :50052
 """
@@ -20,8 +20,8 @@ from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_
 
 from .grpc_servicer import Component2Servicer
 from .runner import run_component2
-from ..shared.messaging import MessagingClient
-from ..shared.grpc_server import start_grpc_server
+from shared.messaging import MessagingClient
+from shared.grpc_server import start_grpc_server
 
 logger = structlog.get_logger("component2.main")
 
