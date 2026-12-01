@@ -39,10 +39,10 @@ Next.js API service for GPS check-in ingestion, per-user compliance metrics, bra
 
 ---
 
-## Independent R&D
+## Independent R&D and Product Engineering
 
 **[triNetra Research](triNetra/)**  
-triNetra is an independent research company building structured knowledge products for institutional decision-making. Its analytical method, PaaF (Patterns as a Framework), reads any domain through four lenses: what the domain is (X), what scale it operates at (Y), what specific use case is in play (Z), and how the people making decisions actually perceive it (P).
+triNetra is an independent research company building structured knowledge products for institutional decision-making using Patterns as a Framework (PaaF) methodology.
 
 Current engineering: tN Playground, an MCP-based platform connecting external AI clients (Claude, ChatGPT) to structured reasoning workflows, deployed on Deno Edge Functions and Supabase.
 
