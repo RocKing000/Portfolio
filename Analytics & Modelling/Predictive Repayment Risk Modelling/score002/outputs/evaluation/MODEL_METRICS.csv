@@ -1,0 +1,8 @@
+label,tp,fp,tn,fn,precision,recall,f1,f2,balanced_acc,mcc,kappa,flagged,positive_rate_flagged,config,note,roc_auc,pr_auc,brier_score,log_loss,ks_stat,ece,auc_ci_lo,auc_ci_hi,ap_ci_lo,ap_ci_hi
+EW_High_scored,1316.0,682.0,30506.0,1916.0,0.6587,0.4072,0.5033,0.4408,0.6927,0.4806,0.4649,1998.0,0.6587,base_model,scored subset only,,,,,,,,,,
+EW_MedHigh_scored,2872.0,12183.0,19005.0,360.0,0.1908,0.8886,0.3141,0.5132,0.749,0.2928,0.1887,15055.0,0.1908,base_model,scored subset only,,,,,,,,,,
+EW_High_all128k,1985.0,2163.0,121848.0,2493.0,0.4785,0.4433,0.4602,0.4499,0.7129,0.4419,0.4415,4148.0,0.4785,base_model,full population,,,,,,,,,,
+EW_MedHigh_all128k,2293.0,6091.0,117920.0,2185.0,0.2735,0.5121,0.3566,0.436,0.7315,0.3438,0.3259,8384.0,0.2735,base_model,full population,,,,,,,,,,
+Pipeline_High,2372.0,4238.0,119773.0,2106.0,0.3589,0.5297,0.4278,0.4836,0.7478,0.4114,0.403,6610.0,0.3589,full_pipeline,full population,,,,,,,,,,
+Pipeline_MedHigh,2577.0,9077.0,114934.0,1901.0,0.2211,0.5755,0.3195,0.4358,0.7511,0.3208,0.2834,11654.0,0.2211,full_pipeline,full population,,,,,,,,,,
+EW_AUC_scored,,,,,,,,,,,,,,base_model,"scored subset (34,420)",0.8721,0.4987,0.0584,0.2091,0.6007,0.0086,0.8651,0.8788,0.4799,0.5168

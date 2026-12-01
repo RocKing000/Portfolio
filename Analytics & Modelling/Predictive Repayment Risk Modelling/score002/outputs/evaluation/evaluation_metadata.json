@@ -1,0 +1,34 @@
+{
+  "model_version": "0.19.0",
+  "if_version": "if_v0.17.0",
+  "evaluation_date": "2026-11-13",
+  "test_pair": [
+    "2026-07",
+    "2026-08"
+  ],
+  "n_total": 128489,
+  "n_scored": 34420,
+  "n_safe_gate": 94069,
+  "n_defaulters": 4478,
+  "positive_rate": 0.0349,
+  "high_threshold": 0.6,
+  "medium_threshold": 0.055,
+  "fast_exit_threshold": 0.015,
+  "gate_fn_rate": 0.2782,
+  "roc_auc_scored": 0.8721,
+  "pr_auc_scored": 0.4987,
+  "auc_95ci": [
+    0.8651,
+    0.8788
+  ],
+  "ap_95ci": [
+    0.4799,
+    0.5168
+  ],
+  "ks_stat": 0.6007,
+  "brier_score": 0.0584,
+  "log_loss": 0.2091,
+  "ece": 0.0086,
+  "evaluator": "SCORE002 Audit Script",
+  "note": "No PII in outputs \u2014 aggregate stats only"
+}
