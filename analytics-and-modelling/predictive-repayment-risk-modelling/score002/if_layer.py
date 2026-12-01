@@ -75,11 +75,16 @@ class IsolationForestLayer(LayerBase):
         self.outlier_pct = outlier_pct
         self._iso, self._features = _load_if_model()
         self._threshold: Optional[float] = None
+        self._score_min: Optional[float] = None
+        self._score_max: Optional[float] = None
 
     def fit(self, train_df: pd.DataFrame, label_col: str) -> None:
         """
         Compute the IF score threshold from the training set.
-        Sets threshold = percentile(1 - outlier_pct) of non-defaulter scores.
+        Sets threshold = percentile(1 - outlier_pct) of non-defaulter scores, on the
+        min/max scale of this training batch. That same min/max is stored and reused at
+        inference (see score()), so a scoring batch is never compared against a threshold
+        fit on a different normalisation scale.
         """
         if self._iso is None:
             return
@@ -88,8 +93,10 @@ class IsolationForestLayer(LayerBase):
             return
         X = _prep_X(non_def, self._features)
         raw = self._iso.decision_function(X)
-        scores = -raw
-        scores = (scores - scores.min()) / (scores.max() - scores.min() + 1e-9)
+        raw_scores = -raw
+        self._score_min = float(raw_scores.min())
+        self._score_max = float(raw_scores.max())
+        scores = (raw_scores - self._score_min) / (self._score_max - self._score_min + 1e-9)
         self._threshold = float(np.percentile(scores, (1 - self.outlier_pct) * 100))
 
     def score(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -101,11 +108,16 @@ class IsolationForestLayer(LayerBase):
             }, index=df.index)
 
         X = _prep_X(df, self._features)
-        raw    = self._iso.decision_function(X)
-        scores = -raw
-        # Normalise within this batch (inference-time normalisation)
-        s_min, s_max = scores.min(), scores.max()
-        scores = (scores - s_min) / (s_max - s_min + 1e-9)
+        raw        = self._iso.decision_function(X)
+        raw_scores = -raw
+        if self._score_min is not None and self._score_max is not None:
+            # Same min/max the threshold was fit on, so this batch's scores land on the
+            # identical scale as self._threshold, regardless of this batch's own range.
+            s_min, s_max = self._score_min, self._score_max
+        else:
+            # fit() was never called: no training scale to reuse, fall back to this batch's own range.
+            s_min, s_max = raw_scores.min(), raw_scores.max()
+        scores = (raw_scores - s_min) / (s_max - s_min + 1e-9)
 
         # Determine threshold: use fitted threshold if available,
         # else use percentile of current batch (inference fallback)

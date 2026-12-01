@@ -1,5 +1,5 @@
 decile,label,n,defaulters,positive_rate,lift
-0,Gate-safe,94153,1246,0.0132,0.38
+0,Gate-safe plus 84 scored zero-score accounts,94153,1246,0.0132,0.38
 1,D1,3490,17,0.0049,0.14
 2,D2,3798,46,0.0121,0.35
 3,D3,3567,70,0.0196,0.56

@@ -50,21 +50,21 @@
 
 ## Pre-Screen Gate Impact
 
-- **94,069** accounts (73.2%) bypassed the model as confirmed safe (auto Low Risk)
-- Gate FN rate: **27.8%** of defaulters classified as safe by gate
+- **94,069** accounts (73.2%) bypassed the model entirely (auto Low Risk): excluded from scoring, not confirmed safe
+- Gate FN rate: **27.8%** of all defaulters are in that bypassed population, so "bypassed" must not be read as "verified safe"
 - 34,420 accounts entered the ML scoring pipeline
 
 ---
 
 ## Does the Full Pipeline Improve Over the Base Model?
 
-**Yes, meaningfully.**
+**Yes, meaningfully, but compare on the same denominator.**
 
-- EW model alone (High threshold, scored subset): Precision=0.659, Recall=0.407
-- Full pipeline (High Risk band, all 128K): Precision=0.359, Recall=0.530
-- The archetype layers add **+0.122 recall** at the cost of some precision reduction.
-- Isolation Forest is the largest incremental contributor (+6.5% incremental recall).
-- BOCPD adds +2.1% recall by catching accounts in payment regime change.
+- EW model alone, against all 4,478 portfolio defaulters (not just the 3,232 defaulters inside the scored subset): Precision=0.659, Recall=0.294
+- Full pipeline (High Risk band, all 128K), against the same 4,478: Precision=0.359, Recall=0.530
+- On that matched denominator, the archetype layers add **+0.236 recall** (0.530 minus 0.294), not +0.122: the smaller figure comes from comparing the EW model's recall against its own scored subset (3,232 defaulters) to the full pipeline's recall against the whole portfolio (4,478 defaulters), two different denominators.
+- Isolation Forest is the largest single incremental contributor: 293 new true positives, +6.5 percentage points of recall against the 4,478 portfolio defaulters.
+- BOCPD adds 94 new true positives, +2.1 percentage points of recall, by catching accounts in payment regime change.
 
 ---
 
@@ -72,7 +72,7 @@
 
 1. **Strong discrimination**: AUC = 0.8721 on a 3.49% base rate population
 2. **Efficient prioritization**: Top 1,000 accounts contain 672 defaulters (67.2% precision, 19.3x lift)
-3. **Operational efficiency**: Gate filters 73% of portfolio as confirmed safe
+3. **Operational efficiency**: Gate removes 73% of the portfolio from ML scoring (not a safety guarantee; see gate FN rate below)
 4. **Multi-layer architecture**: Each layer adds orthogonal signal
 5. **Well-calibrated**: ECE = 0.0086 (low expected calibration error)
 

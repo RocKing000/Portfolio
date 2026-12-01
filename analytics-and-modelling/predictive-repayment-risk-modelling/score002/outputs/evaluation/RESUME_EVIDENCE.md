@@ -19,8 +19,8 @@ No PII. Claims reference aggregate model performance only.
 | Precision@5,000 = 0.440 (12.6x lift) | Precision@K evaluation | PRECISION_RECALL_AT_K.csv | **Verified** |
 | High Risk band: 6,610 accounts (5.1%) captures 53.0% of defaulters | Band analysis | RISK_BAND_ANALYSIS.csv | **Verified** |
 | 35.9% default rate in High Risk (10.3x lift over 0.035 base) | Band precision / base rate | RISK_BAND_ANALYSIS.csv | **Verified** |
-| Pre-screen gate eliminates 73% of portfolio as confirmed safe | Gate analysis | evaluation_metadata.json | **Verified** |
-| Multi-layer architecture improves recall by +0.122 vs EW model alone | Ablation: EW_only vs Full_Pipeline | ABLATION_RESULTS.csv | **Verified** |
+| Pre-screen gate removes 73% of portfolio from ML scoring (gate FN rate 27.8%, not a safety guarantee) | Gate analysis | evaluation_metadata.json | **Verified** |
+| Multi-layer architecture improves recall by +0.236 vs EW model alone, same 4,478-defaulter denominator (0.530 vs 0.294) | Ablation: EW_only vs Full_Pipeline | ABLATION_RESULTS.csv | **Verified** |
 | Isolation Forest contributes 6.5% incremental recall | Layer contribution analysis | LAYER_CONTRIBUTION.csv | **Verified** |
 | BOCPD contributes 2.1% incremental recall | Layer contribution analysis | LAYER_CONTRIBUTION.csv | **Verified** |
 | KS Statistic = 0.6007 | ROC curve max separation | MODEL_METRICS.csv | **Verified** |
@@ -48,9 +48,10 @@ No PII. Claims reference aggregate model performance only.
 > Built an 8-layer ML risk-scoring pipeline for a 128,489-account microfinance portfolio, achieving
 > ROC-AUC = 0.8721 and 36% precision in the High Risk band (10x lift over baseline).
 
-> Engineered 57 behavioral, temporal, and group-social features; designed a pre-screen gate eliminating
-> 73% of accounts as confirmed low-risk, reducing unnecessary field interventions.
+> Engineered 57 behavioral, temporal, and group-social features; designed a pre-screen gate that removes
+> 73% of accounts from ML scoring, reducing unnecessary field interventions, with a monitored 27.8% gate
+> false-negative rate.
 
 > Stacked Bayesian change-point detection (BOCPD), Isolation Forest, and contagion-spread detection
-> to add 12.2pp recall over the base gradient-boosted model,
-> with Precision@1,000 = 0.672 (19.3x lift).
+> to add 23.6pp recall over the base gradient-boosted model on the same defaulter denominator,
+> with Precision@1,000 = 0.672 (19.3x lift over the full-portfolio base rate).

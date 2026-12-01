@@ -58,6 +58,12 @@
 | Pipeline High Risk | 0.3589 | 0.5297 | 0.4278 | 0.4836 | 6,610 |
 | Pipeline High+Medium | 0.2211 | 0.5755 | 0.3195 | 0.4358 | 11,654 |
 
+Note: section 3's "scored subset" rows and the `EW_High_all128k` / `EW_MedHigh_all128k` rows in
+MODEL_METRICS.csv already include the 11 cheap rule-based filters from `filters.py`, not the EW
+gradient-boosted model in isolation. The EW model alone (threshold 0.6, no filters) has recall 0.2939
+against all 4,478 portfolio defaulters; the filter-augmented rows in MODEL_METRICS.csv reach 0.4433 on the
+same denominator. Treat "all128k" as "EW model plus cheap filters," not as the base model by itself.
+
 ## 5. Ablation Results
 
 | Config | Precision | Recall | F1 | Flagged |
@@ -69,6 +75,11 @@
 | No_IF | 0.5846 | 0.3149 | 0.4093 | 2,412 |
 | No_BOCPD | 0.3977 | 0.3593 | 0.3775 | 4,046 |
 | Full_Pipeline | 0.3589 | 0.5297 | 0.4278 | 6,610 |
+
+Note: every row except Full_Pipeline is the union of each layer's own fixed flags taken from a single full
+pipeline run, not an independent re-run of the pipeline with that layer removed. A true re-run changes
+which accounts reach a later layer as its input residual, so these rows show what each layer's flags cover,
+not what the pipeline would actually produce without that layer.
 
 ## 6. Layer Contribution
 
@@ -107,5 +118,12 @@ The model was trained on 9 consecutive monthly pairs through Jun->Jul 2026.
 - All metrics computed on actual held-out test data (Jul->Aug 2026 pair, never used for training/HPO)
 - Bootstrap CIs: 1,000 iterations, random_state=42
 - VIF computed via OLS regression for each feature against all others
-- Feature importance: native HGBC `feature_importances_` (mean decrease in impurity across trees)
+- Feature importance: `FEATURE_IMPORTANCE.csv`'s `importance_proxy` column is the absolute Pearson
+  correlation between each feature and the target, not native HGBC `feature_importances_`. HistGradientBoostingClassifier does not expose that attribute, so correlation is used as a cheaper stand-in; it
+  disagrees in ranking with permutation or SHAP-based importance under heavy multicollinearity, and should
+  be read as a screening signal, not a measure of each feature's actual contribution inside the trained model.
 - No PII in any evaluation output -- all results are aggregate only
+- DECILE_ANALYSIS.csv's decile 0 bucket (94,153 accounts) is not identical to the 94,069 gate-bypassed
+  accounts reported elsewhere in this document. It also includes 84 accounts that were scored by the model
+  and happened to receive a calibrated probability of exactly 0. None of those 84 went on to default, so
+  the defaulter count and gate false-negative rate reported elsewhere are unaffected by this difference.

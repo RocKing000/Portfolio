@@ -46,22 +46,35 @@ data is included anywhere in this directory.
 - Explainability: per account reason codes generated from the trained model's own SHAP contributions, not
   hand set thresholds.
 
+Two model generations exist in this project. The fully written up evaluation below belongs to v0.19.0 (57
+features, isotonic calibrated, the full multi layer pipeline described above), tested on the Jul to Aug
+2026 pair. The live model, v0.20.0, is the reduced 27 feature version with calibrated threshold bands and
+the 3 cycle rolling validation described above. Its own full evaluation write up is not included in this
+repository, only the v0.19.0 bundle is. Do not read the numbers below as describing v0.20.0 directly.
+
 ## Verified results
 
-- ROC AUC: 0.8721 (95% CI 0.865 to 0.879). Ranks a genuinely at risk account above a genuinely safe one
-  about 87 percent of the time.
-- PR AUC: 0.4987 on a 3.49 percent base rate. Roughly 14x what a random ranking would achieve at this base
-  rate.
-- Precision at 1,000: 0.672, a 19.3x lift over baseline. About 2 in 3 of the top 1,000 scored accounts
-  genuinely go on to miss a payment.
-- High Risk band: 5.1 percent of the book, captures 53.0 percent of all defaulters, 35.9 percent hit rate,
-  a 10.3x lift. A small, actionable list still recovers over half of all real risk in the portfolio.
-- Pre screen gate: eliminates 73 percent of the portfolio as confirmed safe before scoring, so field and
-  call capacity is spent only on the accounts that need it.
+- ROC AUC: 0.8721 (95% CI 0.865 to 0.879), PR AUC 0.4987 on a 3.49 percent base rate. Both are measured on
+  the 34,420 of 128,489 accounts that actually reach the model. The other 73 percent are screened out by
+  the pre screen gate before scoring (see below), so these two numbers describe discrimination within the
+  scored population, not the whole portfolio.
+- Precision at 1,000: 0.672. Against the whole portfolio's 3.49 percent base rate that is a 19.3x lift.
+  Against the scored population's own 9.39 percent base rate (since the top 1,000 are chosen only from the
+  34,420 already past the gate) the lift is about 7.2x. Both are real, they just answer different
+  questions, and the ranking inside a large group of tied scores can move a handful of accounts in or out
+  of the top 1,000.
+- High Risk band (full pipeline, v0.19.0 generation): 5.1 percent of the book, captures 53.0 percent of
+  all defaulters, 35.9 percent hit rate, a 10.3x lift. A small, actionable list still recovers over half of
+  all real risk in the portfolio.
+- Pre screen gate: removes 73 percent of the portfolio from ML scoring, not a claim that those accounts are
+  safe. 27.8 percent of all real defaulters are inside that removed population, which is the gate's
+  measured false negative rate and is monitored for exactly that reason.
 
 Full evaluation artifacts, including confusion matrices, the calibration curve, precision and recall at K
 tables, an ablation study of what each architectural layer adds, decile analysis, and the methodology
-write up, are in `score002/outputs/evaluation/`.
+write up, are in `score002/outputs/evaluation/`. That folder also documents several known caveats in its
+own numbers (denominator mismatches, a mislabelled bucket, an ablation methodology note) directly in
+`TECHNICAL_EVALUATION.md` and `EXECUTIVE_SUMMARY.md`, rather than hiding them.
 
 ## Optimizing the metric is not the same as solving the problem
 
