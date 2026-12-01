@@ -48,9 +48,10 @@ data is included anywhere in this directory.
 
 Two model generations exist in this project. The fully written up evaluation below belongs to v0.19.0 (57
 features, isotonic calibrated, the full multi layer pipeline described above), tested on the Jul to Aug
-2026 pair. The live model, v0.20.0, is the reduced 27 feature version with calibrated threshold bands and
-the 3 cycle rolling validation described above. Its own full evaluation write up is not included in this
-repository, only the v0.19.0 bundle is. Do not read the numbers below as describing v0.20.0 directly.
+2026 pair. The live model, v0.20.0, is the reduced 27 feature version with calibrated threshold bands,
+validated across 3 independently retrained cycles (`ROLLING_VALIDATION.md` and `.csv`, in
+`score002/outputs/evaluation/`). Do not read the numbers in the next section as describing v0.20.0 directly,
+they are the older generation's own evaluation bundle.
 
 ## Verified results
 
@@ -71,9 +72,10 @@ repository, only the v0.19.0 bundle is. Do not read the numbers below as describ
   measured false negative rate and is monitored for exactly that reason.
 
 Full evaluation artifacts, including confusion matrices, the calibration curve, precision and recall at K
-tables, an ablation study of what each architectural layer adds, decile analysis, and the methodology
-write up, are in `score002/outputs/evaluation/`. That folder also documents several known caveats in its
-own numbers (denominator mismatches, a mislabelled bucket, an ablation methodology note) directly in
+tables, an ablation study of what each architectural layer adds, decile analysis, the methodology write up,
+and the 3 cycle rolling validation backing the live model's own threshold bands, are in
+`score002/outputs/evaluation/`. That folder also documents several known caveats in its own numbers
+(denominator mismatches, a mislabelled bucket, an ablation methodology note) directly in
 `TECHNICAL_EVALUATION.md` and `EXECUTIVE_SUMMARY.md`, rather than hiding them.
 
 ## Optimizing the metric is not the same as solving the problem
@@ -123,5 +125,6 @@ score002/
   run_training_v020.py   v0.20.0 training entry point (reduced feature set, rolling window)
   run_scoring.py         live scoring entry point
   data_store/            parquet caching layer for the engineered feature panel
-  outputs/evaluation/    the verified evaluation artifacts referenced above
+  outputs/evaluation/    the verified evaluation artifacts referenced above, including
+                         ROLLING_VALIDATION.md/.csv for the 3 cycle validation of the live model
 ```
