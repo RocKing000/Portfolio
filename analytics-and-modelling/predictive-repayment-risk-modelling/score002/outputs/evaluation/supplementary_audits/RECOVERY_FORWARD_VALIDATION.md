@@ -72,11 +72,24 @@ likely to recover is still informative three months out; its *fixed probability 
 
 At every cut tested, precision sits at roughly 5–6x the forward month's own base rate — the model is
 genuinely finding accounts that are more likely to recover than a random pick from the same population,
-three months after it last saw any training data. This is also, directly, why
-`run_portfolio_scoring.py`'s recovery stage ranks accounts into High/Medium tiers by rank
-(`SCORE001_HIGH_N=2000`, `SCORE001_MEDIUM_N=3000`) rather than cutting at a fixed probability: this forward
-check is concrete evidence that a fixed cut is the wrong tool for this population, and ranking is the
-right one.
+three months after it last saw any training data. This supports ranking over a fixed probability cut for this stage, which is why
+`run_portfolio_scoring.py` tiers recovery by rank (`SCORE001_HIGH_N=2000`, `SCORE001_MEDIUM_N=3000`).
+
+## Direction matters: this evaluates the wrong end of the ranking for the tier the orchestrator emits
+
+The table above ranks accounts by *recovery* probability and asks how many true recoveries are in the top
+K. But the orchestrator's `risk_score` is `1 - recovery_probability`, so its High tier is the **bottom** K
+by recovery probability, the accounts least likely to recover. This check does not evaluate that tier, and
+it cannot do so usefully: 99.71 percent of this forward cohort does not recover anyway, so any bottom-K
+cut has non-recovery precision of at most 100 percent, a lift of at most about 1.003 over the base rate.
+It would look nearly perfect and show almost no signal.
+
+What the forward evidence does support is the top end: the model finds the small group that is roughly 5 to
+6 times more likely than average to recover and stay recovered. Whether that group is the one to prioritise
+(accounts a collection effort can realistically cure) or the opposite group is the one to escalate
+(accounts unlikely to cure) is a use-case decision this project has not pinned down. The evaluation should
+be built to match whichever use is chosen; a non-recovery target with a more informative base rate, or a
+severity-weighted outcome, would be needed to evaluate the escalation use.
 
 ## What this does and doesn't establish
 

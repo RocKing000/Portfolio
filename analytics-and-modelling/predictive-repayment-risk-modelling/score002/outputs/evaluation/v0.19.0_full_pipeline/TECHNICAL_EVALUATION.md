@@ -17,7 +17,7 @@
 | Item | Value |
 |------|-------|
 | Total accounts (B0 snapshot Jul 2026) | 128,489 |
-| Defaulters (missed Aug 2026 payment) | 4,478 (3.49%) |
+| Not-paid accounts (next-month status) | 4,478 (3.49%) |
 | Class imbalance ratio | 1:27 |
 | Gate-safe (not scored) | 94,069 (73.2%) |
 | Scored by pipeline | 34,420 (26.8%) |
@@ -61,7 +61,7 @@
 Note: section 3's "scored subset" rows and the `EW_High_all128k` / `EW_MedHigh_all128k` rows in
 MODEL_METRICS.csv already include the 11 cheap rule-based filters from `filters.py`, not the EW
 gradient-boosted model in isolation. The EW model alone (threshold 0.6, no filters) has recall 0.2939
-against all 4,478 portfolio defaulters; the filter-augmented rows in MODEL_METRICS.csv reach 0.4433 on the
+against all 4,478 portfolio not-paid accounts; the filter-augmented rows in MODEL_METRICS.csv reach 0.4433 on the
 same denominator. Treat "all128k" as "EW model plus cheap filters," not as the base model by itself.
 
 ## 5. Ablation Results
@@ -137,4 +137,4 @@ The model was trained on 9 consecutive monthly pairs through Jun->Jul 2026.
 - DECILE_ANALYSIS.csv's decile 0 bucket (94,153 accounts) is not identical to the 94,069 gate-bypassed
   accounts reported elsewhere in this document. It also includes 84 accounts that were scored by the model
   and happened to receive a calibrated probability of exactly 0. None of those 84 went on to default, so
-  the defaulter count and gate false-negative rate reported elsewhere are unaffected by this difference.
+  the not-paid count and gate false-negative rate reported elsewhere are unaffected by this difference.

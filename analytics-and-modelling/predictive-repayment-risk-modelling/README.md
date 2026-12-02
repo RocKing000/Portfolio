@@ -44,7 +44,11 @@ statistics. No account level or personally identifying data is included anywhere
 **Prevention (score002)**
 - Model: HistGradientBoostingClassifier, monotonic constraints on features with a known risk direction.
 - Calibration: isotonic regression against the real observed outcome rate.
-- Training: rolling 6 month window, evaluated on the very next month, which the model never saw.
+- Training: rolling 6 month window, evaluated on the very next month, which the model never saw. Band
+  precision is reported out-of-sample (model and calibrator frozen before the test month) in
+  `ROLLING_VALIDATION.md`; two such cycles are possible with the data available.
+- The target is a next-month "not paid" status (mostly blank status records, see `LABEL_QUALITY_NOTE.md`),
+  so results are about next-month payment-status risk, not confirmed missed instalments.
 - Features: 27 engineered inputs (payment behaviour, borrower group dynamics, branch and relationship
   manager portfolio quality, a secondary portfolio tracking feed), reduced from an original 57 through a no
   retrain ablation study.
@@ -79,9 +83,9 @@ statistics. No account level or personally identifying data is included anywhere
   against the scored population's own 9.39 percent base rate it is about 7.2x. Both are real, they answer
   different questions.
 - High Risk band (full pipeline, v0.19.0 generation): 5.1 percent of the book, captures 53.0 percent of all
-  defaulters, 35.9 percent hit rate, a 10.3x lift.
+  not-paid accounts, 35.9 percent hit rate, a 10.3x lift.
 - Pre screen gate: removes 73 percent of the portfolio from ML scoring, not a claim that those accounts are
-  safe. 27.8 percent of all real defaulters are inside that removed population, the gate's measured false
+  safe. 27.8 percent of all real not-paid accounts are inside that removed population, the gate's measured false
   negative rate, monitored for exactly that reason.
 - Recovery model (retrained and reverified in this repository): test ROC-AUC 0.9487, F1 0.6842, Precision
   0.7339, Recall 0.6408, on its own 13,608-account held-out test set, a 4.17 percent positive rate (recovers),
@@ -95,8 +99,9 @@ split by generation so this isn't just a prose claim:
 - `v0.19.0_full_pipeline/`: 57 features, the full multi layer pipeline, tested on Jul to Aug 2026. The
   "Verified results" above belong to this folder, including a true removal-based ablation (not a flag
   union) and several caveats the evaluation documents about its own numbers rather than hiding.
-- `v0.20.0_live_model/`: the reduced 27 feature live model, validated across 3 independently retrained
-  cycles (`ROLLING_VALIDATION.md`/`.csv`), including a section explaining that training and calibration are
+- `v0.20.0_live_model/`: the reduced 27 feature live model, validated across 2 out-of-sample cycles
+  (calibrated on a later month than training, tested on the month after; the original in-sample 3 cycle
+  tables are kept and labelled as such) in `ROLLING_VALIDATION.md`/`.csv`/`_OOS.csv`, including a section explaining that training and calibration are
   two separate steps (the raw model is rank-tiered; a separate isotonic calibrator, fit against real
   held-out outcomes, produces the live probability bands).
 - `supplementary_audits/`: a subgroup fairness audit run against **both** the live v0.20.0 model and the
@@ -197,7 +202,7 @@ score002/                 prevention stage
   outputs/evaluation/
     v0.19.0_full_pipeline/   the full write up: confusion matrices, calibration, precision/recall
                              at K, true removal-based ablation, decile analysis, charts
-    v0.20.0_live_model/      ROLLING_VALIDATION.md/.csv (the 3 cycle validation, including how
+    v0.20.0_live_model/      ROLLING_VALIDATION.md/.csv/_OOS.csv (out-of-sample bands plus in-sample reference, how
                              training and calibration are two separate steps)
     supplementary_audits/   FAIRNESS_AUDIT.md (both model generations), LABEL_QUALITY_NOTE.md,
                              MONITORING.md, RECOVERY_FORWARD_VALIDATION.md

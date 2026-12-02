@@ -15,12 +15,12 @@ No PII. Claims reference aggregate model performance only.
 | Evaluated on 128,489-account microfinance portfolio | build_pair output, test set size | evaluation_metadata.json | **Verified** |
 | ROC-AUC = 0.8721 (95% CI: 0.865-0.879) | roc_auc_score on 34,420 scored accounts | MODEL_METRICS.csv | **Verified** |
 | PR-AUC = 0.4987 on 3.49% base rate | average_precision_score | MODEL_METRICS.csv | **Verified** |
-| Precision@1,000 = 0.672 (19.3x lift, 672 defaulters in top 1K) | Precision@K evaluation | PRECISION_RECALL_AT_K.csv | **Verified** |
+| Precision@1,000 = 0.672 (19.3x lift, 672 not-paid accounts in top 1K) | Precision@K evaluation | PRECISION_RECALL_AT_K.csv | **Verified** |
 | Precision@5,000 = 0.440 (12.6x lift) | Precision@K evaluation | PRECISION_RECALL_AT_K.csv | **Verified** |
-| High Risk band: 6,610 accounts (5.1%) captures 53.0% of defaulters | Band analysis | RISK_BAND_ANALYSIS.csv | **Verified** |
+| High Risk band: 6,610 accounts (5.1%) captures 53.0% of not-paid accounts | Band analysis | RISK_BAND_ANALYSIS.csv | **Verified** |
 | 35.9% default rate in High Risk (10.3x lift over 0.035 base) | Band precision / base rate | RISK_BAND_ANALYSIS.csv | **Verified** |
 | Pre-screen gate removes 73% of portfolio from ML scoring (gate FN rate 27.8%, not a safety guarantee) | Gate analysis | evaluation_metadata.json | **Verified** |
-| Multi-layer architecture improves recall by +0.236 vs EW model alone, same 4,478-defaulter denominator (0.530 vs 0.294) | Ablation: EW_only vs Full_Pipeline | ABLATION_RESULTS.csv | **Verified** |
+| Multi-layer architecture improves recall by +0.236 vs EW model alone, same 4,478 not-paid-account denominator (0.530 vs 0.294) | Ablation: EW_only vs Full_Pipeline | ABLATION_RESULTS.csv | **Verified** |
 | Isolation Forest contributes 6.5% incremental recall | Layer contribution analysis | LAYER_CONTRIBUTION.csv | **Verified** |
 | BOCPD contributes 2.1% incremental recall | Layer contribution analysis | LAYER_CONTRIBUTION.csv | **Verified** |
 | KS Statistic = 0.6007 | ROC curve max separation | MODEL_METRICS.csv | **Verified** |
@@ -53,5 +53,5 @@ No PII. Claims reference aggregate model performance only.
 > false-negative rate.
 
 > Stacked Bayesian change-point detection (BOCPD), Isolation Forest, and contagion-spread detection
-> to add 23.6pp recall over the base gradient-boosted model on the same defaulter denominator,
+> to add 23.6pp recall over the base gradient-boosted model on the same not-paid-account denominator,
 > with Precision@1,000 = 0.672 (19.3x lift over the full-portfolio base rate).

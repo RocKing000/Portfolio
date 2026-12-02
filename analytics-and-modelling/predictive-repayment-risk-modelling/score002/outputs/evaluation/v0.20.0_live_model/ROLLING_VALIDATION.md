@@ -1,7 +1,55 @@
-# SCORE002 v0.20.0: Rolling Validation Across 3 Independently Retrained Cycles
+# SCORE002 v0.20.0: Rolling Validation of the Threshold Bands
 
-This is the evidence behind the README's claim that the live model's threshold-based risk bands are
-stable across time, not a one-month artifact. Full per-band numbers are in `ROLLING_VALIDATION.csv`.
+**Read this first: the original version of this document overstated the evidence.** Its High/Medium/Low
+precision tables (kept below, relabelled "in-sample") fit each cycle's isotonic calibrator on the same
+outcome month that the precision was then reported on. A calibrator fit on a month will, by construction,
+look well calibrated on that month: an in-sample isotonic fit guarantees that accounts above a calibrated
+0.80 average roughly 80 percent or more actual precision on those very rows. Those tables show the bands
+are internally consistent. They are not independent evidence of future performance. The out-of-sample
+section directly below is.
+
+## Out-of-sample result (model and calibrator both frozen before the test month)
+
+Train, then calibrate on a later month, then test on the month after that, nothing refit:
+
+- cycle 1: model trained on obs Dec to May, calibrator fit on Jun to Jul, tested on obs Jul, outcome Aug
+- cycle 2: model trained on obs Jan to Jun (the live model), calibrator fit on Jul to Aug, tested on obs Aug,
+  outcome Sep
+
+A third cycle is not possible: it would need an October 2026 outcome, which does not exist yet. Full
+numbers: `ROLLING_VALIDATION_OOS.csv`.
+
+Current population (DPD 0):
+
+| Cycle | Base rate | High: n / precision | Medium: n / precision | Low: n / precision |
+|---|---|---|---|---|
+| 1 (test Jul to Aug) | 3.49% | 112 / 92.9% | 2,211 / 62.4% | 126,166 / 2.4% |
+| 2 (test Aug to Sep) | 4.3% | 125 / 79.2% | 1,749 / 63.8% | 120,696 / 3.4% |
+
+Overdue-tracked population (SMA0 to SMA2):
+
+| Cycle | High: n / precision | Medium: n / precision |
+|---|---|---|
+| 1 | 1,527 / 84.7% | 13,355 / 50.2% |
+| 2 | 2,601 / 81.7% | 11,536 / 47.4% |
+
+What this changes:
+
+- **Medium and Low hold up** (Medium 62 to 64 percent, Low 2.4 to 3.4 percent), as do both overdue-tracked
+  bands. Those rest on thousands of accounts per band.
+- **The Current-population High band is much less stable than the in-sample table suggested.** It ranged from
+  94.2 to 95.7 percent in-sample, but out-of-sample it is 92.9 percent in one cycle and 79.2 percent in the
+  other, on only 112 and 125 accounts. Treat "High is about 95 percent precise" as unsupported; "High is
+  somewhere between roughly 80 and 93 percent on a very small group" is what the data shows.
+- **This is still not an untouched final test.** The 0.80 and 0.50 thresholds, and the model recipe itself,
+  were chosen while this same data was visible, and `run_training_v020.py` says its test pair is development
+  evidence. Two out-of-sample cycles are better evidence than three in-sample ones, not a clean holdout.
+- All of this is also measured against the "not paid next month" status label, which is mostly blank status
+  records rather than confirmed missed instalments (see `LABEL_QUALITY_NOTE.md`).
+
+Script: `107_oos_band_validation.py` reuses the persisted artifacts in `model_registry/` and refits nothing.
+
+# In-sample band tables (the original analysis, kept for reference)
 
 ## Setup
 
@@ -31,14 +79,14 @@ thresholds against. Concretely, for each cycle in `model_registry/`:
 - `model.joblib` is the raw, uncalibrated HistGradientBoostingClassifier from `run_training_v020.py`.
 - `calibration_current.joblib` and `calibration_overdue.joblib` (0.20.0 and its 2 rolling cycles only; the
   retired 0.19.0 generation calibrates differently, inside the model object itself) are the separate
-  isotonic calibrators described above, fit against real outcomes, not training labels.
+  isotonic calibrators described above, fit against real outcomes, not training labels. In the in-sample tables below they were fit on the same month they are reported on.
 - `run_scoring.py` loads both and applies `model.predict_proba()` followed by the calibrator's `.predict()`
   to get the real, calibrated probability that the threshold bands above are actually cut on.
 
 All of these files are published in `model_registry/`, so the real artifacts behind every number in this
 document, not just a description of them, are available to load and inspect directly.
 
-## Current population (DPD 0, the model's own training population)
+## Current population, in-sample (DPD 0, the model's own training population)
 
 | Cycle | Base rate | High: n / precision | Medium: n / precision | Low: n / precision |
 |---|---|---|---|---|
@@ -56,7 +104,7 @@ this is a strict 80 percent calibrated threshold on a population where only 3.5 
 miss a payment, but it also means the High band precision estimate has wider uncertainty than Medium or
 Low, which are based on thousands of accounts.
 
-## Overdue-tracked population (never in this model's training data, in any cycle)
+## Overdue-tracked population, in-sample (never in this model's training data, in any cycle)
 
 | Cycle | Base rate | High: n / precision | Medium: n / precision |
 |---|---|---|---|
@@ -71,8 +119,9 @@ on this same data.
 
 ## What this does and does not show
 
-- It shows the calibrated thresholds produce consistent, repeatable band precision across three separate
-  training windows and three separate outcome months, not a single lucky month.
+- It shows the in-sample tables above are consistent across three separate training windows. Because each
+  calibrator was fit on the month it is reported on, this is a consistency check, not out-of-sample
+  evidence; see the out-of-sample section at the top for that.
 - It does not show long-run, multi-year stability, since all three cycles sit inside the same roughly
   one-year data history available to this project.
 - Population sizes and exact base rates differ slightly cycle to cycle because the underlying portfolio

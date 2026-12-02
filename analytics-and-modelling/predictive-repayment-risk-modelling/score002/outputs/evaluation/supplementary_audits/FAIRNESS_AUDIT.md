@@ -138,6 +138,6 @@ Within that caveat, default rate rises with the Critical and High tiers as expec
 occupation risk group severity (High Risk occupation group shows a higher default rate than Low Risk in most
 tiers), which is the expected, consistent direction rather than an inversion that would flag a problem. Age
 buckets inside the Critical and High tiers show meaningfully elevated default rates fairly evenly across the
-age range (no single age band stands out as dramatically over- or under-represented among genuine defaulters
+age range (no single age band stands out as dramatically over- or under-represented among genuine not-paid accounts
 within this small, non-representative identified slice), though with only 13 percent demographic coverage,
 this is not a basis for a confident age-fairness conclusion either way.
