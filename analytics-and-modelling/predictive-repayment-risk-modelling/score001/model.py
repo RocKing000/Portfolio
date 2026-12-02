@@ -27,7 +27,40 @@ from typing import Optional
 
 import numpy as np
 import pandas as pd
-from sklearn.calibration import CalibratedClassifierCV
+from sklearn.isotonic import IsotonicRegression
+from sklearn.linear_model import LogisticRegression
+
+
+class _PrefitCalibratedModel:
+    """
+    Equivalent to CalibratedClassifierCV(base, method=cal_method, cv="prefit"), which
+    sklearn removed in 1.6. Fits a calibration mapping (isotonic or sigmoid/Platt) on top
+    of an already-fitted base estimator's raw probability, reproducing the old
+    cv="prefit" behaviour without depending on removed internals.
+    """
+    def __init__(self, base, method: str = "isotonic"):
+        self.base = base
+        self.method = method
+        self._calibrator = None
+
+    def fit(self, X, y):
+        raw = self.base.predict_proba(X)[:, 1]
+        if self.method == "isotonic":
+            self._calibrator = IsotonicRegression(out_of_bounds="clip")
+            self._calibrator.fit(raw, y)
+        else:
+            self._calibrator = LogisticRegression()
+            self._calibrator.fit(raw.reshape(-1, 1), y)
+        return self
+
+    def predict_proba(self, X):
+        raw = self.base.predict_proba(X)[:, 1]
+        if self.method == "isotonic":
+            cal = self._calibrator.transform(raw)
+        else:
+            cal = self._calibrator.predict_proba(raw.reshape(-1, 1))[:, 1]
+        cal = np.clip(cal, 0.0, 1.0)
+        return np.column_stack([1.0 - cal, cal])
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import (
     average_precision_score,
@@ -204,7 +237,7 @@ def train(
 
     # Calibration with isotonic regression (sigmoid is less flexible but more stable for small sets)
     cal_method = "isotonic" if len(df_cal) >= 1000 else "sigmoid"
-    calibrated = CalibratedClassifierCV(base, method=cal_method, cv="prefit")
+    calibrated = _PrefitCalibratedModel(base, method=cal_method)
     calibrated.fit(X_cal, y_cal)
     print(f"  [TRAIN] Calibrated with {cal_method} on {len(X_cal):,} rows")
 

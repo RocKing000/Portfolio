@@ -9,34 +9,34 @@
   "train_metrics": {
     "n": 63104,
     "positive_rate": 0.037,
-    "precision": 0.774,
-    "recall": 0.6208,
-    "f1": 0.689,
-    "roc_auc": 0.9892,
-    "avg_precision": 0.7607,
-    "brier": 0.0154,
+    "precision": 0.7608,
+    "recall": 0.6281,
+    "f1": 0.6881,
+    "roc_auc": 0.9889,
+    "avg_precision": 0.7593,
+    "brier": 0.0158,
     "threshold": 0.5
   },
   "cal_metrics": {
     "n": 13728,
     "positive_rate": 0.0399,
-    "precision": 0.7658,
-    "recall": 0.6204,
-    "f1": 0.6855,
-    "roc_auc": 0.9509,
-    "avg_precision": 0.6671,
-    "brier": 0.0189,
+    "precision": 0.7517,
+    "recall": 0.6186,
+    "f1": 0.6787,
+    "roc_auc": 0.9496,
+    "avg_precision": 0.6579,
+    "brier": 0.0194,
     "threshold": 0.5
   },
   "test_metrics": {
     "n": 13608,
     "positive_rate": 0.0417,
-    "precision": 0.7407,
-    "recall": 0.6285,
-    "f1": 0.68,
-    "roc_auc": 0.9509,
-    "avg_precision": 0.6673,
-    "brier": 0.0198,
+    "precision": 0.7339,
+    "recall": 0.6408,
+    "f1": 0.6842,
+    "roc_auc": 0.9487,
+    "avg_precision": 0.6439,
+    "brier": 0.0203,
     "threshold": 0.5
   },
   "feature_names": [
@@ -76,6 +76,6 @@
     "early_stopping": false,
     "verbose": 0
   },
-  "fit_timestamp": "2026-10-13T15:51:34.511259+00:00",
+  "fit_timestamp": "2026-12-02T08:12:31.011112+00:00",
   "notes": "Jan 2026 observation; sustained label (T+3 AND T+4 AND T+5); arrear_amnt excluded; group_delinquency_rate added."
 }
