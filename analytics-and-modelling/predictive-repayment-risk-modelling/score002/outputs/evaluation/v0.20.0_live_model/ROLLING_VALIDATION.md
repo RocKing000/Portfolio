@@ -19,6 +19,25 @@ Overdue-tracked (bank bucket SMA0, SMA1, SMA2) population. Bands are the same ca
 used live: High is 80 percent or higher, Medium is 50 to 80 percent for the Current population or
 everything below High for the Overdue-tracked population, Low is below 50 percent where a Low band exists.
 
+## Training and calibration are two separate steps, not one
+
+`run_training_v020.py`'s default recipe trains a raw, uncalibrated model and tiers its output by rank
+(`config.LEAN_TIERS`), exactly as its own docstring says. That raw model is not what produces the calibrated
+High/Medium/Low bands described in this document. A separate step, after training, fits an isotonic
+calibrator against a real held-out outcome month for each population (Current and Overdue-tracked), and it
+is that calibrator, not the raw model alone, that turns a raw score into the real probability `run_scoring.py`
+thresholds against. Concretely, for each cycle in `model_registry/`:
+
+- `model.joblib` is the raw, uncalibrated HistGradientBoostingClassifier from `run_training_v020.py`.
+- `calibration_current.joblib` and `calibration_overdue.joblib` (0.20.0 and its 2 rolling cycles only; the
+  retired 0.19.0 generation calibrates differently, inside the model object itself) are the separate
+  isotonic calibrators described above, fit against real outcomes, not training labels.
+- `run_scoring.py` loads both and applies `model.predict_proba()` followed by the calibrator's `.predict()`
+  to get the real, calibrated probability that the threshold bands above are actually cut on.
+
+All of these files are published in `model_registry/`, so the real artifacts behind every number in this
+document, not just a description of them, are available to load and inspect directly.
+
 ## Current population (DPD 0, the model's own training population)
 
 | Cycle | Base rate | High: n / precision | Medium: n / precision | Low: n / precision |

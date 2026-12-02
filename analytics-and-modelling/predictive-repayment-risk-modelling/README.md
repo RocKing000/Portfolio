@@ -87,7 +87,8 @@ statistics. No account level or personally identifying data is included anywhere
   0.7339, Recall 0.6408, on its own 13,608-account held-out test set, a 4.17 percent positive rate (recovers),
   comparable to prevention's own 3.49 percent. The AUC gap between the two stages is not a base-rate
   artifact, both are rare-positive-class problems at a similar rate; see `COMPARISON.md` for the real reason
-  (signal availability, not population skew).
+  (signal availability, not population skew). That held-out test set is a same-month account-hash split, not
+  a later month; `RECOVERY_FORWARD_VALIDATION.md` adds a genuine forward-month check on top of it.
 
 Two model generations exist for the prevention stage, and `score002/outputs/evaluation/` is physically
 split by generation so this isn't just a prose claim:
@@ -95,11 +96,16 @@ split by generation so this isn't just a prose claim:
   "Verified results" above belong to this folder, including a true removal-based ablation (not a flag
   union) and several caveats the evaluation documents about its own numbers rather than hiding.
 - `v0.20.0_live_model/`: the reduced 27 feature live model, validated across 3 independently retrained
-  cycles (`ROLLING_VALIDATION.md`/`.csv`).
+  cycles (`ROLLING_VALIDATION.md`/`.csv`), including a section explaining that training and calibration are
+  two separate steps (the raw model is rank-tiered; a separate isotonic calibrator, fit against real
+  held-out outcomes, produces the live probability bands).
 - `supplementary_audits/`: a subgroup fairness audit run against **both** the live v0.20.0 model and the
   older generation it supersedes (a real before/after, not just the old result relabelled historical), a
   label quality note quantifying how the prevention stage's training label handles a blank payment status,
-  and `MONITORING.md` documenting the new PSI/calibration-drift/retrain-decision module.
+  `MONITORING.md` documenting the PSI/calibration-drift/retrain-decision module, and
+  `RECOVERY_FORWARD_VALIDATION.md`, a genuine forward-month check for the recovery stage.
+- `model_registry/`: the real trained artifacts behind every number above (raw models and isotonic
+  calibrators for v0.19.0, v0.20.0, and its 2 rolling cycles), not just a description of them.
 
 ## Optimizing the metric is not the same as solving the problem
 
@@ -191,9 +197,13 @@ score002/                 prevention stage
   outputs/evaluation/
     v0.19.0_full_pipeline/   the full write up: confusion matrices, calibration, precision/recall
                              at K, true removal-based ablation, decile analysis, charts
-    v0.20.0_live_model/      ROLLING_VALIDATION.md/.csv, the 3 cycle validation of the live model
+    v0.20.0_live_model/      ROLLING_VALIDATION.md/.csv (the 3 cycle validation, including how
+                             training and calibration are two separate steps)
     supplementary_audits/   FAIRNESS_AUDIT.md (both model generations), LABEL_QUALITY_NOTE.md,
-                             MONITORING.md
+                             MONITORING.md, RECOVERY_FORWARD_VALIDATION.md
+  model_registry/            the real artifacts behind every number above: raw models for
+                             0.19.0, 0.20.0, and its 2 rolling cycles, plus the isotonic
+                             calibrators the live model actually scores through
 
 run_portfolio_scoring.py   the orchestrator described above
 COMPARISON.md              why the two stages' metrics are not comparable to each other
