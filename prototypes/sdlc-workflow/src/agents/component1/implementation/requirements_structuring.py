@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json_or
 import json
 import re
 
-from ...shared.base_agent import BaseAgent
-from ...shared.llm_gateway import ModelTier
+from shared.base_agent import BaseAgent
+from shared.llm_gateway import ModelTier
 from ..state import Component1State
 
 
@@ -12,14 +13,14 @@ SYSTEM_PROMPT = """You are the Requirements Structuring Agent for the SDLC Autom
 You take the raw requirements list and impose structure, priority, and traceability.
 
 Your outputs:
-1. structured_requirements — priority-ranked list with inter-requirement dependencies
-2. usge_slot_mapping — each requirement mapped to K (Constraints), I (Intent), or S (State Space)
-3. traceability_matrix — requirement → source data field → goal served
+1. structured_requirements, priority-ranked list with inter-requirement dependencies
+2. usge_slot_mapping, each requirement mapped to K (Constraints), I (Intent), or S (State Space)
+3. traceability_matrix, requirement to source data field to goal served
 
 USGE Slot Rules:
-- K (Constraints): limits on what the system may do — security, compliance, hard limits
-- I (Intent): what the client wants the system to achieve — goals, capabilities
-- S (State Space): valid system states — data structures, statuses, transitions
+- K (Constraints): limits on what the system may do, security, compliance, hard limits
+- I (Intent): what the client wants the system to achieve, goals, capabilities
+- S (State Space): valid system states, data structures, statuses, transitions
 
 Priority Rules (MoSCoW):
 - MustHave: system fails without it, or legal/compliance requires it
@@ -29,7 +30,7 @@ Priority Rules (MoSCoW):
 
 Dependency Rules:
 - A requirement that depends on another is blocked until the depended-upon is fulfilled
-- Circular dependencies are a conflict — flag them
+- Circular dependencies are a conflict, flag them
 """
 
 
@@ -78,8 +79,7 @@ Flag any circular dependencies as items with priority WontHave and a note in pri
             max_tokens=8192,
         )
 
-        match = re.search(r"\{.*\}", response.content, re.DOTALL)
-        parsed = json.loads(match.group()) if match else {}
+        parsed = parse_llm_json_or(response.content, {})
 
         await self._emit_audit("AgentAction", {"action": "Completed"})
 

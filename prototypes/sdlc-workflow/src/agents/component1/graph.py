@@ -15,8 +15,8 @@ from .implementation.conflict_resolution import ConflictResolutionAgent
 from .implementation.translation import TranslationAgent
 from .implementation.approval import ApprovalAgent
 from .implementation.document_ingestion import DocumentIngestionAgent
-from ..shared.base_agent import AgentContext
-from ..shared.gate_utils import make_gate_check
+from shared.base_agent import AgentContext
+from shared.gate_utils import make_gate_check
 
 
 def build_component1_graph(ctx: AgentContext) -> StateGraph:
@@ -24,8 +24,8 @@ def build_component1_graph(ctx: AgentContext) -> StateGraph:
     Constructs the full Component 1 LangGraph graph.
 
     Flow:
-      data_discovery → semantic_analysis ─┐
-      outcome_analysis ────────────────────┼→ gap_analysis → [GATE 1] → extraction → ...
+      data_discovery to semantic_analysis ─┐
+      outcome_analysis ────────────────────┼ to gap_analysis to [GATE 1] to extraction to ...
     """
 
     # Instantiate all agents with shared context
@@ -36,16 +36,16 @@ def build_component1_graph(ctx: AgentContext) -> StateGraph:
 
     graph = StateGraph(Component1State)
 
-    # --- Research Layer Nodes ---
+    # Research Layer Nodes
     graph.add_node("data_discovery",  data_discovery.run)
     graph.add_node("semantic_analysis", semantic.run)
     graph.add_node("outcome_analysis",  outcome.run)
     graph.add_node("gap_analysis",      gap.run)
 
-    # Gate 1 — waits for client to approve the research summary
+    # Gate 1, waits for client to approve the research summary
     graph.add_node("gate1_check", make_gate_check(ctx.session_registry, "gate1_approved"))
 
-    # --- Implementation Layer Nodes (fully implemented) ---
+    # Implementation Layer Nodes (fully implemented)
     extraction   = RequirementsExtractionAgent(ctx)
     structuring  = RequirementsStructuringAgent(ctx)
     conflict_res = ConflictResolutionAgent(ctx)
@@ -59,14 +59,14 @@ def build_component1_graph(ctx: AgentContext) -> StateGraph:
     graph.add_node("document_ingestion",       doc_ingest.run)
     graph.add_node("translation",              translation.run)
     graph.add_node("approval",                 approval.run)
-    # Gates 2/3/4 share one check node — it determines the current gate dynamically.
+    # Gates 2/3/4 share one check node, it determines the current gate dynamically.
     graph.add_node("impl_gate_check",          _make_impl_gate_check(ctx.session_registry))
     graph.add_node("safe_mode",                _safe_mode_node)
     graph.add_node("package_output",           _package_output)
 
-    # --- Edges: Research Layer ---
+    # Edges: Research Layer
     # data_discovery and outcome_analysis can run in parallel (no dependency)
-    # but LangGraph requires a single entry point — we sequence for simplicity
+    # but LangGraph requires a single entry point, we sequence for simplicity
     # and rely on async within each agent for internal concurrency
     graph.set_entry_point("data_discovery")
     graph.add_edge("data_discovery",   "semantic_analysis")
@@ -74,7 +74,7 @@ def build_component1_graph(ctx: AgentContext) -> StateGraph:
     graph.add_edge("outcome_analysis",  "gap_analysis")
     graph.add_edge("gap_analysis",      "gate1_check")
 
-    # --- Gate 1 conditional ---
+    # Gate 1 conditional
     graph.add_conditional_edges(
         "gate1_check",
         _route_gate1,
@@ -85,7 +85,7 @@ def build_component1_graph(ctx: AgentContext) -> StateGraph:
         },
     )
 
-    # --- Implementation Layer Edges ---
+    # Implementation Layer Edges
     graph.add_edge("requirements_extraction",  "requirements_structuring")
     graph.add_edge("requirements_structuring", "conflict_resolution")
     graph.add_edge("conflict_resolution",      "document_ingestion")   # process any uploaded plan
@@ -99,7 +99,7 @@ def build_component1_graph(ctx: AgentContext) -> StateGraph:
         {
             "gate2_pending":  "translation",           # re-present for gate 2
             "gate3_pending":  "translation",           # conflict escalation round
-            "gate4_approved": "package_output",        # final sign-off — done
+            "gate4_approved": "package_output",        # final sign-off, done
             "rejected":       "requirements_extraction", # surgical re-run
             "safe_mode":      "safe_mode",
         },
@@ -111,9 +111,7 @@ def build_component1_graph(ctx: AgentContext) -> StateGraph:
     return graph
 
 
-# ---------------------------------------------------------------------------
 # Gate / routing helpers
-# ---------------------------------------------------------------------------
 
 def _make_impl_gate_check(session_registry: dict):
     """

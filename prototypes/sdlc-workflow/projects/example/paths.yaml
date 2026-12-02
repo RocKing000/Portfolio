@@ -1,0 +1,47 @@
+# Checked in this order: deny, ignore, limited, write. Anything not listed is refused.
+# "*" stays inside one folder, "**" crosses folders, and case is ignored.
+
+deny:
+  - "**/.env"
+  - "**/.env.*"
+  - "**/*.env"
+  - "**/*.pem"
+  - "**/*.key"
+  - "**/*.pfx"
+  - "**/*.docx"
+  - "**/*.xlsx"
+  - "**/*.pdf"
+  - "**/appsettings*.json"
+  - "data/private/**"
+  - "secrets/**"
+  - ".git/**"
+
+ignore:
+  - "dist/**"
+  - "runs/**"
+  - "**/node_modules/**"
+  - "**/.venv/**"
+  - "**/bin/**"
+  - "**/obj/**"
+  - "**/generated/**"
+  - "package-lock.json"
+
+rank_lower:
+  - "public/llms*.txt"
+  - "docs/**"
+  - "**/*.md"
+  - "tests/**"
+
+limited:
+  - "docs/**"
+  - "data/**"
+
+write:
+  - "src/**"
+  - "tests/**"
+  - "scripts/**"
+  - "public/**"
+  - "db/**"
+  - "README.md"
+  - "sdlc.py"
+  - "evaluate.py"

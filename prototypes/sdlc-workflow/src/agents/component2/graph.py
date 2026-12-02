@@ -5,8 +5,8 @@ from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import StateGraph, END
 
-from ..shared.base_agent import AgentContext
-from ..shared.gate_utils import make_gate_check
+from shared.base_agent import AgentContext
+from shared.gate_utils import make_gate_check
 from .research import (
     RequirementsInterpretationAgent,
     AssetDiscoveryAgent,
@@ -35,6 +35,7 @@ from .uiux_design import (
 
 
 class C2State(TypedDict, total=False):
+    client_feedback: str
     # Session
     session_id:          str
     project_id:          str
@@ -107,7 +108,7 @@ class C2State(TypedDict, total=False):
     gate2_approved:          bool
     gate2_corrections:       dict
 
-    # UI/UX design (stubs — elaborated in future sprint)
+    # UI/UX design (stubs, elaborated in future sprint)
     figma_workspace_url:     str
     design_system_spec:      dict
     screen_designs:          list
@@ -171,7 +172,7 @@ def build_component2_graph(ctx: AgentContext) -> StateGraph:
     graph = StateGraph(C2State)
     gates = _build_gate_checks(ctx)
 
-    # ---- Research nodes ----
+    # Research nodes
     graph.add_node("requirements_interpretation", _make_node(RequirementsInterpretationAgent, ctx))
     graph.add_node("asset_discovery",             _make_node(AssetDiscoveryAgent, ctx))
     graph.add_node("technical_feasibility",       _make_node(TechnicalFeasibilityAgent, ctx))
@@ -181,7 +182,7 @@ def build_component2_graph(ctx: AgentContext) -> StateGraph:
     graph.add_node("risk_analysis",               _make_node(RiskAnalysisAgent, ctx))
     graph.add_node("gate1_check",                 gates["gate1"])
 
-    # ---- Technical design nodes ----
+    # Technical design nodes
     graph.add_node("system_architecture",    _make_node(SystemArchitectureAgent, ctx))
     graph.add_node("component_design",       _make_node(ComponentDesignAgent, ctx))
     graph.add_node("data_model",             _make_node(DataModelAgent, ctx))
@@ -190,7 +191,7 @@ def build_component2_graph(ctx: AgentContext) -> StateGraph:
     graph.add_node("technical_documentation",_make_node(TechnicalDocumentationAgent, ctx))
     graph.add_node("gate2_check",            gates["gate2"])
 
-    # ---- UI/UX nodes ----
+    # UI/UX nodes
     graph.add_node("figma_workspace",         _make_node(FigmaWorkspaceAgent, ctx))
     graph.add_node("design_system_spec",      _make_node(DesignSystemSpecAgent, ctx))
     graph.add_node("screen_design",           _make_node(ScreenDesignAgent, ctx))
@@ -200,10 +201,10 @@ def build_component2_graph(ctx: AgentContext) -> StateGraph:
     graph.add_node("gate3_check",             gates["gate3"])
     graph.add_node("safe_mode",               _stub("SafeMode"))
 
-    # ---- Entry ----
+    # Entry
     graph.set_entry_point("requirements_interpretation")
 
-    # ---- Research chain ----
+    # Research chain
     research_chain = [
         "requirements_interpretation", "asset_discovery", "technical_feasibility",
         "architecture_options", "uiux_strategy", "dependency_integration",
@@ -219,7 +220,7 @@ def build_component2_graph(ctx: AgentContext) -> StateGraph:
         "safe_mode":                 "safe_mode",
     })
 
-    # ---- Technical design chain ----
+    # Technical design chain
     tech_chain = [
         "system_architecture", "component_design", "data_model",
         "api_design", "integration_design", "technical_documentation", "gate2_check",
@@ -234,7 +235,7 @@ def build_component2_graph(ctx: AgentContext) -> StateGraph:
         "safe_mode":          "safe_mode",
     })
 
-    # ---- UI/UX chain ----
+    # UI/UX chain
     uiux_chain = [
         "figma_workspace", "design_system_spec",
         "screen_design", "interaction_flow", "design_review",

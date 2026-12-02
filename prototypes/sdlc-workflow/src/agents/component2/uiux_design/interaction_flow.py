@@ -1,11 +1,12 @@
 """
-InteractionFlow Agent — Component 2, UI/UX Design Layer (Agent 4/7)
+InteractionFlow Agent, Component 2, UI/UX Design Layer (Agent 4/7)
 
 Maps transitions between screens, micro-interactions, form validation flows,
 and error recovery paths. Produces the interaction specification.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -102,7 +103,7 @@ Map every navigation transition, form validation, and loading pattern."""
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_flows": response.content}
 

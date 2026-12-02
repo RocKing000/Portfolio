@@ -1,0 +1,12 @@
+# Dependencies actually imported by the published score001/ package.
+# No version was ever pinned or tested against a specific environment in this project;
+# the minimums below are reasonable floors for the APIs used, not a verified-working set.
+pandas>=1.5
+numpy>=1.23
+scikit-learn>=1.3
+scipy>=1.9
+joblib>=1.2
+
+# Pandas Excel engine: not imported directly, but required at runtime for the
+# customer-details and raw demand-file reads in customer_features.py / features.py callers.
+openpyxl>=3.1

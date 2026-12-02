@@ -38,7 +38,7 @@ Primary Input Validated requirements package
 Primary Output Technical design specification + Figma design file
 ## Handoff Target Component 3: Development Module
 Operating Model Iterative (client and internal approved cycles)
-Sequencing Serial, Research → Technical Design → UI/UX Design
+Sequencing Serial, Research to Technical Design to UI/UX Design
 Figma Integration Via Figma MCP, agents create and modify Figma directly
 Design Approach Adaptable, from scratch OR from existing client design system
 Total Agents 20 agents across 3 tracks
@@ -61,7 +61,7 @@ Data first Component 1 Requirements package fully understood before
 design starts
 Serial sequencing Component 2
 decision
-Research → Technical Design → UI/UX, no
+Research to Technical Design to UI/UX, no
 parallelism
 Client approval gates Component 1 3 gates: post-research, post-technical, post-
 ## UI/UX
@@ -165,11 +165,11 @@ Design package review Project Lead, Tech Lead Complete package sign-off before
 client gate
 
 ## 3.4 Queue Management Rules
-- Unclaimed after configured threshold → auto-escalated to Project Lead
-- In-review too long → reminder notification sent to reviewer
-- Reviewer unavailable → can release item back to queue for others to claim
-- Disagreement between reviewers → Project Lead makes final decision
-- Request changes → agent receives specific feedback and re-runs targeted section
+- Unclaimed after configured threshold to auto-escalated to Project Lead
+- In-review too long to reminder notification sent to reviewer
+- Reviewer unavailable to can release item back to queue for others to claim
+- Disagreement between reviewers to Project Lead makes final decision
+- Request changes to agent receives specific feedback and re-runs targeted section
 - All escalations, timeouts, and decisions logged in audit trail
 
 3.5 GUI, Review Queue Panel
@@ -246,7 +246,7 @@ RESEARCH LAYER, 7 Agents
 - Starting point recommendation: full scratch, extend existing, or rebuild on existing
 - Figma workspace structure: current state of client Figma environment
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client must confirm whether starting from scratch or using existing design system,
 Asset Discovery Agent cannot proceed without this decision
 
@@ -268,7 +268,7 @@ Confidential  |  Architecture Document 9 of 30
 - Performance considerations: what design decisions affect system performance
 - Escalation list: infeasible items requiring client decision before design can proceed
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● All infeasible requirements must be resolved by client before design proceeds, agent
 cannot make these decisions
 
@@ -286,7 +286,7 @@ pros/cons, fit score per option
 - Decision points: where client preference should guide architecture choice
 - Rejected options log: what was considered and why ruled out
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client must select preferred architecture option, this drives the entire Technical
 ## Design Track
 
@@ -312,7 +312,7 @@ navigation pattern, interaction model, fit score
 - Figma workspace plan: how files, pages, and components will be organized
 
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client must select preferred UI/UX direction, this drives the entire UI/UX Design
 ## Track
 
@@ -353,7 +353,7 @@ Confidential  |  Architecture Document 11 of 30
 assumptions)
 - Research summary: complete picture compiled for Client Approval Gate 1
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● APPROVAL GATE 1: Client reviews complete research summary before any design
 begins
 ● Client selects architecture option from Architecture Options Agent output
@@ -498,7 +498,7 @@ approve
 SDLC Automation Suite  |  Component 2: Design Automation
 Confidential  |  Architecture Document 15 of 30
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● APPROVAL GATE 2: Client reviews technical design in business language via
 ## Translation Agent
 ● Client approves system architecture direction at a conceptual level
@@ -694,7 +694,7 @@ Confidential  |  Architecture Document 20 of 30
 ■ INTERNAL REVIEW, Final Package: Project Lead and Tech Lead must claim and
 approve before client sees the complete design
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● APPROVAL GATE 3: Client reviews complete design via Figma prototype embedded
 in GUI
 ● Client navigates full prototype without leaving the system
@@ -979,7 +979,7 @@ LLM Providers OpenAI / Anthropic / Google /
 ## Mistral
 Online only, same provider as Component 1
 session
-Message Queue RabbitMQ Component 1 → 2 handoff, agent-to-agent
+Message Queue RabbitMQ Component 1 to 2 handoff, agent-to-agent
 communication, review queue events
 Agent-Backend
 ## Comms
@@ -1029,7 +1029,7 @@ custom vs library
 - Design package stored in MinIO for future reference by any authorized module
 - Figma file remains accessible to development team throughout Component 3
 
-## ⚠ CLIENT INVOLVEMENT REQUIRED
+## CLIENT INVOLVEMENT REQUIRED
 ● Client must provide explicit final sign-off at Approval Gate 3 before handoff to
 Component 3 is initiated
 ● Client notified when handoff is complete and Component 3 has acknowledged receipt

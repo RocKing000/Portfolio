@@ -4,6 +4,7 @@ Each agent provides a SYSTEM_PROMPT and INPUT_KEYS; the base handles LLM call + 
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -52,7 +53,7 @@ class LayerSpecAgent(BaseAgent):
         )
 
         try:
-            output = json.loads(response.content)
+            output = parse_llm_json(response.content)
         except json.JSONDecodeError:
             output = {"raw": response.content}
 

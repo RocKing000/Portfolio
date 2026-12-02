@@ -6,6 +6,10 @@ import operator
 
 class Component1State(TypedDict, total=False):
     """Shared state flowing through the Component 1 LangGraph graph."""
+    operating_mode: str
+    client_feedback: str
+    approval_decision: dict
+    gate_corrections: dict
 
     # Session context
     session_id: str

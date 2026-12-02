@@ -1,0 +1,8 @@
+layer,accounts_flagged,defaulters_flagged,precision,recall_total,new_tp,new_fp,incremental_recall
+EW_High,1998,1316,0.6587,0.2939,1316,682,0.2939
+BOCPD,414,94,0.2271,0.021,94,320,0.021
+Contagion,3144,153,0.0487,0.0342,153,2991,0.0342
+CrossDiverger,25,3,0.12,0.0007,3,22,0.0007
+PeerOutlier,0,0,0.0,0.0,0,0,0.0
+SilentFirst,0,0,0.0,0.0,0,0,0.0
+IsoForest,2048,293,0.1431,0.0654,293,1755,0.0654

@@ -1,11 +1,12 @@
 """
-IntegrationDesign Agent — Component 2, Technical Design Layer (Agent 5/6)
+IntegrationDesign Agent, Component 2, Technical Design Layer (Agent 5/6)
 
 Translates integration requirements into concrete adapter patterns,
 retry strategies, circuit breakers, and event contracts.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -103,7 +104,7 @@ Design adapter patterns, retry/circuit-breaker policies, and event contracts."""
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_integration_design": response.content}
 

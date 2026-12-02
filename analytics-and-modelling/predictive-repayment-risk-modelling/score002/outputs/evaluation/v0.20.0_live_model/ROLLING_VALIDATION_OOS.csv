@@ -1,0 +1,11 @@
+cycle,model_version,calibrated_on,test_obs,test_outcome,population,band,n,caught,precision,recall,population_n,population_base_rate
+cycle1,0.20.0-roll_jul,Jun->Jul,2026-07,2026-08,Current (DPD=0),High Risk,112,104,0.9286,0.0232,128489,0.0349
+cycle1,0.20.0-roll_jul,Jun->Jul,2026-07,2026-08,Current (DPD=0),Medium Risk,2211,1379,0.6237,0.3079,128489,0.0349
+cycle1,0.20.0-roll_jul,Jun->Jul,2026-07,2026-08,Current (DPD=0),Low Risk,126166,2995,0.0237,0.6688,128489,0.0349
+cycle1,0.20.0-roll_jul,Jun->Jul,2026-07,2026-08,Overdue-tracked (SMA0-2),High Risk,1527,1293,0.8468,0.1616,14882,0.5376
+cycle1,0.20.0-roll_jul,Jun->Jul,2026-07,2026-08,Overdue-tracked (SMA0-2),Medium Risk,13355,6708,0.5023,0.8384,14882,0.5376
+cycle2,0.20.0,Jul->Aug,2026-08,2026-09,Current (DPD=0),High Risk,125,99,0.792,0.0188,122570,0.043
+cycle2,0.20.0,Jul->Aug,2026-08,2026-09,Current (DPD=0),Medium Risk,1749,1115,0.6375,0.2117,122570,0.043
+cycle2,0.20.0,Jul->Aug,2026-08,2026-09,Current (DPD=0),Low Risk,120696,4053,0.0336,0.7695,122570,0.043
+cycle2,0.20.0,Jul->Aug,2026-08,2026-09,Overdue-tracked (SMA0-2),High Risk,2601,2125,0.817,0.2799,14137,0.537
+cycle2,0.20.0,Jul->Aug,2026-08,2026-09,Overdue-tracked (SMA0-2),Medium Risk,11536,5466,0.4738,0.7201,14137,0.537

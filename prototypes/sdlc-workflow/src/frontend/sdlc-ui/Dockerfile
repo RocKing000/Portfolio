@@ -1,4 +1,4 @@
-# ---- build stage ----
+# build stage
 FROM node:20-alpine AS builder
 WORKDIR /app
 
@@ -8,7 +8,7 @@ RUN npm ci --prefer-offline
 COPY . .
 RUN npm run build -- --configuration production
 
-# ---- runtime stage ----
+# runtime stage
 FROM nginx:1.27-alpine
 
 # Remove default nginx content

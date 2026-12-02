@@ -1,11 +1,12 @@
 """
-DataModel Agent — Component 2, Technical Design Layer (Agent 3/6)
+DataModel Agent, Component 2, Technical Design Layer (Agent 3/6)
 
 Produces the logical data model: entities, relationships, indexes,
 partitioning strategy, and migration plan.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -106,7 +107,7 @@ Produce a complete logical data model with entities, relationships, indexes, and
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_data_model": response.content}
 

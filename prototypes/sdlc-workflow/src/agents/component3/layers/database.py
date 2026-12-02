@@ -1,4 +1,4 @@
-"""Component 3 — Database layer agents (7 agents)."""
+"""Component 3, Database layer agents (7 agents)."""
 from __future__ import annotations
 
 from shared.llm_gateway.base import ModelTier

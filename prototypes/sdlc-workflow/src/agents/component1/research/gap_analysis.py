@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json_or
 import json
 import re
 
-from ...shared.base_agent import BaseAgent
-from ...shared.llm_gateway import ModelTier
+from shared.base_agent import BaseAgent
+from shared.llm_gateway import ModelTier
 from ..state import Component1State
 
 
@@ -55,8 +56,7 @@ Produce a JSON object with exactly these keys:
             max_tokens=8192,
         )
 
-        json_match = re.search(r"\{.*\}", response.content, re.DOTALL)
-        parsed = json.loads(json_match.group()) if json_match else {}
+        parsed = parse_llm_json_or(response.content, {})
 
         await self._emit_audit("AgentAction", {"action": "Completed"})
 

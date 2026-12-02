@@ -1,0 +1,2 @@
+test_pair,n_total,n_scored,n_defaulters,positive_rate,gate_fn_rate,roc_auc_scored,pr_auc_scored,brier_score,ks_stat,pipeline_high_precision,pipeline_high_recall,note
+2026-07→2026-08,128489,34420,4478,0.0349,0.2782,0.8721,0.4987,0.0584,0.6007,0.3589,0.5297,Single test period — temporal stability requires multi-month evaluation

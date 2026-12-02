@@ -1,0 +1,10 @@
+name: example
+# The folder that holds "projects", so the workflow can be tried on its own code.
+repository: .
+
+# The most of the repository one stage may send to a model.
+context_budget:
+  max_files: 12
+  max_lines_per_file: 80
+  lines_around: 6
+  max_characters: 40000
