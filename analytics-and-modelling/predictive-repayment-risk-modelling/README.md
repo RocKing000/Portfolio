@@ -75,29 +75,47 @@ statistics. No account level or personally identifying data is included anywhere
   a given collection action (legal, regulatory, or operational holds), so a high risk score cannot bypass a
   hard constraint.
 
-## Verified results
+## Results, by strength of evidence
 
-- ROC AUC: 0.8721 (95% CI 0.865 to 0.879), PR AUC 0.4987 on a 3.49 percent base rate, measured on the
-  34,420 of 128,489 accounts that actually reach the prevention model after the pre-screen gate.
-- Precision at 1,000: 0.672. Against the whole portfolio's 3.49 percent base rate that is a 19.3x lift;
-  against the scored population's own 9.39 percent base rate it is about 7.2x. Both are real, they answer
-  different questions.
-- High Risk band (full pipeline, v0.19.0 generation): 5.1 percent of the book, captures 53.0 percent of all
-  not-paid accounts, 35.9 percent hit rate, a 10.3x lift.
+These are not equally established, so they are grouped by how independent the test was.
+
+**Tier 1: out-of-sample or forward (strongest).** Model and calibrator frozen before the test month.
+- Prevention risk bands, 2 cycles (`ROLLING_VALIDATION.md`). Medium precision 62.4 and 63.8 percent (about
+  2,000 accounts per cycle), Low 2.4 and 3.4 percent. The High band is small and unstable: 92.9 percent on
+  112 accounts, then 79.2 percent on 125.
+- Recovery forward month (`RECOVERY_FORWARD_VALIDATION.md`): ROC-AUC 0.8213 on a later month, with the
+  recovery rate falling to 0.29 percent, about 5 to 6x lift over random at every top-K tried. This
+  evaluates the *most likely to recover* end of the ranking. The operational high-risk tier (the inverse
+  ranking `run_portfolio_scoring.py` emits) has not been validated.
+
+**Tier 2: development set (weaker).** The Jul to Aug 2026 pair was visible while the recipe and thresholds
+were chosen, and the training script itself calls it development evidence, not an untouched test.
+- v0.20.0 live model: test ROC-AUC 0.8617 on 128,489 account observations.
+- Full pipeline (v0.19.0 generation): ROC-AUC 0.8721 (95% CI 0.865 to 0.879), PR AUC 0.4987 on a 3.49
+  percent base rate, measured on the 34,420 of 128,489 accounts that reach the prevention model after the
+  pre-screen gate. Precision at 1,000 is 0.672: a 19.3x lift against the whole portfolio's base rate, about
+  7.2x against the scored population's own 9.39 percent. Both are real, they answer different questions.
+  High Risk band: 5.1 percent of the book, captures 53.0 percent of all not-paid accounts, 35.9 percent hit
+  rate, 10.3x lift.
 - Pre screen gate: removes 73 percent of the portfolio from ML scoring, not a claim that those accounts are
-  safe. 27.8 percent of all real not-paid accounts are inside that removed population, the gate's measured false
-  negative rate, monitored for exactly that reason.
-- Recovery model (retrained and reverified in this repository): test ROC-AUC 0.9487, F1 0.6842, Precision
-  0.7339, Recall 0.6408, on its own 13,608-account held-out test set, a 4.17 percent positive rate (recovers),
-  comparable to prevention's own 3.49 percent. The AUC gap between the two stages is not a base-rate
-  artifact, both are rare-positive-class problems at a similar rate; see `COMPARISON.md` for the real reason
-  (signal availability, not population skew). That held-out test set is a same-month account-hash split, not
-  a later month; `RECOVERY_FORWARD_VALIDATION.md` adds a genuine forward-month check on top of it.
+  safe. 27.8 percent of all real not-paid accounts are inside that removed population, the gate's measured
+  false negative rate, monitored for exactly that reason.
+
+**Tier 3: same-month held-out split (weakest).**
+- Recovery model: test ROC-AUC 0.9487, F1 0.6842, Precision 0.7339, Recall 0.6408 on 13,608 accounts, a 4.17
+  percent positive rate, from an account-hash split inside the single training month. It is not a later
+  month; the Tier 1 forward check (AUC 0.8213) is the number to rely on. The AUC gap between the two stages
+  is not a base-rate artifact (rates are comparable); see `COMPARISON.md` for the real reason, signal
+  availability, not population skew.
+
+**What the outcome actually is.** The prevention label is next-month "not paid" status, 95.5 percent of
+which comes from blank status records rather than confirmed missed instalments (`LABEL_QUALITY_NOTE.md`).
+Read every prevention number as next-month payment-status risk.
 
 Two model generations exist for the prevention stage, and `score002/outputs/evaluation/` is physically
 split by generation so this isn't just a prose claim:
 - `v0.19.0_full_pipeline/`: 57 features, the full multi layer pipeline, tested on Jul to Aug 2026. The
-  "Verified results" above belong to this folder, including a true removal-based ablation (not a flag
+  Tier 2 results above belong to this folder, including a true removal-based ablation (not a flag
   union) and several caveats the evaluation documents about its own numbers rather than hiding.
 - `v0.20.0_live_model/`: the reduced 27 feature live model, validated across 2 out-of-sample cycles
   (calibrated on a later month than training, tested on the month after; the original in-sample 3 cycle
@@ -111,6 +129,17 @@ split by generation so this isn't just a prose claim:
   `RECOVERY_FORWARD_VALIDATION.md`, a genuine forward-month check for the recovery stage.
 - `model_registry/`: the real trained artifacts behind every number above (raw models and isotonic
   calibrators for v0.19.0, v0.20.0, and its 2 rolling cycles), not just a description of them.
+
+## Limitations and reproducibility
+
+- All real-data results were produced on Employer Data, which is not included here, so they cannot be
+  re-run from this repository. The code, trained models and result files are provided.
+- Models are pickles: install `requirements-lock.txt` (scikit-learn 1.9.1) to load them cleanly. The
+  `requirements.txt` files only give minimum versions.
+- The fairness audit is a diagnostic subgroup check (calibration and false-positive rates by geographic and
+  demographic groups), not a fairness certification.
+- Two out-of-sample prevention cycles and one forward recovery month is limited evidence; neither is an
+  untouched final test.
 
 ## Optimizing the metric is not the same as solving the problem
 
@@ -158,6 +187,7 @@ and writes one combined CSV with a `stage` column. Verified end to end against a
 
 ```
 score001/                 recovery stage
+  requirements-lock.txt   exact versions the model files were built with
   requirements.txt
   config.py               feature registry, column maps, file paths, label/monitoring config
   model.py                training, version-stable isotonic/sigmoid calibration, scoring
