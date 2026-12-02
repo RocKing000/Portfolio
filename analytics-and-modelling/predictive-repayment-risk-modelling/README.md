@@ -46,12 +46,18 @@ data is included anywhere in this directory.
 - Explainability: per account reason codes generated from the trained model's own SHAP contributions, not
   hand set thresholds.
 
-Two model generations exist in this project. The fully written up evaluation below belongs to v0.19.0 (57
-features, isotonic calibrated, the full multi layer pipeline described above), tested on the Jul to Aug
-2026 pair. The live model, v0.20.0, is the reduced 27 feature version with calibrated threshold bands,
-validated across 3 independently retrained cycles (`ROLLING_VALIDATION.md` and `.csv`, in
-`score002/outputs/evaluation/`). Do not read the numbers in the next section as describing v0.20.0 directly,
-they are the older generation's own evaluation bundle.
+Two model generations exist in this project, and `score002/outputs/evaluation/` is physically split by
+generation so this isn't just a prose claim:
+- `v0.19.0_full_pipeline/`: 57 features, isotonic calibrated, the full multi layer pipeline described
+  above, tested on the Jul to Aug 2026 pair. The "Verified results" below belong to this folder.
+- `v0.20.0_live_model/`: the reduced 27 feature version with calibrated threshold bands, validated across
+  3 independently retrained cycles (`ROLLING_VALIDATION.md`/`.csv`). This is the live model.
+- `supplementary_audits/`: a subgroup fairness audit against an older model generation still (v0.8.5/
+  v0.11.0, explicitly flagged as historical, not v0.20.0), and a label quality note quantifying how the
+  training label handles a blank payment status.
+
+Do not read the "Verified results" numbers below as describing v0.20.0 directly, they are the older
+generation's own evaluation bundle.
 
 ## Verified results
 
@@ -72,11 +78,13 @@ they are the older generation's own evaluation bundle.
   measured false negative rate and is monitored for exactly that reason.
 
 Full evaluation artifacts, including confusion matrices, the calibration curve, precision and recall at K
-tables, an ablation study of what each architectural layer adds, decile analysis, the methodology write up,
-and the 3 cycle rolling validation backing the live model's own threshold bands, are in
-`score002/outputs/evaluation/`. That folder also documents several known caveats in its own numbers
-(denominator mismatches, a mislabelled bucket, an ablation methodology note) directly in
-`TECHNICAL_EVALUATION.md` and `EXECUTIVE_SUMMARY.md`, rather than hiding them.
+tables, an ablation study of what each architectural layer adds, and decile analysis, are in
+`score002/outputs/evaluation/v0.19.0_full_pipeline/`. That folder documents several known caveats in its own
+numbers (denominator mismatches, a mislabelled bucket, an ablation methodology note) directly in
+`TECHNICAL_EVALUATION.md` and `EXECUTIVE_SUMMARY.md`, rather than hiding them. The 3 cycle rolling
+validation for the live model is in `score002/outputs/evaluation/v0.20.0_live_model/`. A subgroup fairness
+audit and a label quality note are in `score002/outputs/evaluation/supplementary_audits/`, both stating
+plainly what they do and do not establish.
 
 ## Optimizing the metric is not the same as solving the problem
 
@@ -107,6 +115,7 @@ close the headline number can be pushed to a round figure.
 
 ```
 score002/
+  requirements.txt       third-party packages the published code actually imports
   config.py              feature list, training windows, risk band thresholds
   model.py               training, isotonic calibration, threshold and rank tiering
   panel.py               training panel construction (T to T+1 labelled pairs)
@@ -125,6 +134,12 @@ score002/
   run_training_v020.py   v0.20.0 training entry point (reduced feature set, rolling window)
   run_scoring.py         live scoring entry point
   data_store/            parquet caching layer for the engineered feature panel
-  outputs/evaluation/    the verified evaluation artifacts referenced above, including
-                         ROLLING_VALIDATION.md/.csv for the 3 cycle validation of the live model
+  tests/                 synthetic-data unit tests for the modules that need no real data (run
+                         `py tests/test_core.py` from inside score002/, or use pytest)
+  outputs/evaluation/
+    v0.19.0_full_pipeline/   the full write up: confusion matrices, calibration, precision/recall at K,
+                             ablation, decile analysis, charts
+    v0.20.0_live_model/      ROLLING_VALIDATION.md/.csv, the 3 cycle validation of the live model
+    supplementary_audits/   FAIRNESS_AUDIT.md (historical, older model versions) and
+                             LABEL_QUALITY_NOTE.md
 ```

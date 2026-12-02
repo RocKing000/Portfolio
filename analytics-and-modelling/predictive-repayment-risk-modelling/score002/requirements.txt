@@ -1,0 +1,17 @@
+# Dependencies actually imported by the published score002/ package.
+# No version was ever pinned or tested against a specific environment in this project;
+# the minimums below are reasonable floors for the APIs used (monotonic_cst on
+# HistGradientBoostingClassifier, isotonic regression, polars DataFrame ops), not a
+# verified-working set. Pin exact versions yourself before relying on this for CI.
+pandas>=1.5
+numpy>=1.23
+scikit-learn>=1.3
+joblib>=1.2
+polars>=0.19
+shap>=0.44
+
+# Pandas Excel engines: not imported directly, but required at runtime by
+# pos_features.py, data_store/convert.py, and run_scoring.py's pd.read_excel/
+# pd.ExcelWriter calls.
+pyxlsb>=1.0
+openpyxl>=3.1
