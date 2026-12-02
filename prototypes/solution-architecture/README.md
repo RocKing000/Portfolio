@@ -62,3 +62,9 @@ Database/
 - Search is handled by the Python service; CRUD and business logic by the .NET API.
 - Hierarchy browsing is a dedicated feature module, not a generic tree component.
 - Cypress provides end-to-end coverage of the core user flows.
+
+---
+
+## Known Limitations
+
+The search engine stores the query embedding as a mutable instance field on a shared object (`set_query_embedding` in `search_engine.py`). Under concurrent requests, one request can overwrite another request's embedding before its search thread reads it. The fix is to pass the embedding as a local argument into the search function rather than writing it to shared state. Not addressed in this version.
