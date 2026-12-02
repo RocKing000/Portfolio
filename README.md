@@ -17,10 +17,17 @@ MCP, OAuth 2.1, REST APIs, Git
 
 ---
 
+## Analytics and Modelling
+
+**[Predictive Repayment Risk Modelling](analytics-and-modelling/predictive-repayment-risk-modelling/)**
+Two-stage risk system for a microfinance JLG portfolio. Prevention model scores currently-current accounts for first missed payment risk (3.49% positive rate, no overdue signal available). Recovery model scores already-overdue accounts for sustained recovery probability (4.17% positive rate). Independently trained models, separate feature engineering per stage, single portfolio-wide scoring orchestrator. Includes rolling validation, fairness audits, label quality notes, and full evaluation output for 218,299 accounts.
+
+---
+
 ## Engineering Projects
 
 **[SDLC Workflow - Multi-Agent Automation](prototypes/sdlc-workflow/)**  
-Multi-agent SDLC automation prototype with four LangGraph-based agents (requirements, design, development, testing) communicating over gRPC, routed through a C# .NET Ocelot API gateway. Multi-provider LLM gateway supporting Anthropic, OpenAI, Google and Mistral. Containerised infrastructure: ELK, Keycloak, MinIO, RabbitMQ, Redis, SQL Server.
+Prototype that takes a software change through requirements, design, development and testing with human approval gates. A command line workflow in Python and LangGraph pauses and resumes, limits which parts of a repository a model may see, and is written to support several model providers, not yet tried against a real one; development and testing are still placeholders. Includes early, deferred code for a platform version: four agents, a C# .NET Ocelot gateway, an Angular dashboard and containerised infrastructure.
 
 **[Solution Architecture - Enterprise AI Chatbot](prototypes/solution-architecture/)**  
 Full-stack enterprise implementation: Python FastAPI AI service with hybrid search, C# .NET 8 API, Angular frontend, SQL Server. Covers hierarchy browsing, admin controls, dashboard builder, and Cypress end-to-end test coverage.
@@ -39,10 +46,10 @@ Next.js API service for GPS check-in ingestion, per-user compliance metrics, bra
 
 ---
 
-## Independent R&D
+## Independent R&D and Product Engineering
 
 **[triNetra Research](triNetra/)**  
-triNetra is an independent research company building structured knowledge products for institutional decision-making. Its analytical method, PaaF (Patterns as a Framework), reads any domain through four lenses: what the domain is (X), what scale it operates at (Y), what specific use case is in play (Z), and how the people making decisions actually perceive it (P).
+triNetra is an independent research company building structured knowledge products for institutional decision-making using Patterns as a Framework (PaaF) methodology.
 
 Current engineering: tN Playground, an MCP-based platform connecting external AI clients (Claude, ChatGPT) to structured reasoning workflows, deployed on Deno Edge Functions and Supabase.
 
