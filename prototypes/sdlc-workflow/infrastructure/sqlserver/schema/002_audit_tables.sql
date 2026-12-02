@@ -1,14 +1,10 @@
--- =============================================================================
--- SDLC Automation Suite — Audit & Event Tables
+-- SDLC Automation Suite, Audit & Event Tables
 -- Script: 002_audit_tables.sql
--- =============================================================================
 
 SET NOCOUNT ON;
 GO
 
--- ---------------------------------------------------------------------------
 -- AUDIT EVENTS (immutable append-only log)
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[AuditEvents] (
     [Id]           UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]    UNIQUEIDENTIFIER NULL,
@@ -30,7 +26,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[AuditEvents] (
 );
 GO
 
--- Audit is append-only — no UPDATE/DELETE triggers
+-- Audit is append-only, no UPDATE/DELETE triggers
 CREATE TRIGGER [trg_AuditEvents_NoUpdate]
 ON [dbo].[AuditEvents]
 INSTEAD OF UPDATE, DELETE
@@ -41,9 +37,7 @@ BEGIN
 END;
 GO
 
--- ---------------------------------------------------------------------------
 -- AGENT ACTIONS (detailed per-step agent log)
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[AgentActions] (
     [Id]           UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]    UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -63,9 +57,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[AgentActions] (
 );
 GO
 
--- ---------------------------------------------------------------------------
--- COMPONENT 1 — REQUIREMENTS
--- ---------------------------------------------------------------------------
+-- COMPONENT 1, REQUIREMENTS
 CREATE TABLE IF NOT EXISTS [dbo].[Requirements] (
     [Id]              UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]       UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -105,9 +97,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[Assumptions] (
 );
 GO
 
--- ---------------------------------------------------------------------------
--- COMPONENT 2 — DESIGN ARTIFACTS
--- ---------------------------------------------------------------------------
+-- COMPONENT 2, DESIGN ARTIFACTS
 CREATE TABLE IF NOT EXISTS [dbo].[DesignArtifacts] (
     [Id]            UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]     UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -126,9 +116,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[DesignArtifacts] (
 );
 GO
 
--- ---------------------------------------------------------------------------
--- COMPONENT 3 — MODULE SPECIFICATIONS
--- ---------------------------------------------------------------------------
+-- COMPONENT 3, MODULE SPECIFICATIONS
 CREATE TABLE IF NOT EXISTS [dbo].[ModuleSpecifications] (
     [Id]            UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]     UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -153,9 +141,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[ModuleSpecifications] (
 );
 GO
 
--- ---------------------------------------------------------------------------
--- COMPONENT 4 — TEST ITERATIONS
--- ---------------------------------------------------------------------------
+-- COMPONENT 4, TEST ITERATIONS
 CREATE TABLE IF NOT EXISTS [dbo].[TestIterations] (
     [Id]              UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]       UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),

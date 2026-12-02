@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json_or
 import json
 import re
 
-from ...shared.base_agent import BaseAgent
-from ...shared.llm_gateway import ModelTier
+from shared.base_agent import BaseAgent
+from shared.llm_gateway import ModelTier
 from ..state import Component1State
 
 
@@ -19,11 +20,11 @@ Your job:
 5. Maintain the complete session audit trail entry for this approval event
 
 Interpretation rules:
-- "approve all" / "looks good" / "proceed" → full approval of all presented items
-- Named rejections → only those specific items are rejected, rest are approved
-- "I want to change X" → rejection of X with the requested change as correction
-- "going forward, always approve X type" → standing approval for that class
-- Partial responses → only the responded-to items are decided, rest remain pending
+- "approve all" / "looks good" / "proceed" to full approval of all presented items
+- Named rejections to only those specific items are rejected, rest are approved
+- "I want to change X" to rejection of X with the requested change as correction
+- "going forward, always approve X type" to standing approval for that class
+- Partial responses to only the responded-to items are decided, rest remain pending
 
 Iteration instructions must be surgical:
 - Only list the specific agents that need to re-run
@@ -78,8 +79,7 @@ Produce a JSON object with exactly these keys:
             max_tokens=4096,
         )
 
-        match = re.search(r"\{.*\}", response.content, re.DOTALL)
-        parsed = json.loads(match.group()) if match else {}
+        parsed = parse_llm_json_or(response.content, {})
 
         decision = parsed.get("gate_decision", "pending")
         gate_resolved = parsed.get("gate_resolved", gate)

@@ -1,11 +1,12 @@
 """
-TechnicalDocumentation Agent — Component 2, Technical Design Layer (Agent 6/6)
+TechnicalDocumentation Agent, Component 2, Technical Design Layer (Agent 6/6)
 
 Assembles the design package for Gate 2 review: ADRs, module spec index,
 and the complete technical design summary document.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -108,7 +109,7 @@ Produce the complete design document, all ADRs, and the module spec index for Ga
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_documentation": response.content}
 

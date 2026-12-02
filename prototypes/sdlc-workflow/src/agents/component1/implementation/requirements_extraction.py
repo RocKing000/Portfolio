@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json_or
 import json
 import re
 
-from ...shared.base_agent import BaseAgent
-from ...shared.llm_gateway import ModelTier
+from shared.base_agent import BaseAgent
+from shared.llm_gateway import ModelTier
 from ..state import Component1State
 
 
@@ -21,7 +22,7 @@ Rules:
 - Every requirement must trace to: a source data field OR a goal in the goal hierarchy
 - No requirement can exist without a traceable origin
 - Use IDs: FR-001, NFR-001, CON-001, ASM-001 with sequential numbering
-- Standing approvals from the client apply — do not re-extract already-approved items
+- Standing approvals from the client apply, do not re-extract already-approved items
 - Flag every item that depends on an unresolved assumption
 """
 
@@ -54,7 +55,7 @@ Client Corrections from Gate 1:
 Standing Approvals (do not re-extract these):
 {json.dumps(standing, indent=2)}
 
-Produce a JSON object with key "requirements" — a list where each item has:
+Produce a JSON object with key "requirements", a list where each item has:
   id, type (Functional|NonFunctional|Constraint|Assumption),
   title, description,
   source_data (which field/table this traces to),
@@ -72,8 +73,7 @@ Be exhaustive. Every goal in the goal hierarchy must have at least one requireme
             max_tokens=8192,
         )
 
-        match = re.search(r"\{.*\}", response.content, re.DOTALL)
-        parsed = json.loads(match.group()) if match else {"requirements": []}
+        parsed = parse_llm_json_or(response.content, {"requirements": []})
 
         await self._emit_audit("AgentAction", {
             "action": "Completed",

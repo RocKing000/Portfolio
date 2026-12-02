@@ -54,10 +54,10 @@ import { Project } from './project-list.component';
                   <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Component</mat-label>
                     <mat-select formControlName="component">
-                      <mat-option [value]="1">Component 1 — Requirements Engineering</mat-option>
-                      <mat-option [value]="2">Component 2 — System Design</mat-option>
-                      <mat-option [value]="3">Component 3 — Implementation</mat-option>
-                      <mat-option [value]="4">Component 4 — Quality Assurance</mat-option>
+                      <mat-option [value]="1">Component 1, Requirements Engineering</mat-option>
+                      <mat-option [value]="2">Component 2, System Design</mat-option>
+                      <mat-option [value]="3">Component 3, Implementation</mat-option>
+                      <mat-option [value]="4">Component 4, Quality Assurance</mat-option>
                     </mat-select>
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="full-width">
@@ -82,11 +82,11 @@ import { Project } from './project-list.component';
                         [routerLink]="['/sessions', s.id]">
                 <mat-card-header>
                   <mat-card-title>Component {{ s.component }}</mat-card-title>
-                  <mat-card-subtitle>{{ s.id | slice:0:8 }}…</mat-card-subtitle>
+                  <mat-card-subtitle>{{ s.id | slice:0:8 }}...</mat-card-subtitle>
                 </mat-card-header>
                 <mat-card-content>
                   <span [class]="chipClass(s.status)">{{ s.status }}</span>
-                  <p class="agent-line"><mat-icon>smart_toy</mat-icon> {{ s.currentAgent || 'Starting…' }}</p>
+                  <p class="agent-line"><mat-icon>smart_toy</mat-icon> {{ s.currentAgent || 'Starting...' }}</p>
                 </mat-card-content>
                 <mat-card-actions>
                   <button mat-button color="primary">View</button>
@@ -102,7 +102,7 @@ import { Project } from './project-list.component';
       </mat-tab-group>
     </div>
 
-    <ng-template #loading><div class="empty-state"><p>Loading project…</p></div></ng-template>
+    <ng-template #loading><div class="empty-state"><p>Loading project...</p></div></ng-template>
   `,
   styles: [`
     .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }

@@ -1,11 +1,12 @@
 """
-DependencyIntegration Agent — Component 2, Research Layer (Agent 6/7)
+DependencyIntegration Agent, Component 2, Research Layer (Agent 6/7)
 
 Maps all external system integrations: APIs, data sources, identity providers,
 payment processors, etc. Produces integration contracts and auth patterns.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -97,7 +98,7 @@ Map every external touchpoint, define auth and fallback strategies."""
         )
 
         try:
-            integration = json.loads(response.content)
+            integration = parse_llm_json(response.content)
         except json.JSONDecodeError:
             integration = {"raw_integration": response.content}
 

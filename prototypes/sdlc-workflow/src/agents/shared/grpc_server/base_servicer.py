@@ -22,9 +22,7 @@ class BaseComponentServicer(ABC):
         # session_id -> state dict maintained by the agent graph
         self._sessions = session_registry
 
-    # ------------------------------------------------------------------
     # Shared RPC implementations
-    # ------------------------------------------------------------------
 
     async def GetSessionStatus(self, request, context):
         """Returns current graph execution status for a session."""

@@ -1,11 +1,12 @@
 """
-ComponentDesign Agent — Component 2, Technical Design Layer (Agent 2/6)
+ComponentDesign Agent, Component 2, Technical Design Layer (Agent 2/6)
 
 Breaks down each architectural service into internal components with
 responsibilities, interfaces, and design patterns.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -39,7 +40,7 @@ Return JSON:
         }
       ],
       "layering": "<hexagonal|layered|clean|onion>",
-      "dependency_direction": "<inner→outer: domain→application→infrastructure>"
+      "dependency_direction": "<inner to outer: domain to application to infrastructure>"
     }
   ]
 }
@@ -80,7 +81,7 @@ For each service, define its internal components, their responsibilities, and in
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_components": response.content}
 

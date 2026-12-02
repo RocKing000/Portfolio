@@ -1,5 +1,5 @@
 """
-DesignPackageAssembly Agent — Component 2, UI/UX Design Layer (Agent 6/7)
+DesignPackageAssembly Agent, Component 2, UI/UX Design Layer (Agent 6/7)
 
 Assembles all UI/UX artefacts into the complete design package that will be:
 1. Stored in MinIO as a DOCX
@@ -9,6 +9,7 @@ Assembles all UI/UX artefacts into the complete design package that will be:
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -83,7 +84,7 @@ Produce the complete design package for Gate 3 client review and C3 handoff."""
         )
 
         try:
-            result = json.loads(response.content)
+            result = parse_llm_json(response.content)
         except json.JSONDecodeError:
             result = {"raw_package": response.content}
 

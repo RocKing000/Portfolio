@@ -18,10 +18,10 @@ class AnonymizationService:
     Pipeline:
     1. PII detection via Presidio (names, emails, phones, addresses, IDs)
     2. Sensitive term detection (business domain terms from client config)
-    3. Tokenization — replaces real values with session-scoped opaque tokens
-    4. De-anonymization — restores real values in LLM responses
+    3. Tokenization, replaces real values with session-scoped opaque tokens
+    4. De-anonymization, restores real values in LLM responses
 
-    Token format: ANON_<TYPE>_<SHORT_UUID> — opaque, type-hinted for LLM reasoning
+    Token format: ANON_<TYPE>_<SHORT_UUID>, opaque, type-hinted for LLM reasoning
     """
 
     _TOKEN_PATTERN = re.compile(r"ANON_[A-Z_]+_[0-9A-F]{8}")

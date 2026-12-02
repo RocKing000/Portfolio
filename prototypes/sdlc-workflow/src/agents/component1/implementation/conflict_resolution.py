@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json_or
 import json
 import re
 
-from ...shared.base_agent import BaseAgent
-from ...shared.llm_gateway import ModelTier
+from shared.base_agent import BaseAgent
+from shared.llm_gateway import ModelTier
 from ..state import Component1State
 
 
@@ -23,7 +24,7 @@ Auto-resolution rules (you may resolve these without client):
 - Scope conflict where constraint is from a standing approval: constraint wins
 - Minor wording inconsistencies with clear intent: normalize to clearest wording
 
-Escalation rules (always escalate — never auto-resolve):
+Escalation rules (always escalate, never auto-resolve):
 - Any conflict that changes the meaning of a requirement
 - Any conflict touching client-provided data or expected outcome
 - Any conflict where both items are MustHave
@@ -70,7 +71,7 @@ Produce a JSON object with exactly these keys:
     recommendation_rationale
 
 "updated_requirements": the full requirements list with auto-resolutions applied.
-  Only include requirements changed by auto-resolution — merge with originals."""
+  Only include requirements changed by auto-resolution, merge with originals."""
 
         response = await self.llm_call(
             messages=[{"role": "user", "content": prompt}],
@@ -79,8 +80,7 @@ Produce a JSON object with exactly these keys:
             max_tokens=8192,
         )
 
-        match = re.search(r"\{.*\}", response.content, re.DOTALL)
-        parsed = json.loads(match.group()) if match else {}
+        parsed = parse_llm_json_or(response.content, {})
 
         # Merge auto-resolution updates back into structured requirements
         updated_map = {r["id"]: r for r in parsed.get("updated_requirements", [])}

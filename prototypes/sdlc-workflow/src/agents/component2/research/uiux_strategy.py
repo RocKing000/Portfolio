@@ -1,11 +1,12 @@
 """
-UIUXStrategy Agent — Component 2, Research Layer (Agent 5/7)
+UIUXStrategy Agent, Component 2, Research Layer (Agent 5/7)
 
 Defines the UX strategy: user personas, journey maps, interaction patterns,
 and design system selection. Feeds the UI/UX design agents downstream.
 """
 from __future__ import annotations
 
+from shared.json_utils import parse_llm_json
 import json
 import logging
 from typing import Any
@@ -100,7 +101,7 @@ Identify user personas, map their journeys, choose interaction patterns and a de
         )
 
         try:
-            strategy = json.loads(response.content)
+            strategy = parse_llm_json(response.content)
         except json.JSONDecodeError:
             strategy = {"raw_strategy": response.content}
 

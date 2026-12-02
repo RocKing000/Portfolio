@@ -1,14 +1,10 @@
--- =============================================================================
--- SDLC Automation Suite — Core Schema
+-- SDLC Automation Suite, Core Schema
 -- Script: 001_core_tables.sql
--- =============================================================================
 
 SET NOCOUNT ON;
 GO
 
--- ---------------------------------------------------------------------------
 -- PROJECTS
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[Projects] (
     [Id]              UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [Name]            NVARCHAR(255)    NOT NULL,
@@ -28,9 +24,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[Projects] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- USERS
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[Users] (
     [Id]            UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [KeycloakId]    NVARCHAR(255)    NOT NULL UNIQUE,
@@ -41,9 +35,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[Users] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- ROLES
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[Roles] (
     [Id]          UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [Name]        NVARCHAR(100)    NOT NULL UNIQUE,
@@ -67,9 +59,7 @@ INSERT INTO [dbo].[Roles] ([Name],[Description]) VALUES
 ('SecurityReviewer', 'Reviews security-sensitive specifications');
 GO
 
--- ---------------------------------------------------------------------------
 -- PROJECT MEMBERS
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[ProjectMembers] (
     [Id]        UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [ProjectId] UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Projects]([Id]),
@@ -81,9 +71,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[ProjectMembers] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- SESSIONS
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[Sessions] (
     [Id]              UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [ProjectId]       UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Projects]([Id]),
@@ -99,9 +87,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[Sessions] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- APPROVAL GATES
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[ApprovalGates] (
     [Id]          UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]   UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -120,9 +106,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[ApprovalGates] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- STANDING APPROVALS
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[StandingApprovals] (
     [Id]           UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]    UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -134,9 +118,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[StandingApprovals] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- CONFLICTS
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[Conflicts] (
     [Id]           UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]    UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -153,9 +135,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[Conflicts] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- PLAN VERSIONS (Document history)
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[PlanVersions] (
     [Id]           UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]    UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -170,9 +150,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[PlanVersions] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- REVIEW QUEUE
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[ReviewQueueItems] (
     [Id]              UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]       UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
@@ -196,9 +174,7 @@ CREATE TABLE IF NOT EXISTS [dbo].[ReviewQueueItems] (
 );
 GO
 
--- ---------------------------------------------------------------------------
 -- LLM USAGE
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS [dbo].[LLMUsage] (
     [Id]              UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID(),
     [SessionId]       UNIQUEIDENTIFIER NOT NULL REFERENCES [dbo].[Sessions]([Id]),
