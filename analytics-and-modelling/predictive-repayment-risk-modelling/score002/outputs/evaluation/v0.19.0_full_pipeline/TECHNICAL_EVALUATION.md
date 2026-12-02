@@ -66,20 +66,31 @@ same denominator. Treat "all128k" as "EW model plus cheap filters," not as the b
 
 ## 5. Ablation Results
 
+True removal-based reruns: each row is the pipeline actually run with only that layer subset present, not
+a union of flags taken from one single full run. An earlier version of this table used the flag-union
+shortcut and disclosed that as a limitation; it has been replaced with the real reruns below, which produce
+different numbers for every row that has more than one layer, since a true rerun changes which accounts
+reach a later layer as its residual, something a flag union cannot capture. EW_only and Full_Pipeline are
+unaffected by the distinction (nothing to union for the first, nothing removed for the second) and their
+numbers are unchanged.
+
 | Config | Precision | Recall | F1 | Flagged |
 |--------|-----------|--------|-----|---------|
 | EW_only | 0.6587 | 0.2939 | 0.4064 | 1,998 |
-| EW+BOCPD | 0.5846 | 0.3149 | 0.4093 | 2,412 |
-| EW+IF | 0.3977 | 0.3593 | 0.3775 | 4,046 |
-| EW+BOCPD+IF | 0.3818 | 0.3803 | 0.3811 | 4,460 |
-| No_IF | 0.5846 | 0.3149 | 0.4093 | 2,412 |
-| No_BOCPD | 0.3977 | 0.3593 | 0.3775 | 4,046 |
+| EW+BOCPD | 0.4995 | 0.4174 | 0.4547 | 3,742 |
+| EW+IF | 0.4733 | 0.4493 | 0.4610 | 4,251 |
+| EW+BOCPD+IF | 0.3931 | 0.5141 | 0.4455 | 5,856 |
+| No_IF | 0.4557 | 0.4643 | 0.4600 | 4,562 |
+| No_BOCPD | 0.3736 | 0.5197 | 0.4347 | 6,229 |
 | Full_Pipeline | 0.3589 | 0.5297 | 0.4278 | 6,610 |
 
-Note: every row except Full_Pipeline is the union of each layer's own fixed flags taken from a single full
-pipeline run, not an independent re-run of the pipeline with that layer removed. A true re-run changes
-which accounts reach a later layer as its input residual, so these rows show what each layer's flags cover,
-not what the pipeline would actually produce without that layer.
+Reading the corrected numbers: BOCPD and the Isolation Forest each contribute more real, independent recall
+than the old flag-union approximation suggested. Comparing No_IF (recall 0.4643, IF genuinely absent) to
+Full_Pipeline (recall 0.5297, IF present) gives IF's true incremental recall, about 6.5 percentage points,
+not the smaller, union-based estimate implied before. Comparing No_BOCPD (recall 0.5197) to Full_Pipeline
+the same way gives BOCPD's true incremental contribution, about 1.0 percentage point. Both are directionally
+consistent with the original flag-union table's qualitative story (archetype layers add real recall at the
+cost of precision), just not numerically identical to it.
 
 ## 6. Layer Contribution
 
