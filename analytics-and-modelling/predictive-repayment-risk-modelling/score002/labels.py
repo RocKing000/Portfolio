@@ -10,6 +10,15 @@ This matches the actual_not_paid ground truth in the evaluation pipeline:
   "Short Paid" = partial payment = NOT PAID = label 1
 
 Accounts that disappear by T+1 (loan closed, paid off) are excluded.
+
+label_outcome_category breaks the binary label down into what actually drove it:
+"paid", "explicit_short_paid", "blank_missing", or "other_unexpected" (vocabulary
+drift). This exists because the overwhelming majority of label_ew_not_paid=1 rows
+come from a blank/missing status, not an explicit non-paid status, and the two are
+not necessarily the same phenomenon. See
+outputs/evaluation/supplementary_audits/LABEL_QUALITY_NOTE.md for the real numbers
+and what they do and do not establish. label_ew_not_paid itself is unchanged, kept
+for backward compatibility with everything that already reads it.
 """
 
 from __future__ import annotations
@@ -36,18 +45,46 @@ def _validate_deposit_status_vocab(status_series: pd.Series, month_label: str = 
         )
 
 
+def _outcome_category(status: pd.Series) -> pd.Series:
+    """
+    Breaks the next-month deposit_status down into what actually produced it:
+    "paid", "explicit_short_paid", "blank_missing", or "other_unexpected".
+
+    Checks for blank/missing on the original (pre-stringified) values via isna():
+    `.astype(str)` does not reliably turn NaN into the literal string "nan" once a
+    column already has mixed types (object dtype), so a pure string-pattern check
+    can silently miss real NaNs. isin() against a fixed status set correctly treats
+    an unconverted NaN as "not paid" either way, which is why the original binary
+    label was never affected by this, only this category breakdown would have been.
+    """
+    blank = status.isna()
+    s = status.astype(str).str.strip()
+    blank = blank | s.str.lower().isin({"nan", ""})
+    cat = pd.Series("other_unexpected", index=status.index, dtype=object)
+    cat[s.isin(PAID_STATUSES)] = "paid"
+    cat[s.isin(PARTIAL_STATUSES)] = "explicit_short_paid"
+    cat[blank] = "blank_missing"
+    return cat
+
+
 def build_label_ew(
     obs_df: pd.DataFrame,
     next_df: pd.DataFrame,
     account_col: str = "account_no",
     deposit_col: str = "deposit_status",
     label_col: str = "label_ew_not_paid",
+    category_col: str = "label_outcome_category",
 ) -> pd.DataFrame:
     """
     Build early-warning label by joining obs_df (month T) with next_df (month T+1).
 
     Label = 1 if account's deposit_status at T+1 is NOT in {"1 EMI", "Excess Paid"}
     (i.e., missed payment or partial payment).
+
+    Also adds `category_col`, a 3+1-way breakdown of what actually drove the label:
+    "paid", "explicit_short_paid", "blank_missing", or "other_unexpected". This does
+    not change label_ew_not_paid's value, it only explains it. See the module
+    docstring for why this split exists.
 
     Parameters
     ----------
@@ -56,7 +93,8 @@ def build_label_ew(
 
     Returns
     -------
-    obs_df with `label_col` added. Rows not found in next_df are dropped.
+    obs_df with `label_col` and `category_col` added. Rows not found in next_df
+    are dropped.
     """
     if account_col not in obs_df.columns:
         raise KeyError(f"build_label_ew: '{account_col}' not in obs_df")
@@ -100,12 +138,16 @@ def build_label_ew(
     # NaN deposit_status = no collection = NOT PAID = 1
     next_status = merged["_next_deposit"].astype(str).str.strip()
     merged[label_col] = (~next_status.isin(PAID_STATUSES)).astype(int)
+    merged[category_col] = _outcome_category(merged["_next_deposit"])
     merged = merged.drop(columns=["_next_deposit"])
 
     pos_rate = merged[label_col].mean()
     n_pos    = merged[label_col].sum()
+    cat_counts = merged.loc[merged[label_col] == 1, category_col].value_counts()
     print(
         f"  [LABEL] {len(merged):,} accounts labelled | "
         f"positive (not paid next month): {n_pos:,} ({pos_rate:.2%})"
     )
+    if n_pos > 0:
+        print(f"  [LABEL] positive breakdown: {cat_counts.to_dict()}")
     return merged

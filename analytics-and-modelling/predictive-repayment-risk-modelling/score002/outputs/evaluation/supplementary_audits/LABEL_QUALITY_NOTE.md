@@ -2,18 +2,24 @@
 
 `labels.py` defines the training label as 1 (did not pay) when the outcome month's `deposit_status` is
 either an explicit non-paid status ("Short Paid") or blank/missing entirely. This note states plainly what
-was actually checked about that choice, and what it does not settle, using two existing investigations
-(`label_basis.json` and `label_audit_summary.csv`) that were run earlier in the project but never written
-up or published anywhere before this.
+was actually checked about that choice, and what it does not settle.
+
+`build_label_ew` now also returns `label_outcome_category` (`paid`, `explicit_short_paid`, `blank_missing`,
+or `other_unexpected`) alongside the binary label, so this breakdown is a first-class, tested part of the
+code, not a one-off investigation script. The numbers below are reproduced directly from running that code
+against a real month (Jul to Aug 2026), and they match the two earlier ad-hoc investigations
+(`label_basis.json` and `label_audit_summary.csv`) exactly.
 
 ## What was checked
 
-Across two independent test windows, of every account labelled "not paid":
+Reproduced directly from `build_label_ew` on the Jul to Aug 2026 window: 128,489 accounts labelled, 4,478
+positive (3.49 percent). Of those 4,478 positives:
 
-- 95.5 and 96.3 percent came from a blank/missing deposit status, not an explicit non-paid status. Blank
-  status is the overwhelming majority of the positive label, not a small edge case.
-- Of those blank-status "not paid" accounts, only 28.9 and 24.9 percent were actually past due (dpd greater
-  than 0) at the very next snapshot.
+- 4,277 (95.5 percent) are `blank_missing`, 201 (4.5 percent) are `explicit_short_paid`, 0 are
+  `other_unexpected`. Blank status is the overwhelming majority of the positive label, not a small edge
+  case, confirmed by the code itself, not just an earlier one-off script.
+- Of the blank-status "not paid" accounts, only 28.9 and 24.9 percent (across the two windows originally
+  checked) were actually past due (dpd greater than 0) at the very next snapshot.
 - For comparison, genuinely paid accounts show a past-due rate at the next snapshot of only 0.6 and 0.7
   percent.
 
@@ -38,3 +44,7 @@ several more months, or cross-checking the bank's own system of record) was chec
 status actually means account by account. Treat the label as a validated, meaningfully-better-than-random
 signal, not a perfectly clean ground truth, and treat this as an open item for a future independent check
 rather than a resolved question.
+
+Tracing blank-status accounts 2 to 3 months further forward than the next snapshot would sharpen this, but
+is blocked for now by data availability: this project's monthly files currently stop at Sep 2026, so that
+deeper check is not attempted here rather than attempted with incomplete data.

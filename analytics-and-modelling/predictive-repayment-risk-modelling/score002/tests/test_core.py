@@ -123,6 +123,25 @@ def test_build_label_ew_paid_short_paid_blank_and_missing():
     assert lab["3"] == 1  # short paid = not paid
     assert lab["4"] == 1  # blank/NaN = not paid
 
+    # the 3-way breakdown explains *why* each positive label fired, without
+    # changing label_ew_not_paid itself
+    cat = out.set_index("account_no")["label_outcome_category"]
+    assert cat["1"] == "paid" and cat["2"] == "paid"
+    assert cat["3"] == "explicit_short_paid"
+    assert cat["4"] == "blank_missing"
+
+
+def test_outcome_category_flags_unexpected_vocabulary():
+    from score002.labels import build_label_ew
+    obs = pd.DataFrame({"account_no": ["1"]})
+    nxt = pd.DataFrame({"account_no": ["1"], "deposit_status": ["Some New Status"]})
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        out = build_label_ew(obs, nxt)
+    assert out.iloc[0]["label_ew_not_paid"] == 1  # still counted as not-paid
+    assert out.iloc[0]["label_outcome_category"] == "other_unexpected"
+
 
 # ---------------------------------------------------------------------------
 # filters.py: pre_screen_gate, apply_filters
