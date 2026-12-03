@@ -42,14 +42,18 @@ SCORE001_MEDIUM_N = 3000
 
 def score_prevention_stage(obs_month: str, outcome_month: str) -> pd.DataFrame:
     """Stage 1: accounts current today (dpd == 0). Predicts whether they miss next month."""
+    import joblib
+    from score002.config import EW_REGISTRY_DIR
     from score002.panel import build_pair
     from score002.model import load_model, threshold_tiers
 
     df = build_pair(obs_month, outcome_month, current_only=True)
     model, artifact = load_model(SCORE002_VERSION)
+    # the model returns a raw score; the 80/50 thresholds apply to the calibrated probability, as in run_scoring.py
+    calibrator = joblib.load(EW_REGISTRY_DIR / SCORE002_VERSION / "calibration_current.joblib")
     avail = [f for f in artifact.features if f in df.columns]
     df = df.copy()
-    df["risk_score"] = model.predict_proba(df[avail])[:, 1]
+    df["risk_score"] = calibrator.predict(model.predict_proba(df[avail])[:, 1])
     df["risk_band"] = threshold_tiers(df["risk_score"].values, high=0.80, medium=0.50)
     df["stage"] = "prevention (score002)"
     return df[["account_no", "stage", "risk_score", "risk_band"]]
