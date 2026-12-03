@@ -127,6 +127,9 @@ split by generation so this isn't just a prose claim:
   label quality note quantifying how the prevention stage's training label handles a blank payment status,
   `MONITORING.md` documenting the PSI/calibration-drift/retrain-decision module, and
   `RECOVERY_FORWARD_VALIDATION.md`, a genuine forward-month check for the recovery stage.
+- `dashboard/SCORE002_Layerwise_Dashboard.html`: a single self-contained page (download and open in a browser)
+  covering both stages: live prevention bands with the out-of-sample check, the overdue-tracked segment, the
+  recovery stage with its forward-month check and the combined routing counts. Aggregates only.
 - `model_registry/`: the real trained artifacts behind every number above (raw models and isotonic
   calibrators for v0.19.0, v0.20.0, and its 2 rolling cycles), not just a description of them.
 
@@ -234,6 +237,7 @@ score002/                 prevention stage
                              at K, true removal-based ablation, decile analysis, charts
     v0.20.0_live_model/      ROLLING_VALIDATION.md/.csv/_OOS.csv (out-of-sample bands plus in-sample reference, how
                              training and calibration are two separate steps)
+    dashboard/              SCORE002_Layerwise_Dashboard.html (both stages, one page)
     supplementary_audits/   FAIRNESS_AUDIT.md (both model generations), LABEL_QUALITY_NOTE.md,
                              MONITORING.md, RECOVERY_FORWARD_VALIDATION.md
   model_registry/            the real artifacts behind every number above: raw models for
