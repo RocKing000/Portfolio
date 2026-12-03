@@ -35,7 +35,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 SCORE002_VERSION = "0.20.0"
-SCORE001_VERSION = "0.1.0"
+SCORE001_VERSION = "0.2.0"
 SCORE001_HIGH_N = 2000
 SCORE001_MEDIUM_N = 3000
 
@@ -83,7 +83,7 @@ def score_recovery_stage(obs_month: str) -> pd.DataFrame:
     elig = eng[pd.to_numeric(eng["dpd"], errors="coerce") > 0].copy()
 
     model, artifact = load_model(SCORE001_VERSION)
-    scored = score_model(model, elig)
+    scored = score_model(model, elig, features=artifact.feature_names)
 
     # score001_prob = P(sustained recovery). Flip to a risk score so both stages share
     # the same direction: high risk_score = more likely to need intervention.

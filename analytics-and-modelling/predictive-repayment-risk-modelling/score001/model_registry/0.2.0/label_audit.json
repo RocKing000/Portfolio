@@ -1,0 +1,26 @@
+{
+  "label_coll": {
+    "positive_rate": 1.0,
+    "null_rate": 0.0675,
+    "n_valid": 216102,
+    "n_total": 231734
+  },
+  "label_coll_sustained": {
+    "positive_rate": 0.5638,
+    "null_rate": 0.0674,
+    "n_valid": 216122,
+    "n_total": 231734
+  },
+  "label_ew_3m": {
+    "positive_rate": 0.3601,
+    "null_rate": 0.0,
+    "n_valid": 231734,
+    "n_total": 231734
+  },
+  "label_ew_6m": {
+    "positive_rate": 0.3916,
+    "null_rate": 0.0,
+    "n_valid": 231734,
+    "n_total": 231734
+  }
+}

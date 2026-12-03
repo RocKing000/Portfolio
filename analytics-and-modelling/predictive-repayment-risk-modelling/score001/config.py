@@ -184,13 +184,8 @@ MODEL_FEATURES = [
     "rm_recovery_rate",
     "rm_portfolio_dpd_rate",
     "npa_flag_binary",
-    # missingness indicators for features with flag_missing policy
-    "loan_age_days_missing",
-    "bucket_ord_missing",
-    "group_max_dpd_missing",
-    "group_delinquency_rate_missing",
-    "branch_overdue_rate_missing",
-    "rm_recovery_rate_missing",
+    # The *_missing indicator flags are still computed by features.py but are no longer model inputs:
+    # HistGradientBoosting routes missing values natively, and removing them gave identical predictions (v0.2.0).
 ]
 
 # ---------------------------------------------------------------------------

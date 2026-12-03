@@ -10,7 +10,7 @@ the published same-month test; it adds a second, independent piece of evidence o
 
 ## Setup
 
-- Model: the published recovery model, version `0.1.0`, trained once on the January 2026 observation
+- Model: the published recovery model, version `0.1.0` (re-run on the current `0.2.0`, which drops six redundant missing-value flags: per-account predictions identical, so every number below holds for both), trained once on the January 2026 observation
   month. Not retrained, not touched, in any way for this check.
 - Scored month: April 2026 — three months after the training month, never seen by the model during
   training or calibration.

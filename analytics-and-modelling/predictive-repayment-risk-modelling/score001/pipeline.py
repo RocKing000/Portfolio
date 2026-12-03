@@ -8,9 +8,9 @@ Modes:
 
 Usage
 -----
-  python -m score001.pipeline train --obs-month 2026-01 --version 0.1.0
-  python -m score001.pipeline score --version 0.1.0 --snap-month 2026-08
-  python -m score001.pipeline eval  --version 0.1.0 --snap-month 2026-08
+  python -m score001.pipeline train --obs-month 2026-01 --version 0.2.0
+  python -m score001.pipeline score --version 0.2.0 --snap-month 2026-08
+  python -m score001.pipeline eval  --version 0.2.0 --snap-month 2026-08
 
 All account-level output goes to: data/output/<version>/<snap-month>/
 No PII is written to logs or the console.
@@ -86,7 +86,7 @@ def _build_panel(months: list[str]) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 def run_train(
     obs_month: str = "2026-01",
-    version: str   = "0.1.0",
+    version: str   = "0.2.0",
     label_col: str = "label_coll_sustained",
     notes: str     = "",
     overwrite: bool = False,
@@ -178,7 +178,7 @@ def run_score(
 
     scored_df = run_feature_engineering(snap_df, obs_date, snap_month=snap_month,
                                         validate=True, block_on_critical=True)
-    scored_df = score_model(model, scored_df)
+    scored_df = score_model(model, scored_df, features=artifact.feature_names)
 
     if apply_policy:
         engine    = PolicyEngine()
@@ -268,7 +268,7 @@ def _cli():
 
     t = sub.add_parser("train")
     t.add_argument("--obs-month",  default="2026-01")
-    t.add_argument("--version",    default="0.1.0")
+    t.add_argument("--version",    default="0.2.0")
     t.add_argument("--label-col",  default="label_coll_sustained")
     t.add_argument("--notes",      default="")
     t.add_argument("--overwrite",  action="store_true")

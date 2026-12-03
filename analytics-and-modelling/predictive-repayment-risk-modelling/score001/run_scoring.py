@@ -2,9 +2,9 @@
 Aug 2026 scoring run + comparison against Sep 2026 actuals.
 
 Produces:
-  data/output/0.1.0/2026-08/scored_accounts.csv  — ML scores + policy flags
-  data/output/0.1.0/2026-08/comparison_report.csv — head-to-head vs existing model
-  data/output/0.1.0/2026-08/eval_summary.json     — metrics summary
+  data/output/<VERSION>/2026-08/scored_accounts.csv  — ML scores + policy flags
+  data/output/<VERSION>/2026-08/comparison_report.csv — head-to-head vs existing model
+  data/output/<VERSION>/2026-08/eval_summary.json     — metrics summary
 
 Ground truth: actual_not_paid=1 means the account did NOT pay in Sep 2026.
 This is the POSITIVE class for collection: we want to identify non-payers.
@@ -31,7 +31,7 @@ from score001.evaluation import (
 )
 from score001.validation import SafeModeError
 
-VERSION    = "0.1.0"
+VERSION    = "0.2.0"
 SNAP_MONTH = "2026-08"
 OBS_DATE   = pd.Timestamp("2026-08-31")
 ACTUALS_PATH = Path("data/Demand/compare/output/account_level_validated.csv")
@@ -75,7 +75,7 @@ def main():
     # score001_prob = P(recovery | account) — high score = likely to pay without intervention
     # For collection prioritization we want accounts LEAST likely to recover on their own.
     # collection_priority = 1 - score001_prob  (high = needs collection effort)
-    aug_scored = score_model(model, aug_elig)
+    aug_scored = score_model(model, aug_elig, features=artifact.feature_names)
     aug_scored["coll_priority"]      = 1.0 - aug_scored["score001_prob"]
     aug_scored["coll_priority_rank"] = aug_scored["coll_priority"].rank(
         ascending=False, method="first").astype(int)
@@ -134,7 +134,7 @@ def main():
     ex_stats  = metrics_with_ci(y_true, y_pred_ex.astype(int))
     mc        = mcnemar_test(y_true, y_pred_ex.astype(int), y_pred_ml)
 
-    for label, stats in [("ML v0.1.0 (thr=0.5)", ml_stats), ("Existing vendor", ex_stats)]:
+    for label, stats in [(f"ML v{VERSION} (thr=0.5)", ml_stats), ("Existing vendor", ex_stats)]:
         print(f"  {label}:")
         print(f"    Prec={stats['precision']:.4f} [{stats['precision_ci95'][0]:.4f}-{stats['precision_ci95'][1]:.4f}]  "
               f"Rec={stats['recall']:.4f} [{stats['recall_ci95'][0]:.4f}-{stats['recall_ci95'][1]:.4f}]  "
@@ -219,9 +219,9 @@ def main():
     # -------------------------------------------------------------------------
     print("\n" + "="*70)
     print("  SCORING COMPLETE")
-    print(f"  ML v0.1.0 (thr=0.50):  Prec={ml_stats['precision']:.3f}  "
+    print(f"  ML v{VERSION} (thr=0.50):  Prec={ml_stats['precision']:.3f}  "
           f"Rec={ml_stats['recall']:.3f}  F1={ml_stats['f1']:.3f}")
-    print(f"  ML v0.1.0 (optimal):   Prec={ml_opt_stats['precision']:.3f}  "
+    print(f"  ML v{VERSION} (optimal):   Prec={ml_opt_stats['precision']:.3f}  "
           f"Rec={ml_opt_stats['recall']:.3f}  F1={ml_opt_stats['f1']:.3f}  "
           f"thr={opt['threshold']}")
     print(f"  Existing vendor:        Prec={ex_stats['precision']:.3f}  "

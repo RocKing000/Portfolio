@@ -295,15 +295,16 @@ def add_rm_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def build_feature_matrix(df: pd.DataFrame) -> pd.DataFrame:
+def build_feature_matrix(df: pd.DataFrame, features: list[str] | None = None) -> pd.DataFrame:
     """
-    Extract the model input matrix (MODEL_FEATURES columns only).
+    Extract the model input matrix (MODEL_FEATURES columns only, or the given list,
+    so a saved model can be scored with the inputs it was trained on).
     Missing indicator columns are filled with 0 (they're binary flags).
     Other NaN values are LEFT as NaN — HistGradientBoostingClassifier handles them.
     """
     from .config import MODEL_FEATURES
     matrix = pd.DataFrame(index=df.index)
-    for feat in MODEL_FEATURES:
+    for feat in (features or MODEL_FEATURES):
         if feat in df.columns:
             matrix[feat] = df[feat]
         elif feat.endswith("_missing"):

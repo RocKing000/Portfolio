@@ -282,6 +282,7 @@ def score(
     feature_df: pd.DataFrame,
     score_col: str = "score001_prob",
     rank_col: str  = "score001_rank",
+    features: list[str] | None = None,
 ) -> pd.DataFrame:
     """
     Score accounts. Adds probability and rank columns.
@@ -297,7 +298,8 @@ def score(
     -------
     feature_df copy with score_col and rank_col added.
     """
-    X = build_feature_matrix(feature_df)[MODEL_FEATURES].values
+    feats = list(features or MODEL_FEATURES)  # pass artifact.feature_names to score an older version
+    X = build_feature_matrix(feature_df, feats)[feats].values
     probs = model.predict_proba(X)[:, 1]
     df = feature_df.copy()
     df[score_col] = probs

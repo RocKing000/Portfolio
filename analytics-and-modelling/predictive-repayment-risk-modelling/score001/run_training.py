@@ -8,7 +8,7 @@ Observation month  : 2026-01 (January 2026)
 Label outcome      : label_coll_sustained — dpd==0 at Apr, May, Jun 2026
 Eligible accounts  : dpd > 0 at Jan 2026 (already-delinquent; Collection Prioritization)
 
-Output: score001/model_registry/0.1.0/
+Output: score001/model_registry/0.2.0/
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from score001.model import precision_recall_at_k
 
 OBS_MONTH  = "2026-01"
 OBS_DATE   = pd.Timestamp("2026-01-31")
-VERSION    = "0.1.0"
+VERSION    = "0.2.0"
 LABEL_COL  = "label_coll_sustained"
 
 # Panel months needed: obs + T+1…T+5 for full label set

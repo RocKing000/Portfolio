@@ -1,0 +1,27 @@
+[
+  {
+    "k": 500,
+    "precision_at_k": 0.924,
+    "recall_at_k": 0.1339
+  },
+  {
+    "k": 1000,
+    "precision_at_k": 0.898,
+    "recall_at_k": 0.2603
+  },
+  {
+    "k": 2000,
+    "precision_at_k": 0.822,
+    "recall_at_k": 0.4765
+  },
+  {
+    "k": 5000,
+    "precision_at_k": 0.5646,
+    "recall_at_k": 0.8183
+  },
+  {
+    "k": 10000,
+    "precision_at_k": 0.3245,
+    "recall_at_k": 0.9406
+  }
+]

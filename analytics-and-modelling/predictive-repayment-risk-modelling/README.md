@@ -63,7 +63,7 @@ statistics. No account level or personally identifying data is included anywhere
 **Recovery (score001)**
 - Model: HistGradientBoostingClassifier, calibrated with a version-stable isotonic/sigmoid wrapper (the
   removed `CalibratedClassifierCV(cv="prefit")` API, fixed here rather than left broken).
-- Features: 22 inputs, dominated by current dpd, loan/balance structure, and group/branch/RM aggregates,
+- Features: 16 inputs (six redundant missing-value flags removed in v0.2.0; predictions identical), dominated by current dpd, loan/balance structure, and group/branch/RM aggregates,
   since the population is already overdue and its own trajectory is the strongest signal.
 - Label: `dpd == 0` at 3 consecutive future snapshots (a sustained recovery, not a one-off catch-up
   payment).
@@ -206,7 +206,7 @@ score001/                 recovery stage
   run_training.py         training entry point
   run_scoring.py          live scoring + head-to-head evaluation entry point
   tests/                  fully synthetic test suite (56 tests), no sanitization needed
-  model_registry/0.1.0/   the trained, retrained-for-this-repo artifact
+  model_registry/0.2.0/   the current artifact (16 inputs); 0.1.0/ (22 inputs, identical predictions) kept for rollback
 
 score002/                 prevention stage
   requirements.txt
