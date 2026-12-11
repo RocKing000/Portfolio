@@ -1,0 +1,8 @@
+{
+  "name": "ekyc-system-tests",
+  "private": true,
+  "description": "Browser-level system test of the full E-KYC journey (real UI, fake camera device).",
+  "type": "module",
+  "scripts": { "test": "node kyc-journey.e2e.mjs" },
+  "devDependencies": { "playwright-core": "^1.50.0" }
+}

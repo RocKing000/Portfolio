@@ -1,0 +1,57 @@
+# Secrets and local runtime state
+.local/
+.env
+*.key
+*.pfx
+*.pem
+
+# Captured images and databases
+/storage/
+*.bak
+*.mdf
+*.ldf
+
+# Kept on this machine only: documents, reference material, data sets and snapshots
+/docs/
+/Reference Code/
+/E-KYC.md
+/baselines/
+/ai-engine/datasets/
+
+# One readme for the whole repository
+*.md
+!/README.md
+
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node and Angular
+node_modules/
+dist/
+.angular/
+out-tsc/
+coverage/
+
+# Test output
+tests/system/artifacts/
+tests/hardware/results/
+tests/isolated-stack/.state/
+
+# Editors and operating system
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# The repository root ignores data folders; this project keeps its database code in one
+!**/Data/

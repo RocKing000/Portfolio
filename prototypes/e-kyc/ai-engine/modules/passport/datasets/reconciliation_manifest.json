@@ -1,0 +1,2095 @@
+{
+ "schema": "passport-reconciliation-manifest/1",
+ "datasetVersion": "62dc0059b5ee5ee5",
+ "registry": "registry.json",
+ "samples": [
+  {
+   "sampleId": "rimg-p00-consistent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-consistent.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:consistent"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-consistent"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98556,
+   "sha256": "36afbe79d29915a7383e4b052f44c889af282c29dccfe356d5fe056b48ca1ea8",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p00-viz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-viz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-viz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98647,
+   "sha256": "53e928e48c2b29c7b25a7111ae4cd90eedb3fa7b6e6747e86f8c702fa2d1dc9b",
+   "regressionOf": "img-p00-clean-viztamper"
+  },
+  {
+   "sampleId": "rimg-p00-viz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-viz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-viz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98754,
+   "sha256": "1d3721cb2fcde5b7c23e756649a7bec920d46da04dd8bc3a38d2fee96816de67",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p00-viz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-viz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-viz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98545,
+   "sha256": "c319d6ed9c18b3036467f5e5407fe10fa493b1d4235249306f881096b56672a8",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p00-mrz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-mrz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-mrz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98534,
+   "sha256": "9ef0b127b9c497b1e8e62dfb3ccd55bf8904eb206ec75adffc46fbbec8467fe5",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p00-mrz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-mrz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-mrz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98814,
+   "sha256": "b52f508d9290b75d37fbaf09cbc01947444646800639a1f0dfba051aa978a37f",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p00-mrz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-mrz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-mrz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98548,
+   "sha256": "95cf40a1ab229f51279f4c9e1004098f080c966c0d5e63340193ea32e38cba40",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p00-both-altered-same-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-both-altered-same-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-same-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-both-altered-same-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98492,
+   "sha256": "1f8b061b677371515fbdc3dab8daae54cd1421ebcc6ecee75ec83cc443ddf41c",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p00-both-altered-different-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p00-both-altered-different-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-different-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p00-both-altered-different-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98444,
+   "sha256": "6f2a7f3d68a767fdf757a72e1d0d2c1ac013ee6ad44ddaad6f3b98c3f33f4661",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p01-consistent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-consistent.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:consistent"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-consistent"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97849,
+   "sha256": "120d0316aadbe4a267c10ebd55c952f9fea2b687f717e7b1575d109135aadd6d",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p01-viz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-viz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-viz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97854,
+   "sha256": "5aec4f7fbbcec77d91b58f59367147d99f679471e9bcc2b699ba37fbc6d42a4d",
+   "regressionOf": "img-p01-clean-viztamper"
+  },
+  {
+   "sampleId": "rimg-p01-viz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-viz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-viz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98061,
+   "sha256": "0a3f392d4beb59393fac28f9f43c6856832e09025849d57a32ea7d2e8c00a64b",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p01-viz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-viz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-viz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97850,
+   "sha256": "00d0bfe7f8bd7391adba16c035a966bb63d66287713ed2dc8eb3e579501c447d",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p01-mrz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-mrz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-mrz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97958,
+   "sha256": "d762aba7640a865c001870e86d0b981f88a9db5c4f1f4be957033df22a662a2f",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p01-mrz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-mrz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-mrz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98144,
+   "sha256": "2fb94581a4dc3257346a5763bf402bcc210dfb07889b7e288b33e5e33ae06630",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p01-mrz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-mrz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-mrz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97776,
+   "sha256": "0046db61b944d94ad289bb223f2968c5465d4183076bab33a7e119c3d0bc343e",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p01-both-altered-same-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-both-altered-same-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-same-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-both-altered-same-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97627,
+   "sha256": "d3fb1d74c6793ca025e28b61af901177b7228b76f40eb6190ad725c58ff6a8a9",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p01-both-altered-different-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p01-both-altered-different-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-different-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p01-both-altered-different-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97655,
+   "sha256": "6cd9c31efb214459962830eb61f6fc1e54d77145f5a4edf93afc4118751bbe93",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p02-consistent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-consistent.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:consistent"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-consistent"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97876,
+   "sha256": "0236d715abab19df397750991c04fea29835f2e486ade30c8411937974da4d62",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p02-viz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-viz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-viz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97766,
+   "sha256": "fe4c0591919c528f32e974aead602a14968d4c15d9f79250e654f05deed026c0",
+   "regressionOf": "img-p02-clean-viztamper"
+  },
+  {
+   "sampleId": "rimg-p02-viz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-viz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-viz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98051,
+   "sha256": "a16dfd31752d15b785e7ef08dfc08f703b43b172d2b7d16765eb7990ecb060c1",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p02-viz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-viz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-viz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97900,
+   "sha256": "6dc8343c440a0d83ed2bb70c6187699771fe4a15e33f1cbc69124866e467c43b",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p02-mrz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-mrz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-mrz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97778,
+   "sha256": "fa9cdcce07752a077bcb48a38e4ed1cfafbad90a963a94f0eed18b04afa66304",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p02-mrz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-mrz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-mrz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98154,
+   "sha256": "4e2541ba7707a84e01d9bf06d0af43669630885f1a99020c9bc631fe40a94e0e",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p02-mrz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-mrz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-mrz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97943,
+   "sha256": "b7a78253a5eafa9ad5d26c5588bdca94afc06b86a10bcc1d896a44e5105aeaf7",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p02-both-altered-same-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-both-altered-same-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-same-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-both-altered-same-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97621,
+   "sha256": "a91d5ce4826955014fbd5b6744e3a1f69fa251968a681c76a95b4822ae0fdc73",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p02-both-altered-different-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p02-both-altered-different-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-different-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p02-both-altered-different-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97651,
+   "sha256": "fd5945e0c2f86a79f6dbbdc5afda46b64e61705d246eb3ca4eaf7571f3c80d7b",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p03-consistent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-consistent.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:consistent"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-consistent"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99008,
+   "sha256": "9cc00b4a0a6737a431bed85e835fb7559eee1a1e8723e36e07e55a0a1232626d",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p03-viz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-viz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-viz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99065,
+   "sha256": "8586fbe393811258c2508a9967b3ba84fd4571ddcf30709ef59779336d238c78",
+   "regressionOf": "img-p03-clean-viztamper"
+  },
+  {
+   "sampleId": "rimg-p03-viz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-viz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-viz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99109,
+   "sha256": "e57e6c56fa7093b7de37c4115e1ac986f0928e9f239c61abb51cdd543f7b9337",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p03-viz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-viz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-viz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99009,
+   "sha256": "0849cae181500cb10b999041db29e1558ea358ceb1aa12a47179a8e03ed52ae4",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p03-mrz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-mrz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-mrz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99100,
+   "sha256": "1f6e50e7b66cde9dd54b308579eb2b0766c36d0dbf7b2c920e5cd9589aea18e6",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p03-mrz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-mrz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-mrz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99265,
+   "sha256": "3a6e669a87adefbad6f0647337cd3db7698360f7340c944dd60c41356e2558ba",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p03-mrz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-mrz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-mrz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99043,
+   "sha256": "a3abc55f5a2f01ccba930aa75aa37b02918098c28ae33a6b80ba7bde8b1a6ed8",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p03-both-altered-same-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-both-altered-same-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-same-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-both-altered-same-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98917,
+   "sha256": "9af38817fffdd7ffc081953355fc3d235595074101328fa837dd4fd2f8460802",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p03-both-altered-different-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p03-both-altered-different-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-different-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p03-both-altered-different-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98860,
+   "sha256": "be28e4ba41c79b9870aabfa949c3f3e22a3c55a5b50295d06df12f3ecc3d1f2b",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p04-consistent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-consistent.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:consistent"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-consistent"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100336,
+   "sha256": "c866ad272697851c69e6b5cb8b526a87cebab989036bee2f84e3b3d5e4a1fb7b",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p04-viz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-viz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-viz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100282,
+   "sha256": "3f6227b6ba564af6d5584fe1a612740464961b0a590f0648685ed6f394bfb3cf",
+   "regressionOf": "img-p04-clean-viztamper"
+  },
+  {
+   "sampleId": "rimg-p04-viz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-viz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-viz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100680,
+   "sha256": "44f6b64d34cbedc495ff44c0ba7c661af6660ea0361526a660f5300dd946d957",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p04-viz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-viz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-viz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100384,
+   "sha256": "389bc6774ceb68b99424dea791f9acf51778601fc389ad32e500e8d24075f1f6",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p04-mrz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-mrz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-mrz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100377,
+   "sha256": "f91221fdf7101b7e88066fa9859e7fa9980e23d950f4b2db253be296ef157cf1",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p04-mrz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-mrz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-mrz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100469,
+   "sha256": "91a660f51d719e010a6fc46d484dc0265f8b7a7c971de3351677c77ae15918fd",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p04-mrz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-mrz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-mrz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100323,
+   "sha256": "c94ac3464fd92b5705e616de73125952d26fe788ad0f98cc80cd815090eab152",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p04-both-altered-same-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-both-altered-same-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-same-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-both-altered-same-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100077,
+   "sha256": "4764cb25df6eb9915d97196dcd3683c0d3ca3bd3a578ef289a9efa7d1267644c",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p04-both-altered-different-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p04-both-altered-different-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-different-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p04-both-altered-different-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99963,
+   "sha256": "dd0863aadecd1b7d027c05beab734171189c7612ba335b2d9eaff00b486abc42",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p05-consistent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-consistent.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:consistent"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-consistent"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100010,
+   "sha256": "64ae4b657b1542176f301538178783be240a9a35992a27c066cd633992b23eab",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p05-viz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-viz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-viz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99850,
+   "sha256": "80ff51db339f1c5baafdabf667b5ff9286f0f90eebb574d0fd70e50a58e06618",
+   "regressionOf": "img-p05-clean-viztamper"
+  },
+  {
+   "sampleId": "rimg-p05-viz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-viz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-viz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100336,
+   "sha256": "2e4fde6640a3424d46dfd67501b21fd524947b5a33acaedde12e78e3c02e676e",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p05-viz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-viz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-viz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99950,
+   "sha256": "abe5aa3dba2e01d4a524380378c86e10f70e0c2f201e2f107be2b09c95a798f8",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p05-mrz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-mrz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-mrz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99990,
+   "sha256": "c73454296522ae980dbc9aac8899a8138c157c0506e18cfecd00b6ac8af773c0",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p05-mrz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-mrz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-mrz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100162,
+   "sha256": "e94be34796f6455fac1742d088e164fbf0b72f96cf6d84844d537f9aa15b9285",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p05-mrz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-mrz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-mrz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99975,
+   "sha256": "79c5e461cb8adb9f756471e358f75fc56897d9e774bf651a559daa04cec892bc",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p05-both-altered-same-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-both-altered-same-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-same-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-both-altered-same-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99767,
+   "sha256": "56560bd8037d6c524bc81dcaaf5bf61bbd8bd1f700d26dccaef6ffe775ceebe3",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p05-both-altered-different-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p05-both-altered-different-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-different-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p05-both-altered-different-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99698,
+   "sha256": "2426985671be58c8efbd4712cba345f59feb3ac3ba5319e87846329105a1d53e",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p06-consistent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-consistent.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:consistent"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-consistent"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99760,
+   "sha256": "873f469602d8863b12ec955b8ab343d8b835b3d18f859a59b639d2de7237cccf",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p06-viz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-viz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-viz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99837,
+   "sha256": "c79bb1fa9f67105b99a8e620f42ccd60622cf7f0bed7267d47b6fb9c2a3e8890",
+   "regressionOf": "img-p06-clean-viztamper"
+  },
+  {
+   "sampleId": "rimg-p06-viz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-viz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-viz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100093,
+   "sha256": "9e6f90025fc51189c1e621350a472bdc020bb363a801faef0af9b639901e92b5",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p06-viz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-viz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-viz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99834,
+   "sha256": "35c9bf8396759fb02dec094947b24dd456792447e4654ee652e0dcd07558ad9f",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p06-mrz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-mrz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-mrz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99751,
+   "sha256": "aa6583d059302a080cab4fcd1c75bc2e968fc978f098b3545af117e867b6f9be",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p06-mrz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-mrz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-mrz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99904,
+   "sha256": "6c144b227a948d4ec0cf0e94104762c66b9794310fe97efe1c355d0a68073d36",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p06-mrz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-mrz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-mrz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99875,
+   "sha256": "ab43b5c4c174b5e69334b99dd874dc60ab681ec4d0c55c29953d2dd5ffbce8a6",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p06-both-altered-same-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-both-altered-same-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-same-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-both-altered-same-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99599,
+   "sha256": "7f98c98a787c98da2c81686001453cb8bbcf8871147877cfa0745e54755bcd62",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p06-both-altered-different-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p06-both-altered-different-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-different-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p06-both-altered-different-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99521,
+   "sha256": "208d61e46ef17cb88c5c1ea3b36f5e11eec01efa1a11a9349117c2d80796a05e",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p07-consistent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-consistent.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:consistent"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-consistent"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97939,
+   "sha256": "e9bf25a641ef14c823ddf600375ff5616f422ef0f53a0e04d3d6ea74c00b41bc",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p07-viz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-viz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-viz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97919,
+   "sha256": "3825d7cbf5d546b36757be772970e7bef92e926e4d8eedb7365cba05c56673b6",
+   "regressionOf": "img-p07-clean-viztamper"
+  },
+  {
+   "sampleId": "rimg-p07-viz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-viz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-viz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98304,
+   "sha256": "fbd6fcd53990325ad6ff7fd371583cf238e29c7ade77e6e708468aedf22ca4dd",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p07-viz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-viz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:viz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-viz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98037,
+   "sha256": "b328a396c9277cf5be3dc3f0c86af4542fa9f81d21d4f0f6fd77bf4882e6c3a9",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p07-mrz-altered-passportNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-mrz-altered-passportNumber.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-passportNumber"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-mrz-altered-passportNumber"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97993,
+   "sha256": "2831371e5f675c4adb301554e14b9b2ca669706d1c78574d9730dcbdd15a5731",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p07-mrz-altered-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-mrz-altered-surname.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-surname"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-mrz-altered-surname"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98126,
+   "sha256": "702563552e9ec54860c0f70b8793ba43a589e6896e78b0240a97579677fe5590",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p07-mrz-altered-dateOfBirth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-mrz-altered-dateOfBirth.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:mrz-altered-dateOfBirth"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-mrz-altered-dateOfBirth"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97975,
+   "sha256": "7043acb3b9a1b3c04ef2b9d5edfeb92029fa29ff64dacf2d067c8523b82248ef",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p07-both-altered-same-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-both-altered-same-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-same-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-both-altered-same-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97727,
+   "sha256": "28aa4723b61da4b11ed9f3e0e97c9d19d529a1670b088403f5c95b52517ab0f4",
+   "regressionOf": null
+  },
+  {
+   "sampleId": "rimg-p07-both-altered-different-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/recon_images/rimg-p07-both-altered-different-number.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "scenario:both-altered-different-number"
+   ],
+   "expected": {
+    "annotationFile": "reconciliation_annotations.json",
+    "key": "rimg-p07-both-altered-different-number"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97615,
+   "sha256": "c6f499ca1e97a52e9d97db1c47443375a9bbd8514fc689633227e2ff52c047d3",
+   "regressionOf": null
+  }
+ ]
+}

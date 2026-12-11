@@ -1,0 +1,278 @@
+<header class="page-head">
+  <div>
+    <h1>Workflow configuration</h1>
+    <p class="muted">Six fixed stations in a fixed order. Configure their behaviour and the documents required at Document Capture on a draft, validate it, publish it, and choose which published workflow new sessions use.</p>
+  </div>
+  @if (auth.isAdministrator()) {
+    <div class="head-actions">
+      @if (selectedDefinition() && !hasDraft()) {
+        <button type="button" class="btn btn-primary" (click)="createDraft()" [disabled]="busy()" data-testid="create-draft">New draft version</button>
+      }
+      <button type="button" class="btn" (click)="panel.set(panel() === 'create' ? 'none' : 'create')" data-testid="new-workflow">New workflow</button>
+    </div>
+  }
+</header>
+
+@if (message(); as m) {
+  <div class="alert" [class.alert-success]="m.kind === 'success'" [class.alert-danger]="m.kind === 'danger'" role="status" data-testid="page-message">{{ m.text }}</div>
+}
+@for (e of crossStationErrors(); track $index) { <div class="alert alert-danger">{{ e }}</div> }
+
+@if (confirmation(); as c) {
+  <div class="card confirm" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text" data-testid="confirmation">
+    <div>
+      <strong id="confirm-title">{{ c.title }}</strong>
+      <p id="confirm-text">{{ c.text }}</p>
+    </div>
+    <div class="confirm-actions">
+      <button type="button" class="btn" (click)="cancelConfirmation()" data-testid="confirm-cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" (click)="confirmAction()" [disabled]="busy()" data-testid="confirm-ok">{{ c.confirmLabel }}</button>
+    </div>
+  </div>
+}
+
+@if (panel() === 'create' || panel() === 'clone') {
+  <form class="card form-card" [formGroup]="createForm" (ngSubmit)="panel() === 'clone' ? cloneToNewWorkflow() : createWorkflow()" data-testid="create-panel">
+    <div class="card-header">
+      <h2>{{ panel() === 'clone' ? 'Clone into a new workflow' : 'New workflow' }}</h2>
+      <span class="muted small">
+        {{ panel() === 'clone' ? 'Copies the open version (stations and requirements) into a new workflow\'s draft v1.' : 'Starts as an empty draft v1 with the six fixed stations. It is not the default workflow.' }}
+      </span>
+    </div>
+    <div class="card-body grid">
+      <div class="field">
+        <label for="wf-code">Code</label>
+        <input id="wf-code" class="input mono" formControlName="code" placeholder="e.g. INDIA_STANDARD" data-testid="wf-code" />
+        <span class="hint">Letters, digits and _ · cannot be changed later</span>
+        @if (createForm.controls.code.touched && createForm.controls.code.invalid) { <span class="error">Use 3 to 64 letters, digits or underscores, starting with a letter.</span> }
+      </div>
+      <div class="field">
+        <label for="wf-name">Name</label>
+        <input id="wf-name" class="input" formControlName="name" data-testid="wf-name" />
+        @if (createForm.controls.name.touched && createForm.controls.name.invalid) { <span class="error">Name must be 3 to 128 characters.</span> }
+      </div>
+      @if (panel() === 'create') {
+        <div class="field span2">
+          <label for="wf-desc">Description <span class="muted">(optional)</span></label>
+          <input id="wf-desc" class="input" formControlName="description" />
+        </div>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" (click)="panel.set('none')">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()" data-testid="wf-submit">{{ panel() === 'clone' ? 'Create copy' : 'Create workflow' }}</button>
+    </div>
+  </form>
+}
+
+<section class="card defs" aria-labelledby="defs-title">
+  <div class="card-header"><h2 id="defs-title">Workflows</h2><span class="muted small">New sessions use the published version of the default workflow.</span></div>
+  @if (definitions().length === 0) {
+    <p class="empty" data-testid="definitions-empty">No workflows found.</p>
+  }
+  <ul class="def-list">
+    @for (d of definitions(); track d.id) {
+      <li [class.on]="d.id === selectedDefinitionId()" data-testid="definition-row">
+        <button type="button" class="def-open" (click)="selectDefinition(d.id)" [attr.aria-current]="d.id === selectedDefinitionId() ? 'true' : null">
+          <strong>{{ d.name }}</strong>
+          <span class="mono small muted">{{ d.code }}</span>
+          @if (d.isDefault) { <span class="pill pill-default" data-testid="default-badge">Default for new sessions</span> }
+          <span class="small muted">
+            {{ d.publishedVersion ? 'Published v' + d.publishedVersion : 'Nothing published' }}{{ d.draftVersion ? ' · Draft v' + d.draftVersion : '' }}
+          </span>
+        </button>
+        @if (auth.isAdministrator() && !d.isDefault) {
+          <button type="button" class="btn btn-sm" (click)="askSetDefault(d)" [disabled]="!d.publishedVersion || busy()"
+                  [title]="d.publishedVersion ? 'Use this workflow for new sessions' : 'Publish a version first'" data-testid="set-default">Set as default…</button>
+        }
+      </li>
+    }
+  </ul>
+  @if (selectedDefinition(); as d) {
+    @if (d.description) { <p class="card-note muted small">{{ d.description }}</p> }
+    @if (auth.isAdministrator()) {
+      <div class="card-note"><button type="button" class="btn btn-sm btn-ghost" (click)="openMeta()" data-testid="edit-meta">Edit name and description</button></div>
+    }
+  }
+  @if (panel() === 'meta') {
+    <form class="card-note meta" [formGroup]="metaForm" (ngSubmit)="saveMeta()" data-testid="meta-panel">
+      <input class="input" formControlName="name" aria-label="Workflow name" />
+      <input class="input" formControlName="description" aria-label="Workflow description" placeholder="Description" />
+      <button type="button" class="btn btn-sm" (click)="panel.set('none')">Cancel</button>
+      <button type="submit" class="btn btn-sm btn-primary" [disabled]="metaForm.invalid || busy()">Save</button>
+    </form>
+  }
+</section>
+
+<div class="layout">
+  <aside class="card versions">
+    <div class="card-header"><h2>Versions</h2></div>
+    <ul>
+      @for (v of definitionVersions(); track v.id) {
+        <li>
+          <button type="button" (click)="openVersion(v.id)" [class.on]="version()?.id === v.id" data-testid="version-row">
+            <span class="vnum">v{{ v.versionNumber }}</span>
+            <app-status-badge [status]="v.status" />
+            <span class="meta muted">
+              {{ v.publishedAt ? ('published ' + (v.publishedAt | date: 'short')) : ('created ' + (v.createdAt | date: 'short')) }}
+              · {{ v.sessionCount }} session(s)
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  </aside>
+
+  @if (version(); as v) {
+    <section class="editor">
+      <div class="card head-card">
+        <div class="vhead">
+          <div>
+            <span class="eyebrow">{{ v.workflowName }} · <span class="mono">{{ v.workflowCode }}</span></span>
+            <h2>
+              Version {{ v.versionNumber }} <app-status-badge [status]="v.status" />
+              @if (activeForNewSessions()) { <span class="pill pill-default" data-testid="active-badge">Active for new sessions</span> }
+              @else if (v.status === 'PUBLISHED' && !v.isDefault) { <span class="pill" data-testid="not-default-badge">Published · not the default workflow</span> }
+            </h2>
+            @if (v.notes) { <p class="muted">{{ v.notes }}</p> }
+            <p class="muted small" data-testid="mode-note">
+              {{ v.usesRequirements ? 'Uses document requirements.' : 'Legacy single-document capture (no document requirements).' }}
+            </p>
+          </div>
+          @if (v.isEditable && auth.isAdministrator()) {
+            <div class="publish">
+              <input class="input" placeholder="Release notes (optional)" [value]="publishNotes()" (input)="publishNotes.set($any($event.target).value)" />
+              <button type="button" class="btn btn-danger-ghost" (click)="askDiscard()" [disabled]="busy()" data-testid="discard">Discard</button>
+              <button type="button" class="btn" (click)="validate()" [disabled]="busy()" data-testid="validate">Validate</button>
+              <button type="button" class="btn btn-primary" (click)="publish()" [disabled]="!canPublish()" data-testid="publish">Publish v{{ v.versionNumber }}</button>
+            </div>
+          } @else {
+            <div class="publish">
+              <span class="readonly muted">{{ v.status === 'DRAFT' ? 'Read-only for operators' : 'Published and retired versions are immutable' }}</span>
+              @if (auth.isAdministrator()) {
+                <button type="button" class="btn btn-sm" (click)="validate()" [disabled]="busy()" data-testid="validate">Validate</button>
+                <button type="button" class="btn btn-sm" (click)="cloneAsDraft()" [disabled]="busy() || hasDraft()" [title]="hasDraft() ? 'A draft already exists for this workflow' : 'Copy this version into a new draft'" data-testid="clone-draft">Clone as new draft</button>
+                <button type="button" class="btn btn-sm" (click)="panel.set('clone')" [disabled]="busy()" data-testid="clone-new">Clone to new workflow…</button>
+                @if (v.status === 'PUBLISHED') {
+                  <button type="button" class="btn btn-sm btn-danger-ghost" (click)="askRetire()" [disabled]="busy()" data-testid="retire">Retire…</button>
+                }
+              } @else {
+                <button type="button" class="btn btn-sm" (click)="validate()" [disabled]="busy()" data-testid="validate">Validate</button>
+              }
+            </div>
+          }
+        </div>
+        @if (v.isEditable && auth.isAdministrator()) {
+          <p class="muted small publish-note" data-testid="publish-note">
+            Publishing makes this version immutable. It does <strong>not</strong> change which workflow new sessions use; that is a separate action ("Set as default").
+          </p>
+        }
+        <app-metro-navigator [stations]="metroStations()" [selectable]="true" [selectedKey]="selectedKey()"
+                             (stationSelected)="selectStation($event)" ariaLabel="Select a station to configure" />
+        <p class="muted small fixed-note">The six stations, their order and their identities are fixed and cannot be added, removed, renamed or reordered.</p>
+      </div>
+
+      @if (validation(); as r) {
+        <section class="card validation" [class.ok]="r.isValid" [class.bad]="!r.isValid" aria-live="polite" data-testid="validation-report">
+          <div class="card-header">
+            <h3>{{ r.isValid ? 'Validation passed' : 'Validation failed' }}</h3>
+            <span class="muted small">Checked by the server · {{ r.errors.length }} error(s), {{ r.warnings.length }} warning(s)</span>
+          </div>
+          <div class="card-body">
+            @if (r.errors.length) {
+              <ul class="issues" data-testid="validation-errors">@for (e of r.errors; track $index) { <li class="err">{{ describeIssue(e) }}</li> }</ul>
+            }
+            @if (r.warnings.length) {
+              <ul class="issues" data-testid="validation-warnings">@for (w of r.warnings; track $index) { <li class="warn">{{ describeIssue(w) }}</li> }</ul>
+            }
+            @if (!r.errors.length && !r.warnings.length) { <p class="muted small">No problems found.</p> }
+          </div>
+        </section>
+      }
+
+      @if (station(); as s) {
+        <form class="card form" [formGroup]="form" (ngSubmit)="saveStation()">
+          <div class="card-header">
+            <h3>Station {{ s.sequence }} · <span class="mono">{{ s.key }}</span></h3>
+            <span class="muted small">Station ID and order are fixed · capture type {{ s.captureType }}</span>
+          </div>
+          <div class="card-body grid">
+            <div class="field span2">
+              <label for="title">Station title</label>
+              <input id="title" class="input" formControlName="title" />
+              @if (error('title'); as e) { <span class="error">{{ e }}</span> }
+            </div>
+            <div class="field span2">
+              <label for="instructions">User instructions</label>
+              <textarea id="instructions" class="input" formControlName="instructions" rows="3"></textarea>
+              @if (error('instructions'); as e) { <span class="error">{{ e }}</span> }
+            </div>
+
+            <label class="check"><input type="checkbox" formControlName="isEnabled" /> Station enabled
+              @if (isMandatory()) { <span class="muted small">(mandatory)</span> }</label>
+            @if (shows('requireBackSide')) {
+              <label class="check"><input type="checkbox" formControlName="requireBackSide" /> Require back side
+                @if (v.usesRequirements) { <span class="muted small">(ignored while document requirements are configured)</span> }</label>
+            }
+            @if (shows('ocrEnabled')) { <label class="check"><input type="checkbox" formControlName="ocrEnabled" /> OCR required</label> }
+            @if (shows('fraudCheckEnabled')) { <label class="check"><input type="checkbox" formControlName="fraudCheckEnabled" /> Document fraud check</label> }
+            @if (shows('faceMatchEnabled')) { <label class="check"><input type="checkbox" formControlName="faceMatchEnabled" /> Face matching required</label> }
+            @if (shows('livenessEnabled')) { <label class="check"><input type="checkbox" formControlName="livenessEnabled" /> Liveness required</label> }
+            @if (shows('alwaysRequireManualReview')) { <label class="check"><input type="checkbox" formControlName="alwaysRequireManualReview" /> Always require manual review</label> }
+
+            @if (shows('minConfidence')) {
+              <div class="field">
+                <label for="minConfidence">{{ selectedKey() === 'BIOMETRIC_VERIFICATION' ? 'Face match threshold' : 'Minimum confidence' }}</label>
+                <input id="minConfidence" class="input" type="number" step="0.01" min="0.5" max="0.99" formControlName="minConfidence" />
+                <span class="hint">0.50 to 0.99</span>
+                @if (error('minConfidence'); as e) { <span class="error">{{ e }}</span> }
+              </div>
+            }
+            @if (shows('livenessThreshold')) {
+              <div class="field">
+                <label for="livenessThreshold">Liveness threshold</label>
+                <input id="livenessThreshold" class="input" type="number" step="0.01" min="0.5" max="0.99" formControlName="livenessThreshold" />
+                <span class="hint">0.50 to 0.99</span>
+              </div>
+            }
+            @if (shows('maxRetries')) {
+              <div class="field">
+                <label for="maxRetries">Maximum retries</label>
+                <input id="maxRetries" class="input" type="number" min="0" max="5" formControlName="maxRetries" />
+                <span class="hint">{{ selectedKey().endsWith('VERIFICATION') ? 'Re-captures allowed after a failed check' : 'Restarts allowed after a timeout' }}</span>
+              </div>
+            }
+            @if (shows('timeoutSeconds')) {
+              <div class="field">
+                <label for="timeoutSeconds">Timeout (seconds)</label>
+                <input id="timeoutSeconds" class="input" type="number" min="30" max="3600" formControlName="timeoutSeconds" />
+                <span class="hint">30 to 3600</span>
+              </div>
+            }
+            @if (shows('failureAction')) {
+              <div class="field">
+                <label for="failureAction">When retries are exhausted</label>
+                <select id="failureAction" class="input" formControlName="failureAction">
+                  <option value="MANUAL_REVIEW">Route to manual review</option>
+                  <option value="FAIL_SESSION">Fail the session</option>
+                </select>
+              </div>
+            }
+          </div>
+          @if (editable()) {
+            <div class="actions">
+              <span class="muted small">{{ form.dirty ? 'Unsaved changes' : 'No changes' }}</span>
+              <button type="button" class="btn" (click)="selectStation(s.key)" [disabled]="!form.dirty || busy()">Reset</button>
+              <button type="submit" class="btn btn-primary" [disabled]="!form.dirty || busy()" data-testid="save-station">Save station</button>
+            </div>
+          }
+        </form>
+
+        @if (s.key === 'DOCUMENT_CAPTURE') {
+          <app-workflow-requirements-editor [version]="v" [canEdit]="editable()"
+                                            (saved)="onRequirementsSaved($event)" (dirtyChange)="onRequirementsDirty($event)" />
+        }
+      }
+    </section>
+  }
+</div>

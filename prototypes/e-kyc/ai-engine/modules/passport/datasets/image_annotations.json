@@ -1,0 +1,1554 @@
+{
+ "schema": "passport-image-annotations/1",
+ "note": "Fictitious values only. Generator inputs.",
+ "annotations": {
+  "img-p00-clean": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-blur": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-dark": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-glare": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-rotated": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-perspective": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-lowres": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-noise": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-jpeg": {
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p00-clean-viztamper": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "tamper": "number"
+  },
+  "img-p01-clean": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-blur": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-dark": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-glare": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-rotated": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-perspective": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-lowres": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-noise": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-jpeg": {
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p01-clean-viztamper": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "tamper": "number"
+  },
+  "img-p02-clean": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-blur": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-dark": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-glare": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-rotated": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-perspective": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-lowres": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-noise": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-jpeg": {
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p02-clean-viztamper": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "tamper": "number"
+  },
+  "img-p03-clean": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-blur": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-dark": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-glare": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-rotated": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-perspective": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-lowres": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-noise": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-jpeg": {
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": null
+  },
+  "img-p03-clean-viztamper": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "tamper": "number"
+  },
+  "img-p04-clean": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-blur": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-dark": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-glare": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-rotated": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-perspective": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-lowres": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-noise": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-jpeg": {
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": null
+  },
+  "img-p04-clean-viztamper": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "tamper": "number"
+  },
+  "img-p05-clean": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-blur": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-dark": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-glare": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-rotated": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-perspective": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-lowres": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-noise": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-jpeg": {
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": null
+  },
+  "img-p05-clean-viztamper": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "tamper": "number"
+  },
+  "img-p06-clean": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-blur": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-dark": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-glare": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-rotated": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-perspective": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-lowres": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-noise": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-jpeg": {
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": null
+  },
+  "img-p06-clean-viztamper": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "tamper": "number"
+  },
+  "img-p07-clean": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-blur": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-dark": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-glare": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-rotated": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-perspective": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-lowres": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-noise": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-jpeg": {
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": null
+  },
+  "img-p07-clean-viztamper": {
+   "viz": {
+    "passportNumber": "Z2000009",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "tamper": "number"
+  },
+  "img-malformed-empty": {
+   "malformed": true,
+   "description": "zero bytes"
+  },
+  "img-malformed-text": {
+   "malformed": true,
+   "description": "plain text"
+  },
+  "img-malformed-truncated-jpeg": {
+   "malformed": true,
+   "description": "JPEG cut after 700 bytes"
+  },
+  "img-malformed-jpeg-header-garbage": {
+   "malformed": true,
+   "description": "JPEG magic then garbage"
+  },
+  "img-malformed-png-header-garbage": {
+   "malformed": true,
+   "description": "PNG magic then garbage"
+  },
+  "img-malformed-tiny-10x10": {
+   "malformed": true,
+   "description": "decodes but below the minimum size"
+  },
+  "img-malformed-gif": {
+   "malformed": true,
+   "description": "unsupported format"
+  }
+ }
+}

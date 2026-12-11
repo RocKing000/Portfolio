@@ -1,0 +1,3254 @@
+{
+ "schema": "passport-reconciliation-annotations/1",
+ "note": "Fictitious values only. Scenario-declared expectations (ideal OCR).",
+ "annotations": {
+  "rimg-p00-consistent": {
+   "scenario": "consistent",
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p00-viz-altered-passportNumber": {
+   "scenario": "viz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": "img-p00-clean-viztamper"
+  },
+  "rimg-p00-viz-altered-surname": {
+   "scenario": "viz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "QQGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p00-viz-altered-dateOfBirth": {
+   "scenario": "viz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "15/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p00-mrz-altered-passportNumber": {
+   "scenario": "mrz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND8803148F3101012<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p00-mrz-altered-surname": {
+   "scenario": "mrz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDQQGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803148F3101012<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p00-mrz-altered-dateOfBirth": {
+   "scenario": "mrz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000001",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z2000001<4IND8803159F3101012<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p00-both-altered-same-number": {
+   "scenario": "both-altered-same-number",
+   "viz": {
+    "passportNumber": "Z3000700",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z3000700<1IND8803148F3101012<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p00-both-altered-different-number": {
+   "scenario": "both-altered-different-number",
+   "viz": {
+    "passportNumber": "Z3000701",
+    "surname": "IMGSURNAMEA",
+    "givenNames": "IMGFIRSTA MIDA",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "14/03/1988",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "01/01/2031"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEA<<IMGFIRSTA<MIDA<<<<<<<<<<<<",
+    "line2": "Z3000702<7IND8803148F3101012<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p01-consistent": {
+   "scenario": "consistent",
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p01-viz-altered-passportNumber": {
+   "scenario": "viz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": "img-p01-clean-viztamper"
+  },
+  "rimg-p01-viz-altered-surname": {
+   "scenario": "viz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "QQGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p01-viz-altered-dateOfBirth": {
+   "scenario": "viz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "23/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p01-mrz-altered-passportNumber": {
+   "scenario": "mrz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND7511220M2906302<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p01-mrz-altered-surname": {
+   "scenario": "mrz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDQQGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p01-mrz-altered-dateOfBirth": {
+   "scenario": "mrz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000002",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000002<7IND7511231M2906302<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p01-both-altered-same-number": {
+   "scenario": "both-altered-same-number",
+   "viz": {
+    "passportNumber": "Z3000700",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000700<1IND7511220M2906302<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p01-both-altered-different-number": {
+   "scenario": "both-altered-different-number",
+   "viz": {
+    "passportNumber": "Z3000701",
+    "surname": "IMGSURNAMEB",
+    "givenNames": "IMGFIRSTB",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "22/11/1975",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "30/06/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEB<<IMGFIRSTB<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000702<7IND7511220M2906302<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p02-consistent": {
+   "scenario": "consistent",
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p02-viz-altered-passportNumber": {
+   "scenario": "viz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": "img-p02-clean-viztamper"
+  },
+  "rimg-p02-viz-altered-surname": {
+   "scenario": "viz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "QQGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p02-viz-altered-dateOfBirth": {
+   "scenario": "viz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "06/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p02-mrz-altered-passportNumber": {
+   "scenario": "mrz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND9908051F3309151<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p02-mrz-altered-surname": {
+   "scenario": "mrz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDQQGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908051F3309151<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p02-mrz-altered-dateOfBirth": {
+   "scenario": "mrz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000003",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000003<0IND9908062F3309151<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p02-both-altered-same-number": {
+   "scenario": "both-altered-same-number",
+   "viz": {
+    "passportNumber": "Z3000700",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000700<1IND9908051F3309151<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p02-both-altered-different-number": {
+   "scenario": "both-altered-different-number",
+   "viz": {
+    "passportNumber": "Z3000701",
+    "surname": "IMGSURNAMEC",
+    "givenNames": "IMGFIRSTC",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "05/08/1999",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/09/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEC<<IMGFIRSTC<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000702<7IND9908051F3309151<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p03-consistent": {
+   "scenario": "consistent",
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p03-viz-altered-passportNumber": {
+   "scenario": "viz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": "img-p03-clean-viztamper"
+  },
+  "rimg-p03-viz-altered-surname": {
+   "scenario": "viz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "QQGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p03-viz-altered-dateOfBirth": {
+   "scenario": "viz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "04/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p03-mrz-altered-passportNumber": {
+   "scenario": "mrz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND8209304M3004157<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p03-mrz-altered-surname": {
+   "scenario": "mrz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDQQGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209304M3004157<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p03-mrz-altered-dateOfBirth": {
+   "scenario": "mrz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000004",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z2000004<3IND8209049M3004157<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p03-both-altered-same-number": {
+   "scenario": "both-altered-same-number",
+   "viz": {
+    "passportNumber": "Z3000700",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z3000700<1IND8209304M3004157<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p03-both-altered-different-number": {
+   "scenario": "both-altered-different-number",
+   "viz": {
+    "passportNumber": "Z3000701",
+    "surname": "IMGSURNAMED",
+    "givenNames": "IMGFIRSTD MIDD",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "30/09/1982",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "15/04/2030"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMED<<IMGFIRSTD<MIDD<<<<<<<<<<<<",
+    "line2": "Z3000702<7IND8209304M3004157<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_RIGHT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p04-consistent": {
+   "scenario": "consistent",
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p04-viz-altered-passportNumber": {
+   "scenario": "viz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": "img-p04-clean-viztamper"
+  },
+  "rimg-p04-viz-altered-surname": {
+   "scenario": "viz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "QQGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p04-viz-altered-dateOfBirth": {
+   "scenario": "viz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "02/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p04-mrz-altered-passportNumber": {
+   "scenario": "mrz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND9301010F3208209<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p04-mrz-altered-surname": {
+   "scenario": "mrz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDQQGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p04-mrz-altered-dateOfBirth": {
+   "scenario": "mrz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000005",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000005<6IND9301021F3208209<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p04-both-altered-same-number": {
+   "scenario": "both-altered-same-number",
+   "viz": {
+    "passportNumber": "Z3000700",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000700<1IND9301010F3208209<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p04-both-altered-different-number": {
+   "scenario": "both-altered-different-number",
+   "viz": {
+    "passportNumber": "Z3000701",
+    "surname": "IMGSURNAMEE",
+    "givenNames": "IMGFIRSTE",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "01/01/1993",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "20/08/2032"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEE<<IMGFIRSTE<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000702<7IND9301010F3208209<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p05-consistent": {
+   "scenario": "consistent",
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p05-viz-altered-passportNumber": {
+   "scenario": "viz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": "img-p05-clean-viztamper"
+  },
+  "rimg-p05-viz-altered-surname": {
+   "scenario": "viz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "QQGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p05-viz-altered-dateOfBirth": {
+   "scenario": "viz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "07/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p05-mrz-altered-passportNumber": {
+   "scenario": "mrz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND7006067M2711058<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p05-mrz-altered-surname": {
+   "scenario": "mrz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDQQGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006067M2711058<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p05-mrz-altered-dateOfBirth": {
+   "scenario": "mrz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000006",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000006<9IND7006078M2711058<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p05-both-altered-same-number": {
+   "scenario": "both-altered-same-number",
+   "viz": {
+    "passportNumber": "Z3000700",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000700<1IND7006067M2711058<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p05-both-altered-different-number": {
+   "scenario": "both-altered-different-number",
+   "viz": {
+    "passportNumber": "Z3000701",
+    "surname": "IMGSURNAMEF",
+    "givenNames": "IMGFIRSTF",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "06/06/1970",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "05/11/2027"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEF<<IMGFIRSTF<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000702<7IND7006067M2711058<<<<<<<<<<<<<<06"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_BELOW_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p06-consistent": {
+   "scenario": "consistent",
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p06-viz-altered-passportNumber": {
+   "scenario": "viz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": "img-p06-clean-viztamper"
+  },
+  "rimg-p06-viz-altered-surname": {
+   "scenario": "viz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "QQGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p06-viz-altered-dateOfBirth": {
+   "scenario": "viz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "20/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p06-mrz-altered-passportNumber": {
+   "scenario": "mrz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND8504191F3303023<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p06-mrz-altered-surname": {
+   "scenario": "mrz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDQQGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p06-mrz-altered-dateOfBirth": {
+   "scenario": "mrz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000007",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z2000007<2IND8504205F3303023<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p06-both-altered-same-number": {
+   "scenario": "both-altered-same-number",
+   "viz": {
+    "passportNumber": "Z3000700",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z3000700<1IND8504191F3303023<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p06-both-altered-different-number": {
+   "scenario": "both-altered-different-number",
+   "viz": {
+    "passportNumber": "Z3000701",
+    "surname": "IMGSURNAMEG",
+    "givenNames": "IMGFIRSTG MIDG",
+    "nationality": "INDIAN",
+    "sex": "F",
+    "dateOfBirth": "19/04/1985",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "02/03/2033"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEG<<IMGFIRSTG<MIDG<<<<<<<<<<<<",
+    "line2": "Z3000702<7IND8504191F3303023<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p07-consistent": {
+   "scenario": "consistent",
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p07-viz-altered-passportNumber": {
+   "scenario": "viz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000009",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": "img-p07-clean-viztamper"
+  },
+  "rimg-p07-viz-altered-surname": {
+   "scenario": "viz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "QQGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p07-viz-altered-dateOfBirth": {
+   "scenario": "viz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "12/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p07-mrz-altered-passportNumber": {
+   "scenario": "mrz-altered-passportNumber",
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000009<8IND7909113M2907273<<<<<<<<<<<<<<08"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p07-mrz-altered-surname": {
+   "scenario": "mrz-altered-surname",
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDQQGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909113M2907273<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MISMATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:surname"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "surname"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p07-mrz-altered-dateOfBirth": {
+   "scenario": "mrz-altered-dateOfBirth",
+   "viz": {
+    "passportNumber": "Z2000008",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z2000008<5IND7909124M2907273<<<<<<<<<<<<<<04"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MISMATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:dateOfBirth"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "dateOfBirth"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p07-both-altered-same-number": {
+   "scenario": "both-altered-same-number",
+   "viz": {
+    "passportNumber": "Z3000700",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000700<1IND7909113M2907273<<<<<<<<<<<<<<02"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_CONSISTENT",
+    "vizStatus": {},
+    "reasonsInclude": [],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": []
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  },
+  "rimg-p07-both-altered-different-number": {
+   "scenario": "both-altered-different-number",
+   "viz": {
+    "passportNumber": "Z3000701",
+    "surname": "IMGSURNAMEH",
+    "givenNames": "IMGFIRSTH",
+    "nationality": "INDIAN",
+    "sex": "M",
+    "dateOfBirth": "11/09/1979",
+    "placeOfBirth": "TESTVILLE",
+    "dateOfIssue": "01/08/2021",
+    "placeOfIssue": "TESTCITY",
+    "dateOfExpiry": "27/07/2029"
+   },
+   "mrz": {
+    "line1": "P<INDIMGSURNAMEH<<IMGFIRSTH<<<<<<<<<<<<<<<<<",
+    "line2": "Z3000702<7IND7909113M2907273<<<<<<<<<<<<<<00"
+   },
+   "expect": {
+    "outcomes": {
+     "passportNumber": "MISMATCH",
+     "surname": "MATCH",
+     "givenNames": "MATCH",
+     "dateOfBirth": "MATCH",
+     "dateOfExpiry": "MATCH",
+     "sex": "MATCH",
+     "nationality": "MATCH",
+     "placeOfBirth": "NO_MRZ_COUNTERPART",
+     "dateOfIssue": "NO_MRZ_COUNTERPART",
+     "placeOfIssue": "NO_MRZ_COUNTERPART"
+    },
+    "reconciliation": "RECONCILIATION_REVIEW_REQUIRED",
+    "vizStatus": {},
+    "reasonsInclude": [
+     "MISMATCH:passportNumber"
+    ],
+    "qualifiers": {},
+    "vizValueNone": [],
+    "mrzValueNone": [],
+    "contradiction": [
+     "passportNumber"
+    ]
+   },
+   "relation": "SYNTHETIC_VALUE_LEFT_OF_LABEL",
+   "regressionOf": null
+  }
+ }
+}

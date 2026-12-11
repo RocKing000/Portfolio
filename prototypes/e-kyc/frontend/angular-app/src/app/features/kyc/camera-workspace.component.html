@@ -1,0 +1,221 @@
+<section class="workspace" [attr.data-state]="state()" aria-label="Camera workspace">
+  <div class="stage">
+    <!-- The video element is never destroyed during the journey. -->
+    <video #video autoplay playsinline muted [class.mirror]="mirror()" [class.hidden]="!showVideo()"
+           aria-label="Live camera preview"></video>
+
+    @if (preview(); as frame) {
+      <img class="preview" [src]="frame.dataUrl" alt="Captured image preview" [class.mirror]="mirror()" />
+      <span class="preview-tag"><app-icon name="camera" [size]="14" /> Preview · {{ frame.width }}×{{ frame.height }}</span>
+    }
+
+    @if (overlay() === 'document') {
+      <div class="doc-overlay" aria-hidden="true">
+        <div class="doc-frame">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <span class="scan-line"></span>
+        </div>
+      </div>
+    }
+    @if (overlay() === 'face') {
+      <div class="face-overlay" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <mask id="face-hole">
+              <rect width="400" height="300" fill="#fff" />
+              <ellipse cx="200" cy="145" rx="78" ry="104" fill="#000" />
+            </mask>
+          </defs>
+          <rect width="400" height="300" fill="rgba(8,12,24,.55)" mask="url(#face-hole)" />
+          <ellipse class="face-ring" cx="200" cy="145" rx="78" ry="104" />
+        </svg>
+      </div>
+    }
+
+    <!-- HUD -->
+    <div class="hud">
+      <span class="chip" [attr.data-camera]="camera.status()">
+        <span class="led"></span>
+        @switch (camera.status()) {
+          @case ('active') { Live @if (camera.resolution(); as r) { · {{ r.width }}×{{ r.height }} } }
+          @case ('requesting') { Requesting camera… }
+          @case ('denied') { Permission denied }
+          @case ('unavailable') { No camera }
+          @case ('in-use') { Camera busy }
+          @default { Camera off }
+        }
+      </span>
+      @if (sideTag(); as tag) { <span class="chip chip-tag">{{ tag }}</span> }
+      <span class="spacer"></span>
+      @if (camera.isActive() && camera.supportsDeviceSelection()) {
+        <label class="sr-only" for="camera-select">Camera</label>
+        <select id="camera-select" class="cam-select" [value]="camera.activeDeviceId() ?? ''" (change)="onDeviceChange($event)">
+          @for (d of camera.devices(); track d.deviceId) {
+            <option [value]="d.deviceId">{{ d.label }}</option>
+          }
+        </select>
+      }
+    </div>
+
+    @if (camera.isActive() && !ctrl.isProcessing() && !ctrl.isDone()) {
+      @if (autoLiveness() && ctrl.livenessView(); as view) {
+        <div class="headline" role="status" aria-live="assertive" data-testid="liveness-instruction">{{ view.instruction }}</div>
+        @if (view.hint) { <div class="liveness-hint" role="status" aria-live="polite" data-testid="liveness-hint">{{ view.hint }}</div> }
+      } @else {
+        <div class="headline" role="status" aria-live="polite">{{ guidance().headline }}</div>
+      }
+    }
+
+    <!-- Veils -->
+    @switch (state()) {
+      @case ('INITIALIZING') {
+        <div class="veil veil-start">
+          <div class="hero">
+            <span class="hero-icon"><app-icon name="shield" [size]="34" /></span>
+            <h1>Verify your identity</h1>
+            <p>Capture your identity document and a selfie. Everything happens on this screen.</p>
+            <button type="button" class="btn btn-primary btn-lg" (click)="ctrl.startCapture()" [disabled]="ctrl.store.busy()"
+                    data-testid="start-capture">
+              @if (ctrl.store.busy()) { <span class="spinner"></span> } @else { <app-icon name="camera" /> }
+              Start Capture
+            </button>
+            <span class="fine">Demo build · results are simulated and are not an identity verification</span>
+          </div>
+        </div>
+      }
+      @case ('CAMERA_PERMISSION_REQUIRED') {
+        <div class="veil"><span class="spinner big"></span><p>Waiting for camera permission…</p>
+          <p class="sub">Click <strong>Allow</strong> in your browser’s permission prompt.</p></div>
+      }
+      @case ('CAMERA_READY') {
+        <div class="veil veil-light"><span class="spinner big"></span><p>Camera ready, starting your journey…</p></div>
+      }
+      @case ('ERROR') {
+        <div class="veil veil-error" role="alert">
+          <app-icon name="alert" [size]="36" />
+          <p>{{ ctrl.context().lastError }}</p>
+          <div class="row">
+            <button type="button" class="btn btn-primary" (click)="ctrl.retry()"><app-icon name="refresh" /> Try again</button>
+            @if (ctrl.store.session() && !ctrl.store.session()!.isTerminal) {
+              <button type="button" class="btn btn-ghost on-dark" (click)="ctrl.cancel()">Cancel session</button>
+            }
+          </div>
+        </div>
+      }
+      @case ('RETRY_REQUIRED') {
+        <div class="veil veil-warn" role="alert">
+          <app-icon name="refresh" [size]="34" />
+          <p>{{ ctrl.context().retryMessage }}</p>
+          <button type="button" class="btn btn-primary" (click)="ctrl.retry()" [disabled]="ctrl.store.busy()" data-testid="retry">
+            {{ ctrl.store.session()?.processingPending ? 'Retry processing' : 'Capture again' }}
+          </button>
+        </div>
+      }
+      @case ('COMPLETED') {
+        @if (ctrl.infoRequest(); as request) {
+          <div class="veil veil-warn" role="alert" data-testid="info-request">
+            <app-icon name="info" [size]="36" />
+            <p>{{ request }}</p>
+            <p class="sub">Reference {{ ctrl.store.reference() }}</p>
+            <button type="button" class="btn btn-primary" (click)="ctrl.continueAfterInfoRequest()" data-testid="continue-info-request">
+              <app-icon name="camera" /> Continue
+            </button>
+          </div>
+        } @else if (ctrl.store.session()?.status === 'EXPIRED') {
+          <div class="veil veil-done" role="status" data-testid="session-expired">
+            <app-icon name="history" [size]="40" [stroke]="2.5" />
+            <p>This session expired because it was inactive, camera turned off.</p>
+            <p class="sub">Reference {{ ctrl.store.reference() }}</p>
+            <button type="button" class="btn btn-primary" (click)="ctrl.newSession()" data-testid="new-session">Start a new session</button>
+          </div>
+        } @else {
+          <div class="veil veil-done">
+            <app-icon [name]="ctrl.store.session()?.status === 'COMPLETED' ? 'check' : 'info'" [size]="40" [stroke]="2.5" />
+            <p>Journey finished, camera turned off.</p>
+            <p class="sub">Reference {{ ctrl.store.reference() }}</p>
+            <button type="button" class="btn btn-primary" (click)="ctrl.newSession()" data-testid="new-session">Start a new session</button>
+          </div>
+        }
+      }
+    }
+
+    @if (ctrl.isProcessing()) {
+      <div class="veil veil-processing" role="status" aria-live="polite">
+        <div class="orbit"><span></span></div>
+        <p>{{ guidance().operation ?? 'Processing…' }}</p>
+        <p class="sub">{{ guidance().headline }}</p>
+      </div>
+    }
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    @if (isPreparing()) {
+      <span class="muted">Get ready, the camera will switch to capture mode automatically.</span>
+      <button type="button" class="btn btn-primary" (click)="ctrl.ready()">I’m ready</button>
+    } @else if (autoLiveness()) {
+      <div class="liveness-controls">
+        @if (ctrl.livenessPrompt(); as prompt) {
+          <span role="alert" data-testid="liveness-prompt">{{ prompt.message }}</span>
+          @if (prompt.canRetry) {
+            <button type="button" class="btn btn-primary" (click)="ctrl.retryLiveness()" data-testid="liveness-retry">Try again</button>
+          }
+        } @else {
+          <span class="muted hint">Follow the instructions. Your selfie is taken automatically.</span>
+          @if (ctrl.livenessView(); as view) {
+            <progress [max]="view.totalActions + 1" [value]="view.completedActions" data-testid="liveness-progress"
+                      aria-label="Liveness check progress"></progress>
+            <span class="muted">{{ view.completedActions }} of {{ view.totalActions }} actions</span>
+          }
+        }
+        <span class="muted hint" id="liveness-assist-help">Cannot do the actions? A reviewer can complete this step instead.</span>
+        <button type="button" class="btn btn-ghost" (click)="ctrl.requestAssistedReview()" [disabled]="ctrl.uploading()"
+                aria-describedby="liveness-assist-help" data-testid="liveness-assist">I can’t do this, ask a person</button>
+      </div>
+    } @else if (ctrl.isCapturing() && ctrl.captureTimedOut() && state() !== 'SELFIE_CAPTURE') {
+      <div class="auto-controls" data-testid="capture-timed-out">
+        <span role="alert">The time limit for photographing your document has passed. Hold the document in view and send the
+          photo to a person to check.</span>
+        <button type="button" class="btn btn-primary" (click)="ctrl.askPersonForDocument()" [disabled]="ctrl.uploading()"
+                data-testid="document-assist">Ask a person</button>
+      </div>
+    } @else if (ctrl.isCapturing()) {
+      <!-- Capture is automatic: there is no shutter. The status says what is being waited for. -->
+      <div class="auto-controls" data-testid="auto-capture" [attr.data-phase]="ctrl.auto().phase">
+        @if (ctrl.lastCaptured(); as saved) {
+          <span class="saved" data-testid="last-captured"><app-icon name="check" [size]="14" /> Saved: {{ saved }}</span>
+        }
+        <span class="auto-status" role="status" aria-live="polite" data-testid="auto-status">
+          <strong>{{ phaseLabel() }}.</strong> {{ ctrl.auto().hint }}
+        </span>
+        @if (ctrl.autoPaused() && !ctrl.autoOptions.manualFallback) {
+          <button type="button" class="btn btn-primary" (click)="ctrl.retryAutoCapture()" data-testid="auto-retry">Try again</button>
+        }
+        @if (ctrl.manualOffered()) {
+          <span class="muted hint" id="manual-help" data-testid="manual-help">
+            Automatic capture is still looking. You can also take the photo yourself.
+            @if (state() !== 'SELFIE_CAPTURE') { If it still cannot be read, a person will check it. }
+          </span>
+          <button type="button" class="shutter" (click)="ctrl.captureManually()" [disabled]="ctrl.autoPaused()"
+                  [attr.aria-label]="captureLabel()" aria-describedby="manual-help" data-testid="capture"><span></span></button>
+        }
+        @if (state() === 'SELFIE_CAPTURE' && !ctrl.livenessEnabled()) {
+          <span class="muted hint" id="assist-help">If your face is not picked up, a reviewer can complete this step instead.</span>
+          <button type="button" class="btn btn-ghost" (click)="ctrl.requestAssistedReview()" [disabled]="ctrl.uploading()"
+                  aria-describedby="assist-help" data-testid="selfie-assist">I can’t do this, ask a person</button>
+        }
+        @if (state() !== 'SELFIE_CAPTURE') {
+          <span class="muted hint" id="document-assist-help">Damaged or hard to read? Send this photo to a person instead. They will
+            check your whole application, which takes longer.</span>
+          <button type="button" class="btn btn-ghost" (click)="ctrl.askPersonForDocument()" [disabled]="ctrl.uploading()"
+                  aria-describedby="document-assist-help" data-testid="document-assist">Ask a person</button>
+        }
+      </div>
+    } @else if (ctrl.isPreviewing()) {
+      <span class="muted" role="status"><span class="spinner"></span> Saving the capture…</span>
+    } @else {
+      <span class="muted">{{ guidance().headline }}</span>
+    }
+  </div>
+</section>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Kyc.API/Kyc.API.csproj" />
+  <Project Path="Kyc.Tests/Kyc.Tests.csproj" />
+</Solution>

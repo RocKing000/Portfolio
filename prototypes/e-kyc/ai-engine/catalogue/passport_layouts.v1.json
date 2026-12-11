@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "catalogueVersion": "passport-layouts/1.0.0",
+  "status": "FOUNDATION_GEOMETRY_UNVERIFIED",
+  "generatedNote": "Hand-maintained evidence catalogue. A coordinate may be added only together with a verified source id that contains a specimen or a dimensioned drawing.",
+  "sources": [
+    {
+      "id": "PSR-01",
+      "title": "ICAO Doc 9303 Part 4 (8th ed., 2021)",
+      "verification": "VERIFIED_LOCAL_TEXT",
+      "provides": "technical rules"
+    },
+    {
+      "id": "PSR-02",
+      "title": "ICAO Doc 9303 Part 3 (8th ed., 2021)",
+      "verification": "VERIFIED_LOCAL_TEXT",
+      "provides": "technical rules"
+    },
+    {
+      "id": "PSR-03",
+      "title": "BPR&D Forensic Examination of Indian Passport (2013)",
+      "verification": "NOT_LOCATED",
+      "provides": "unknown"
+    },
+    {
+      "id": "PSR-04",
+      "title": "EU PRADO IND-AO-01001",
+      "verification": "SEARCH_SNIPPET_ONLY",
+      "provides": "specimen record (not retrieved)"
+    },
+    {
+      "id": "PSR-05",
+      "title": "Passport Seva ePassport FAQ",
+      "verification": "SEARCH_SNIPPET_ONLY",
+      "provides": "descriptive"
+    },
+    {
+      "id": "PSR-06",
+      "title": "MEA Rajya Sabha answer 1 Aug 2024",
+      "verification": "NOT_LOCATED",
+      "provides": "descriptive"
+    },
+    {
+      "id": "PSR-07",
+      "title": "DocXPand-25k",
+      "verification": "ABSTRACT_ONLY",
+      "provides": "dataset / methodology"
+    },
+    {
+      "id": "PSR-08",
+      "title": "MIDV-2020 and MIDV-500",
+      "verification": "ABSTRACT_ONLY",
+      "provides": "dataset / methodology"
+    },
+    {
+      "id": "PSR-09",
+      "title": "Confidence-Aware Document OCR Error Detection (2024)",
+      "verification": "ABSTRACT_ONLY",
+      "provides": "methodology"
+    },
+    {
+      "id": "PSR-10",
+      "title": "Beyond Accuracy ... Conformal Prediction (2026)",
+      "verification": "ABSTRACT_ONLY",
+      "provides": "methodology"
+    },
+    {
+      "id": "PSR-11",
+      "title": "MEA tender corrigendum, passport personalisation (2017)",
+      "verification": "VERIFIED_LOCAL_TEXT",
+      "provides": "field table (not a specimen)"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "IND_PASSPORT_EPASSPORT_CURRENT",
+      "displayName": "Current Indian ePassport generation (chip-enabled)",
+      "status": "DESCRIBED_GEOMETRY_UNVERIFIED",
+      "evidence": [
+        "PSR-05",
+        "PSR-06",
+        "PSR-11"
+      ],
+      "evidenceSummary": "A chip-enabled booklet exists (Passport Seva FAQ snippet: RFID chip and antenna, gold symbol below the FRONT COVER). The 2017 MEA table supplies the data-page field set and a two-line MRZ at the bottom of the first page. No specimen image and no field positions were obtained.",
+      "dataPage": {
+        "orientation": {
+          "status": "UNKNOWN",
+          "evidence": []
+        },
+        "photoRegion": {
+          "status": "UNKNOWN",
+          "evidence": []
+        },
+        "signatureRegion": {
+          "status": "UNKNOWN",
+          "evidence": []
+        },
+        "vizFieldRegions": {
+          "status": "UNKNOWN",
+          "evidence": []
+        },
+        "mrzRegion": {
+          "status": "DOCUMENTED_QUALITATIVE",
+          "description": "two lines at the bottom of the first page (PSR-11); coordinates unknown",
+          "evidence": [
+            "PSR-11"
+          ]
+        }
+      },
+      "mrz": {
+        "format": "TD3",
+        "lines": 2,
+        "charactersPerLine": 44,
+        "evidence": [
+          "PSR-01"
+        ]
+      },
+      "supportedFields": [
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "nationality",
+        "sex",
+        "dateOfBirth",
+        "dateOfExpiry",
+        "mrzLines"
+      ],
+      "uncertainFields": [
+        "placeOfBirth",
+        "dateOfIssue",
+        "issuingAuthorityOrPlace",
+        "portrait",
+        "signature"
+      ],
+      "unsupportedFields": [],
+      "distinguishingFromLegacy": {
+        "status": "NO_EVIDENCE_BACKED_DISCRIMINATOR",
+        "note": "The only documented visible marker of an ePassport is on the front cover, which is not on a data-page image."
+      },
+      "unresolved": [
+        "data-page geometry",
+        "whether VIZ labels differ from the legacy booklet",
+        "whether the field set is identical to PSR-11 on the chip generation",
+        "any security-feature appearance (deliberately not modelled)"
+      ]
+    },
+    {
+      "id": "IND_PASSPORT_LEGACY_BOOKLET",
+      "displayName": "Older Indian legacy booklet generations (non-chip)",
+      "status": "DESCRIBED_GEOMETRY_UNVERIFIED",
+      "evidence": [
+        "PSR-04",
+        "PSR-11"
+      ],
+      "evidenceSummary": "PRADO lists an ordinary Indian passport IND-AO-01001 (first issued 1 June 2000, 36 pages, 88 x 125 mm; seen only through search-result text, the page itself returned HTTP 403). Whether its data page matches the 2017 field table is unverified.",
+      "dataPage": {
+        "orientation": {
+          "status": "UNKNOWN",
+          "evidence": []
+        },
+        "photoRegion": {
+          "status": "UNKNOWN",
+          "evidence": []
+        },
+        "signatureRegion": {
+          "status": "UNKNOWN",
+          "evidence": []
+        },
+        "vizFieldRegions": {
+          "status": "UNKNOWN",
+          "evidence": []
+        },
+        "mrzRegion": {
+          "status": "DOCUMENTED_QUALITATIVE",
+          "description": "ICAO TD3 two-line MRZ (PSR-01); position on this booklet not verified",
+          "evidence": [
+            "PSR-01"
+          ]
+        }
+      },
+      "mrz": {
+        "format": "TD3",
+        "lines": 2,
+        "charactersPerLine": 44,
+        "evidence": [
+          "PSR-01"
+        ]
+      },
+      "supportedFields": [
+        "mrzLines"
+      ],
+      "uncertainFields": [
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "nationality",
+        "sex",
+        "dateOfBirth",
+        "dateOfExpiry",
+        "placeOfBirth",
+        "dateOfIssue",
+        "issuingAuthorityOrPlace",
+        "portrait",
+        "signature"
+      ],
+      "unsupportedFields": [],
+      "distinguishingFromLegacy": {
+        "status": "NO_EVIDENCE_BACKED_DISCRIMINATOR",
+        "note": "Several earlier generations may exist; PRADO lists only one record seen here."
+      },
+      "unresolved": [
+        "how many legacy generations exist",
+        "VIZ label wording per generation",
+        "data-page geometry per generation",
+        "MRZ presence on pre-MRP booklets (out of scope)"
+      ]
+    },
+    {
+      "id": "UNSUPPORTED_OR_UNRESOLVED_LAYOUT",
+      "displayName": "Layout not established",
+      "status": "FALLBACK",
+      "evidence": [],
+      "evidenceSummary": "Used whenever the generation or layout cannot be established from evidence. Routes to MANUAL_REVIEW_REQUIRED; never to rejection.",
+      "dataPage": {},
+      "mrz": {
+        "format": "TD3",
+        "lines": 2,
+        "charactersPerLine": 44,
+        "evidence": [
+          "PSR-01"
+        ]
+      },
+      "supportedFields": [],
+      "uncertainFields": [],
+      "unsupportedFields": [
+        "*"
+      ],
+      "distinguishingFromLegacy": {
+        "status": "NOT_APPLICABLE"
+      },
+      "unresolved": [
+        "diplomatic, official, emergency-certificate and other passport categories",
+        "pre-MRP handwritten booklets"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "name": "documentType",
+      "label": "Type",
+      "dataType": "string",
+      "format": "P (first MRZ character)",
+      "requirement": "required",
+      "normalisation": "upper-case; no other change",
+      "validation": "must be 'P' for a passport MRZ",
+      "mrzCrossCheck": {
+        "mrzField": "documentCode",
+        "comparison": "exact on first character"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "DOCUMENT_META",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01",
+        "PSR-11"
+      ]
+    },
+    {
+      "name": "issuingCountry",
+      "label": "Country code",
+      "dataType": "string",
+      "format": "3 upper-case letters, ICAO state code",
+      "requirement": "required",
+      "normalisation": "upper-case",
+      "validation": "MRZ issuing state is 'IND' for an Indian passport",
+      "mrzCrossCheck": {
+        "mrzField": "issuingState",
+        "comparison": "exact"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "DOCUMENT_META",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01",
+        "PSR-02"
+      ]
+    },
+    {
+      "name": "passportNumber",
+      "label": "Passport No.",
+      "dataType": "identifier",
+      "format": "^[A-Z][0-9]{7}$ (project rule; 8 characters per PSR-11)",
+      "requirement": "required",
+      "normalisation": "upper-case, whitespace removed; NO character-confusion substitution",
+      "validation": "regex; MRZ number check digit when MRZ read",
+      "mrzCrossCheck": {
+        "mrzField": "documentNumber",
+        "comparison": "exact",
+        "requires": "documentNumber check digit VALID"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "PRIMARY_IDENTIFIER",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01",
+        "PSR-11"
+      ],
+      "notes": "The 9-character MRZ field is filler-padded; the 8-character format is a project rule from PSR-11 and not an ICAO rule."
+    },
+    {
+      "name": "surname",
+      "label": "Surname",
+      "dataType": "name",
+      "format": "up to 39 chars VIZ (PSR-11)",
+      "requirement": "required",
+      "normalisation": "upper-case compare form: diacritics transliterated, apostrophe omitted, hyphen to space (PSR-02)",
+      "validation": "letters, space, apostrophe, hyphen, full stop",
+      "mrzCrossCheck": {
+        "mrzField": "name.primary",
+        "comparison": "normalised equality; prefix allowed when the MRZ name field ends in a letter (possible truncation, PSR-01)"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "PERSONAL",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01",
+        "PSR-02",
+        "PSR-11"
+      ]
+    },
+    {
+      "name": "givenNames",
+      "label": "Given Name(s)",
+      "dataType": "name",
+      "format": "up to 39 chars VIZ (PSR-11)",
+      "requirement": "required",
+      "normalisation": "as surname",
+      "validation": "as surname",
+      "mrzCrossCheck": {
+        "mrzField": "name.secondary",
+        "comparison": "as surname"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "PERSONAL",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01",
+        "PSR-02",
+        "PSR-11"
+      ]
+    },
+    {
+      "name": "nationality",
+      "label": "Nationality",
+      "dataType": "string",
+      "format": "'INDIAN' pre-printed on ordinary booklets (PSR-11)",
+      "requirement": "required",
+      "normalisation": "upper-case",
+      "validation": "INDIAN or IND for this project",
+      "mrzCrossCheck": {
+        "mrzField": "nationality",
+        "comparison": "INDIAN<->IND only; any other value is UNRESOLVED_MAPPING"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "DOCUMENT_META",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-11",
+        "PSR-01"
+      ],
+      "notes": "The nationality characters are NOT covered by any MRZ check digit (positions 11-13 are outside the composite)."
+    },
+    {
+      "name": "sex",
+      "label": "Sex",
+      "dataType": "enum",
+      "format": "M | F | T in VIZ (PSR-11); F | M | '<' in MRZ (PSR-01)",
+      "requirement": "required",
+      "normalisation": "upper-case single letter",
+      "validation": "VIZ in {M,F,T}",
+      "mrzCrossCheck": {
+        "mrzField": "sex",
+        "comparison": "M/F exact. T (VIZ) <-> MRZ is NOT documented in the sources: UNRESOLVED_MAPPING -> manual review"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "PERSONAL",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01",
+        "PSR-11"
+      ],
+      "notes": "MRZ sex (position 21) is outside every check digit."
+    },
+    {
+      "name": "dateOfBirth",
+      "label": "Date of Birth",
+      "dataType": "date",
+      "format": "DD/MM/YYYY in VIZ (PSR-11); YYMMDD in MRZ (PSR-02)",
+      "requirement": "required",
+      "normalisation": "parsed to ISO date only when day, month and 4-digit year are all read",
+      "validation": "real calendar date, not in the future",
+      "mrzCrossCheck": {
+        "mrzField": "birthDate",
+        "comparison": "YY, MM, DD equality (century never guessed); requires birthDate check digit VALID"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "PERSONAL",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-02",
+        "PSR-11"
+      ]
+    },
+    {
+      "name": "placeOfBirth",
+      "label": "Place of Birth",
+      "dataType": "text",
+      "format": "up to 39 chars (PSR-11)",
+      "requirement": "generation_dependent",
+      "normalisation": "upper-case compare form; stored value is not altered",
+      "validation": "non-empty, letters/space/punctuation",
+      "mrzCrossCheck": null,
+      "onMissing": "MANUAL_REVIEW_REQUIRED only if the profile makes it required; otherwise omitted",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "PERSONAL",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-11"
+      ],
+      "notes": "Not in the MRZ, so it can never be cross-checked. Whether it is present on every generation is unverified."
+    },
+    {
+      "name": "dateOfIssue",
+      "label": "Date of Issue",
+      "dataType": "date",
+      "format": "DD/MM/YYYY (PSR-11)",
+      "requirement": "optional",
+      "normalisation": "as dateOfBirth",
+      "validation": "real date, not after expiry",
+      "mrzCrossCheck": null,
+      "onMissing": "omitted (not blocking)",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "DOCUMENT_META",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-11"
+      ],
+      "notes": "Not in the MRZ."
+    },
+    {
+      "name": "dateOfExpiry",
+      "label": "Date of Expiry",
+      "dataType": "date",
+      "format": "DD/MM/YYYY (PSR-11); YYMMDD in MRZ",
+      "requirement": "required",
+      "normalisation": "as dateOfBirth",
+      "validation": "real date, after issue",
+      "mrzCrossCheck": {
+        "mrzField": "expiryDate",
+        "comparison": "YY, MM, DD equality; requires expiryDate check digit VALID"
+      },
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "DOCUMENT_META",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-02",
+        "PSR-11"
+      ],
+      "notes": "An expired date routes to review as DOCUMENT_EXPIRED (Phase 2 behaviour kept); there is no automatic rejection."
+    },
+    {
+      "name": "issuingAuthorityOrPlace",
+      "label": "Place of Issue",
+      "dataType": "text",
+      "format": "up to 25 chars (PSR-11)",
+      "requirement": "generation_dependent",
+      "normalisation": "upper-case compare form",
+      "validation": "non-empty",
+      "mrzCrossCheck": null,
+      "onMissing": "omitted (not blocking)",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "DOCUMENT_META",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-11"
+      ],
+      "notes": "Labelled 'Place of Issue' in the 2017 table; no separate authority field is documented."
+    },
+    {
+      "name": "portrait",
+      "label": "Holder photograph",
+      "dataType": "region",
+      "format": "presence + measured quality numbers (no image stored)",
+      "requirement": "required",
+      "normalisation": "none",
+      "validation": "exactly one face in the photo region (existing Phase 4 locator, untuned geometry)",
+      "mrzCrossCheck": null,
+      "onMissing": "RECAPTURE_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "BIOMETRIC_ADJACENT",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-11"
+      ],
+      "notes": "Reuses face_match.portrait.locate_portrait. Region constants are untuned (docs/biometrics/PASSPORT_PORTRAIT_EXTRACTION.md)."
+    },
+    {
+      "name": "signature",
+      "label": "Holder signature",
+      "dataType": "region",
+      "format": "presence + quality numbers (no image stored)",
+      "requirement": "optional",
+      "normalisation": "none",
+      "validation": "presence only",
+      "mrzCrossCheck": null,
+      "onMissing": "omitted (not blocking)",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "BIOMETRIC_ADJACENT",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-11"
+      ],
+      "notes": "The 2017 table lists a signature on the first page; its region is not located by any code."
+    },
+    {
+      "name": "mrzLines",
+      "label": "MRZ",
+      "dataType": "mrz",
+      "format": "2 x 44 characters, alphabet A-Z 0-9 '<'",
+      "requirement": "required",
+      "normalisation": "whitespace removal only; no character substitution",
+      "validation": "strict TD3 parse (modules/passport/mrz.py)",
+      "mrzCrossCheck": null,
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "PRIMARY_IDENTIFIER",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01",
+        "PSR-02"
+      ],
+      "notes": "Transient: the raw lines are parsed in memory and NEVER persisted, logged or returned."
+    },
+    {
+      "name": "mrzParsed",
+      "label": "MRZ parsed fields",
+      "dataType": "object",
+      "format": "see MrzResult",
+      "requirement": "derived",
+      "normalisation": "none",
+      "validation": "derived from mrzLines",
+      "mrzCrossCheck": null,
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "PERSONAL",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01"
+      ]
+    },
+    {
+      "name": "mrzCheckDigits",
+      "label": "MRZ check-digit results",
+      "dataType": "object",
+      "format": "VALID | INVALID | NOT_APPLICABLE | UNREADABLE per field",
+      "requirement": "derived",
+      "normalisation": "none",
+      "validation": "modulus 10, weights 7-3-1 (PSR-02 s4.9)",
+      "mrzCrossCheck": null,
+      "onMissing": "MANUAL_REVIEW_REQUIRED",
+      "onAmbiguous": "MANUAL_REVIEW_REQUIRED",
+      "onContradiction": "MANUAL_REVIEW_REQUIRED",
+      "sensitivity": "DOCUMENT_META",
+      "persistRawText": false,
+      "evidence": [
+        "PSR-01",
+        "PSR-02"
+      ],
+      "notes": "Consistency only. A valid check digit does not show the document is genuine or unaltered."
+    }
+  ],
+  "outcomes": [
+    "EXTRACTION_COMPLETE",
+    "RECAPTURE_REQUIRED",
+    "MANUAL_REVIEW_REQUIRED",
+    "PROCESSING_ERROR"
+  ],
+  "unresolvedEvidenceGaps": [
+    "No specimen image or field-position specification for any Indian passport data page was obtained (all geometry UNKNOWN).",
+    "No evidence-backed way to tell the ePassport data page from the legacy data page; layout resolution therefore returns UNSUPPORTED_OR_UNRESOLVED_LAYOUT.",
+    "PRADO IND-AO-01001 returned HTTP 403 to automated retrieval; it was seen only through search-result text.",
+    "BPR&D 'Forensic Examination of Indian Passport' (2013) could not be located; no content is used from it.",
+    "The 1 August 2024 Rajya Sabha answer could not be located; no content is used from it.",
+    "MRZ representation of VIZ sex 'T' is not documented in the retrieved sources.",
+    "Whether Indian passports use the MRZ optional/personal-number field, and with what content, is not documented in the retrieved sources.",
+    "ICAO Part 3/4 text is the Eighth Edition; a later edition was not checked.",
+    "No real, consented or public Indian passport image exists in this project; every test value is fictitious."
+  ]
+}

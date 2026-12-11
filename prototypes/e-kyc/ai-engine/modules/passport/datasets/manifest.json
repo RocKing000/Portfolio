@@ -1,0 +1,5513 @@
+{
+ "schema": "passport-eval-manifest/1",
+ "datasetVersion": "24fea99bc08cca7d",
+ "registry": "registry.json",
+ "evidenceTiers": [
+  "MOCK_DOCUMENT_ROBUSTNESS",
+  "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+  "TD3_CONFORMANCE",
+  "VERIFIED_INDIAN_LAYOUT"
+ ],
+ "verifiedIndianLayoutSamples": 0,
+ "samples": [
+  {
+   "sampleId": "td3-valid-00",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-00",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-00",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-01",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-01",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-01",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-02",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-02",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-02",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-03",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-03",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-03",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-04",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-04",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-04",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-05",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-05",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-05",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-06",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-06",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P06",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-06",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-07",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-07",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P07",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-07",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-08",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-08",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-08",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-09",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-09",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P09",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-09",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-10",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-10",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P10",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-10",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-11",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-11",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P11",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-11",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "issuing_state",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-sex-filler",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-sex-filler",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-sex-filler",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "issues",
+     "sex",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-no-given-names",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-no-given-names",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-no-given-names",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "issues",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-optional-data",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-optional-data",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-optional-data",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "issues",
+     "optional_data_present",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-short-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-short-number",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-short-number",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "document_number",
+     "issues",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-name-field-full",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-name-field-full",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-name-field-full",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "issues",
+     "name_maybe_truncated",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-compound-names",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-compound-names",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-compound-names",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "given_names",
+     "issues",
+     "status",
+     "surname"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-icao-specimen",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-icao-specimen",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P06",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-icao-specimen",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "issues",
+     "issuing_state",
+     "optional_data_present",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-valid-optional-filler-cd",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-valid-optional-filler-cd",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P07",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-valid-optional-filler-cd",
+    "family": "valid",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "issues",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-len-l1-43",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-len-l1-43",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-len-l1-43",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-len-l1-45",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-len-l1-45",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-len-l1-45",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-len-l2-43",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-len-l2-43",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-len-l2-43",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-len-l2-45",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-len-l2-45",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-len-l2-45",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-len-l1-empty",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-len-l1-empty",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-len-l1-empty",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-charset-lower",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-charset-lower",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-charset-lower",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-charset-space",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-charset-space",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-charset-space",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-charset-hyphen",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-charset-hyphen",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-charset-hyphen",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-charset-accent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-charset-accent",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-charset-accent",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-code-not-P",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-code-not-P",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-code-not-P",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-code-V",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-code-V",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-code-V",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-absent",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-absent",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-absent",
+    "family": "structure",
+    "keys": [
+     "checks",
+     "issues",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-documentNumber",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-documentNumber",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-documentNumber",
+    "family": "checkdigit-single",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-birthDate",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-birthDate",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-birthDate",
+    "family": "checkdigit-single",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-expiryDate",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-expiryDate",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-expiryDate",
+    "family": "checkdigit-single",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-optionalData",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-optionalData",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-optionalData",
+    "family": "checkdigit-single",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-composite",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-composite",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-composite",
+    "family": "checkdigit-single",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-number-data-altered",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-number-data-altered",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-number-data-altered",
+    "family": "checkdigit-single",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-multi-number-birth",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-multi-number-birth",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-multi-number-birth",
+    "family": "checkdigit-multi",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-multi-birth-expiry-optional",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-multi-birth-expiry-optional",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-multi-birth-expiry-optional",
+    "family": "checkdigit-multi",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cd-multi-all",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cd-multi-all",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cd-multi-all",
+    "family": "checkdigit-multi",
+    "keys": [
+     "all_checks_valid",
+     "checks",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-ambiguous-10",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-ambiguous-10",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-ambiguous-10",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-ambiguous-20",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-ambiguous-20",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-ambiguous-20",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-1990",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-1990",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-1990",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-2005",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-2005",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-2005",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-month13",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-month13",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P06",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-month13",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-day32",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-day32",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P07",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-day32",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-30feb",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-30feb",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-30feb",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-29feb-nonleap",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-29feb-nonleap",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P09",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-29feb-nonleap",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-29feb-2000",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-29feb-2000",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P10",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-29feb-2000",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-partial",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-partial",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P11",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-partial",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-birth-all-filler",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-birth-all-filler",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-birth-all-filler",
+    "family": "dates",
+    "keys": [
+     "birth",
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-expiry-1999",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-expiry-1999",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-expiry-1999",
+    "family": "dates",
+    "keys": [
+     "checks",
+     "expiry",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-expiry-2034",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-expiry-2034",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-expiry-2034",
+    "family": "dates",
+    "keys": [
+     "checks",
+     "expiry",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-expiry-implausible",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-expiry-implausible",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-expiry-implausible",
+    "family": "dates",
+    "keys": [
+     "checks",
+     "expiry",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-date-expiry-month00",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-date-expiry-month00",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-date-expiry-month00",
+    "family": "dates",
+    "keys": [
+     "checks",
+     "expiry",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-fill-number-empty",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-fill-number-empty",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-fill-number-empty",
+    "family": "fillers",
+    "keys": [
+     "checks",
+     "document_number",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-fill-nationality",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-fill-nationality",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P06",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-fill-nationality",
+    "family": "fillers",
+    "keys": [
+     "checks",
+     "nationality",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-fill-name-empty",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-fill-name-empty",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P07",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-fill-name-empty",
+    "family": "fillers",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-sex-X",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-sex-X",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-sex-X",
+    "family": "fillers",
+    "keys": [
+     "checks",
+     "issues_include",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-O0-dob-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-O0-dob-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-O0-dob-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-O0-dob-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-O0-dob-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-O0-dob-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-I1-dob-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-I1-dob-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-I1-dob-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-I1-dob-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-I1-dob-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-I1-dob-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-B8-dob-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-B8-dob-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-B8-dob-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-B8-dob-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-B8-dob-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-B8-dob-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-S5-dob-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-S5-dob-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-S5-dob-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-S5-dob-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-S5-dob-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-S5-dob-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-O0-dob2-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-O0-dob2-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-O0-dob2-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-O0-dob2-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-O0-dob2-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-O0-dob2-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-false-repair-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-false-repair-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-false-repair-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-false-repair-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-false-repair-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-false-repair-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-1I-nationality-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-1I-nationality-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P06",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-1I-nationality-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "nationality",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-1I-nationality-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-1I-nationality-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P06",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-1I-nationality-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-O0-number-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-O0-number-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-O0-number-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-O0-number-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-O0-number-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-O0-number-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-unmapped-strict",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-unmapped-strict",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P07",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-unmapped-strict",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-conf-unmapped-repair",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-conf-unmapped-repair",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P07",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-conf-unmapped-repair",
+    "family": "confusion",
+    "keys": [
+     "all_checks_valid",
+     "decision",
+     "repairs",
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-agree",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-agree",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-agree",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-number",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-number",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-number",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-number-confusion",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-number-confusion",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-number-confusion",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-dob",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-dob",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-dob",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-expiry-year",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-expiry-year",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-expiry-year",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-surname",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-surname",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-given",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-given",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P06",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-given",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-sex-flip",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-sex-flip",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P07",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-sex-flip",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-sex-T",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-sex-T",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-sex-T",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-sex-X",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-sex-X",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P09",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-sex-X",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-sex-filler",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-sex-filler",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P10",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-sex-filler",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-nationality-other",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-nationality-other",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P11",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-nationality-other",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-nationality-IND",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-nationality-IND",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-nationality-IND",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-date-iso",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-date-iso",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-date-iso",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-date-short",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-date-short",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-date-short",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-date-separators",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-date-separators",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-date-separators",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-apostrophe",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-apostrophe",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-apostrophe",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-hyphen",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-hyphen",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-hyphen",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-truncated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-truncated",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P06",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-truncated",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-mrz-unreliable",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-mrz-unreliable",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P07",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-mrz-unreliable",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-viz-missing",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-viz-missing",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-viz-missing",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "td3-cmp-mrz-unavailable",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#td3-cmp-mrz-unavailable",
+   "evidenceTier": "TD3_CONFORMANCE",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P09",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "td3-cmp-mrz-unavailable",
+    "family": "viz-mrz",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious text record. Rules are ICAO-derived; says nothing about real passports, OCR or layouts. Expected results are rule-derived, not human-annotated.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-complete",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-complete",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P00",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-complete",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-optional-fields-missing",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-optional-fields-missing",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P01",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-optional-fields-missing",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-required-missing-surname",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-required-missing-surname",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P02",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-required-missing-surname",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-issuer-not-ind",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-issuer-not-ind",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P03",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-issuer-not-ind",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-expired",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-expired",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P04",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-expired",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-birth-ambiguous",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-birth-ambiguous",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P10",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-birth-ambiguous",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-sex-T",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-sex-T",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P11",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-sex-T",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-number-disagree",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-number-disagree",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P08",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-number-disagree",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-blur-fields-unread",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-blur-fields-unread",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P09",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-blur-fields-unread",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "sem-check-digit-failed",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "modules/passport/tests/fixtures/td3/cases.json#sem-check-digit-failed",
+   "evidenceTier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "category": "SYNTHETIC",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": null,
+   "personSeed": "P05",
+   "captureType": "TEXT_RECORD",
+   "degradations": [],
+   "expected": {
+    "fixtureCase": "sem-check-digit-failed",
+    "family": "semantics",
+    "keys": [
+     "status"
+    ]
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Fictitious field semantics from MEA 2017 field table and ICAO rules. No layout, geometry or specimen is represented. Rule-derived expectations, not human annotation.",
+   "visual": false,
+   "indianSpecimenClaim": false
+  },
+  {
+   "sampleId": "img-p00-clean",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-clean.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-clean"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98556,
+   "sha256": "36afbe79d29915a7383e4b052f44c889af282c29dccfe356d5fe056b48ca1ea8"
+  },
+  {
+   "sampleId": "img-p00-blur",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-blur.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_BLUR",
+   "degradations": [
+    "blur"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-blur"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 53895,
+   "sha256": "c39bafd36d484ffb19d23238aee1815184a6f6289d319083750a658b17f13628"
+  },
+  {
+   "sampleId": "img-p00-dark",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-dark.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_DARK",
+   "degradations": [
+    "dark"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-dark"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 61245,
+   "sha256": "cd25bf31669207d4add2a0dcdf2f0e459ade20a4e68e10196b737c7187274c23"
+  },
+  {
+   "sampleId": "img-p00-glare",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-glare.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_GLARE",
+   "degradations": [
+    "glare"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-glare"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100456,
+   "sha256": "8885dccad5db8a339f02eb4f1ae0813bbeca7ca1079b4ce40911477e36b66943"
+  },
+  {
+   "sampleId": "img-p00-rotated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-rotated.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_ROTATED",
+   "degradations": [
+    "rotated"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-rotated"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 122746,
+   "sha256": "c84af89feac82bc07c2945cdcf2c63bad9bbf4a37845f8d8d0f31fdfa16b1501"
+  },
+  {
+   "sampleId": "img-p00-perspective",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-perspective.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_PERSPECTIVE",
+   "degradations": [
+    "perspective"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-perspective"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97962,
+   "sha256": "124551478664d8fbb65fd5201ea760bcbde1d98b39fc06cb63c62c92581e2f42"
+  },
+  {
+   "sampleId": "img-p00-lowres",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-lowres.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_LOWRES",
+   "degradations": [
+    "lowres"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-lowres"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 10299,
+   "sha256": "bca90387f2d6f4a5317215e662b2cf7851671a20dffdbc3566a1ea01624e8606"
+  },
+  {
+   "sampleId": "img-p00-noise",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-noise.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_NOISE",
+   "degradations": [
+    "noise"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-noise"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 650432,
+   "sha256": "83580c0420163d4f32c7949e8d4e0d022ee7b681189d1587fe7594045ea19a58"
+  },
+  {
+   "sampleId": "img-p00-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-jpeg.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_JPEG",
+   "degradations": [
+    "jpeg"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-jpeg"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 71049,
+   "sha256": "bcfa5db46077b2c9227f5ca4ebe0ef59ac2623cc9541c0b067d57f8bd41851b7"
+  },
+  {
+   "sampleId": "img-p00-clean-viztamper",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p00-clean-viztamper.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG00",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "viz_number_altered"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p00-clean-viztamper"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98647,
+   "sha256": "53e928e48c2b29c7b25a7111ae4cd90eedb3fa7b6e6747e86f8c702fa2d1dc9b"
+  },
+  {
+   "sampleId": "img-p01-clean",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-clean.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-clean"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97849,
+   "sha256": "120d0316aadbe4a267c10ebd55c952f9fea2b687f717e7b1575d109135aadd6d"
+  },
+  {
+   "sampleId": "img-p01-blur",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-blur.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_BLUR",
+   "degradations": [
+    "blur"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-blur"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 53510,
+   "sha256": "1507ad96f1513137fc82de8ad91dead0ad5a8158b39f26bf88c6a3355ac0c95f"
+  },
+  {
+   "sampleId": "img-p01-dark",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-dark.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_DARK",
+   "degradations": [
+    "dark"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-dark"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 60809,
+   "sha256": "2592016ff565a7c3f4326c57861a3c12026d58a1e5880e411216bce1a03b02ec"
+  },
+  {
+   "sampleId": "img-p01-glare",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-glare.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_GLARE",
+   "degradations": [
+    "glare"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-glare"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100001,
+   "sha256": "38f5c136253bcefeb847d51c03fc7436ce79ff27cc390e9e739d4cbd0a0c1932"
+  },
+  {
+   "sampleId": "img-p01-rotated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-rotated.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_ROTATED",
+   "degradations": [
+    "rotated"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-rotated"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 121849,
+   "sha256": "c1f6890227fcf10310b798ef36b94f313af185b74307f370d73c51016607fe3a"
+  },
+  {
+   "sampleId": "img-p01-perspective",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-perspective.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_PERSPECTIVE",
+   "degradations": [
+    "perspective"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-perspective"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97253,
+   "sha256": "cc829b3d0719534dc3bc5e47f9400c39cfeafeea512b2658b178c3071c1e2491"
+  },
+  {
+   "sampleId": "img-p01-lowres",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-lowres.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_LOWRES",
+   "degradations": [
+    "lowres"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-lowres"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 10241,
+   "sha256": "df45da001b9693f2bf447bf0a5b24e06d44a7cb9292b263d68b87238a36f8e4c"
+  },
+  {
+   "sampleId": "img-p01-noise",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-noise.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_NOISE",
+   "degradations": [
+    "noise"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-noise"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 650139,
+   "sha256": "8ad9a1fd89be8ec52a058070ef0bb030c22ed39b7cb20dedbd1b2b7a001c8b3b"
+  },
+  {
+   "sampleId": "img-p01-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-jpeg.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_JPEG",
+   "degradations": [
+    "jpeg"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-jpeg"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 70560,
+   "sha256": "ff4c9d4bdb12350bd189a1a8bc8380ecc4b0b9b3e6a32aad8d5ad74876697ee2"
+  },
+  {
+   "sampleId": "img-p01-clean-viztamper",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p01-clean-viztamper.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG01",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "viz_number_altered"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p01-clean-viztamper"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97854,
+   "sha256": "5aec4f7fbbcec77d91b58f59367147d99f679471e9bcc2b699ba37fbc6d42a4d"
+  },
+  {
+   "sampleId": "img-p02-clean",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-clean.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-clean"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97876,
+   "sha256": "0236d715abab19df397750991c04fea29835f2e486ade30c8411937974da4d62"
+  },
+  {
+   "sampleId": "img-p02-blur",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-blur.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_BLUR",
+   "degradations": [
+    "blur"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-blur"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 53398,
+   "sha256": "8401e353d6cc1e31cc991f27eac37a01361eccc0a647df9729fffbd52f841f57"
+  },
+  {
+   "sampleId": "img-p02-dark",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-dark.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_DARK",
+   "degradations": [
+    "dark"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-dark"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 60950,
+   "sha256": "91093e72f5af0e9820640fdbcd936e2fa6567247b06c185b93289e714aa7619a"
+  },
+  {
+   "sampleId": "img-p02-glare",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-glare.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_GLARE",
+   "degradations": [
+    "glare"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-glare"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100033,
+   "sha256": "cfbc8375afdd5a13a13f13fd8f3e0d57a9956190e09a72a9688e9c2f66cd063b"
+  },
+  {
+   "sampleId": "img-p02-rotated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-rotated.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_ROTATED",
+   "degradations": [
+    "rotated"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-rotated"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 121249,
+   "sha256": "2a6f2eeb69a0edb3a51a3b37114e5fe763af8558a62f7690bfa22d4ce2deea26"
+  },
+  {
+   "sampleId": "img-p02-perspective",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-perspective.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_PERSPECTIVE",
+   "degradations": [
+    "perspective"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-perspective"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97173,
+   "sha256": "e9922a36e4b7261d46a0b7752428c65c8e9239a67c1b00db8c46ebb47f12a2ae"
+  },
+  {
+   "sampleId": "img-p02-lowres",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-lowres.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_LOWRES",
+   "degradations": [
+    "lowres"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-lowres"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 10213,
+   "sha256": "f8c2854f048418b504c08cb1d58c9906414d4b9886083acd719ce4de410af0fc"
+  },
+  {
+   "sampleId": "img-p02-noise",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-noise.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_NOISE",
+   "degradations": [
+    "noise"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-noise"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 650183,
+   "sha256": "64d20cbf90bd3f8d6a941e775a654651f64aa511f13e0ba4a1641590c1f8d653"
+  },
+  {
+   "sampleId": "img-p02-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-jpeg.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_JPEG",
+   "degradations": [
+    "jpeg"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-jpeg"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 70495,
+   "sha256": "922bd5da714cd3500eec3d20865184bf2617d24ea6ac3ded9c6344db54440327"
+  },
+  {
+   "sampleId": "img-p02-clean-viztamper",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p02-clean-viztamper.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG02",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "viz_number_altered"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p02-clean-viztamper"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97766,
+   "sha256": "fe4c0591919c528f32e974aead602a14968d4c15d9f79250e654f05deed026c0"
+  },
+  {
+   "sampleId": "img-p03-clean",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-clean.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-clean"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99008,
+   "sha256": "9cc00b4a0a6737a431bed85e835fb7559eee1a1e8723e36e07e55a0a1232626d"
+  },
+  {
+   "sampleId": "img-p03-blur",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-blur.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_BLUR",
+   "degradations": [
+    "blur"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-blur"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 54000,
+   "sha256": "6a753fd567fec257172a06f35fe6f4b8137de555a1e90f8e45fc0b9a3014690e"
+  },
+  {
+   "sampleId": "img-p03-dark",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-dark.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_DARK",
+   "degradations": [
+    "dark"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-dark"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 61668,
+   "sha256": "4a6df0301dcfbcdc7e6770639e9b56c57635d9727f587a3c76af37612ee75560"
+  },
+  {
+   "sampleId": "img-p03-glare",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-glare.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_GLARE",
+   "degradations": [
+    "glare"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-glare"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100876,
+   "sha256": "0ac7c5e491daf0dac01444113d89846497103a98e1e215e5d1d6ae61bf202f41"
+  },
+  {
+   "sampleId": "img-p03-rotated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-rotated.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_ROTATED",
+   "degradations": [
+    "rotated"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-rotated"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 123464,
+   "sha256": "1c7bdd837432dda93c05f40b009e15d9567412d10ac7b7ddf031f2bafffae842"
+  },
+  {
+   "sampleId": "img-p03-perspective",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-perspective.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_PERSPECTIVE",
+   "degradations": [
+    "perspective"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-perspective"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98378,
+   "sha256": "e4ab16d3677a7e9a734b70de550a5f84dff9242c3b453999e883f503d9325599"
+  },
+  {
+   "sampleId": "img-p03-lowres",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-lowres.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_LOWRES",
+   "degradations": [
+    "lowres"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-lowres"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 10347,
+   "sha256": "47ffbebbb729a51dab7a4cf9837dabe3dde8e1c0fd59f9221276f83219987006"
+  },
+  {
+   "sampleId": "img-p03-noise",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-noise.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_NOISE",
+   "degradations": [
+    "noise"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-noise"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 650626,
+   "sha256": "474f4f5fd959b8ec8835d857cce889cb7bb9b5256381243e71f7e70e643be2cd"
+  },
+  {
+   "sampleId": "img-p03-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-jpeg.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_JPEG",
+   "degradations": [
+    "jpeg"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-jpeg"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 71377,
+   "sha256": "ab50b4bf8d6c3095d3c332db5e5f31270c359cc6738b0743cfb1801fcc65f2f0"
+  },
+  {
+   "sampleId": "img-p03-clean-viztamper",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p03-clean-viztamper.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_A",
+   "personSeed": "IMG03",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "viz_number_altered"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p03-clean-viztamper"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99065,
+   "sha256": "8586fbe393811258c2508a9967b3ba84fd4571ddcf30709ef59779336d238c78"
+  },
+  {
+   "sampleId": "img-p04-clean",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-clean.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-clean"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100336,
+   "sha256": "c866ad272697851c69e6b5cb8b526a87cebab989036bee2f84e3b3d5e4a1fb7b"
+  },
+  {
+   "sampleId": "img-p04-blur",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-blur.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_BLUR",
+   "degradations": [
+    "blur"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-blur"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 53382,
+   "sha256": "66d2f6c5253e1266fe0f876ae4906a8f5aa16e5d5f06975e621b2a19eb07aa1e"
+  },
+  {
+   "sampleId": "img-p04-dark",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-dark.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_DARK",
+   "degradations": [
+    "dark"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-dark"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 62075,
+   "sha256": "e90b17bdfcfb6fa1c3a5b89a0a5051da84ec0a1b814b4a84a71b8757bf58ddf5"
+  },
+  {
+   "sampleId": "img-p04-glare",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-glare.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_GLARE",
+   "degradations": [
+    "glare"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-glare"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 95616,
+   "sha256": "96cbb213a5fcdb0a954fe87fea11fbd701b09569259556fc4f907e5dbf6fbceb"
+  },
+  {
+   "sampleId": "img-p04-rotated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-rotated.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_ROTATED",
+   "degradations": [
+    "rotated"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-rotated"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 122317,
+   "sha256": "7a6817df6bb4d5a9f53d601d9d504ced9c042efe38c2c2211660d7c08aa873a9"
+  },
+  {
+   "sampleId": "img-p04-perspective",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-perspective.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_PERSPECTIVE",
+   "degradations": [
+    "perspective"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-perspective"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97880,
+   "sha256": "3a73e841e9bcb206fac5c0dba50aaaa27d0633031eb70b3ac3946196ea71f52a"
+  },
+  {
+   "sampleId": "img-p04-lowres",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-lowres.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_LOWRES",
+   "degradations": [
+    "lowres"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-lowres"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 11138,
+   "sha256": "268e0403c0b8420142a1a79df0d79cb1e53c5b624025acbff0c178808ce5bd62"
+  },
+  {
+   "sampleId": "img-p04-noise",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-noise.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_NOISE",
+   "degradations": [
+    "noise"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-noise"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 651115,
+   "sha256": "b74ba070a1412159b80e9a0381953911bf71dfa5dda9e662469353d37ec40f25"
+  },
+  {
+   "sampleId": "img-p04-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-jpeg.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_JPEG",
+   "degradations": [
+    "jpeg"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-jpeg"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 72044,
+   "sha256": "745a12081f30f04ecb3561ed4b01370a8f7a63a3073b234c1d6f4a26cab68c8f"
+  },
+  {
+   "sampleId": "img-p04-clean-viztamper",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p04-clean-viztamper.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG04",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "viz_number_altered"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p04-clean-viztamper"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100282,
+   "sha256": "3f6227b6ba564af6d5584fe1a612740464961b0a590f0648685ed6f394bfb3cf"
+  },
+  {
+   "sampleId": "img-p05-clean",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-clean.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-clean"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 100010,
+   "sha256": "64ae4b657b1542176f301538178783be240a9a35992a27c066cd633992b23eab"
+  },
+  {
+   "sampleId": "img-p05-blur",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-blur.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_BLUR",
+   "degradations": [
+    "blur"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-blur"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 53349,
+   "sha256": "6b2854464ceb766e0880738ebe0506a1fa23b41259e0f109440f94bbe39b56a7"
+  },
+  {
+   "sampleId": "img-p05-dark",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-dark.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_DARK",
+   "degradations": [
+    "dark"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-dark"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 62106,
+   "sha256": "139c897a6a103b10c2bdf75962784ceeb720badf2fd91944047f94e22849ca8d"
+  },
+  {
+   "sampleId": "img-p05-glare",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-glare.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_GLARE",
+   "degradations": [
+    "glare"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-glare"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 95216,
+   "sha256": "611c484676f9965ccc02e7b4701987c4833dfb66ca2226cb1b657c2b063055f4"
+  },
+  {
+   "sampleId": "img-p05-rotated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-rotated.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_ROTATED",
+   "degradations": [
+    "rotated"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-rotated"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 122100,
+   "sha256": "469f58544ef106e3017c13ec355b86cef6716eee15b446c494579f3af6476ed4"
+  },
+  {
+   "sampleId": "img-p05-perspective",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-perspective.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_PERSPECTIVE",
+   "degradations": [
+    "perspective"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-perspective"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97903,
+   "sha256": "f5dd3ec8be0402434011063aa9f9678e9e3f5338fc0847e13db8b3c61587595b"
+  },
+  {
+   "sampleId": "img-p05-lowres",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-lowres.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_LOWRES",
+   "degradations": [
+    "lowres"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-lowres"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 11142,
+   "sha256": "2d3ebb6013ecb9618978e6545109fd5b1178d4e123ce9fc4a4f2e65c38a416ac"
+  },
+  {
+   "sampleId": "img-p05-noise",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-noise.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_NOISE",
+   "degradations": [
+    "noise"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-noise"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 650845,
+   "sha256": "a66fbaf23fa57cfffbb4216edf500dcc015d5d1c2c57aeff4815d01733ef5636"
+  },
+  {
+   "sampleId": "img-p05-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-jpeg.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_JPEG",
+   "degradations": [
+    "jpeg"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-jpeg"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 71879,
+   "sha256": "1914338a663d22efcc432db6825dbca2cf83350e189fa6efcf3ebcaf5591a76f"
+  },
+  {
+   "sampleId": "img-p05-clean-viztamper",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p05-clean-viztamper.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_B",
+   "personSeed": "IMG05",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "viz_number_altered"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p05-clean-viztamper"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "calibration",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99850,
+   "sha256": "80ff51db339f1c5baafdabf667b5ff9286f0f90eebb574d0fd70e50a58e06618"
+  },
+  {
+   "sampleId": "img-p06-clean",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-clean.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-clean"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99760,
+   "sha256": "873f469602d8863b12ec955b8ab343d8b835b3d18f859a59b639d2de7237cccf"
+  },
+  {
+   "sampleId": "img-p06-blur",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-blur.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_BLUR",
+   "degradations": [
+    "blur"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-blur"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 53884,
+   "sha256": "8faa883890bdc3b4a27a1330ab56c36f025c4aed09bb550cf6b7105e1e9cb248"
+  },
+  {
+   "sampleId": "img-p06-dark",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-dark.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_DARK",
+   "degradations": [
+    "dark"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-dark"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 61924,
+   "sha256": "38800b925bed4cd511b92a7d9647ad72c859bab3c0a057cb4dbcd1d27dbce818"
+  },
+  {
+   "sampleId": "img-p06-glare",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-glare.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_GLARE",
+   "degradations": [
+    "glare"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-glare"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 95722,
+   "sha256": "cb2e77867498f7f36135d406de2f3d846bb55cda3b94caa7d3958d88d1b13919"
+  },
+  {
+   "sampleId": "img-p06-rotated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-rotated.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_ROTATED",
+   "degradations": [
+    "rotated"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-rotated"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 123408,
+   "sha256": "adb2126e7fbc3bfa5375825d760231590735e13f7f03126ad403db5df30a923a"
+  },
+  {
+   "sampleId": "img-p06-perspective",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-perspective.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_PERSPECTIVE",
+   "degradations": [
+    "perspective"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-perspective"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 98599,
+   "sha256": "2c4ba540d61cbbcc8018054bb3c2ebed10db17834770fb14fae4e60bea6c9732"
+  },
+  {
+   "sampleId": "img-p06-lowres",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-lowres.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_LOWRES",
+   "degradations": [
+    "lowres"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-lowres"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 10689,
+   "sha256": "4f42d935d1a43d1db3d2b97066ba027a5fc9a9a284d94257aca4c871e16f7053"
+  },
+  {
+   "sampleId": "img-p06-noise",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-noise.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_NOISE",
+   "degradations": [
+    "noise"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-noise"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 651092,
+   "sha256": "85846400b4c9d0b4384079a513a4413ffa349eb106324a0a9d11697395589960"
+  },
+  {
+   "sampleId": "img-p06-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-jpeg.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_JPEG",
+   "degradations": [
+    "jpeg"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-jpeg"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 71917,
+   "sha256": "223b8a70558594e1cbbeb22c1c2dc3a4be49f5eaf5a0e17a886fda5274294c92"
+  },
+  {
+   "sampleId": "img-p06-clean-viztamper",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p06-clean-viztamper.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG06",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "viz_number_altered"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p06-clean-viztamper"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 99837,
+   "sha256": "c79bb1fa9f67105b99a8e620f42ccd60622cf7f0bed7267d47b6fb9c2a3e8890"
+  },
+  {
+   "sampleId": "img-p07-clean",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-clean.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-clean"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97939,
+   "sha256": "e9bf25a641ef14c823ddf600375ff5616f422ef0f53a0e04d3d6ea74c00b41bc"
+  },
+  {
+   "sampleId": "img-p07-blur",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-blur.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_BLUR",
+   "degradations": [
+    "blur"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-blur"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 53334,
+   "sha256": "2247f2222de41b3b2b842c4ca29fcb3150d014c560b262349256d47d54cbf549"
+  },
+  {
+   "sampleId": "img-p07-dark",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-dark.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_DARK",
+   "degradations": [
+    "dark"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-dark"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 60912,
+   "sha256": "e19dffb446b28819d12f81a08b69c00967cf861d9dded2d4da6876a59179651c"
+  },
+  {
+   "sampleId": "img-p07-glare",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-glare.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_GLARE",
+   "degradations": [
+    "glare"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-glare"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 93919,
+   "sha256": "189345da8fe321986eeac03d861a9f335add21c4a3c624c887cff841b8964c97"
+  },
+  {
+   "sampleId": "img-p07-rotated",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-rotated.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_ROTATED",
+   "degradations": [
+    "rotated"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-rotated"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 121574,
+   "sha256": "a6ed80f6bd652b54586ee9897ec5efa9bd69674f3e503622103f731b6b32b0ec"
+  },
+  {
+   "sampleId": "img-p07-perspective",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-perspective.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_PERSPECTIVE",
+   "degradations": [
+    "perspective"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-perspective"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97247,
+   "sha256": "fa35bf851edc302616e8721e8574356163c8854ae37b76b4edda84f20caf35e6"
+  },
+  {
+   "sampleId": "img-p07-lowres",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-lowres.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_LOWRES",
+   "degradations": [
+    "lowres"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-lowres"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 10572,
+   "sha256": "231da1a16d50dcd6f03239fa114151727564adfff236156f226afb4ad939e713"
+  },
+  {
+   "sampleId": "img-p07-noise",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-noise.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_NOISE",
+   "degradations": [
+    "noise"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-noise"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 650270,
+   "sha256": "a9e200633c9231ab2969101911927de060b6e3df19ab824575cc8614dc84b069"
+  },
+  {
+   "sampleId": "img-p07-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-jpeg.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_JPEG",
+   "degradations": [
+    "jpeg"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-jpeg"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 70604,
+   "sha256": "0c8900d06653858edf3c21f834eac01aee1a5237913eafa2b3da2a318652d666"
+  },
+  {
+   "sampleId": "img-p07-clean-viztamper",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-p07-clean-viztamper.jpg",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MOCK_C",
+   "personSeed": "IMG07",
+   "captureType": "GENERATED_PAGE_CLEAN",
+   "degradations": [
+    "viz_number_altered"
+   ],
+   "expected": {
+    "annotationFile": "image_annotations.json",
+    "key": "img-p07-clean-viztamper"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "locked_test",
+   "processingStatus": "READY",
+   "limitations": "Project-drawn mock page with a SPECIMEN banner; one of three arbitrary templates; NOT an Indian layout and not a third-party dataset. Truth is the generator's own input, not a human annotation.",
+   "visual": true,
+   "specimenMarking": true,
+   "indianSpecimenClaim": false,
+   "imageBytes": 97919,
+   "sha256": "3825d7cbf5d546b36757be772970e7bef92e926e4d8eedb7365cba05c56673b6"
+  },
+  {
+   "sampleId": "img-malformed-empty",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-malformed-empty.bin",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MALFORMED_INPUTS",
+   "personSeed": "NONE-empty",
+   "captureType": "MALFORMED_BYTES",
+   "degradations": [
+    "malformed"
+   ],
+   "expected": {
+    "rejected": true,
+    "description": "zero bytes"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Input that must be rejected cleanly; no document content.",
+   "visual": false,
+   "indianSpecimenClaim": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "sampleId": "img-malformed-text",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-malformed-text.bin",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MALFORMED_INPUTS",
+   "personSeed": "NONE-text",
+   "captureType": "MALFORMED_BYTES",
+   "degradations": [
+    "malformed"
+   ],
+   "expected": {
+    "rejected": true,
+    "description": "plain text"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Input that must be rejected cleanly; no document content.",
+   "visual": false,
+   "indianSpecimenClaim": false,
+   "sha256": "e71fcb3aa5bffa0fdabe9f62d6137423fb819ab1bc9b3ce5dffe18245552f5bc"
+  },
+  {
+   "sampleId": "img-malformed-truncated-jpeg",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-malformed-truncated-jpeg.bin",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MALFORMED_INPUTS",
+   "personSeed": "NONE-truncated-jpeg",
+   "captureType": "MALFORMED_BYTES",
+   "degradations": [
+    "malformed"
+   ],
+   "expected": {
+    "rejected": true,
+    "description": "JPEG cut after 700 bytes"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Input that must be rejected cleanly; no document content.",
+   "visual": false,
+   "indianSpecimenClaim": false,
+   "sha256": "2e6610c25693f84b567c81e886c0ff174878d69b22ea95db27e70e3d30fce264"
+  },
+  {
+   "sampleId": "img-malformed-jpeg-header-garbage",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-malformed-jpeg-header-garbage.bin",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MALFORMED_INPUTS",
+   "personSeed": "NONE-jpeg-header-garbage",
+   "captureType": "MALFORMED_BYTES",
+   "degradations": [
+    "malformed"
+   ],
+   "expected": {
+    "rejected": true,
+    "description": "JPEG magic then garbage"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Input that must be rejected cleanly; no document content.",
+   "visual": false,
+   "indianSpecimenClaim": false,
+   "sha256": "5f419561427bccdbfd716a0fdcae77daa440bbdbcff9142e8cae99a3b93c261e"
+  },
+  {
+   "sampleId": "img-malformed-png-header-garbage",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-malformed-png-header-garbage.bin",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MALFORMED_INPUTS",
+   "personSeed": "NONE-png-header-garbage",
+   "captureType": "MALFORMED_BYTES",
+   "degradations": [
+    "malformed"
+   ],
+   "expected": {
+    "rejected": true,
+    "description": "PNG magic then garbage"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Input that must be rejected cleanly; no document content.",
+   "visual": false,
+   "indianSpecimenClaim": false,
+   "sha256": "7630fc84b891c670090a8e14448c7dc0b1c338ea47f86be5bb07363d4cd75619"
+  },
+  {
+   "sampleId": "img-malformed-tiny-10x10",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-malformed-tiny-10x10.bin",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MALFORMED_INPUTS",
+   "personSeed": "NONE-tiny-10x10",
+   "captureType": "MALFORMED_BYTES",
+   "degradations": [
+    "malformed"
+   ],
+   "expected": {
+    "rejected": true,
+    "description": "decodes but below the minimum size"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Input that must be rejected cleanly; no document content.",
+   "visual": false,
+   "indianSpecimenClaim": false,
+   "sha256": "28402f66081db798075abc0dc7f553f2924fd9dbb46b0b88dc2746a8e454ba39"
+  },
+  {
+   "sampleId": "img-malformed-gif",
+   "datasetId": "DS-PROJECT-GENERATED",
+   "sourceRef": "datasets/passport_eval/images/img-malformed-gif.bin",
+   "evidenceTier": "MOCK_DOCUMENT_ROBUSTNESS",
+   "category": "MOCK",
+   "licenceStatus": "PROJECT_GENERATED",
+   "passportProfile": null,
+   "templateId": "MALFORMED_INPUTS",
+   "personSeed": "NONE-gif",
+   "captureType": "MALFORMED_BYTES",
+   "degradations": [
+    "malformed"
+   ],
+   "expected": {
+    "rejected": true,
+    "description": "unsupported format"
+   },
+   "reviewStatus": "RULE_DERIVED_NOT_HUMAN_REVIEWED",
+   "split": "train",
+   "processingStatus": "READY",
+   "limitations": "Input that must be rejected cleanly; no document content.",
+   "visual": false,
+   "indianSpecimenClaim": false,
+   "sha256": "dfe4b25f712081c0d119f512555e0848322e71af9a29561ce378af9725fbab49"
+  }
+ ]
+}

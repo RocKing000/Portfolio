@@ -1,0 +1,3097 @@
+{
+ "schema": "passport-td3-fixtures/1",
+ "today": "2026-12-07",
+ "oracle": "independent reference check digit + ICAO composite rule",
+ "note": "All values fictitious. Expected results are stated per case from the ICAO rules, not recorded from the parser.",
+ "personSplit": {
+  "P00": "train",
+  "P01": "train",
+  "P02": "train",
+  "P03": "train",
+  "P04": "train",
+  "P05": "train",
+  "P06": "train",
+  "P07": "train",
+  "P08": "calibration",
+  "P09": "calibration",
+  "P10": "locked_test",
+  "P11": "locked_test"
+ },
+ "numberFormatCases": [
+  {
+   "id": "num-ok",
+   "value": "Z1234567",
+   "projectRuleValid": true,
+   "evidence": "PROJECT_RULE"
+  },
+  {
+   "id": "num-7digits",
+   "value": "1234567",
+   "projectRuleValid": false,
+   "evidence": "PROJECT_RULE"
+  },
+  {
+   "id": "num-lower",
+   "value": "z1234567",
+   "projectRuleValid": false,
+   "evidence": "PROJECT_RULE"
+  },
+  {
+   "id": "num-9chars",
+   "value": "Z12345678",
+   "projectRuleValid": false,
+   "evidence": "PROJECT_RULE"
+  },
+  {
+   "id": "num-two-letters",
+   "value": "ZZ123456",
+   "projectRuleValid": false,
+   "evidence": "PROJECT_RULE"
+  }
+ ],
+ "cases": [
+  {
+   "id": "td3-valid-00",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803148F3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000001"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-01",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND7511220M2906302<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000002"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-02",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND9908051F3309151<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000003"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-03",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<INDDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000004<0IND6502285M2802286<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000004"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-04",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDDEMOSURNAMEE<<FIRSTE<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000005<3IND0107183F3412318<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000005"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-05",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND8209304M3004157<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000006"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-06",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 6,
+   "personSeed": "P06",
+   "line1": "P<INDDEMOSURNAMEG<<FIRSTG<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000007<9IND9301010F3208209<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000007"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-07",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 7,
+   "personSeed": "P07",
+   "line1": "P<INDDEMOSURNAMEH<<FIRSTH<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000008<2IND7006067M2711058<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000008"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-08",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000009"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-09",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 9,
+   "personSeed": "P09",
+   "line1": "P<INDDEMOSURNAMEJ<<FIRSTJ<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000010<5IND7909113M2907273<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000010"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-10",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 10,
+   "personSeed": "P10",
+   "line1": "P<INDDEMOSURNAMEK<<FIRSTK<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000011<8IND9602289F3106121<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000011"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-11",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "valid fictitious record",
+   "person": 11,
+   "personSeed": "P11",
+   "line1": "P<INDDEMOSURNAMEL<<FIRSTL<MIDL<<<<<<<<<<<<<<",
+   "line2": "Z1000012<1IND6808150M2809193<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "IND",
+    "document_number": "Z1000012"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-sex-filler",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "sex unspecified '<' is a legal MRZ value",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803148<3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "sex": "<"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-no-given-names",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "surname only: parses, but GIVEN_NAMES_EMPTY is reported",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND7511220M2906302<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [
+     "GIVEN_NAMES_EMPTY"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-optional-data",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "personal number present: its own check digit applies",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND9908051F3309151AB1234567890<<48",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "optional_data_present": true
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-short-number",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "7-character number padded with fillers",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<INDDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z123456<<0IND6502285M2802286<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "document_number": "Z123456"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-name-field-full",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "name field fills all 39 positions: may be truncated",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDLONGSURNAMELONGSURNAMELONGSURNAME<<GIVE",
+   "line2": "Z1000005<3IND0107183F3412318<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "name_maybe_truncated": true
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-compound-names",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "hyphen/space components become '<' components",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDSMITH<JONES<<ANNE<MARIE<<<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND8209304M3004157<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "surname": "SMITH JONES",
+    "given_names": "ANNE MARIE"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-icao-specimen",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "ICAO Doc 9303 Part 4 appendix specimen (fictitious State UTO)",
+   "person": 6,
+   "personSeed": "P06",
+   "line1": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<",
+   "line2": "L898902C36UTO7408122F1204159ZE184226B<<<<<10",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": [],
+    "issuing_state": "UTO",
+    "optional_data_present": true
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-valid-optional-filler-cd",
+   "family": "valid",
+   "tier": "TD3_CONFORMANCE",
+   "description": "unused optional field with '<' check digit is also legal",
+   "person": 7,
+   "personSeed": "P07",
+   "line1": "P<INDDEMOSURNAMEH<<FIRSTH<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000008<2IND7006067M2711058<<<<<<<<<<<<<<<6",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": true,
+    "issues": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-len-l1-43",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "line 1 one character short",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE1_LENGTH"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-len-l1-45",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "line 1 one character long",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE1_LENGTH"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-len-l2-43",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "line 2 one character short",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<0",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE2_LENGTH"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-len-l2-45",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "line 2 one character long",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04<",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE2_LENGTH"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-len-l1-empty",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "line 1 empty, line 2 present",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE1_LENGTH"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-charset-lower",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "lower-case letter in line 2",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE2_ILLEGAL_CHARACTER"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-charset-space",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "space inside line 1",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSU NAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE1_ILLEGAL_CHARACTER"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-charset-hyphen",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "hyphen inside line 1 (not allowed in the MRZ)",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSU-NAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE1_ILLEGAL_CHARACTER"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-charset-accent",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "accented letter in line 2",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1É00009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "LINE2_ILLEGAL_CHARACTER"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-code-not-P",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "document code I (ID card) in a TD3-length record",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "I<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "DOCUMENT_CODE_NOT_PASSPORT"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-code-V",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "document code V",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "V<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "INVALID_STRUCTURE",
+    "issues_include": [
+     "DOCUMENT_CODE_NOT_PASSPORT"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-absent",
+   "family": "structure",
+   "tier": "TD3_CONFORMANCE",
+   "description": "no MRZ at all",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "",
+   "line2": "",
+   "mode": "strict",
+   "expect": {
+    "status": "NOT_PRESENT",
+    "issues": [
+     "MRZ_NOT_PRESENT"
+    ],
+    "checks": {}
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-documentNumber",
+   "family": "checkdigit-single",
+   "tier": "TD3_CONFORMANCE",
+   "description": "only the documentNumber check digit altered",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<2IND8803148F3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "INVALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "INVALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-birthDate",
+   "family": "checkdigit-single",
+   "tier": "TD3_CONFORMANCE",
+   "description": "only the birthDate check digit altered",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803149F3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "INVALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "INVALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-expiryDate",
+   "family": "checkdigit-single",
+   "tier": "TD3_CONFORMANCE",
+   "description": "only the expiryDate check digit altered",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803148F3101013<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "INVALID",
+     "optionalData": "VALID",
+     "composite": "INVALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-optionalData",
+   "family": "checkdigit-single",
+   "tier": "TD3_CONFORMANCE",
+   "description": "only the optionalData check digit altered",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803148F3101012<<<<<<<<<<<<<<18",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "INVALID",
+     "composite": "INVALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-composite",
+   "family": "checkdigit-single",
+   "tier": "TD3_CONFORMANCE",
+   "description": "only the composite check digit altered",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803148F3101012<<<<<<<<<<<<<<09",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "INVALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-number-data-altered",
+   "family": "checkdigit-single",
+   "tier": "TD3_CONFORMANCE",
+   "description": "a digit of the passport number changed",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1090001<1IND8803148F3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "INVALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "INVALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-multi-number-birth",
+   "family": "checkdigit-multi",
+   "tier": "TD3_CONFORMANCE",
+   "description": "number and birth check digits both wrong",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<5IND7511221M2906302<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "INVALID",
+     "birthDate": "INVALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-multi-birth-expiry-optional",
+   "family": "checkdigit-multi",
+   "tier": "TD3_CONFORMANCE",
+   "description": "three field check digits wrong",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND7511221M2906303<<<<<<<<<<<<<<18",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "INVALID",
+     "expiryDate": "INVALID",
+     "optionalData": "INVALID",
+     "composite": "INVALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cd-multi-all",
+   "family": "checkdigit-multi",
+   "tier": "TD3_CONFORMANCE",
+   "description": "all five check digits wrong",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<5IND7511221M2906303<<<<<<<<<<<<<<11",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "INVALID",
+     "birthDate": "INVALID",
+     "expiryDate": "INVALID",
+     "optionalData": "INVALID",
+     "composite": "INVALID"
+    },
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-ambiguous-10",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "birth yy=10: 1910 (age 116) and 2010 both plausible",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND1001015F3309151<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "ambiguous": true,
+     "iso": null,
+     "candidates": [
+      "1910-01-01",
+      "2010-01-01"
+     ]
+    },
+    "issues_include": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-ambiguous-20",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "birth yy=20: 1920 and 2020 both plausible",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<INDDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000004<0IND2003153M2802286<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "ambiguous": true,
+     "iso": null,
+     "candidates": [
+      "1920-03-15",
+      "2020-03-15"
+     ]
+    },
+    "issues_include": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-1990",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "birth yy=90 only 1990 is plausible",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDDEMOSURNAMEE<<FIRSTE<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000005<3IND9008146F3412318<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "ambiguous": false,
+     "iso": "1990-08-14"
+    },
+    "issues_include": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-2005",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "birth yy=05: 1905 is older than 120 years, so only 2005",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND0506096M3004157<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "ambiguous": false,
+     "iso": "2005-06-09"
+    },
+    "issues_include": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-month13",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "month 13",
+   "person": 6,
+   "personSeed": "P06",
+   "line1": "P<INDDEMOSURNAMEG<<FIRSTG<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000007<9IND9013016F3208209<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "valid_calendar": false,
+     "iso": null
+    },
+    "issues_include": [
+     "BIRTH_DATE_NOT_A_DATE"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-day32",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "day 32",
+   "person": 7,
+   "personSeed": "P07",
+   "line1": "P<INDDEMOSURNAMEH<<FIRSTH<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000008<2IND9001321M2711058<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "valid_calendar": false,
+     "iso": null
+    },
+    "issues_include": [
+     "BIRTH_DATE_NOT_A_DATE"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-30feb",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "30 February",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND9002306F3303023<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "valid_calendar": false,
+     "iso": null
+    },
+    "issues_include": [
+     "BIRTH_DATE_NOT_A_DATE"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-29feb-nonleap",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "29 Feb in 1901 and 2001: neither is a leap year",
+   "person": 9,
+   "personSeed": "P09",
+   "line1": "P<INDDEMOSURNAMEJ<<FIRSTJ<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000010<5IND0102292M2907273<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "valid_calendar": false,
+     "iso": null
+    },
+    "issues_include": [
+     "BIRTH_DATE_NOT_A_DATE"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-29feb-2000",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "29 Feb 2000 exists, 29 Feb 1900 does not: resolves to 2000",
+   "person": 10,
+   "personSeed": "P10",
+   "line1": "P<INDDEMOSURNAMEK<<FIRSTK<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000011<8IND0002299F3106121<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "valid_calendar": true,
+     "iso": "2000-02-29"
+    },
+    "issues_include": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-partial",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "unknown day filled with '<' is never completed",
+   "person": 11,
+   "personSeed": "P11",
+   "line1": "P<INDDEMOSURNAMEL<<FIRSTL<MIDL<<<<<<<<<<<<<<",
+   "line2": "Z1000012<1IND9008<<9M2809193<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "valid_calendar": false,
+     "iso": null,
+     "partial": true
+    },
+    "issues_include": [
+     "BIRTH_DATE_NOT_A_DATE"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-birth-all-filler",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "entirely unknown birth date",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND<<<<<<0F3101012<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "birth": {
+     "valid_calendar": false,
+     "iso": null,
+     "partial": true
+    },
+    "issues_include": [
+     "BIRTH_DATE_NOT_A_DATE"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-expiry-1999",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "expiry yy=99 is 1999 inside the provisional window",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND7511220M9901018<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "expiry": {
+     "iso": "1999-01-01"
+    },
+    "issues_include": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-expiry-2034",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "expiry yy=34",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND9908051F3407312<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "expiry": {
+     "iso": "2034-07-31"
+    },
+    "issues_include": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-expiry-implausible",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "expiry yy=70: 1970 too old and 2070 too far, no plausible century",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<INDDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000004<0IND6502285M7001017<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "expiry": {
+     "valid_calendar": true,
+     "iso": null,
+     "candidates": []
+    },
+    "issues_include": []
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-date-expiry-month00",
+   "family": "dates",
+   "tier": "TD3_CONFORMANCE",
+   "description": "expiry month 00",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDDEMOSURNAMEE<<FIRSTE<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000005<3IND0107183F3400014<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "expiry": {
+     "valid_calendar": false,
+     "iso": null
+    },
+    "issues_include": [
+     "EXPIRY_DATE_NOT_A_DATE"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-fill-number-empty",
+   "family": "fillers",
+   "tier": "TD3_CONFORMANCE",
+   "description": "document number entirely fillers: check digit 0 verifies, number empty",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "<<<<<<<<<0IND8209304M3004157<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "document_number": "",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    }
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-fill-nationality",
+   "family": "fillers",
+   "tier": "TD3_CONFORMANCE",
+   "description": "nationality fillers (outside every check digit)",
+   "person": 6,
+   "personSeed": "P06",
+   "line1": "P<INDDEMOSURNAMEG<<FIRSTG<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000007<9<<<9301010F3208209<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "nationality": "<<<",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    }
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-fill-name-empty",
+   "family": "fillers",
+   "tier": "TD3_CONFORMANCE",
+   "description": "name field all fillers: SURNAME_EMPTY and GIVEN_NAMES_EMPTY",
+   "person": 7,
+   "personSeed": "P07",
+   "line1": "P<IND<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000008<2IND7006067M2711058<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "issues_include": [
+     "SURNAME_EMPTY",
+     "GIVEN_NAMES_EMPTY"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-sex-X",
+   "family": "fillers",
+   "tier": "TD3_CONFORMANCE",
+   "description": "sex 'X' is not an MRZ value (F, M or '<')",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191X3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "checks": {
+     "documentNumber": "VALID",
+     "birthDate": "VALID",
+     "expiryDate": "VALID",
+     "optionalData": "VALID",
+     "composite": "VALID"
+    },
+    "issues_include": [
+     "SEX_NOT_M_F_OR_FILLER"
+    ]
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-O0-dob-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "O read for 0 in the birth date (strict parse: never repaired)",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND88O3148F3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-O0-dob-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "O read for 0 in the birth date (explicit repair proposal)",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND88O3148F3101012<<<<<<<<<<<<<<08",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [
+     [
+      2,
+      16,
+      "O",
+      "0"
+     ]
+    ],
+    "all_checks_valid": true,
+    "decision": "MANUAL_REVIEW_REQUIRED"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-I1-dob-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "I read for 1 in the birth date (strict parse: never repaired)",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND75I1220M2906302<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-I1-dob-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "I read for 1 in the birth date (explicit repair proposal)",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND75I1220M2906302<<<<<<<<<<<<<<08",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [
+     [
+      2,
+      16,
+      "I",
+      "1"
+     ]
+    ],
+    "all_checks_valid": true,
+    "decision": "MANUAL_REVIEW_REQUIRED"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-B8-dob-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "B read for 8 in the birth date (strict parse: never repaired)",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND990B051F3309151<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-B8-dob-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "B read for 8 in the birth date (explicit repair proposal)",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND990B051F3309151<<<<<<<<<<<<<<00",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [
+     [
+      2,
+      17,
+      "B",
+      "8"
+     ]
+    ],
+    "all_checks_valid": true,
+    "decision": "MANUAL_REVIEW_REQUIRED"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-S5-dob-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "S read for 5 in the birth date (strict parse: never repaired)",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<INDDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000004<0IND6S02285M2802286<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-S5-dob-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "S read for 5 in the birth date (explicit repair proposal)",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<INDDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000004<0IND6S02285M2802286<<<<<<<<<<<<<<06",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [
+     [
+      2,
+      15,
+      "S",
+      "5"
+     ]
+    ],
+    "all_checks_valid": true,
+    "decision": "MANUAL_REVIEW_REQUIRED"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-O0-dob2-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "O read for 0 in the birth date (second case) (strict parse: never repaired)",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND82O9304M3004157<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-O0-dob2-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "O read for 0 in the birth date (second case) (explicit repair proposal)",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND82O9304M3004157<<<<<<<<<<<<<<02",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [
+     [
+      2,
+      16,
+      "O",
+      "0"
+     ]
+    ],
+    "all_checks_valid": true,
+    "decision": "MANUAL_REVIEW_REQUIRED"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-false-repair-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "O read where the true digit was 3: the proposed repair is wrong and stays invalid (strict parse: never repaired)",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND8209O04M3004157<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-false-repair-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "O read where the true digit was 3: the proposed repair is wrong and stays invalid (explicit repair proposal)",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND8209O04M3004157<<<<<<<<<<<<<<02",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [
+     [
+      2,
+      18,
+      "O",
+      "0"
+     ]
+    ],
+    "all_checks_valid": false,
+    "decision": "MANUAL_REVIEW_REQUIRED"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": true
+  },
+  {
+   "id": "td3-conf-1I-nationality-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "1 read for I in the nationality letters (not covered by any check digit) (strict parse: never repaired)",
+   "person": 6,
+   "personSeed": "P06",
+   "line1": "P<INDDEMOSURNAMEG<<FIRSTG<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000007<91ND9301010F3208209<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": true,
+    "nationality": "1ND"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-1I-nationality-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "1 read for I in the nationality letters (not covered by any check digit) (explicit repair proposal)",
+   "person": 6,
+   "personSeed": "P06",
+   "line1": "P<INDDEMOSURNAMEG<<FIRSTG<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000007<91ND9301010F3208209<<<<<<<<<<<<<<00",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [
+     [
+      2,
+      11,
+      "1",
+      "I"
+     ]
+    ],
+    "all_checks_valid": true,
+    "decision": "MANUAL_REVIEW_REQUIRED"
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-O0-number-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "O read for 0 inside the passport number: never repaired, stays invalid (strict parse: never repaired)",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDDEMOSURNAMEE<<FIRSTE<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1O00005<3IND0107183F3412318<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-O0-number-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "O read for 0 inside the passport number: never repaired, stays invalid (explicit repair proposal)",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDDEMOSURNAMEE<<FIRSTE<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1O00005<3IND0107183F3412318<<<<<<<<<<<<<<00",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false,
+    "decision": null
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": true
+  },
+  {
+   "id": "td3-conf-unmapped-strict",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "'X' in a digit position has no repair mapping: stays invalid (strict parse: never repaired)",
+   "person": 7,
+   "personSeed": "P07",
+   "line1": "P<INDDEMOSURNAMEH<<FIRSTH<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000008<2IND70X6067M2711058<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-conf-unmapped-repair",
+   "family": "confusion",
+   "tier": "TD3_CONFORMANCE",
+   "description": "'X' in a digit position has no repair mapping: stays invalid (explicit repair proposal)",
+   "person": 7,
+   "personSeed": "P07",
+   "line1": "P<INDDEMOSURNAMEH<<FIRSTH<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000008<2IND70X6067M2711058<<<<<<<<<<<<<<06",
+   "mode": "repair",
+   "expect": {
+    "status": "PARSED",
+    "repairs": [],
+    "all_checks_valid": false,
+    "decision": null
+   },
+   "viz": null,
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": true
+  },
+  {
+   "id": "td3-cmp-agree",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "every field agrees",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803148F3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000001",
+    "surname": "DEMOSURNAMEA",
+    "givenNames": "FIRSTA MIDA",
+    "dateOfBirth": "14/03/1988",
+    "dateOfExpiry": "01/01/2031",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-number",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "passport number differs by one digit",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND7511220M2906302<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000099",
+    "surname": "DEMOSURNAMEB",
+    "givenNames": "FIRSTB",
+    "dateOfBirth": "22/11/1975",
+    "dateOfExpiry": "30/06/2029",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "DISAGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-number-confusion",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "VIZ number with I for 1 is NOT equal (no equivalence)",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND9908051F3309151<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "ZI000003",
+    "surname": "DEMOSURNAMEC",
+    "givenNames": "FIRSTC MIDC LASTC",
+    "dateOfBirth": "05/08/1999",
+    "dateOfExpiry": "15/09/2033",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "DISAGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-dob",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "birth day differs",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<INDDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000004<0IND6502285M2802286<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000004",
+    "surname": "DE DEMOD",
+    "givenNames": "FIRSTD",
+    "dateOfBirth": "01/03/1965",
+    "dateOfExpiry": "28/02/2028",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "DISAGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-expiry-year",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "expiry year differs by 10",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDDEMOSURNAMEE<<FIRSTE<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000005<3IND0107183F3412318<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000005",
+    "surname": "DEMOSURNAMEE",
+    "givenNames": "FIRSTE",
+    "dateOfBirth": "18/07/2001",
+    "dateOfExpiry": "31/12/2024",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "DISAGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-surname",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "surname differs",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND8209304M3004157<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000006",
+    "surname": "OTHERNAME",
+    "givenNames": "FIRSTF MIDF",
+    "dateOfBirth": "30/09/1982",
+    "dateOfExpiry": "15/04/2030",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "DISAGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-given",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "given names differ",
+   "person": 6,
+   "personSeed": "P06",
+   "line1": "P<INDDEMOSURNAMEG<<FIRSTG<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000007<9IND9301010F3208209<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000007",
+    "surname": "DEMOSURNAMEG",
+    "givenNames": "OTHER",
+    "dateOfBirth": "01/01/1993",
+    "dateOfExpiry": "20/08/2032",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "DISAGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-sex-flip",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "sex differs M vs F",
+   "person": 7,
+   "personSeed": "P07",
+   "line1": "P<INDDEMOSURNAMEH<<FIRSTH<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000008<2IND7006067M2711058<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000008",
+    "surname": "DEMOSURNAMEH",
+    "givenNames": "FIRSTH",
+    "dateOfBirth": "06/06/1970",
+    "dateOfExpiry": "05/11/2027",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "DISAGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-sex-T",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "VIZ sex T: mapping to the MRZ is undocumented -> unresolved",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000009",
+    "surname": "DEMOSURNAMEI",
+    "givenNames": "FIRSTI MIDI",
+    "dateOfBirth": "19/04/1985",
+    "dateOfExpiry": "02/03/2033",
+    "sex": "T",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "UNRESOLVED_MAPPING",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-sex-X",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "VIZ sex X: undocumented -> unresolved",
+   "person": 9,
+   "personSeed": "P09",
+   "line1": "P<INDDEMOSURNAMEJ<<FIRSTJ<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000010<5IND7909113M2907273<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000010",
+    "surname": "DEMOSURNAMEJ",
+    "givenNames": "FIRSTJ",
+    "dateOfBirth": "11/09/1979",
+    "dateOfExpiry": "27/07/2029",
+    "sex": "X",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "UNRESOLVED_MAPPING",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-sex-filler",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "MRZ sex '<' (unspecified) against VIZ M: no documented mapping -> unresolved",
+   "person": 10,
+   "personSeed": "P10",
+   "line1": "P<INDDEMOSURNAMEK<<FIRSTK<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000011<8IND9602289<3106121<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000011",
+    "surname": "DEMOSURNAMEK",
+    "givenNames": "FIRSTK",
+    "dateOfBirth": "28/02/1996",
+    "dateOfExpiry": "12/06/2031",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "UNRESOLVED_MAPPING",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-nationality-other",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "nationality BRITISH: only INDIAN<->IND is documented -> unresolved",
+   "person": 11,
+   "personSeed": "P11",
+   "line1": "P<INDDEMOSURNAMEL<<FIRSTL<MIDL<<<<<<<<<<<<<<",
+   "line2": "Z1000012<1IND6808150M2809193<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000012",
+    "surname": "DEMOSURNAMEL",
+    "givenNames": "FIRSTL MIDL",
+    "dateOfBirth": "15/08/1968",
+    "dateOfExpiry": "19/09/2028",
+    "sex": "M",
+    "nationality": "BRITISH"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "UNRESOLVED_MAPPING"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-nationality-IND",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "VIZ nationality IND agrees",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803148F3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000001",
+    "surname": "DEMOSURNAMEA",
+    "givenNames": "FIRSTA MIDA",
+    "dateOfBirth": "14/03/1988",
+    "dateOfExpiry": "01/01/2031",
+    "sex": "F",
+    "nationality": "IND"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-date-iso",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "VIZ date in ISO form is not normalised silently -> unresolved",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND7511220M2906302<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000002",
+    "surname": "DEMOSURNAMEB",
+    "givenNames": "FIRSTB",
+    "dateOfBirth": "1975-11-22",
+    "dateOfExpiry": "30/06/2029",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "UNRESOLVED_MAPPING",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-date-short",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "VIZ date with one-digit day/month -> unresolved",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND9908051F3309151<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000003",
+    "surname": "DEMOSURNAMEC",
+    "givenNames": "FIRSTC MIDC LASTC",
+    "dateOfBirth": "5/8/1999",
+    "dateOfExpiry": "15/09/2033",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "UNRESOLVED_MAPPING",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-date-separators",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "dd-mm-yyyy and dd.mm.yyyy are accepted",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<INDDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000004<0IND6502285M2802286<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000004",
+    "surname": "DE DEMOD",
+    "givenNames": "FIRSTD",
+    "dateOfBirth": "28-02-1965",
+    "dateOfExpiry": "28.02.2028",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-apostrophe",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "apostrophe omitted per ICAO",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDDEMOSURNAME<<FIRSTE<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000005<3IND0107183F3412318<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000005",
+    "surname": "DEMO'SURNAME",
+    "givenNames": "FIRSTE",
+    "dateOfBirth": "18/07/2001",
+    "dateOfExpiry": "31/12/2034",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-hyphen",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "hyphen becomes a component separator",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDSMITH<JONES<<ANNE<MARIE<<<<<<<<<<<<<<<<",
+   "line2": "Z1000006<6IND8209304M3004157<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000006",
+    "surname": "SMITH-JONES",
+    "givenNames": "ANNE-MARIE",
+    "dateOfBirth": "30/09/1982",
+    "dateOfExpiry": "15/04/2030",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-truncated",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "MRZ name truncated: VIZ given names agree by prefix",
+   "person": 6,
+   "personSeed": "P06",
+   "line1": "P<INDDEMOSURNAMEG<<GGGGGGGGGGGGGGGGGGGGGGGGG",
+   "line2": "Z1000007<9IND9301010F3208209<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000007",
+    "surname": "DEMOSURNAMEG",
+    "givenNames": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "dateOfBirth": "01/01/1993",
+    "dateOfExpiry": "20/08/2032",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE_MRZ_MAY_BE_TRUNCATED",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-mrz-unreliable",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "expiry check digit wrong: expiry comparison is MRZ_UNRELIABLE",
+   "person": 7,
+   "personSeed": "P07",
+   "line1": "P<INDDEMOSURNAMEH<<FIRSTH<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000008<2IND7006067M2711059<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000008",
+    "surname": "DEMOSURNAMEH",
+    "givenNames": "FIRSTH",
+    "dateOfBirth": "06/06/1970",
+    "dateOfExpiry": "05/11/2027",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "AGREE",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "MRZ_UNRELIABLE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-viz-missing",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "VIZ surname absent",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": "PARSED"
+   },
+   "viz": {
+    "passportNumber": "Z1000009",
+    "surname": null,
+    "givenNames": "FIRSTI MIDI",
+    "dateOfBirth": "19/04/1985",
+    "dateOfExpiry": "02/03/2033",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "AGREE",
+    "surname": "VIZ_MISSING",
+    "givenNames": "AGREE",
+    "dateOfBirth": "AGREE",
+    "dateOfExpiry": "AGREE",
+    "sex": "AGREE",
+    "nationality": "AGREE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "td3-cmp-mrz-unavailable",
+   "family": "viz-mrz",
+   "tier": "TD3_CONFORMANCE",
+   "description": "no MRZ read: every comparison MRZ_UNAVAILABLE",
+   "person": 9,
+   "personSeed": "P09",
+   "line1": "",
+   "line2": "",
+   "mode": "strict",
+   "expect": {
+    "status": "NOT_PRESENT"
+   },
+   "viz": {
+    "passportNumber": "Z1000010",
+    "surname": "DEMOSURNAMEJ",
+    "givenNames": "FIRSTJ",
+    "dateOfBirth": "11/09/1979",
+    "dateOfExpiry": "27/07/2029",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": {
+    "passportNumber": "MRZ_UNAVAILABLE",
+    "surname": "MRZ_UNAVAILABLE",
+    "givenNames": "MRZ_UNAVAILABLE",
+    "dateOfBirth": "MRZ_UNAVAILABLE",
+    "dateOfExpiry": "MRZ_UNAVAILABLE",
+    "sex": "MRZ_UNAVAILABLE",
+    "nationality": "MRZ_UNAVAILABLE"
+   },
+   "mustStayInvalidAfterRepair": false
+  },
+  {
+   "id": "sem-complete",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "consistent fictitious record: nothing blocks, but the real layout is unresolved",
+   "person": 0,
+   "personSeed": "P00",
+   "line1": "P<INDDEMOSURNAMEA<<FIRSTA<MIDA<<<<<<<<<<<<<<",
+   "line2": "Z1000001<1IND8803148F3101012<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000001",
+    "surname": "DEMOSURNAMEA",
+    "givenNames": "FIRSTA MIDA",
+    "dateOfBirth": "14/03/1988",
+    "dateOfExpiry": "01/01/2031",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "EXTRACTION_COMPLETE",
+    "reasons": []
+   },
+   "captureIssues": []
+  },
+  {
+   "id": "sem-optional-fields-missing",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "place of birth, issue date and place of issue absent: not blocking",
+   "person": 1,
+   "personSeed": "P01",
+   "line1": "P<INDDEMOSURNAMEB<<FIRSTB<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000002<4IND7511220M2906302<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000002",
+    "surname": "DEMOSURNAMEB",
+    "givenNames": "FIRSTB",
+    "dateOfBirth": "22/11/1975",
+    "dateOfExpiry": "30/06/2029",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "EXTRACTION_COMPLETE",
+    "reasons": []
+   },
+   "captureIssues": []
+  },
+  {
+   "id": "sem-required-missing-surname",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "surname missing from the visual zone",
+   "person": 2,
+   "personSeed": "P02",
+   "line1": "P<INDDEMOSURNAMEC<<FIRSTC<MIDC<LASTC<<<<<<<<",
+   "line2": "Z1000003<7IND9908051F3309151<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000003",
+    "surname": null,
+    "givenNames": "FIRSTC MIDC LASTC",
+    "dateOfBirth": "05/08/1999",
+    "dateOfExpiry": "15/09/2033",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "MANUAL_REVIEW_REQUIRED",
+    "reasons": [
+     "FIELD_MISSING:surname"
+    ]
+   },
+   "captureIssues": []
+  },
+  {
+   "id": "sem-issuer-not-ind",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "MRZ issuing state is not IND",
+   "person": 3,
+   "personSeed": "P03",
+   "line1": "P<GBRDE<DEMOD<<FIRSTD<<<<<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000004<0IND6502285M2802286<<<<<<<<<<<<<<06",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000004",
+    "surname": "DE DEMOD",
+    "givenNames": "FIRSTD",
+    "dateOfBirth": "28/02/1965",
+    "dateOfExpiry": "28/02/2028",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "MANUAL_REVIEW_REQUIRED",
+    "reasons": [
+     "MRZ_ISSUER_NOT_IND"
+    ]
+   },
+   "captureIssues": []
+  },
+  {
+   "id": "sem-expired",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "expiry date in the past",
+   "person": 4,
+   "personSeed": "P04",
+   "line1": "P<INDDEMOSURNAMEE<<FIRSTE<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000005<3IND0107183F2404152<<<<<<<<<<<<<<00",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000005",
+    "surname": "DEMOSURNAMEE",
+    "givenNames": "FIRSTE",
+    "dateOfBirth": "18/07/2001",
+    "dateOfExpiry": "15/04/2024",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "MANUAL_REVIEW_REQUIRED",
+    "reasons": [
+     "DOCUMENT_EXPIRED"
+    ]
+   },
+   "captureIssues": []
+  },
+  {
+   "id": "sem-birth-ambiguous",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "two-digit birth year admits two centuries",
+   "person": 10,
+   "personSeed": "P10",
+   "line1": "P<INDDEMOSURNAMEK<<FIRSTK<<<<<<<<<<<<<<<<<<<",
+   "line2": "Z1000011<8IND1001015F3106121<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000011",
+    "surname": "DEMOSURNAMEK",
+    "givenNames": "FIRSTK",
+    "dateOfBirth": "01/01/2010",
+    "dateOfExpiry": "12/06/2031",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "MANUAL_REVIEW_REQUIRED",
+    "reasons": [
+     "BIRTH_CENTURY_AMBIGUOUS"
+    ]
+   },
+   "captureIssues": []
+  },
+  {
+   "id": "sem-sex-T",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "VIZ sex T cannot be mapped",
+   "person": 11,
+   "personSeed": "P11",
+   "line1": "P<INDDEMOSURNAMEL<<FIRSTL<MIDL<<<<<<<<<<<<<<",
+   "line2": "Z1000012<1IND6808150M2809193<<<<<<<<<<<<<<08",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000012",
+    "surname": "DEMOSURNAMEL",
+    "givenNames": "FIRSTL MIDL",
+    "dateOfBirth": "15/08/1968",
+    "dateOfExpiry": "19/09/2028",
+    "sex": "T",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "MANUAL_REVIEW_REQUIRED",
+    "reasons": [
+     "VIZ_MRZ_UNRESOLVED:sex"
+    ]
+   },
+   "captureIssues": []
+  },
+  {
+   "id": "sem-number-disagree",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "VIZ passport number differs from the MRZ",
+   "person": 8,
+   "personSeed": "P08",
+   "line1": "P<INDDEMOSURNAMEI<<FIRSTI<MIDI<<<<<<<<<<<<<<",
+   "line2": "Z1000009<5IND8504191F3303023<<<<<<<<<<<<<<04",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000099",
+    "surname": "DEMOSURNAMEI",
+    "givenNames": "FIRSTI MIDI",
+    "dateOfBirth": "19/04/1985",
+    "dateOfExpiry": "02/03/2033",
+    "sex": "F",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "MANUAL_REVIEW_REQUIRED",
+    "reasons": [
+     "VIZ_MRZ_DISAGREE:passportNumber"
+    ]
+   },
+   "captureIssues": []
+  },
+  {
+   "id": "sem-blur-fields-unread",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "blur and unreadable sex/nationality: recapture",
+   "person": 9,
+   "personSeed": "P09",
+   "line1": "",
+   "line2": "",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000010",
+    "surname": "DEMOSURNAMEJ",
+    "givenNames": "FIRSTJ",
+    "dateOfBirth": "11/09/1979",
+    "dateOfExpiry": "27/07/2029",
+    "sex": null,
+    "nationality": null
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "RECAPTURE_REQUIRED",
+    "reasons": [
+     "BLURRY",
+     "FIELD_NOT_READ:sex",
+     "FIELD_NOT_READ:nationality"
+    ]
+   },
+   "captureIssues": [
+    "BLURRY"
+   ]
+  },
+  {
+   "id": "sem-check-digit-failed",
+   "family": "semantics",
+   "tier": "SYNTHETIC_INDIAN_FIELD_SEMANTICS",
+   "description": "MRZ check digit fails",
+   "person": 5,
+   "personSeed": "P05",
+   "line1": "P<INDDEMOSURNAMEF<<FIRSTF<MIDF<<<<<<<<<<<<<<",
+   "line2": "Z1000006<7IND8209304M3004157<<<<<<<<<<<<<<02",
+   "mode": "strict",
+   "expect": {
+    "status": null
+   },
+   "viz": {
+    "passportNumber": "Z1000006",
+    "surname": "DEMOSURNAMEF",
+    "givenNames": "FIRSTF MIDF",
+    "dateOfBirth": "30/09/1982",
+    "dateOfExpiry": "15/04/2030",
+    "sex": "M",
+    "nationality": "INDIAN"
+   },
+   "expectComparison": null,
+   "mustStayInvalidAfterRepair": false,
+   "expectDecisionStub": {
+    "outcome": "MANUAL_REVIEW_REQUIRED",
+    "reasons": [
+     "CHECK_DOCUMENTNUMBER_INVALID",
+     "CHECK_COMPOSITE_INVALID",
+     "VIZ_MRZ_UNRESOLVED:passportNumber"
+    ]
+   },
+   "captureIssues": []
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+# E-KYC processing service
+# Phase 1: mock providers. Phase 2: local OCR (RapidOCR / PP-OCR ONNX models, CPU only).
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pillow==13.0.0
+
+# Phase 2 OCR. The rapidocr wheel bundles its ONNX model files (PP-OCRv6 det/rec small, PP-OCRv4 mobile cls),
+# so no model is downloaded at run time. The service passes explicit model paths and refuses to start the
+# engine if a file is missing; it never falls back to RapidOCR's own downloader.
+rapidocr==3.10.0
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.4.6
+PyYAML==6.0.4
+tzdata==2026.6           # IANA time-zone data for zoneinfo on Windows (document expiry dates are evaluated in EKYC_DOCUMENT_TIMEZONE)
+# rapidocr runtime dependencies, pinned for reproducibility
+shapely==2.2.0
+pyclipper==1.4.0
+omegaconf==2.4.0
+requests==2.34.2
+tqdm==4.70.1
+colorlog==6.12.0
+six==1.17.0
+
+# testing
+pytest==9.2.0
+httpx==0.29.0

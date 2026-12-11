@@ -1,0 +1,1046 @@
+{
+  "registryVersion": "OCR-REG-2026.12-v1",
+  "catalogueVersion": "IND-DOCS-2026.12-v4",
+  "description": "Single source of truth for OCR document, field, masking and storage definitions. Read by the Python service, the .NET API (embedded at build) and the Angular app (imported at build). Edit here only.",
+  "history": [
+    "v1 (2026-12-10): reconciled from catalogue IND-DOCS-2026.12-v3 and draft ocr-configuration 1.1; adds canonical keys, uncertainty policy and the passport address page."
+  ],
+  "thresholds": {
+    "high": 0.85,
+    "low": 0.6
+  },
+  "classification": {
+    "minScore": 3.0,
+    "strongScore": 6.0
+  },
+  "sensitivities": {
+    "PRIMARY_IDENTIFIER": {
+      "masked": true
+    },
+    "SECONDARY_IDENTIFIER": {
+      "masked": true
+    },
+    "PERSONAL": {
+      "masked": false
+    },
+    "DOCUMENT_META": {
+      "masked": false
+    }
+  },
+  "maskingPolicies": {
+    "MASK_AADHAAR": "Last 4 digits only, every audience, no reveal. Applied in the Python extractor.",
+    "MASK_IDENTIFIER_LAST4": "Last 4 characters (never more than half); full value only through the audited Administrator reveal.",
+    "MASK_PERSONAL_CLEAR": "Shown to the data subject and to staff who can open the session; never logged.",
+    "MASK_NONE_META": "Document metadata; not masked."
+  },
+  "storagePolicies": {
+    "STORE_AADHAAR_LAST4": "Only the masked form is persisted.",
+    "STORE_IDENTIFIER_ENCRYPTED": "Masked display plus AES-256-GCM encrypted full value, purged with the evidence.",
+    "STORE_PERSONAL_DB": "Display value in the database.",
+    "STORE_META": "Display value in the database."
+  },
+  "canonicalFields": {
+    "identity.aadhaar_number": {
+      "label": "Aadhaar number",
+      "dataType": "IDENTIFIER",
+      "sensitivity": "PRIMARY_IDENTIFIER",
+      "maskingPolicy": "MASK_AADHAAR",
+      "storagePolicy": "STORE_AADHAAR_LAST4"
+    },
+    "person.full_name": {
+      "label": "Full name",
+      "dataType": "NAME",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "person.date_of_birth": {
+      "label": "Date of birth",
+      "dataType": "DATE",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "person.year_of_birth": {
+      "label": "Year of birth",
+      "dataType": "YEAR",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "person.gender": {
+      "label": "Gender / sex",
+      "dataType": "ENUM",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "person.address": {
+      "label": "Address",
+      "dataType": "ADDRESS",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "processing.number_visibility": {
+      "label": "Aadhaar number visibility",
+      "dataType": "ENUM",
+      "sensitivity": "DOCUMENT_META",
+      "maskingPolicy": "MASK_NONE_META",
+      "storagePolicy": "STORE_META"
+    },
+    "identity.pan_number": {
+      "label": "PAN",
+      "dataType": "IDENTIFIER",
+      "sensitivity": "PRIMARY_IDENTIFIER",
+      "maskingPolicy": "MASK_IDENTIFIER_LAST4",
+      "storagePolicy": "STORE_IDENTIFIER_ENCRYPTED"
+    },
+    "person.relative_name": {
+      "label": "Relative's name",
+      "dataType": "NAME",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "identity.passport_number": {
+      "label": "Passport number",
+      "dataType": "IDENTIFIER",
+      "sensitivity": "PRIMARY_IDENTIFIER",
+      "maskingPolicy": "MASK_IDENTIFIER_LAST4",
+      "storagePolicy": "STORE_IDENTIFIER_ENCRYPTED"
+    },
+    "person.surname": {
+      "label": "Surname",
+      "dataType": "NAME",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "person.given_names": {
+      "label": "Given names",
+      "dataType": "NAME",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "person.nationality": {
+      "label": "Nationality",
+      "dataType": "TEXT",
+      "sensitivity": "DOCUMENT_META",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_META"
+    },
+    "person.place_of_birth": {
+      "label": "Place of birth",
+      "dataType": "TEXT",
+      "sensitivity": "PERSONAL",
+      "maskingPolicy": "MASK_PERSONAL_CLEAR",
+      "storagePolicy": "STORE_PERSONAL_DB"
+    },
+    "document.issuing_authority": {
+      "label": "Issuing authority or place",
+      "dataType": "TEXT",
+      "sensitivity": "DOCUMENT_META",
+      "maskingPolicy": "MASK_NONE_META",
+      "storagePolicy": "STORE_META"
+    },
+    "document.issue_date": {
+      "label": "Date of issue",
+      "dataType": "DATE",
+      "sensitivity": "DOCUMENT_META",
+      "maskingPolicy": "MASK_NONE_META",
+      "storagePolicy": "STORE_META"
+    },
+    "document.valid_until": {
+      "label": "Valid until",
+      "dataType": "DATE",
+      "sensitivity": "DOCUMENT_META",
+      "maskingPolicy": "MASK_NONE_META",
+      "storagePolicy": "STORE_META"
+    },
+    "processing.mrz_status": {
+      "label": "MRZ read status",
+      "dataType": "ENUM",
+      "sensitivity": "DOCUMENT_META",
+      "maskingPolicy": "MASK_NONE_META",
+      "storagePolicy": "STORE_META"
+    },
+    "identity.driving_licence_number": {
+      "label": "Driving licence number",
+      "dataType": "IDENTIFIER",
+      "sensitivity": "PRIMARY_IDENTIFIER",
+      "maskingPolicy": "MASK_IDENTIFIER_LAST4",
+      "storagePolicy": "STORE_IDENTIFIER_ENCRYPTED"
+    },
+    "licence.vehicle_classes": {
+      "label": "Vehicle classes",
+      "dataType": "CODE_LIST",
+      "sensitivity": "DOCUMENT_META",
+      "maskingPolicy": "MASK_NONE_META",
+      "storagePolicy": "STORE_META"
+    },
+    "identity.epic_number": {
+      "label": "EPIC number",
+      "dataType": "IDENTIFIER",
+      "sensitivity": "PRIMARY_IDENTIFIER",
+      "maskingPolicy": "MASK_IDENTIFIER_LAST4",
+      "storagePolicy": "STORE_IDENTIFIER_ENCRYPTED"
+    },
+    "passport.file_number": {
+      "label": "Passport file number",
+      "dataType": "IDENTIFIER",
+      "sensitivity": "SECONDARY_IDENTIFIER",
+      "maskingPolicy": "MASK_IDENTIFIER_LAST4",
+      "storagePolicy": "STORE_IDENTIFIER_ENCRYPTED"
+    },
+    "passport.previous_passport_number": {
+      "label": "Previous passport number",
+      "dataType": "IDENTIFIER",
+      "sensitivity": "SECONDARY_IDENTIFIER",
+      "maskingPolicy": "MASK_IDENTIFIER_LAST4",
+      "storagePolicy": "STORE_IDENTIFIER_ENCRYPTED"
+    }
+  },
+  "documents": {
+    "AADHAAR": {
+      "displayName": "Aadhaar",
+      "primaryIdentifier": "aadhaarNumber",
+      "uncertaintyPolicy": "HUMAN_REVIEW",
+      "fullText": true,
+      "pages": [
+        {
+          "side": "FRONT",
+          "role": "FRONT",
+          "label": "Front",
+          "mandatory": true
+        },
+        {
+          "side": "BACK",
+          "role": "BACK",
+          "label": "Back",
+          "mandatory": false
+        }
+      ],
+      "classification": {
+        "keywords": [
+          {
+            "text": "UNIQUE IDENTIFICATION AUTHORITY",
+            "weight": 3
+          },
+          {
+            "text": "AADHAAR",
+            "weight": 3
+          },
+          {
+            "text": "MERA AADHAAR",
+            "weight": 2
+          },
+          {
+            "text": "GOVERNMENT OF INDIA",
+            "weight": 1
+          },
+          {
+            "text": "ENROLMENT NO",
+            "weight": 1
+          },
+          {
+            "text": "VID",
+            "weight": 0.5
+          }
+        ],
+        "patterns": [
+          {
+            "regex": "\\b[2-9][0-9]{3} ?[0-9]{4} ?[0-9]{4}\\b",
+            "weight": 2
+          },
+          {
+            "regex": "[X*]{4} ?[X*]{4} ?[0-9]{4}",
+            "weight": 3
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "aadhaarNumber",
+          "label": "Aadhaar number",
+          "type": "identifier",
+          "required": true,
+          "validator": "aadhaar",
+          "sensitivity": "PRIMARY_IDENTIFIER",
+          "canonicalKey": "identity.aadhaar_number"
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "name",
+          "required": true,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "canonicalKey": "person.full_name"
+        },
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": true,
+          "requiredGroup": "birth",
+          "validator": "birth_date",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "DOB",
+            "DATE OF BIRTH",
+            "D.O.B"
+          ],
+          "canonicalKey": "person.date_of_birth"
+        },
+        {
+          "name": "yearOfBirth",
+          "label": "Year of birth",
+          "type": "year",
+          "required": true,
+          "requiredGroup": "birth",
+          "validator": "year_of_birth",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "YEAR OF BIRTH",
+            "YOB"
+          ],
+          "canonicalKey": "person.year_of_birth"
+        },
+        {
+          "name": "gender",
+          "label": "Gender",
+          "type": "gender",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "PERSONAL",
+          "canonicalKey": "person.gender"
+        },
+        {
+          "name": "address",
+          "label": "Address",
+          "type": "address",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "ADDRESS"
+          ],
+          "canonicalKey": "person.address"
+        },
+        {
+          "name": "aadhaarFormat",
+          "label": "Aadhaar format",
+          "type": "text",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "DOCUMENT_META",
+          "derived": true,
+          "canonicalKey": "processing.number_visibility"
+        }
+      ]
+    },
+    "PAN": {
+      "displayName": "PAN card",
+      "primaryIdentifier": "panNumber",
+      "uncertaintyPolicy": "HUMAN_REVIEW",
+      "fullText": true,
+      "pages": [
+        {
+          "side": "FRONT",
+          "role": "FRONT",
+          "label": "Front",
+          "mandatory": true
+        }
+      ],
+      "classification": {
+        "keywords": [
+          {
+            "text": "INCOME TAX DEPARTMENT",
+            "weight": 3
+          },
+          {
+            "text": "PERMANENT ACCOUNT NUMBER",
+            "weight": 3
+          },
+          {
+            "text": "INCOME TAX",
+            "weight": 1
+          },
+          {
+            "text": "GOVT. OF INDIA",
+            "weight": 0.5
+          }
+        ],
+        "patterns": [
+          {
+            "regex": "\\b[A-Z]{3}[PCHFATBLJG][A-Z][0-9]{4}[A-Z]\\b",
+            "weight": 3
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "panNumber",
+          "label": "PAN",
+          "type": "identifier",
+          "required": true,
+          "validator": "pan",
+          "sensitivity": "PRIMARY_IDENTIFIER",
+          "aliases": [
+            "PERMANENT ACCOUNT NUMBER",
+            "PAN"
+          ],
+          "canonicalKey": "identity.pan_number"
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "name",
+          "required": true,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "NAME"
+          ],
+          "canonicalKey": "person.full_name"
+        },
+        {
+          "name": "fatherName",
+          "label": "Father's name",
+          "type": "name",
+          "required": false,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "FATHERS NAME",
+            "FATHER S NAME",
+            "FATHER NAME"
+          ],
+          "canonicalKey": "person.relative_name",
+          "relation": "FATHER"
+        },
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": true,
+          "validator": "birth_date",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "DATE OF BIRTH",
+            "DATE OF INCORPORATION",
+            "DOB"
+          ],
+          "canonicalKey": "person.date_of_birth"
+        }
+      ]
+    },
+    "PASSPORT": {
+      "displayName": "Indian passport",
+      "primaryIdentifier": "passportNumber",
+      "uncertaintyPolicy": "HUMAN_REVIEW",
+      "fullText": true,
+      "pages": [
+        {
+          "side": "FRONT",
+          "role": "INFO_PAGE",
+          "label": "Bio-data page",
+          "mandatory": true
+        },
+        {
+          "side": "BACK",
+          "role": "ADDRESS_PAGE",
+          "label": "Address page",
+          "mandatory": true
+        }
+      ],
+      "classification": {
+        "keywords": [
+          {
+            "text": "REPUBLIC OF INDIA",
+            "weight": 3
+          },
+          {
+            "text": "PASSPORT",
+            "weight": 2
+          },
+          {
+            "text": "P<IND",
+            "weight": 4
+          },
+          {
+            "text": "PLACE OF ISSUE",
+            "weight": 1
+          },
+          {
+            "text": "DATE OF EXPIRY",
+            "weight": 1
+          }
+        ],
+        "patterns": [
+          {
+            "regex": "\\b[A-Z][0-9]{7}\\b",
+            "weight": 1
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "passportNumber",
+          "label": "Passport number",
+          "type": "identifier",
+          "required": true,
+          "validator": "passport_number",
+          "sensitivity": "PRIMARY_IDENTIFIER",
+          "aliases": [
+            "PASSPORT NO",
+            "PASSPORT NUMBER"
+          ],
+          "canonicalKey": "identity.passport_number"
+        },
+        {
+          "name": "surname",
+          "label": "Surname",
+          "type": "name",
+          "required": true,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "SURNAME"
+          ],
+          "canonicalKey": "person.surname"
+        },
+        {
+          "name": "givenNames",
+          "label": "Given name(s)",
+          "type": "name",
+          "required": true,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "GIVEN NAME S",
+            "GIVEN NAMES",
+            "GIVEN NAME"
+          ],
+          "canonicalKey": "person.given_names"
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "name",
+          "required": false,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "derived": true,
+          "canonicalKey": "person.full_name"
+        },
+        {
+          "name": "nationality",
+          "label": "Nationality",
+          "type": "text",
+          "required": true,
+          "validator": "present",
+          "sensitivity": "DOCUMENT_META",
+          "aliases": [
+            "NATIONALITY"
+          ],
+          "canonicalKey": "person.nationality"
+        },
+        {
+          "name": "sex",
+          "label": "Sex",
+          "type": "gender",
+          "required": true,
+          "validator": "present",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "SEX"
+          ],
+          "canonicalKey": "person.gender"
+        },
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": true,
+          "validator": "birth_date",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "DATE OF BIRTH"
+          ],
+          "canonicalKey": "person.date_of_birth"
+        },
+        {
+          "name": "placeOfBirth",
+          "label": "Place of birth",
+          "type": "text",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "PLACE OF BIRTH"
+          ],
+          "canonicalKey": "person.place_of_birth"
+        },
+        {
+          "name": "placeOfIssue",
+          "label": "Place of issue",
+          "type": "text",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "DOCUMENT_META",
+          "aliases": [
+            "PLACE OF ISSUE"
+          ],
+          "canonicalKey": "document.issuing_authority"
+        },
+        {
+          "name": "dateOfIssue",
+          "label": "Date of issue",
+          "type": "date",
+          "required": false,
+          "validator": "date",
+          "sensitivity": "DOCUMENT_META",
+          "aliases": [
+            "DATE OF ISSUE"
+          ],
+          "canonicalKey": "document.issue_date"
+        },
+        {
+          "name": "dateOfExpiry",
+          "label": "Date of expiry",
+          "type": "date",
+          "required": true,
+          "validator": "expiry_date",
+          "sensitivity": "DOCUMENT_META",
+          "aliases": [
+            "DATE OF EXPIRY"
+          ],
+          "canonicalKey": "document.valid_until"
+        },
+        {
+          "name": "mrzStatus",
+          "label": "MRZ",
+          "type": "text",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "DOCUMENT_META",
+          "derived": true,
+          "canonicalKey": "processing.mrz_status"
+        },
+        {
+          "name": "fatherName",
+          "label": "Name of father / legal guardian",
+          "type": "name",
+          "required": false,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "NAME OF FATHER LEGAL GUARDIAN",
+            "NAME OF FATHER",
+            "FATHERS NAME"
+          ],
+          "side": "BACK",
+          "canonicalKey": "person.relative_name",
+          "relation": "FATHER"
+        },
+        {
+          "name": "motherName",
+          "label": "Name of mother",
+          "type": "name",
+          "required": false,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "NAME OF MOTHER",
+            "MOTHERS NAME"
+          ],
+          "side": "BACK",
+          "canonicalKey": "person.relative_name",
+          "relation": "MOTHER"
+        },
+        {
+          "name": "spouseName",
+          "label": "Name of spouse",
+          "type": "name",
+          "required": false,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "NAME OF SPOUSE",
+            "SPOUSES NAME"
+          ],
+          "side": "BACK",
+          "canonicalKey": "person.relative_name",
+          "relation": "SPOUSE"
+        },
+        {
+          "name": "address",
+          "label": "Address",
+          "type": "address",
+          "required": true,
+          "validator": "present",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "ADDRESS"
+          ],
+          "side": "BACK",
+          "canonicalKey": "person.address"
+        },
+        {
+          "name": "previousPassportNumber",
+          "label": "Old passport number",
+          "type": "identifier",
+          "required": false,
+          "validator": "passport_number",
+          "sensitivity": "SECONDARY_IDENTIFIER",
+          "aliases": [
+            "OLD PASSPORT NO",
+            "OLD PASSPORT NUMBER"
+          ],
+          "side": "BACK",
+          "canonicalKey": "passport.previous_passport_number"
+        },
+        {
+          "name": "fileNumber",
+          "label": "File number",
+          "type": "identifier",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "SECONDARY_IDENTIFIER",
+          "aliases": [
+            "FILE NO",
+            "FILE NUMBER"
+          ],
+          "side": "BACK",
+          "canonicalKey": "passport.file_number"
+        }
+      ]
+    },
+    "DRIVING_LICENSE": {
+      "displayName": "Driving licence",
+      "primaryIdentifier": "licenceNumber",
+      "uncertaintyPolicy": "RECAPTURE_THEN_REVIEW",
+      "fullText": false,
+      "pages": [
+        {
+          "side": "FRONT",
+          "role": "FRONT",
+          "label": "Front",
+          "mandatory": true
+        },
+        {
+          "side": "BACK",
+          "role": "BACK",
+          "label": "Back",
+          "mandatory": false
+        }
+      ],
+      "classification": {
+        "keywords": [
+          {
+            "text": "DRIVING LICENCE",
+            "weight": 3
+          },
+          {
+            "text": "DRIVING LICENSE",
+            "weight": 3
+          },
+          {
+            "text": "TRANSPORT DEPARTMENT",
+            "weight": 2
+          },
+          {
+            "text": "UNION OF INDIA",
+            "weight": 1
+          },
+          {
+            "text": "DL NO",
+            "weight": 2
+          },
+          {
+            "text": "VALID TILL",
+            "weight": 1
+          },
+          {
+            "text": "COV",
+            "weight": 0.5
+          }
+        ],
+        "patterns": [
+          {
+            "regex": "\\b[A-Z]{2}[ -]?[0-9]{2}[ -]?(19|20)[0-9]{2}[ -]?[0-9]{7}\\b",
+            "weight": 3
+          }
+        ]
+      },
+      "expiry": {
+        "field": "validTill",
+        "rule": "VALID_THROUGH_EXPIRY_DATE",
+        "onExpired": "REJECT"
+      },
+      "fields": [
+        {
+          "name": "licenceNumber",
+          "label": "Licence number",
+          "type": "identifier",
+          "required": true,
+          "validator": "driving_licence",
+          "sensitivity": "PRIMARY_IDENTIFIER",
+          "aliases": [
+            "DL NO",
+            "DL NUMBER",
+            "LICENCE NO",
+            "LICENSE NO"
+          ],
+          "canonicalKey": "identity.driving_licence_number"
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "name",
+          "required": true,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "NAME"
+          ],
+          "canonicalKey": "person.full_name"
+        },
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": true,
+          "validator": "birth_date",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "DATE OF BIRTH",
+            "DOB"
+          ],
+          "canonicalKey": "person.date_of_birth"
+        },
+        {
+          "name": "relativeName",
+          "label": "Son/Daughter/Wife of",
+          "type": "name",
+          "required": false,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "S/D/W OF",
+            "S/W/D OF",
+            "SON/DAUGHTER/WIFE OF",
+            "S/O",
+            "D/O",
+            "W/O"
+          ],
+          "canonicalKey": "person.relative_name"
+        },
+        {
+          "name": "address",
+          "label": "Address",
+          "type": "address",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "ADDRESS"
+          ],
+          "canonicalKey": "person.address"
+        },
+        {
+          "name": "dateOfIssue",
+          "label": "Date of issue",
+          "type": "date",
+          "required": false,
+          "validator": "date",
+          "sensitivity": "DOCUMENT_META",
+          "aliases": [
+            "DATE OF ISSUE",
+            "ISSUE DATE",
+            "DOI"
+          ],
+          "canonicalKey": "document.issue_date"
+        },
+        {
+          "name": "validTill",
+          "label": "Valid till",
+          "type": "date",
+          "required": true,
+          "validator": "licence_validity",
+          "sensitivity": "DOCUMENT_META",
+          "aliases": [
+            "VALID TILL",
+            "VALIDITY NT",
+            "VALIDITY (NT)",
+            "VALIDITY"
+          ],
+          "canonicalKey": "document.valid_until"
+        },
+        {
+          "name": "issuingAuthority",
+          "label": "Issuing authority",
+          "type": "text",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "DOCUMENT_META",
+          "aliases": [
+            "ISSUING AUTHORITY",
+            "LICENSING AUTHORITY",
+            "LICENCING AUTHORITY"
+          ],
+          "canonicalKey": "document.issuing_authority"
+        },
+        {
+          "name": "vehicleClasses",
+          "label": "Vehicle classes",
+          "type": "text",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "DOCUMENT_META",
+          "aliases": [
+            "COV",
+            "CLASS OF VEHICLE",
+            "VEHICLE CLASS"
+          ],
+          "canonicalKey": "licence.vehicle_classes"
+        }
+      ]
+    },
+    "VOTER_ID": {
+      "displayName": "Voter ID (EPIC)",
+      "primaryIdentifier": "epicNumber",
+      "uncertaintyPolicy": "RECAPTURE_THEN_REVIEW",
+      "fullText": false,
+      "pages": [
+        {
+          "side": "FRONT",
+          "role": "FRONT",
+          "label": "Front",
+          "mandatory": true
+        },
+        {
+          "side": "BACK",
+          "role": "BACK",
+          "label": "Back",
+          "mandatory": false
+        }
+      ],
+      "classification": {
+        "keywords": [
+          {
+            "text": "ELECTION COMMISSION OF INDIA",
+            "weight": 4
+          },
+          {
+            "text": "ELECTOR PHOTO IDENTITY CARD",
+            "weight": 3
+          },
+          {
+            "text": "ELECTOR",
+            "weight": 1
+          },
+          {
+            "text": "IDENTITY CARD",
+            "weight": 0.5
+          }
+        ],
+        "patterns": [
+          {
+            "regex": "\\b[A-Z]{3}[0-9]{7}\\b",
+            "weight": 2
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "epicNumber",
+          "label": "EPIC number",
+          "type": "identifier",
+          "required": true,
+          "validator": "epic",
+          "sensitivity": "PRIMARY_IDENTIFIER",
+          "aliases": [
+            "EPIC NO",
+            "EPIC NUMBER"
+          ],
+          "canonicalKey": "identity.epic_number"
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "name",
+          "required": true,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "ELECTORS NAME",
+            "ELECTOR S NAME",
+            "NAME"
+          ],
+          "canonicalKey": "person.full_name"
+        },
+        {
+          "name": "relativeName",
+          "label": "Relative's name",
+          "type": "name",
+          "required": false,
+          "validator": "name",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "FATHERS NAME",
+            "FATHER S NAME",
+            "HUSBANDS NAME",
+            "HUSBAND S NAME",
+            "MOTHERS NAME",
+            "MOTHER S NAME",
+            "RELATIVES NAME",
+            "RELATIVE S NAME"
+          ],
+          "canonicalKey": "person.relative_name"
+        },
+        {
+          "name": "gender",
+          "label": "Gender",
+          "type": "gender",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "SEX",
+            "GENDER"
+          ],
+          "canonicalKey": "person.gender"
+        },
+        {
+          "name": "dateOfBirth",
+          "label": "Date of birth",
+          "type": "date",
+          "required": false,
+          "validator": "birth_date",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "DATE OF BIRTH",
+            "DOB"
+          ],
+          "canonicalKey": "person.date_of_birth"
+        },
+        {
+          "name": "address",
+          "label": "Address",
+          "type": "address",
+          "required": false,
+          "validator": "present",
+          "sensitivity": "PERSONAL",
+          "aliases": [
+            "ADDRESS"
+          ],
+          "canonicalKey": "person.address"
+        }
+      ]
+    }
+  }
+}

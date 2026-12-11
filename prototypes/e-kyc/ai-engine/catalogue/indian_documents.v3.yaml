@@ -1,0 +1,142 @@
+# LEGACY - NOT READ AT RUN TIME. Superseded by shared/ocr-registry/ocr-field-registry.v1.json; kept for the parity test
+# (tests/test_registry.py). Do not edit.
+# Indian document catalogue - the single source of document-specific rules for OCR extraction and validation.
+# Specification: docs/ocr/DOCUMENT_FIELD_CATALOGUE.md. Masking is NOT configured here: it is code in the .NET
+# MaskingPolicyRegistry (MASK-2026.12-v1) and cannot be switched off by configuration.
+#
+# Adding a document type = a new entry below + an extractor profile + tests. The OCR engine does not change.
+#
+# Field keys:
+#   validator     name of a function in modules/document_validation/validators.py
+#   sensitivity   PRIMARY_IDENTIFIER | PERSONAL | DOCUMENT_META
+#   aliases       label variants seen on cards (matched case-insensitively, punctuation ignored)
+#   requiredGroup fields sharing a group satisfy "required" together (e.g. date of birth OR year of birth)
+#
+# Document keys:
+#   expiry        optional expiry rule (only DRIVING_LICENSE has one; approved rule R1, 2026-12-05):
+#                   field  the date field holding the end of validity (must be a required field)
+#                   rule   VALID_THROUGH_EXPIRY_DATE: the document is valid up to and including that date
+#                   onExpired  REJECT: an established expiry date in the past rejects the document (no approval)
+#                 Dates are compared date-only in EKYC_DOCUMENT_TIMEZONE (default Asia/Kolkata).
+#
+# History: v1 (2026-12-05) initial; v2 (2026-12-05) driving licence validTill required + expiry rule R1.
+version: "IND-DOCS-2026.12-v3"
+thresholds:
+  # Placeholders until calibrated against measured engine confidence (see docs/ocr/OCR_TEST_REPORT.md).
+  high: 0.85
+  low: 0.60
+classification:
+  minScore: 3.0        # below this the document is UNSUPPORTED_DOCUMENT
+  strongScore: 6.0     # score at which classification confidence reaches 1.0
+
+documents:
+  AADHAAR:
+    displayName: Aadhaar
+    primaryIdentifier: aadhaarNumber
+    classification:
+      keywords:
+        - { text: "UNIQUE IDENTIFICATION AUTHORITY", weight: 3 }
+        - { text: "AADHAAR", weight: 3 }
+        - { text: "MERA AADHAAR", weight: 2 }
+        - { text: "GOVERNMENT OF INDIA", weight: 1 }
+        - { text: "ENROLMENT NO", weight: 1 }
+        - { text: "VID", weight: 0.5 }
+      patterns:
+        - { regex: "\\b[2-9][0-9]{3} ?[0-9]{4} ?[0-9]{4}\\b", weight: 2 }
+        - { regex: "[X*]{4} ?[X*]{4} ?[0-9]{4}", weight: 3 }
+    fields:
+      - { name: aadhaarNumber, label: "Aadhaar number", type: identifier, required: true, validator: aadhaar, sensitivity: PRIMARY_IDENTIFIER }
+      - { name: name, label: "Name", type: name, required: true, validator: name, sensitivity: PERSONAL }
+      - { name: dateOfBirth, label: "Date of birth", type: date, required: true, requiredGroup: birth, validator: birth_date, sensitivity: PERSONAL, aliases: ["DOB", "DATE OF BIRTH", "D.O.B"] }
+      - { name: yearOfBirth, label: "Year of birth", type: year, required: true, requiredGroup: birth, validator: year_of_birth, sensitivity: PERSONAL, aliases: ["YEAR OF BIRTH", "YOB"] }
+      - { name: gender, label: "Gender", type: gender, required: false, validator: present, sensitivity: PERSONAL }
+      - { name: address, label: "Address", type: address, required: false, validator: present, sensitivity: PERSONAL, aliases: ["ADDRESS"] }
+      - { name: aadhaarFormat, label: "Aadhaar format", type: text, required: false, validator: present, sensitivity: DOCUMENT_META, derived: true }
+
+  PAN:
+    displayName: PAN card
+    primaryIdentifier: panNumber
+    classification:
+      keywords:
+        - { text: "INCOME TAX DEPARTMENT", weight: 3 }
+        - { text: "PERMANENT ACCOUNT NUMBER", weight: 3 }
+        - { text: "INCOME TAX", weight: 1 }
+        - { text: "GOVT. OF INDIA", weight: 0.5 }
+      patterns:
+        - { regex: "\\b[A-Z]{3}[PCHFATBLJG][A-Z][0-9]{4}[A-Z]\\b", weight: 3 }
+    fields:
+      - { name: panNumber, label: "PAN", type: identifier, required: true, validator: pan, sensitivity: PRIMARY_IDENTIFIER, aliases: ["PERMANENT ACCOUNT NUMBER", "PAN"] }
+      - { name: name, label: "Name", type: name, required: true, validator: name, sensitivity: PERSONAL, aliases: ["NAME"] }
+      - { name: fatherName, label: "Father's name", type: name, required: false, validator: name, sensitivity: PERSONAL, aliases: ["FATHERS NAME", "FATHER S NAME", "FATHER NAME"] }
+      - { name: dateOfBirth, label: "Date of birth", type: date, required: true, validator: birth_date, sensitivity: PERSONAL, aliases: ["DATE OF BIRTH", "DATE OF INCORPORATION", "DOB"] }
+
+  PASSPORT:
+    displayName: Indian passport
+    primaryIdentifier: passportNumber
+    classification:
+      keywords:
+        - { text: "REPUBLIC OF INDIA", weight: 3 }
+        - { text: "PASSPORT", weight: 2 }
+        - { text: "P<IND", weight: 4 }
+        - { text: "PLACE OF ISSUE", weight: 1 }
+        - { text: "DATE OF EXPIRY", weight: 1 }
+      patterns:
+        - { regex: "\\b[A-Z][0-9]{7}\\b", weight: 1 }
+    fields:
+      - { name: passportNumber, label: "Passport number", type: identifier, required: true, validator: passport_number, sensitivity: PRIMARY_IDENTIFIER, aliases: ["PASSPORT NO", "PASSPORT NUMBER"] }
+      - { name: surname, label: "Surname", type: name, required: true, validator: name, sensitivity: PERSONAL, aliases: ["SURNAME"] }
+      - { name: givenNames, label: "Given name(s)", type: name, required: true, validator: name, sensitivity: PERSONAL, aliases: ["GIVEN NAME S", "GIVEN NAMES", "GIVEN NAME"] }
+      - { name: name, label: "Name", type: name, required: false, validator: name, sensitivity: PERSONAL, derived: true }
+      - { name: nationality, label: "Nationality", type: text, required: true, validator: present, sensitivity: DOCUMENT_META, aliases: ["NATIONALITY"] }
+      - { name: sex, label: "Sex", type: gender, required: true, validator: present, sensitivity: PERSONAL, aliases: ["SEX"] }
+      - { name: dateOfBirth, label: "Date of birth", type: date, required: true, validator: birth_date, sensitivity: PERSONAL, aliases: ["DATE OF BIRTH"] }
+      - { name: placeOfBirth, label: "Place of birth", type: text, required: false, validator: present, sensitivity: PERSONAL, aliases: ["PLACE OF BIRTH"] }
+      - { name: placeOfIssue, label: "Place of issue", type: text, required: false, validator: present, sensitivity: DOCUMENT_META, aliases: ["PLACE OF ISSUE"] }
+      - { name: dateOfIssue, label: "Date of issue", type: date, required: false, validator: date, sensitivity: DOCUMENT_META, aliases: ["DATE OF ISSUE"] }
+      - { name: dateOfExpiry, label: "Date of expiry", type: date, required: true, validator: expiry_date, sensitivity: DOCUMENT_META, aliases: ["DATE OF EXPIRY"] }
+      - { name: mrzStatus, label: "MRZ", type: text, required: false, validator: present, sensitivity: DOCUMENT_META, derived: true }
+
+  DRIVING_LICENSE:
+    displayName: Driving licence
+    primaryIdentifier: licenceNumber
+    classification:
+      keywords:
+        - { text: "DRIVING LICENCE", weight: 3 }
+        - { text: "DRIVING LICENSE", weight: 3 }
+        - { text: "TRANSPORT DEPARTMENT", weight: 2 }
+        - { text: "UNION OF INDIA", weight: 1 }
+        - { text: "DL NO", weight: 2 }
+        - { text: "VALID TILL", weight: 1 }
+        - { text: "COV", weight: 0.5 }
+      patterns:
+        - { regex: "\\b[A-Z]{2}[ -]?[0-9]{2}[ -]?(19|20)[0-9]{2}[ -]?[0-9]{7}\\b", weight: 3 }
+    expiry: { field: validTill, rule: VALID_THROUGH_EXPIRY_DATE, onExpired: REJECT }
+    fields:
+      - { name: licenceNumber, label: "Licence number", type: identifier, required: true, validator: driving_licence, sensitivity: PRIMARY_IDENTIFIER, aliases: ["DL NO", "DL NUMBER", "LICENCE NO", "LICENSE NO"] }
+      - { name: name, label: "Name", type: name, required: true, validator: name, sensitivity: PERSONAL, aliases: ["NAME"] }
+      - { name: dateOfBirth, label: "Date of birth", type: date, required: true, validator: birth_date, sensitivity: PERSONAL, aliases: ["DATE OF BIRTH", "DOB"] }
+      - { name: relativeName, label: "Son/Daughter/Wife of", type: name, required: false, validator: name, sensitivity: PERSONAL, aliases: ["S/D/W OF", "S/W/D OF", "SON/DAUGHTER/WIFE OF", "S/O", "D/O", "W/O"] }
+      - { name: address, label: "Address", type: address, required: false, validator: present, sensitivity: PERSONAL, aliases: ["ADDRESS"] }
+      - { name: dateOfIssue, label: "Date of issue", type: date, required: false, validator: date, sensitivity: DOCUMENT_META, aliases: ["DATE OF ISSUE", "ISSUE DATE", "DOI"] }
+      - { name: validTill, label: "Valid till", type: date, required: true, validator: licence_validity, sensitivity: DOCUMENT_META, aliases: ["VALID TILL", "VALIDITY NT", "VALIDITY (NT)", "VALIDITY"] }
+      - { name: issuingAuthority, label: "Issuing authority", type: text, required: false, validator: present, sensitivity: DOCUMENT_META, aliases: ["ISSUING AUTHORITY", "LICENSING AUTHORITY", "LICENCING AUTHORITY"] }
+      - { name: vehicleClasses, label: "Vehicle classes", type: text, required: false, validator: present, sensitivity: DOCUMENT_META, aliases: ["COV", "CLASS OF VEHICLE", "VEHICLE CLASS"] }
+
+  VOTER_ID:
+    displayName: Voter ID (EPIC)
+    primaryIdentifier: epicNumber
+    classification:
+      keywords:
+        - { text: "ELECTION COMMISSION OF INDIA", weight: 4 }
+        - { text: "ELECTOR PHOTO IDENTITY CARD", weight: 3 }
+        - { text: "ELECTOR", weight: 1 }
+        - { text: "IDENTITY CARD", weight: 0.5 }
+      patterns:
+        - { regex: "\\b[A-Z]{3}[0-9]{7}\\b", weight: 2 }
+    fields:
+      - { name: epicNumber, label: "EPIC number", type: identifier, required: true, validator: epic, sensitivity: PRIMARY_IDENTIFIER, aliases: ["EPIC NO", "EPIC NUMBER"] }
+      - { name: name, label: "Name", type: name, required: true, validator: name, sensitivity: PERSONAL, aliases: ["ELECTORS NAME", "ELECTOR S NAME", "NAME"] }
+      - { name: relativeName, label: "Relative's name", type: name, required: false, validator: name, sensitivity: PERSONAL, aliases: ["FATHERS NAME", "FATHER S NAME", "HUSBANDS NAME", "HUSBAND S NAME", "MOTHERS NAME", "MOTHER S NAME", "RELATIVES NAME", "RELATIVE S NAME"] }
+      - { name: gender, label: "Gender", type: gender, required: false, validator: present, sensitivity: PERSONAL, aliases: ["SEX", "GENDER"] }
+      - { name: dateOfBirth, label: "Date of birth", type: date, required: false, validator: birth_date, sensitivity: PERSONAL, aliases: ["DATE OF BIRTH", "DOB"] }
+      - { name: address, label: "Address", type: address, required: false, validator: present, sensitivity: PERSONAL, aliases: ["ADDRESS"] }
