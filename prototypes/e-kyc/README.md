@@ -56,7 +56,9 @@ launcher\Status-KYC.bat
 launcher\Stop-KYC.bat
 ```
 
-The first start installs the dependencies, creates the `EKyc` database, applies the migrations and creates the accounts.
+The first start installs the dependencies, creates the database, applies the migrations and creates the accounts.
+
+The database is local and file based. The launcher keeps it in `.local\data`, together with the captured images, the encryption key and the account file, on a LocalDB instance of its own named `EKycLocal`. Set `ConnectionStrings__KycDatabase` to use another database.
 
 - Web app: http://localhost:4200
 - Admin console: http://localhost:4200/admin
@@ -65,15 +67,15 @@ The first start installs the dependencies, creates the `EKyc` database, applies 
 
 The processing service accepts only callers that hold the key in `EKYC_SERVICE_KEY`. The launcher creates one in `.local` and gives it to both services. If you start the services yourself, set the same value for both. Mock providers answer only when `EKYC_SYNTHETIC_TEST_MODE=true`, which is for test environments.
 
-Admin and operator passwords are generated on first start and written to `.local\dev-credentials.txt`. Logs are in `.local\logs`.
+Admin and operator passwords are generated on first start and written to `.local\data\credentials.txt`. Logs are in `.local\logs`.
 
 ## Secrets and stored data
 
-The encryption key and signing key are generated in `.local`, and captured images are stored encrypted in `storage`. Neither folder is part of this repository. Keep a copy of the evidence encryption key, because stored images cannot be read without it. Outside development, set `Storage:EncryptionKey` and `Jwt:SigningKey` yourself.
+The keys are generated in `.local`, and captured images are stored encrypted in `.local\data\storage` when the launcher is used (`storage` when the API is started by hand). Neither folder is part of this repository. Keep a copy of the evidence encryption key, because stored images cannot be read without it. Outside development, set `Storage:EncryptionKey` and `Jwt:SigningKey` yourself.
 
 ## Image retention
 
-Evidence preservation overrides every setting and deletes nothing when the database is named `EKyc` (the default) or the storage folder holds a `PRESERVATION-HOLD` file. It cannot be switched off by configuration. A preserved database with pending migrations does not start until it is backed up and started once with `Preservation__AllowMigrations=true`.
+Evidence preservation overrides every setting and deletes nothing when the database is named `EKyc` or `EKyc_OcrDemo` (`EKyc` is the name in `appsettings.json`; the launcher uses `EKyc_Local`) or the storage folder holds a `PRESERVATION-HOLD` file. It cannot be switched off by configuration. A preserved database with pending migrations does not start until it is backed up and started once with `Preservation__AllowMigrations=true`.
 
 For any other store, images are deleted automatically, as set in `appsettings.json`:
 

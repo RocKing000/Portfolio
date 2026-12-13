@@ -43,6 +43,14 @@ $VenvPy    = Join-Path $AiDir '.venv\Scripts\python.exe'
 $ApiDll    = Join-Path $ApiDir 'bin\Debug\net10.0\Kyc.API.dll'
 $NgCli     = Join-Path $WebDir 'node_modules\@angular\cli\bin\ng.js'
 
+# The launcher's database is a pair of files under .local\data, on a LocalDB instance of its own, with its own evidence
+# folder, encryption key and account file. A database given in ConnectionStrings__KycDatabase is used instead, with the
+# folders of appsettings.json.
+$DbInstance   = 'EKycLocal'
+$DbName       = 'EKyc_Local'
+$DataDir      = Join-Path $LocalDir 'data'
+$UseLocalData = -not $env:ConnectionStrings__KycDatabase
+
 $Services = @(
   # The OCR engine loads its local model files in the background after the service starts; /api/v1/ocr/readiness
   # answers 200 only once it is READY (503 while loading or if it failed - the log then says why).
@@ -165,9 +173,11 @@ function Invoke-Setup([switch]$Force) {
   $py = Get-Command 'py' -ErrorAction SilentlyContinue
   if (-not $py -and -not (Test-Path $VenvPy)) { $py = Assert-Command 'python' 'Install Python 3.11+: https://www.python.org' }
   $sqlLocalDb = Get-Command 'sqllocaldb' -ErrorAction SilentlyContinue
-  if ($sqlLocalDb) {
-    Invoke-Native { & sqllocaldb start MSSQLLocalDB 2>&1 | Out-Null }
-  } else {
+  if ($sqlLocalDb -and $UseLocalData) {
+    # "create -s" starts the instance, and does nothing to one that is already there.
+    Invoke-Native { & sqllocaldb create $DbInstance -s 2>&1 | Out-Null }
+    Invoke-Native { & sqllocaldb start $DbInstance 2>&1 | Out-Null }
+  } elseif (-not $sqlLocalDb) {
     Write-Log 'sqllocaldb not found - the API needs SQL Server LocalDB or a connection string override (ConnectionStrings__KycDatabase).' 'WARN'
   }
   Write-Log ("dotnet {0} | node {1} | LocalDB {2}" -f (& dotnet --version), $nodeVer, ($(if ($sqlLocalDb) { 'ok' } else { 'missing' }))) 'OK'
@@ -357,6 +367,14 @@ function Invoke-Start {
   }
   $env:EKYC_SERVICE_KEY = ([System.IO.File]::ReadAllText($serviceKeyFile)).Trim()
   $env:Cors__AllowedOrigins__0 = "http://localhost:$WebPort"
+  if ($UseLocalData) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $DataDir 'db'), (Join-Path $DataDir 'storage') | Out-Null
+    $mdf = Join-Path $DataDir "db\$DbName.mdf"
+    $env:ConnectionStrings__KycDatabase = "Server=(localdb)\$DbInstance;Database=$DbName;AttachDbFilename=$mdf;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+    $env:Storage__RootPath = Join-Path $DataDir 'storage'
+    $env:Storage__EncryptionKeyFile = Join-Path $DataDir 'evidence-encryption.key'
+    $env:Seed__CredentialsFile = Join-Path $DataDir 'credentials.txt'
+  }
   # Dev-server proxy for /api, /health and /swagger -> the API port (the committed proxy.conf.json is left untouched).
   $proxy = [ordered]@{}
   foreach ($p in '/api', '/health', '/swagger') { $proxy[$p] = [ordered]@{ target = "http://localhost:$ApiPort"; secure = $false; changeOrigin = $false; logLevel = 'warn' } }
@@ -387,9 +405,9 @@ function Invoke-Start {
   Write-Host ''
   Write-Log "E-KYC is running: $AppUrl" 'OK'
   Write-Host ("    API + Swagger : http://localhost:{0}/swagger" -f $ApiPort) -ForegroundColor Gray
-  Write-Host ("    Processing    : http://127.0.0.1:{0}/docs" -f $ProcessingPort) -ForegroundColor Gray
+  Write-Host ("    Processing    : http://127.0.0.1:{0}/health" -f $ProcessingPort) -ForegroundColor Gray
   Write-Host ("    Logs          : {0}" -f $LogDir) -ForegroundColor Gray
-  $cred = Join-Path $LocalDir 'dev-credentials.txt'
+  $cred = if ($UseLocalData) { Join-Path $DataDir 'credentials.txt' } else { Join-Path $LocalDir 'dev-credentials.txt' }
   if (Test-Path $cred) { Write-Host ("    Admin login   : see {0} (generated, development only)" -f $cred) -ForegroundColor Gray }
   Write-Host  '    Stop with     : launcher\Stop-KYC.bat' -ForegroundColor Gray
   Write-Host ''
