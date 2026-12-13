@@ -190,7 +190,9 @@ public sealed partial class KycSessionService
             return await StoreStreamSelfieAsync(session, runtime, attempt, progress,
                 new(LivenessOutcome.INCONCLUSIVE, [LivenessReasons.AttemptsExhausted, reason], false, confidence), usable, ct);
 
-        var decision = new LivenessDecision(LivenessOutcome.RETRY_REQUIRED, [reason], false, confidence);
+        // With no face to hand over, the applicant is told to ask a person rather than to try again.
+        var decision = new LivenessDecision(LivenessOutcome.RETRY_REQUIRED,
+            exhausted ? [LivenessReasons.AttemptsExhausted, reason] : [reason], false, confidence);
         attempt.ProgressJson = JsonSerializer.Serialize(progress, Json);
         attempt.FrameCount = progress.Frames;
         liveness.Finalise(attempt, decision, null);

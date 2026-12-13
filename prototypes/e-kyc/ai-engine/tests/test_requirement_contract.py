@@ -18,7 +18,7 @@ def test_a_hint_never_changes_what_was_read_it_only_flags_the_mismatch():
 
 def test_matching_hint_has_no_mismatch_flag():
     r = run(document_lines("PAN"), hint="PAN")
-    assert "DOCUMENT_TYPE_MISMATCH" not in r.warnings and r.recommended_action == PROCEED
+    assert "DOCUMENT_TYPE_MISMATCH" not in r.warnings and r.review_reasons == ["PAN_STRUCTURE_NOT_ESTABLISHED"]
 
 
 def test_front_only_aadhaar_does_not_report_back_side_fields():

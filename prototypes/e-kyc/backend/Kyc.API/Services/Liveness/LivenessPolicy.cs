@@ -37,7 +37,7 @@ public static class ChallengeGenerator
 
 /// <summary>
 /// Pure decision function. Python supplies measurements; this is where they become an outcome. Rules, in order:
-/// 1. too few frames / too few usable frames / quality problems -> RETRY_REQUIRED (nobody is accused);
+/// 1. too few frames / a second face / too few usable frames / quality problems -> RETRY_REQUIRED (nobody is accused);
 /// 2. challenge not seen in order -> RETRY_REQUIRED;
 /// 3. no verified PAD model -> INCONCLUSIVE/PAD_UNAVAILABLE. A face, good quality and a completed challenge are NOT PAD,
 ///    so LIVE_CONFIRMED is unreachable without one;
@@ -64,6 +64,8 @@ public static class LivenessPolicy
         LivenessDecision Retry(params string[] reasons) => new(LivenessOutcome.RETRY_REQUIRED, reasons, false, conf);
 
         if (submittedFrames < o.MinFrames || frames.Count < o.MinFrames) return Retry(LivenessReasons.InsufficientFrames);
+        // A second person in any frame voids the capture, as it does in the automated check.
+        if (frames.Any(f => f.FaceCount > 1)) return Retry(LivenessReasons.MultipleFaces);
 
         if (usable.Count < Math.Max(2, (int)Math.Ceiling(frames.Count * o.MinUsableFrameRatio)))
         {

@@ -40,11 +40,15 @@ public sealed class FakeProcessingClient : IProcessingClient
     /// <summary>Quality implementation version the fake reports in /health (Phase 2.6); tests change it to force NOT_COMPARABLE.</summary>
     public string HealthImplementation { get; set; } = "quality-test";
 
+    /// <summary>WS1: response types that answer with this status from a real (non-mock) provider, e.g. UNAVAILABLE.</summary>
+    public Dictionary<Type, string> NoAnswer { get; } = new();
+
     private T Guard<T>(T value)
     {
         Calls++;
         if (Outcome == "UNAVAILABLE") throw new ProcessingUnavailableException("Processing service unavailable (fake).");
-        return value;
+        return value is ProcessingResponse r && NoAnswer.TryGetValue(typeof(T), out var status)
+            ? (T)(object)(r with { Status = status, IsMock = false }) : value;
     }
 
     private bool Ok => Outcome != "FAILURE";
@@ -237,6 +241,7 @@ public sealed class FakeProcessingClient : IProcessingClient
     /// <summary>When set, the fake rejects the image with this reason (HTTP 422 equivalent).</summary>
     public string? AnalyzeRejectReason { get; set; }
     public bool AnalyzeFullAadhaarVisible { get; set; }
+    public string AnalyzeMrzStatus { get; set; } = "CHECK_DIGITS_VALID";
     /// <summary>R1: the driving licence "valid till" date the fake reads (yyyy-MM-dd); null = not read.</summary>
     public string? AnalyzeDlValidTill { get; set; } = "2039-03-14";
     /// <summary>R1: forces the fake's expiry decision, as "STATUS:CODE" (e.g. "UNRESOLVED:EXPIRY_DATE_AMBIGUOUS").</summary>
@@ -276,6 +281,8 @@ public sealed class FakeProcessingClient : IProcessingClient
         AnalyzeRequests.Add(r);
         Guard(0);
         if (AnalyzeRejectReason is { } reason) throw new ProcessingRejectedException(reason, "The image could not be processed.");
+        if (NoAnswer.TryGetValue(typeof(DocumentAnalyzeResponse), out var noAnswer))
+            return Task.FromResult(new DocumentAnalyzeResponse { Status = noAnswer, IsMock = false, Provider = "none" });
         // Stage 5 test support: per-requirement behaviour keyed by the expected type the request carries (the hint).
         var hint = r.DocumentTypeHint;
         var act = hint is not null && AnalyzeActionByHint.TryGetValue(hint, out var perHint) ? perHint : AnalyzeAction;
@@ -300,7 +307,7 @@ public sealed class FakeProcessingClient : IProcessingClient
             if (r.Images.Any(i => i.Side == "BACK"))
                 fields.Add(new("address", "Address", "12 DEMO STREET, TESTCITY", 0.95, 1.0, "HIGH", "VALID", null, false, "PERSONAL", "BACK"));
             if (type == "PASSPORT")
-                fields.Add(new("mrzStatus", "MRZ", "CHECK_DIGITS_VALID", 0.98, 1.0, "HIGH", "VALID", null, false, "DOCUMENT_META", "FRONT"));
+                fields.Add(new("mrzStatus", "MRZ", AnalyzeMrzStatus, 0.98, 1.0, "HIGH", "VALID", null, false, "DOCUMENT_META", "FRONT"));
             if (type == "AADHAAR")
                 fields.Add(new("aadhaarFormat", "Aadhaar format", AnalyzeFullAadhaarVisible ? "FULL_NUMBER_VISIBLE" : "MASKED",
                     0.97, 0.9, "HIGH", "VALID", null, false, "DOCUMENT_META", "FRONT"));
@@ -394,6 +401,19 @@ public class KycApiFactory : WebApplicationFactory<Program>
     /// <summary>Extra in-memory configuration for derived factories.</summary>
     protected virtual IReadOnlyDictionary<string, string?> ExtraSettings => new Dictionary<string, string?>();
 
+    /// <summary>
+    /// TEST ONLY. Stands in for approved verification models, which do not exist, so that a test can reach what follows an
+    /// automated approval (retention of finished cases, the purge after a pass, workflow routing). Off by default; the product
+    /// has no such switch, and ApprovalGateTests exercise the real gate.
+    /// </summary>
+    public bool AssumeModelsApproved { get; set; }
+
+    private sealed class StandInApprovalGate(KycApiFactory factory, AutomatedApprovalGate real) : IAutomatedApprovalGate
+    {
+        public Task<IReadOnlyList<string>> BlockersAsync(Guid sessionId, CancellationToken ct) =>
+            factory.AssumeModelsApproved ? Task.FromResult<IReadOnlyList<string>>([]) : real.BlockersAsync(sessionId, ct);
+    }
+
     public FakeProcessingClient Processing { get; } = new();
     /// <summary>Every log message written by the test host (for leakage checks).</summary>
     public LogSink Logs { get; } = new();
@@ -405,7 +425,7 @@ public class KycApiFactory : WebApplicationFactory<Program>
         builder.UseEnvironment("Testing");
         builder.ConfigureAppConfiguration((_, cfg) => cfg.AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ConnectionStrings:KycDatabase"] = $@"Server=(localdb)\MSSQLLocalDB;Database={_dbName};Trusted_Connection=True;TrustServerCertificate=True",
+            ["ConnectionStrings:KycDatabase"] = $@"Server={TestSql.Server};Database={_dbName};Trusted_Connection=True;TrustServerCertificate=True",
             ["Storage:RootPath"] = _storage,
             ["Seed:AdminPassword"] = AdminPassword,
             ["Seed:OperatorPassword"] = OperatorPassword,
@@ -426,7 +446,8 @@ public class KycApiFactory : WebApplicationFactory<Program>
             ["Tasks:LeaseSeconds"] = "5",
             ["Tasks:RetryBaseDelaySeconds"] = "0",
             ["SessionExpiry:Enabled"] = "false",
-            ["Retention:Enabled"] = "false",
+            ["Retention:Enabled"] = "true",
+            ["Retention:SweepIntervalMinutes"] = "10000",
             ["Retention:PurgeWorkerEnabled"] = "false",
             ["Retention:PurgeRawOnFinalDecision"] = PurgeOnDecision ? "true" : "false",
             ["AllowedHosts"] = "*",
@@ -441,6 +462,9 @@ public class KycApiFactory : WebApplicationFactory<Program>
         {
             services.RemoveAll<IProcessingClient>();
             services.AddSingleton<IProcessingClient>(Processing);
+            services.AddScoped<AutomatedApprovalGate>();
+            services.RemoveAll<IAutomatedApprovalGate>();
+            services.AddScoped<IAutomatedApprovalGate>(sp => new StandInApprovalGate(this, sp.GetRequiredService<AutomatedApprovalGate>()));
         });
     }
 
@@ -509,8 +533,8 @@ public static class ApiHelpers
         return (s, client);
     }
 
-    /// <summary>Drives a new session to COMPLETED / DEMO_PASSED.</summary>
-    public static async Task<(SessionStateDto State, HttpClient Client, byte[] DocumentFront)> CompletedSessionAsync(this KycApiFactory f)
+    /// <summary>Drives a new session through checks that all pass but are simulated: it ends with a person, never as a pass.</summary>
+    public static async Task<(SessionStateDto State, HttpClient Client, byte[] DocumentFront)> ManualReviewAfterSimulatedPassAsync(this KycApiFactory f)
     {
         f.Processing.Outcome = "SUCCESS";
         var (state, client) = await f.NewSessionAsync();
@@ -519,6 +543,22 @@ public static class ApiHelpers
         (await client.CaptureAsync(state.Id, EvidenceType.DOCUMENT_FRONT, front)).EnsureSuccessStatusCode();
         (await client.CaptureAsync(state.Id, EvidenceType.DOCUMENT_BACK)).EnsureSuccessStatusCode();
         var done = await (await client.CaptureAsync(state.Id, EvidenceType.SELFIE)).ReadAsync<SessionStateDto>();
+        return (done, client, front);
+    }
+
+    /// <summary>Drives a new session to COMPLETED / DEMO_PASSED. Needs the test-only stand-in: the product cannot get there.</summary>
+    public static async Task<(SessionStateDto State, HttpClient Client, byte[] DocumentFront)> CompletedSessionAsync(this KycApiFactory f)
+    {
+        f.Processing.Outcome = "SUCCESS";
+        var assumed = f.AssumeModelsApproved;
+        f.AssumeModelsApproved = true;
+        var (state, client) = await f.NewSessionAsync();
+        var front = Jpeg(6000);
+        (await client.PostAsJsonAsync($"/api/kyc/sessions/{state.Id}/start", new { })).EnsureSuccessStatusCode();
+        (await client.CaptureAsync(state.Id, EvidenceType.DOCUMENT_FRONT, front)).EnsureSuccessStatusCode();
+        (await client.CaptureAsync(state.Id, EvidenceType.DOCUMENT_BACK)).EnsureSuccessStatusCode();
+        var done = await (await client.CaptureAsync(state.Id, EvidenceType.SELFIE)).ReadAsync<SessionStateDto>();
+        f.AssumeModelsApproved = assumed;
         if (done.Status != SessionStatus.COMPLETED) throw new InvalidOperationException($"Expected COMPLETED, got {done.Status}");
         return (done, client, front);
     }
@@ -531,6 +571,68 @@ public static class ApiHelpers
         var login = await r.ReadAsync<LoginResponse>();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", login.AccessToken);
         return client;
+    }
+}
+
+/// <summary>Staff decisions as the policy requires them (decision D4): every approval today departs from checks that did not pass.</summary>
+public static class ReviewSupport
+{
+    public const string Rationale = "Compared the selfie with the document images of this case by eye";
+    public const string ExceptionRationale = "No approved method can verify this case, so both images were examined side by side and they agree";
+
+    /// <summary>A second Administrator. The seeder creates only one, and nobody approves their own exception request.</summary>
+    public static async Task<HttpClient> ApproverAsync(this KycApiFactory f, string userName = "approver")
+    {
+        using (var scope = f.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<KycDbContext>();
+            var normalized = userName.ToUpperInvariant();
+            if (!await db.Users.AnyAsync(u => u.NormalizedUserName == normalized))
+            {
+                var user = new Kyc.API.Entities.User
+                {
+                    Id = Guid.NewGuid(), UserName = userName, NormalizedUserName = normalized, DisplayName = userName, PasswordHash = "",
+                    SecurityStamp = Kyc.API.Services.Auth.AuthService.NewStamp(),
+                };
+                user.PasswordHash = scope.ServiceProvider
+                    .GetRequiredService<Microsoft.AspNetCore.Identity.IPasswordHasher<Kyc.API.Entities.User>>()
+                    .HashPassword(user, KycApiFactory.AdminPassword);
+                var role = await db.Roles.SingleAsync(r => r.Name == Roles.Administrator);
+                user.UserRoles.Add(new Kyc.API.Entities.UserRole { User = user, Role = role, AssignedAt = DateTimeOffset.UtcNow });
+                db.Users.Add(user);
+                await db.SaveChangesAsync();
+            }
+        }
+        return await f.LoginAsync(userName, KycApiFactory.AdminPassword);
+    }
+
+    public static async Task<List<Guid>> CurrentEvidenceAsync(this KycApiFactory f, Guid sessionId)
+    {
+        using var scope = f.Services.CreateScope();
+        return await scope.ServiceProvider.GetRequiredService<KycDbContext>().CapturedEvidence
+            .Where(e => e.KycSessionId == sessionId && e.IsCurrent && e.DeletedAt == null).Select(e => e.Id).ToListAsync();
+    }
+
+    public static Task<HttpResponseMessage> ReviewAsync(this HttpClient staff, Guid sessionId, ReviewAction action,
+        string comment = Rationale, IReadOnlyList<Guid>? evidence = null, string? category = null) =>
+        staff.PostAsJsonAsync($"/api/reviews/{sessionId}/actions",
+            new { action = action.ToString(), comment, evidenceRefs = evidence, reasonCategory = category });
+
+    public static Task<HttpResponseMessage> RejectAsync(this HttpClient staff, Guid sessionId, string comment = Rationale) =>
+        staff.ReviewAsync(sessionId, ReviewAction.REJECT, comment, category: "DOCUMENT_MISMATCH");
+
+    public static async Task<HttpResponseMessage> RequestExceptionAsync(this KycApiFactory f, HttpClient reviewer, Guid sessionId,
+        string comment = ExceptionRationale) =>
+        await reviewer.ReviewAsync(sessionId, ReviewAction.REQUEST_EXCEPTION, comment, await f.CurrentEvidenceAsync(sessionId), "POLICY_EXCEPTION");
+
+    /// <summary>Request by <paramref name="reviewer"/>, approval by a second reviewer. Returns the first refusal, or the approval.</summary>
+    public static async Task<HttpResponseMessage> ApproveByExceptionAsync(this KycApiFactory f, HttpClient reviewer, Guid sessionId,
+        string comment = ExceptionRationale)
+    {
+        var requested = await f.RequestExceptionAsync(reviewer, sessionId, comment);
+        if (!requested.IsSuccessStatusCode) return requested;
+        return await (await f.ApproverAsync()).ReviewAsync(sessionId, ReviewAction.APPROVE_EXCEPTION,
+            evidence: await f.CurrentEvidenceAsync(sessionId));
     }
 }
 

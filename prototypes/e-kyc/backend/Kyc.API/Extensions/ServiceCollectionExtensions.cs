@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
 using Kyc.API.Configuration;
+using Kyc.API.Contracts.V1;
 using Kyc.API.Data;
 using Kyc.API.Data.Seed;
 using Kyc.API.Entities;
@@ -41,6 +42,14 @@ public static class ServiceCollectionExtensions
         services.Configure<SeedOptions>(config.GetSection(SeedOptions.Section));
         services.Configure<DatabaseOptions>(config.GetSection(DatabaseOptions.Section));
         services.Configure<RetentionOptions>(config.GetSection(RetentionOptions.Section));
+        services.AddSingleton(sp => new EvidencePreservation(
+            sp.GetRequiredService<IConfiguration>().GetConnectionString("KycDatabase"),
+            PathResolver.Resolve(sp.GetRequiredService<IWebHostEnvironment>().ContentRootPath,
+                sp.GetRequiredService<IOptions<StorageOptions>>().Value.RootPath)));
+        services.AddSingleton<IPostConfigureOptions<RetentionOptions>, EvidencePreservation.RetentionOverride>();
+        services.AddSingleton(ApprovedVerificationModels.None);
+        services.AddSingleton(ApprovedDocumentRoutes.None);
+        services.AddScoped<IAutomatedApprovalGate, AutomatedApprovalGate>();
         services.Configure<SessionExpiryOptions>(config.GetSection(SessionExpiryOptions.Section));
 
         services.AddSingleton(TimeProvider.System);
@@ -62,6 +71,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<EvidenceRetentionJob>();
         services.AddScoped<CasePurgeService>();
         services.AddScoped<ExpiredEvidenceService>();
+        services.AddScoped<PendingOriginalsService>();
         services.Configure<ReviewOptions>(config.GetSection(ReviewOptions.Section));
         services.AddScoped<SessionExpiryJob>();
         services.AddScoped<EvidenceEncryptionMigrator>();
@@ -94,16 +104,24 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Services.Liveness.LivenessService>();
         services.AddScoped<Services.Liveness.LivenessRunContext>();
 
+        services.AddHttpContextAccessor();
         services.AddHttpClient<IProcessingClient, HttpProcessingClient>((sp, http) =>
         {
             var o = sp.GetRequiredService<IOptions<ProcessingOptions>>().Value;
             http.BaseAddress = new Uri(o.BaseUrl.EndsWith('/') ? o.BaseUrl : o.BaseUrl + "/");
             http.Timeout = TimeSpan.FromSeconds(o.TimeoutSeconds);
-        });
+        })
+            // Processing:ServiceKey, or the variable the processing service itself reads so that one setting serves both.
+            .AddHttpMessageHandler(sp => new ProcessingServiceHandler(
+                sp.GetRequiredService<IOptions<ProcessingOptions>>().Value.ServiceKey is { Length: > 0 } key
+                    ? key : sp.GetRequiredService<IConfiguration>()[ContractInfo.ServiceKeyEnvironment],
+                sp.GetRequiredService<IHttpContextAccessor>()))
+            .RedactLoggedHeaders([ContractInfo.ServiceKeyHeader]);
 
         services.AddHealthChecks()
             .AddCheck<DatabaseHealthCheck>("database", tags: ["ready"])
-            .AddCheck<ProcessingServiceHealthCheck>("processing-service", tags: ["ready"]);
+            .AddCheck<ProcessingServiceHealthCheck>("processing-service", tags: ["ready"])
+            .AddCheck<EvidenceRetentionHealthCheck>("evidence-retention", tags: ["ready"]);
 
         return services;
     }

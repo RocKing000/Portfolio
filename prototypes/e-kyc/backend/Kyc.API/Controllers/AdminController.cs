@@ -13,8 +13,20 @@ namespace Kyc.API.Controllers;
 [Authorize(Roles = Roles.AdminOrOperator)]
 [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
 [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
-public sealed class AdminController(IAdminService admin, IDocumentOcrService ocr, ExpiredEvidenceService expiredEvidence) : ApiControllerBase
+public sealed class AdminController(IAdminService admin, IDocumentOcrService ocr, ExpiredEvidenceService expiredEvidence,
+    PendingOriginalsService pendingOriginals) : ApiControllerBase
 {
+    /// <summary>Pending cases still holding original images, with their deletion date and an approaching-expiry flag.</summary>
+    [HttpGet("retention/pending-originals")]
+    public async Task<ActionResult<PendingOriginalsListDto>> PendingOriginals([FromQuery] bool approachingOnly, CancellationToken ct) =>
+        Ok(await pendingOriginals.ListAsync(approachingOnly, ct));
+
+    /// <summary>Extends the retention of a pending case's originals. Administrator only, justification required, audited.</summary>
+    [HttpPost("sessions/{id:guid}/originals-extension")]
+    [Authorize(Roles = Roles.Administrator)]
+    public async Task<ActionResult<PendingOriginalsDto>> ExtendOriginals(Guid id, [FromBody] ExtendOriginalsRequest request, CancellationToken ct) =>
+        Ok(await pendingOriginals.ExtendAsync(id, request.Justification, request.Days, Actor, ct));
+
     /// <summary>Expired sessions whose image deletion did not complete.</summary>
     [HttpGet("retention/exceptions")]
     [Authorize(Roles = Roles.Administrator)]

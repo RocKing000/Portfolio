@@ -272,7 +272,7 @@ def _act(client, admin, sid, action, comment, **extra):
     return client.post(f"/api/reviews/{sid}/actions", headers=admin, json={"action": action, "comment": comment, **extra})
 
 
-def _completed_session(client):
+def _clean_session(client):
     state, h = _new_session(client)
     sid = state["id"]
     client.post(f"/api/kyc/sessions/{sid}/start", headers=h, json={})
@@ -287,8 +287,14 @@ def test_review_queue_approve_only_with_a_comment(client, admin):
     state, h = _review_session(client)
     sid = state["id"]
 
-    queue = client.get("/api/reviews/queue", headers=admin, params={"status": "PENDING", "pageSize": 200}).json()
-    item = next(i for i in queue["items"] if i["sessionId"] == sid)
+    items, page = [], 1
+    while True:  # the queue is paged (100 at most) and keeps earlier undecided cases
+        queue = client.get("/api/reviews/queue", headers=admin, params={"status": "PENDING", "page": page, "pageSize": 100}).json()
+        items += queue["items"]
+        if not queue["items"] or len(items) >= queue["total"]:
+            break
+        page += 1
+    item = next(i for i in items if i["sessionId"] == sid)
     assert item["round"] == 1 and item["reasons"]
 
     # Only approve or reject, each with a comment; asking the applicant for more information is switched off.
@@ -333,16 +339,16 @@ def test_review_endpoints_require_staff(client):
                        json={"action": "APPROVE", "comment": "self-approve"}).status_code == 401
 
 
-def test_an_automated_pass_is_final_and_destroys_the_raw_images(client, admin):
-    state, _, _ = _completed_session(client)
+def test_a_clean_journey_goes_to_a_person_and_keeps_the_raw_images(client, admin):
+    # No presentation-attack or face-match model is approved, so nothing passes automatically.
+    state, _, _ = _clean_session(client)
     sid = state["id"]
-    assert state["status"] == "COMPLETED", state
+    assert state["status"] == "MANUAL_REVIEW" and state["reviewStatus"] == "PENDING", state
     detail = client.get(f"/api/admin/sessions/{sid}", headers=admin).json()
-    assert detail["purge"]["status"] == "COMPLETED" and detail["purge"]["trigger"] == "DEMO_PASSED", detail["purge"]
-    assert len(detail["evidence"]) == 3 and all(e["deletedAt"] for e in detail["evidence"])
-    assert not [p for p in STORAGE.rglob("*") if p.is_file() and sid.replace("-", "") in str(p)]
-    gone = client.get(f"/api/admin/sessions/{sid}/evidence/{detail['evidence'][0]['id']}", headers=admin)
-    assert gone.status_code == 410 and gone.json()["code"] == "EVIDENCE_DELETED"
+    assert detail["purge"] is None, detail["purge"]
+    assert len(detail["evidence"]) == 3 and not any(e["deletedAt"] for e in detail["evidence"])
+    kept = client.get(f"/api/admin/sessions/{sid}/evidence/{detail['evidence'][0]['id']}", headers=admin)
+    assert kept.status_code == 200
 
 
 def test_evidence_encrypted_at_rest_access_logged_and_deletable(client, admin):
@@ -425,7 +431,10 @@ def test_real_ocr_reads_each_document_type_and_masks_the_identifier(client, admi
     assert state["documentType"] == doc_type
     ocr = client.get(f"/api/kyc/sessions/{sid}/ocr", headers=h).json()
     assert ocr["documentType"] == doc_type and ocr["isMock"] is False and ocr["engine"] == "rapidocr"
-    assert ocr["recommendedAction"] == "PROCEED", ocr["reviewReasons"] + ocr["retryReasons"]
+    # P0 containment: a PAN's structure and a passport's address-page link cannot be established, so those are held for a person.
+    held = {"PAN": "PAN_STRUCTURE_NOT_ESTABLISHED", "PASSPORT": "ADDRESS_PAGE_LINK_UNAVAILABLE"}.get(doc_type)
+    assert ocr["recommendedAction"] == ("MANUAL_REVIEW" if held else "PROCEED"), ocr["reviewReasons"] + ocr["retryReasons"]
+    assert ocr["reviewReasons"] == ([held] if held else []), ocr["reviewReasons"]
     primary = next(f for f in ocr["fields"] if f["isPrimaryIdentifier"])
     assert primary["value"] is None and primary["maskedValue"] == MASKED_IDS[doc_type]
     # Every non-identifier field on the front matches the fictitious card content.

@@ -16,6 +16,7 @@ from PIL import Image, ImageStat, UnidentifiedImageError
 
 from app.core.config import settings
 from app.schemas.contracts import ImagePayload, ImageQuality
+from modules.image_preprocessing.preprocess import MAX_PIXELS
 
 
 class InvalidImageError(ValueError):
@@ -48,9 +49,13 @@ def decode_image(payload: ImagePayload) -> DecodedImage:
         raise InvalidImageError("Only JPEG and PNG images are accepted")
 
     try:
-        image = Image.open(io.BytesIO(raw))
+        image = Image.open(io.BytesIO(raw))  # header only; pixels not decoded yet
+        if image.width * image.height > MAX_PIXELS:
+            raise InvalidImageError("Image has too many pixels")
         image.load()
-    except (UnidentifiedImageError, OSError) as exc:
+    except InvalidImageError:
+        raise
+    except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
         raise InvalidImageError("Image could not be decoded") from exc
 
     if image.width < 64 or image.height < 64:

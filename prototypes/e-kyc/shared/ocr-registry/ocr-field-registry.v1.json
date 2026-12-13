@@ -219,7 +219,7 @@
           "side": "BACK",
           "role": "BACK",
           "label": "Back",
-          "mandatory": false
+          "mandatory": true
         }
       ],
       "classification": {

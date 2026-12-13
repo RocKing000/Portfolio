@@ -299,10 +299,12 @@ describe('KycJourneyController: automated liveness', () => {
 
     const p = ctrl.requestAssistedReview();
     (await next(`${BASE}/liveness/assist`)).flush({
-      liveness: view({ captured: true, outcome: 'INCONCLUSIVE' }),
+      liveness: view({ captured: true, outcome: 'INCONCLUSIVE', message: 'A reviewer will look at this session.' }),
       session: session({ currentStation: 'VERIFICATION_RESULT', status: 'MANUAL_REVIEW', expectedCapture: null }),
     });
     await p;
+    // Kept for the screen reader: the selfie step itself is gone by now.
+    expect(ctrl.livenessOutcome()).toBe('A reviewer will look at this session.');
   });
 
   it('stops sending frames once the journey is left', async () => {

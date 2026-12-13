@@ -11,8 +11,8 @@ public partial class RequirementCaptureTests
 {
     private static readonly Dictionary<string, string> Assisted = new() { ["captureMethod"] = "ASSISTED_REVIEW" };
 
-    private static Task<HttpResponseMessage> Approve(HttpClient staff, Guid id, string comment = "Checked the picture") =>
-        staff.PostAsJsonAsync($"/api/reviews/{id}/actions", new { action = "APPROVE", comment });
+    /// <summary>One-step approval: only the licence rule is expected to answer it, since other checks need two reviewers.</summary>
+    private static Task<HttpResponseMessage> Approve(HttpClient staff, Guid id) => staff.ReviewAsync(id, ReviewAction.APPROVE);
 
     [Fact]
     public async Task Asking_a_person_stores_the_picture_unread_and_can_only_end_in_review()
@@ -48,8 +48,21 @@ public partial class RequirementCaptureTests
             });
             // A reviewer decides, and must say why.
             var staff = await factory.LoginAsync("admin", KycApiFactory.AdminPassword);
-            Assert.Equal(HttpStatusCode.BadRequest, (await Approve(staff, state.Id, "")).StatusCode);
-            (await Approve(staff, state.Id)).EnsureSuccessStatusCode();
+            Assert.Equal(HttpStatusCode.BadRequest, (await factory.ApproveByExceptionAsync(staff, state.Id, "")).StatusCode);
+            // A mandatory page its requirement no longer holds: nothing to approve until it is there again.
+            Task<Guid?> Hold(Guid? evidenceId) => WithDbAsync(async db =>
+            {
+                var row = await db.SessionRequirementProgress.SingleAsync(p => p.KycSessionId == state.Id && p.RequirementKey == "PAN_DOC");
+                var was = row.CurrentEvidenceId;
+                row.CurrentEvidenceId = evidenceId;
+                await db.SaveChangesAsync();
+                return was;
+            });
+            var page = await Hold(null);
+            var refused = await factory.ApproveByExceptionAsync(staff, state.Id);
+            Assert.Contains("ORIGINALS_UNAVAILABLE", await refused.Content.ReadAsStringAsync());
+            await Hold(page);
+            (await factory.ApproveByExceptionAsync(staff, state.Id)).EnsureSuccessStatusCode();
         }
         finally { factory.Processing.CaptureIssues = []; await ResetAsync(admin); }
     }
@@ -107,7 +120,7 @@ public partial class RequirementCaptureTests
             (await client.CaptureAsync(state.Id, EvidenceType.SELFIE)).EnsureSuccessStatusCode();
             var staff = await factory.LoginAsync("admin", KycApiFactory.AdminPassword);
             Assert.Equal("LICENCE_EXPIRY_UNRESOLVED", await ErrorCodeAsync(await Approve(staff, state.Id), HttpStatusCode.Conflict));
-            (await staff.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", new { action = "REJECT", comment = "Expiry unreadable" })).EnsureSuccessStatusCode();
+            (await staff.RejectAsync(state.Id, "The licence expiry cannot be read")).EnsureSuccessStatusCode();
         }
         finally { await ResetAsync(admin); }
     }

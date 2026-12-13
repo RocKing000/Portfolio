@@ -258,7 +258,7 @@ def test_api_reports_expired_licence_as_reject_without_exposing_the_number(expir
     r = TestClient(app).post("/api/v1/document/analyze", json=body)
     assert r.status_code == 200
     j = r.json()
-    assert j["recommendedAction"] == "REJECT" and j["status"] == "FAILED"
+    assert j["recommendedAction"] == "REJECT" and j["status"] == "SIMULATED"
     assert j["rejectReasons"] == ["DOCUMENT_EXPIRED"]
     assert j["expiry"]["status"] == "EXPIRED" and j["expiry"]["rule"] == "VALID_THROUGH_EXPIRY_DATE"
     assert j["expiry"]["timeZone"] == "Asia/Kolkata" and len(j["expiry"]["evaluatedOn"]) == 10

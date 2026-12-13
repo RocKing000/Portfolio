@@ -24,6 +24,7 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
     public DbSet<VerificationResult> VerificationResults => Set<VerificationResult>();
     public DbSet<AdminAuditLog> AdminAuditLogs => Set<AdminAuditLog>();
     public DbSet<ReviewRecord> ReviewRecords => Set<ReviewRecord>();
+    public DbSet<DecisionEventRecord> DecisionEvents => Set<DecisionEventRecord>();
     public DbSet<DocumentOcrResult> DocumentOcrResults => Set<DocumentOcrResult>();
     public DbSet<DocumentOcrField> DocumentOcrFields => Set<DocumentOcrField>();
     public DbSet<RestrictedIdentifier> RestrictedIdentifiers => Set<RestrictedIdentifier>();
@@ -46,6 +47,7 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
     /// <summary>Database triggers that make the audit tables append-only (created by migration).</summary>
     public const string AuditTrigger = "TR_AdminAuditLogs_AppendOnly";
     public const string ReviewTrigger = "TR_ReviewRecords_AppendOnly";
+    public const string DecisionEventTrigger = "TR_DecisionEvents_AppendOnly";
     /// <summary>Rule R1: an EXPIRED document status cannot be changed (created by migration DlExpiryValidation).</summary>
     public const string ExpiredIsFinalTrigger = "TR_DocumentOcrResults_ExpiredIsFinal";
 
@@ -178,6 +180,14 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
             e.HasOne(x => x.KycSession).WithMany(s => s.ReviewRecords).HasForeignKey(x => x.KycSessionId).OnDelete(DeleteBehavior.Restrict);
             e.HasIndex(x => new { x.KycSessionId, x.CreatedAt });
         });
+        b.Entity<DecisionEventRecord>(e =>
+        {
+            e.ToTable("DecisionEvents", t => t.HasTrigger(DecisionEventTrigger));
+            // Restrict, as for review records: the decision record outlives anything else.
+            e.HasOne(x => x.KycSession).WithMany().HasForeignKey(x => x.KycSessionId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => x.EventId).IsUnique();
+            e.HasIndex(x => new { x.KycSessionId, x.Id });
+        });
         ConfigureOcr(b);
     }
 
@@ -281,7 +291,7 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
     {
         // Append-only tables: refuse modifications before they reach the database (the trigger is the backstop).
         var tampered = ChangeTracker.Entries()
-            .Where(e => e.Entity is ReviewRecord or AdminAuditLog && e.State is EntityState.Modified or EntityState.Deleted)
+            .Where(e => e.Entity is ReviewRecord or AdminAuditLog or DecisionEventRecord && e.State is EntityState.Modified or EntityState.Deleted)
             .Select(e => e.Entity.GetType().Name).Distinct().ToList();
         if (tampered.Count > 0)
             throw new InvalidOperationException($"{string.Join(", ", tampered)} records are append-only and cannot be changed or deleted.");

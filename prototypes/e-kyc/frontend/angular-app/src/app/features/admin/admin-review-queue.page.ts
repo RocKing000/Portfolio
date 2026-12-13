@@ -52,7 +52,7 @@ const TABS: { status: ReviewStatus; label: string }[] = [
             <tr data-testid="review-row">
               <td><a class="mono" [routerLink]="['/admin/sessions', i.sessionId]">{{ i.reference }}</a>
                 <div class="muted small">v{{ i.workflowVersion }} · created {{ i.createdAt | date: 'short' }}</div></td>
-              <td class="reasons">@for (r of i.reasons; track $index) { <div>{{ r }}</div> } @empty { <span class="muted">Policy: review every session</span> }</td>
+              <td class="reasons">@if (i.awaitingSecondApproval) { <div data-testid="awaiting-second"><strong>Awaiting second approval</strong></div> }@for (r of i.reasons; track $index) { <div>{{ r }}</div> } @empty { <span class="muted">Policy: review every session</span> }</td>
               <td>{{ i.round }}</td>
               <td>{{ i.documentType ?? '-' }}</td>
               <td data-testid="waiting">{{ i.waitingSince | date: 'short' }}

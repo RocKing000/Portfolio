@@ -16,20 +16,28 @@ public sealed class StorageOptions
 public sealed class RetentionOptions
 {
     public const string Section = "Retention";
-    public bool Enabled { get; set; } = true;
+    /// <summary>Master switch for AUTOMATIC deletion. Off unless configured on, so a missing setting deletes nothing. Forced off
+    /// while evidence preservation applies (see EvidencePreservation).</summary>
+    public bool Enabled { get; set; }
     /// <summary>Images of finished sessions are purged this many days after the session finished. Sessions awaiting
     /// manual review (or with an open information request) are on hold and never purged automatically.</summary>
     public int EvidenceRetentionDays { get; set; } = 30;
-    /// <summary>Superseded images (retakes) of finished sessions are purged sooner.</summary>
-    public int SupersededEvidenceRetentionDays { get; set; } = 7;
+    /// <summary>Replaced images (retakes) are kept by the finished-session sweep unless this is set. No period is approved, so it
+    /// is not set. Replaced images are still removed with the case after a final decision and when an expired session is purged.</summary>
+    public int? SupersededEvidenceRetentionDays { get; set; }
     /// <summary>All images of an expired session (replaced ones included) are deleted this many days after it expired,
     /// unless a retention hold applies. The two periods above do not apply to expired sessions.</summary>
     public int ExpiredSessionRetentionDays { get; set; } = 30;
+    /// <summary>Decision D2: originals of a pending case are deleted this many days after the last applicant or reviewer
+    /// activity, unless extended. A larger value is treated as 30.</summary>
+    public int PendingOriginalRetentionDays { get; set; } = 30;
+    /// <summary>A pending case this close to that date is flagged as approaching expiry.</summary>
+    public int PendingOriginalWarningDays { get; set; } = 7;
     public int SweepIntervalMinutes { get; set; } = 60;
     /// <summary>Delete images, unmasked OCR text and stored identifiers once a case has a final decision.</summary>
-    public bool PurgeRawOnFinalDecision { get; set; } = true;
+    public bool PurgeRawOnFinalDecision { get; set; }
     /// <summary>Runs the worker that retries incomplete purges (also at startup).</summary>
-    public bool PurgeWorkerEnabled { get; set; } = true;
+    public bool PurgeWorkerEnabled { get; set; }
     public int PurgeSweepSeconds { get; set; } = 30;
     /// <summary>NOT DECIDED - awaiting owner approval. Null keeps the encrypted masked OCR text with the structured results
     /// indefinitely; a number deletes it that many days after the session finished.</summary>
@@ -66,6 +74,9 @@ public sealed class ProcessingOptions
 {
     public const string Section = "Processing";
     public string BaseUrl { get; set; } = "http://127.0.0.1:8000/";
+    /// <summary>Secret shared with the processing service (its EKYC_SERVICE_KEY). Supply it from the environment or a secret
+    /// store, never from a committed file. Empty: EKYC_SERVICE_KEY is used; with neither, no key is sent.</summary>
+    public string? ServiceKey { get; set; }
     /// <summary>Covers the OCR budget of the processing service (EKYC_OCR_TIMEOUT_SECONDS 30 + queueing).</summary>
     public int TimeoutSeconds { get; set; } = 60;
     /// <summary>Mock scenario forwarded to the Python service: AUTO, SUCCESS, LOW_CONFIDENCE, FAILURE, SPOOF.</summary>

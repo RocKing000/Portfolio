@@ -28,9 +28,9 @@ def swap(lines, old, new):
     return [new if t == old else t for t in lines]
 
 
-def test_both_pages_agreeing_sources_proceed_and_keep_both_candidates():
+def test_both_pages_agreeing_sources_keep_both_candidates_and_await_a_person_for_the_page_link():
     r = go()
-    assert r.recommended_action == PROCEED, (r.review_reasons, r.warnings)
+    assert r.recommended_action == MANUAL_REVIEW and r.review_reasons == ["ADDRESS_PAGE_LINK_UNAVAILABLE"], (r.review_reasons, r.warnings)
     number = field(r, "passportNumber")
     assert (number.status, number.source, number.reconciliation) == ("USABLE", "VIZ_AND_MRZ", "AGREEMENT")
     assert [c["source"] for c in number.candidates] == ["VIZ", "MRZ"]
@@ -42,14 +42,15 @@ def test_single_source_from_the_mrz_is_accepted_and_labelled():
     r = go(without(FRONT, "Passport No."))
     f = field(r, "passportNumber")
     assert (f.value, f.status, f.source, f.reconciliation) == (TEST_PASSPORT, "USABLE", "MRZ", "SINGLE_SOURCE_MRZ")
-    assert r.recommended_action == PROCEED
+    assert r.recommended_action == MANUAL_REVIEW and r.review_reasons == ["ADDRESS_PAGE_LINK_UNAVAILABLE"]
 
 
 def test_single_source_from_the_viz_is_accepted_and_labelled():
     r = go(VIZ_ONLY)
     f = field(r, "passportNumber")
     assert (f.value, f.source, f.reconciliation) == (TEST_PASSPORT, "VIZ", "SINGLE_SOURCE_VIZ")
-    assert field(r, "mrzStatus").value == "NOT_READ" and r.recommended_action == PROCEED
+    assert field(r, "mrzStatus").value == "NOT_READ" and "MRZ_NOT_READ" in r.review_reasons
+    assert r.recommended_action == MANUAL_REVIEW
 
 
 def test_conflicting_usable_sources_go_to_review_with_no_preferred_value():
@@ -80,7 +81,7 @@ def test_a_missing_address_page_leaves_the_address_unavailable_for_review():
 
 def test_missing_optional_fields_are_noted_and_do_not_block():
     r = go(back=without(BACK, "Name of Spouse"))
-    assert r.recommended_action == PROCEED and "SPOUSENAME_UNAVAILABLE" in r.field_notes
+    assert r.recommended_action == MANUAL_REVIEW and r.review_reasons == ["ADDRESS_PAGE_LINK_UNAVAILABLE"] and "SPOUSENAME_UNAVAILABLE" in r.field_notes
 
 
 @pytest.mark.parametrize("label", ["Date of Birth", "Date of Expiry"])

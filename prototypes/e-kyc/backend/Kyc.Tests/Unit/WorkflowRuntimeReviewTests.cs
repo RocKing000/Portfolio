@@ -17,7 +17,7 @@ public class WorkflowRuntimeReviewTests
         rt.PassAutomaticStation("ok");
         rt.RecordCapture(EvidenceType.SELFIE);
         rt.PassAutomaticStation("low match", manualReviewReason: "Face match below threshold");
-        rt.FinalizeResult();
+        rt.FinalizeResult([]);
         Assert.Equal(SessionStatus.MANUAL_REVIEW, rt.Status);
         return rt;
     }
@@ -78,7 +78,7 @@ public class WorkflowRuntimeReviewTests
 
         rt.RecordCapture(EvidenceType.SELFIE);
         rt.PassAutomaticStation("biometrics ok");
-        rt.FinalizeResult();
+        rt.FinalizeResult([]);
         Assert.Equal(SessionStatus.MANUAL_REVIEW, rt.Status); // reviewer must look again
     }
 
@@ -103,7 +103,7 @@ public class WorkflowRuntimeReviewTests
         rt.RecordCapture(EvidenceType.DOCUMENT_FRONT);
         rt.RecordCapture(EvidenceType.DOCUMENT_BACK);
         rt.PassAutomaticStation("ok");
-        rt.FinalizeResult();
+        rt.FinalizeResult([]);
         Assert.Equal(SessionStatus.MANUAL_REVIEW, rt.Status);
         Assert.Equal("STATION_DISABLED",
             Assert.Throws<WorkflowViolationException>(() => rt.ReopenForRecapture(RecaptureTarget.SELFIE, "selfie please", "alice")).Code);

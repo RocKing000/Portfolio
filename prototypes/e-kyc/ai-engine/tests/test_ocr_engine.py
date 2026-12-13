@@ -80,7 +80,11 @@ def test_missing_model_files_fail_initialisation_cleanly(monkeypatch, tmp_path):
 def test_clean_front_extracts_every_expected_field(engine, doc):
     r = run(engine, doc, back=doc == "PASSPORT")  # a passport needs its address page as well
     got = fields(r)
-    assert r.document_type == doc and r.recommended_action == PROCEED, (r.warnings, r.review_reasons, r.retry_reasons)
+    # These three are always held for a person; the other two have nothing known to hold them.
+    held = {"PAN": ["PAN_STRUCTURE_NOT_ESTABLISHED"], "AADHAAR": ["AADHAAR_BACK_NOT_PROVIDED"],
+            "PASSPORT": ["ADDRESS_PAGE_LINK_UNAVAILABLE"]}.get(doc, [])
+    assert r.document_type == doc and r.recommended_action == (MANUAL_REVIEW if held else PROCEED), (r.warnings, r.retry_reasons)
+    assert r.review_reasons == held
     for name, expected in EXPECTED[doc].items():
         assert normalise(got[name].value) == normalise(expected), name
         assert got[name].band == "HIGH"
@@ -180,7 +184,7 @@ def test_analyze_endpoint_with_real_engine(engine):
             "images": [{"side": "FRONT", "image": {"contentBase64": base64.b64encode(raw).decode(), "contentType": "image/jpeg"}}]})
         assert r.status_code == 200
         j = r.json()
-        assert j["isMock"] is False and j["engine"]["name"] == "rapidocr" and j["recommendedAction"] == "PROCEED"
+        assert j["isMock"] is False and j["engine"]["name"] == "rapidocr" and j["recommendedAction"] == "MANUAL_REVIEW" and j["reviewReasons"] == ["PAN_STRUCTURE_NOT_ESTABLISHED"]
         assert {f["name"]: f for f in j["fields"]}["panNumber"]["value"] == TEST_PAN
     finally:
         set_ocr_service(original)

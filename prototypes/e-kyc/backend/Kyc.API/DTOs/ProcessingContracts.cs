@@ -29,6 +29,17 @@ public abstract record ProcessingResponse
     public int ProcessingTimeMs { get; init; }
     public List<string> Warnings { get; init; } = [];
     public bool Succeeded => Status == "SUCCESS";
+
+    /// <summary>The service says it has no way to do this now (UNAVAILABLE) or for this case at all (UNSUPPORTED).</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool Unavailable => Status is "UNAVAILABLE" or "UNSUPPORTED";
+
+    /// <summary>
+    /// No answer to judge: unavailable, unsupported, or (from a real provider) failed or an unknown status. The other fields are
+    /// then meaningless and must never be read as a pass or held against the applicant.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool NotAnswered => Unavailable || !IsMock && Status is not ("SUCCESS" or "LOW_CONFIDENCE" or "SIMULATED");
 }
 
 public sealed record ImageQuality(int Width, int Height, double Brightness, double Contrast, bool IsAcceptable, List<string> Issues);

@@ -48,7 +48,7 @@ def test_ocr_contract_matches_specification():
     assert r.status_code == 200
     body = r.json()
     assert body["documentType"] == "PAN"
-    assert body["status"] == "SUCCESS"
+    assert body["status"] == "SIMULATED"
     assert body["isMock"] is True
     assert {"name", "documentNumber", "dateOfBirth"} <= body["extractedData"].keys()
     assert all(0 <= v <= 1 for v in body["confidence"].values())
@@ -64,32 +64,36 @@ def test_ocr_is_deterministic_for_same_image():
 
 def test_dark_image_fails_in_auto_scenario():
     r = client.post("/api/v1/document/detect", json={"image": _image(brightness=5, pattern=False)}).json()
-    assert r["status"] == "FAILED"
+    assert r["status"] == "SIMULATED"
     assert r["documentDetected"] is False
     assert "TOO_DARK" in r["quality"]["issues"]
 
 
-@pytest.mark.parametrize("scenario,status", [("SUCCESS", "SUCCESS"), ("LOW_CONFIDENCE", "LOW_CONFIDENCE"), ("FAILURE", "FAILED")])
-def test_scenarios_control_outcome(scenario, status):
+@pytest.mark.parametrize("scenario", ["SUCCESS", "LOW_CONFIDENCE", "FAILURE"])
+def test_scenarios_control_outcome_but_a_mock_is_only_ever_simulated(scenario):
     r = client.post("/api/v1/document/classify", json={"image": _image(), "scenario": scenario}).json()
-    assert r["status"] == status
+    assert r["isMock"] is True and r["status"] == "SIMULATED"
+    assert (r["documentType"] == "UNKNOWN") is (scenario == "FAILURE")  # the scenario still shapes the outcome
 
 
-def test_face_match_and_liveness():
+def test_face_match_and_liveness(monkeypatch):
+    monkeypatch.setenv("EKYC_SYNTHETIC_TEST_MODE", "true")  # the mock matcher exists only in this mode (D7)
     m = client.post("/api/v1/face/match", json={"documentImage": _image(), "selfieImage": _image(150)}).json()
     assert m["isMock"] and 0 <= m["similarity"] <= 1 and m["isMatch"] is True
     l = client.post("/api/v1/face/liveness", json={"image": _image(), "scenario": "SPOOF"}).json()
     assert l["isLive"] is False and l["method"].endswith("MOCK")
 
 
-def test_passport_mrz_and_aadhaar_qr():
+def test_passport_mrz_and_aadhaar_qr(monkeypatch):
+    monkeypatch.setenv("EKYC_SYNTHETIC_TEST_MODE", "true")  # the mock QR reader exists only in this mode (D7)
     mrz = client.post("/api/v1/document/mrz", json={"image": _image(), "documentTypeHint": "PASSPORT"}).json()
     assert mrz["mrzDetected"] and len(mrz["lines"]) == 2 and all(len(x) == 44 for x in mrz["lines"])
     qr = client.post("/api/v1/document/qr", json={"image": _image(), "documentTypeHint": "AADHAAR", "side": "BACK"}).json()
     assert qr["codeDetected"] and qr["symbology"] == "QR_CODE"
 
 
-def test_fraud_spoof_scenario_raises_risk():
+def test_fraud_spoof_scenario_raises_risk(monkeypatch):
+    monkeypatch.setenv("EKYC_SYNTHETIC_TEST_MODE", "true")  # the mock fraud check exists only in this mode (D7)
     r = client.post("/api/v1/document/fraud", json={"image": _image(), "scenario": "SPOOF"}).json()
     assert r["riskLevel"] == "HIGH" and r["signals"][0]["code"] == "SCREEN_REPLAY_SUSPECTED"
 

@@ -120,7 +120,12 @@ public static class LivenessStreamMachine
         }
 
         p.UsableFrames++;
-        if (f.PadScore is { } pad && p.PadScores.Count < MaxPadScores) p.PadScores.Add(pad);
+        // The latest scores, so that the frame kept as the selfie is always among those judged.
+        if (f.PadScore is { } pad)
+        {
+            p.PadScores.Add(pad);
+            if (p.PadScores.Count > MaxPadScores) p.PadScores.RemoveAt(0);
+        }
         var centred = Math.Abs(yaw) <= Centre;
 
         switch (p.Phase)

@@ -12,6 +12,8 @@ using Kyc.API.Services;
 using Kyc.API.Services.FaceMatch;
 using Kyc.API.Services.Liveness;
 using Kyc.API.Services.Workflow;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -31,6 +33,8 @@ public sealed class FaceMatchShippedFactory : KycApiFactory
 /// <summary>TEST-ONLY model id and threshold, to exercise the pass / below-threshold paths. No such model or number exists.</summary>
 public class FaceMatchGatedFactory : KycApiFactory
 {
+    /// <summary>These tests are about how results route a case; the approval gate has its own tests.</summary>
+    public FaceMatchGatedFactory() => AssumeModelsApproved = true;
     /// <summary>A passed case is purged at once in the product; the re-run and altered-evidence tests need its images.</summary>
     protected override bool PurgeOnDecision => false;
     protected override IReadOnlyDictionary<string, string?> ExtraSettings => new Dictionary<string, string?>
@@ -49,6 +53,12 @@ public sealed class FaceMatchWithLivenessFactory : FaceMatchGatedFactory
 {
     protected override IReadOnlyDictionary<string, string?> ExtraSettings =>
         new Dictionary<string, string?>(base.ExtraSettings) { ["Liveness:Enabled"] = "true" };
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        base.ConfigureWebHost(builder);
+        builder.ConfigureTestServices(TestPad.Approve); // the fake PAD model these tests report
+    }
 }
 
 /// <summary>Shared journey helpers. The processing service is a fake: these tests prove the workflow, never matching accuracy.</summary>
@@ -178,7 +188,7 @@ public class FaceMatchShippedTests(FaceMatchShippedFactory factory) : FaceMatchJ
         Assert.Null(row.Threshold);
         Assert.Null(row.IdempotencyKey); // re-evaluated once a model exists
         var result = await FaceMatchResultAsync(client, id);
-        Assert.Equal((CheckStatus.WARNING, "INCONCLUSIVE"), (result.Status, result.OutcomeCode));
+        Assert.Equal((CheckStatus.WARNING, "UNAVAILABLE"), (result.Status, result.OutcomeCode));
         Assert.Null(result.Score);
     }
 
@@ -327,6 +337,43 @@ public class FaceMatchGatedTests(FaceMatchGatedFactory factory) : FaceMatchJourn
             Assert.Equal(["PASSED", "NOT_APPLICABLE"], (await Comparisons(id)).Select(r => r.Outcome));
         }
         finally { await RestoreDefaultAsync(admin); }
+    }
+
+    // the passport address page is never a portrait target
+
+    [Fact]
+    public async Task A_passport_without_a_portrait_on_its_bio_data_page_is_not_searched_on_the_address_page()
+    {
+        Reset();
+        var admin = await UseAsync(R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 1));
+        try
+        {
+            var (id, client) = await StartAsync();
+            await CaptureSideAsync(client, id, "PASSPORT_ID", "INFO_PAGE");
+            await CaptureSideAsync(client, id, "PASSPORT_ID", "ADDRESS_PAGE");
+            Fake.FmModeByType["PASSPORT"] = "PORTRAIT_NOT_FOUND";
+            Assert.Equal(SessionStatus.MANUAL_REVIEW, (await SelfieAsync(client, id)).Status);
+            var row = Assert.Single(await Comparisons(id));
+            Assert.Equal(("NO_PORTRAIT", "PORTRAIT_NOT_FOUND"), (row.Outcome, row.ReasonCode));
+            Assert.All(Fake.FaceMatchRequests, r => Assert.Equal(1, r.Pages));
+            var events = await client.GetFromJsonAsync<List<SessionEventDto>>($"/api/kyc/sessions/{id}/events", ApiHelpers.Json);
+            Assert.DoesNotContain(events!.Where(e => e.EventType == KycEventType.FACE_MATCH_EVIDENCE_READ),
+                e => e.Data!.Value.GetProperty("evidenceType").GetString() == "DOCUMENT_BACK");
+        }
+        finally { await RestoreDefaultAsync(admin); }
+    }
+
+    [Theory]
+    [InlineData("PASSPORT", 1)]
+    [InlineData("UNKNOWN", 1)] // the service could not say what it is: it might be a passport
+    [InlineData("PAN", 2)]
+    public async Task A_single_document_session_sends_a_back_page_only_for_a_card_known_not_to_be_a_passport(string type, int pages)
+    {
+        Reset();
+        var (id, client) = await SingleAtSelfieAsync();
+        await Db(db => db.DocumentOcrResults.Where(r => r.KycSessionId == id).ExecuteUpdateAsync(u => u.SetProperty(r => r.DocumentType, type)));
+        (await client.PostAsync($"/api/kyc/sessions/{id}/face-match/prepare", null)).EnsureSuccessStatusCode();
+        Assert.Equal(pages, Assert.Single(Fake.FaceMatchRequests).Pages);
     }
 
     // nothing that went wrong can pass
@@ -553,7 +600,7 @@ public class FaceMatchGatedTests(FaceMatchGatedFactory factory) : FaceMatchJourn
 
             var silent = await admin.PostAsJsonAsync($"/api/reviews/{id}/actions", new { action = "APPROVE", comment = " " });
             Assert.Equal(HttpStatusCode.BadRequest, silent.StatusCode);
-            (await admin.PostAsJsonAsync($"/api/reviews/{id}/actions", new { action = "APPROVE", comment = "Photographs compared by a person" })).EnsureSuccessStatusCode();
+            (await admin.ReviewAsync(id, ReviewAction.APPROVE, evidence: await factory.CurrentEvidenceAsync(id))).EnsureSuccessStatusCode();
             var audit = await Db(db => db.AdminAuditLogs.AsNoTracking().SingleAsync(a => a.Action == "BIOMETRIC_REVIEW_OUTCOME" && a.EntityId == id.ToString()));
             Assert.Contains("APPROVE", audit.NewValue);
             Assert.Contains("BELOW_THRESHOLD", audit.NewValue);

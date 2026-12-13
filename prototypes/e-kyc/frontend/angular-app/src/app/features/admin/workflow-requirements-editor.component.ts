@@ -41,6 +41,11 @@ const SIDE_LABELS: Record<string, string> = {
 
 const MAX_REQUIREMENTS = 8;
 
+/** Sides the backend will not accept as optional: the first one, an Aadhaar's back and a passport's address page. */
+function isFixedSide(type: RequiredDocumentType, sideKey: string, index: number): boolean {
+  return index === 0 || (type === 'AADHAAR' && sideKey === 'BACK') || (type === 'PASSPORT' && sideKey === 'ADDRESS_PAGE');
+}
+
 interface EditSide {
   sideKey: string;
   label: string;
@@ -220,7 +225,7 @@ let nextUid = 1;
                       </select>
                       <input class="input" [attr.aria-label]="'Side label ' + (j + 1) + ' of ' + r.name" [value]="s.label" [disabled]="!canEdit()" (input)="patchSide(i, j, { label: val($event) })" data-testid="side-label" placeholder="Label" />
                       <input class="input" [attr.aria-label]="'Side instruction ' + (j + 1) + ' of ' + r.name" [value]="s.instruction" [disabled]="!canEdit()" (input)="patchSide(i, j, { instruction: val($event) })" data-testid="side-instruction" placeholder="Instruction for the applicant (optional)" />
-                      <label class="check"><input type="checkbox" [checked]="s.isRequired" [disabled]="!canEdit() || j === 0" (change)="patchSide(i, j, { isRequired: chk($event) })" data-testid="side-required" /> Required</label>
+                      <label class="check"><input type="checkbox" [checked]="s.isRequired" [disabled]="!canEdit() || fixedSide(r.documentType, s.sideKey, j)" (change)="patchSide(i, j, { isRequired: chk($event) })" data-testid="side-required" /> Required</label>
                       @if (canEdit()) {
                         <button type="button" class="btn btn-sm btn-ghost" (click)="moveSide(i, j, -1)" [disabled]="j <= 1" [attr.aria-label]="'Move side ' + (j + 1) + ' up'" data-testid="side-up">↑</button>
                         <button type="button" class="btn btn-sm btn-ghost" (click)="moveSide(i, j, 1)" [disabled]="j === 0 || j === r.sides.length - 1" [attr.aria-label]="'Move side ' + (j + 1) + ' down'" data-testid="side-down">↓</button>
@@ -372,12 +377,14 @@ export class WorkflowRequirementsEditorComponent {
     return SIDES_BY_TYPE[r.documentType].filter((k) => !used.has(k));
   }
 
+  readonly fixedSide = isFixedSide;
+
   addSide(i: number): void {
     const r = this.items()[i];
     const key = SIDES_BY_TYPE[r.documentType].find((k) => !r.sides.some((s) => s.sideKey === k));
     if (!key) return;
     this.mutate((list) =>
-      list.map((x, idx) => (idx === i ? { ...x, sides: [...x.sides, { sideKey: key, label: SIDE_LABELS[key] ?? key, instruction: '', isRequired: false }] } : x)),
+      list.map((x, idx) => (idx === i ? { ...x, sides: [...x.sides, { sideKey: key, label: SIDE_LABELS[key] ?? key, instruction: '', isRequired: isFixedSide(x.documentType, key, x.sides.length) }] } : x)),
     );
   }
 
@@ -509,7 +516,7 @@ export class WorkflowRequirementsEditorComponent {
         label: s.label.trim(),
         instruction: s.instruction.trim() || null,
         sequence: j + 1,
-        isRequired: j === 0 ? true : s.isRequired,
+        isRequired: isFixedSide(r.documentType, s.sideKey, j) || s.isRequired,
       })),
     }));
   }

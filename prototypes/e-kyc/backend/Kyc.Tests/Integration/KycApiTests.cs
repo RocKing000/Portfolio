@@ -43,8 +43,9 @@ public class KycApiTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
         Assert.Equal("PAN", afterDoc.DocumentType);
 
         var final = await (await client.CaptureAsync(id, EvidenceType.SELFIE)).ReadAsync<SessionStateDto>();
-        Assert.Equal(SessionStatus.COMPLETED, final.Status);
-        Assert.Equal(VerificationOutcome.DEMO_PASSED, final.Outcome);
+        // The checks "pass", but they are simulated or unapproved: a person decides.
+        Assert.Equal(SessionStatus.MANUAL_REVIEW, final.Status);
+        Assert.Equal(VerificationOutcome.MANUAL_REVIEW, final.Outcome);
         Assert.True(final.IsDemo);
 
         var result = await (await client.GetAsync($"/api/kyc/sessions/{id}/result")).ReadAsync<KycResultDto>();
@@ -57,13 +58,15 @@ public class KycApiTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
         Assert.True(result.Liveness!.IsMock); // legacy mock liveness (Liveness:Enabled is false)
         Assert.Contains(result.ExtractedFields, f => f.Field == "name" && f.Value == "SAMPLE PERSON");
         Assert.Contains(result.ExtractedFields, f => f.Field == "panNumber" && f.Value == "XXXXXX234E");
-        Assert.Equal(CheckStatus.PASSED, result.Liveness!.Status);
+        Assert.Equal(CheckStatus.SIMULATED, result.Liveness!.Status);
 
         var events = (await (await client.GetAsync($"/api/kyc/sessions/{id}/events")).ReadAsync<List<SessionEventDto>>())
             .Select(e => e.EventType).ToList();
         Assert.Equal(KycEventType.SESSION_CREATED, events.First());
-        // The automated pass is final, so the purge of the raw images is recorded after the completion.
-        Assert.Equal([KycEventType.KYC_COMPLETED, KycEventType.EVIDENCE_DELETED], events.TakeLast(2));
+        // Waiting for a person: nothing is completed and nothing is deleted.
+        Assert.Equal(KycEventType.MANUAL_REVIEW_REQUIRED, events.Last());
+        Assert.DoesNotContain(KycEventType.KYC_COMPLETED, events);
+        Assert.DoesNotContain(KycEventType.EVIDENCE_DELETED, events);
         foreach (var t in new[] { KycEventType.OCR_STARTED, KycEventType.OCR_COMPLETED, KycEventType.DOCUMENT_VALIDATED,
                      KycEventType.LIVENESS_COMPLETED })
             Assert.Contains(t, events);

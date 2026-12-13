@@ -1,0 +1,98 @@
+{
+  "contractVersion": "1.0.0-provisional",
+  "note": "Single source of the cross-service contracts. Edit this file, then run: python tools/contracts/generate.py. Owned by the integration lead. Types: string, int, double, bool, datetime, enum:Name, record:Name, list:<type>. A trailing ? means optional.",
+  "enums": {
+    "CheckOutcome": ["PASSED", "FAILED", "INCONCLUSIVE", "UNAVAILABLE", "UNSUPPORTED", "NOT_APPLICABLE", "SIMULATED"],
+    "DocumentKind": ["AADHAAR", "PAN", "PASSPORT", "DRIVING_LICENSE", "VOTER_ID"],
+    "PageKey": ["FRONT", "BACK", "INFO_PAGE", "ADDRESS_PAGE", "SINGLE"],
+    "AssuranceLayer": ["CAPTURE_QUALITY", "OCR_EXTRACTION", "STRUCTURE_SECURITY_FEATURES", "CRYPTOGRAPHIC", "ISSUER_OFFLINE", "CROSS_DOCUMENT", "HUMAN_EXAMINATION"],
+    "CaseState": ["DRAFT", "IN_PROGRESS", "AWAITING_REVIEW", "AWAITING_SECOND_APPROVAL", "PENDING_EXCEPTION", "INCOMPLETE", "EXPIRED", "APPROVED", "REJECTED"],
+    "ActorType": ["APPLICANT", "OPERATOR", "REVIEWER", "SECOND_APPROVER", "ADMIN", "SYSTEM"],
+    "EventType": ["CHECK_RECORDED", "CHECK_CORRECTED", "STATE_CHANGED", "RECOMMENDATION", "DECISION", "EXCEPTION_REQUESTED", "EXCEPTION_APPROVED", "EXCEPTION_REFUSED", "RETENTION_EXTENDED", "EVIDENCE_DELETED"],
+    "ReasonCategory": ["CAPTURE_QUALITY", "DOCUMENT_MISMATCH", "DATA_CONFLICT", "EXPIRED_DOCUMENT", "SECURITY_FEATURE", "CRYPTOGRAPHIC", "BIOMETRIC", "SUSPECTED_ATTACK", "PROVIDER_UNAVAILABLE", "UNSUPPORTED_CASE", "SERVICE_FAILURE", "APPLICANT_INACTIVITY", "POLICY_EXCEPTION"],
+    "ArtifactClass": ["RAW_DOCUMENT_IMAGE", "SELFIE", "BIOMETRIC_FRAME", "BIOMETRIC_TEMPLATE", "OCR_TEXT_UNMASKED", "OCR_TEXT_MASKED", "EXTRACTED_IDENTIFIER", "PERSONAL_FIELD", "IMAGE_HASH", "BIOMETRIC_HASH"],
+    "DeletionReason": ["FINAL_DECISION", "PENDING_RETENTION_LIMIT"],
+    "CaptureChannel": ["CAMERA_UI", "FILE_UPLOAD", "UNKNOWN"],
+    "ServiceErrorCode": ["UNAUTHENTICATED", "FORBIDDEN", "INVALID_REQUEST", "PAYLOAD_TOO_LARGE", "UNSUPPORTED_MEDIA", "UNSUPPORTED", "UNAVAILABLE", "TIMEOUT", "CONFLICT", "INTERNAL"]
+  },
+  "records": {
+    "ProviderRef": {
+      "provider": "string", "model": "string?", "version": "string?", "threshold": "double?", "simulated": "bool"
+    },
+    "WorkflowRequirementContract": {
+      "requirementKey": "string", "documentKind": "enum:DocumentKind", "mandatory": "bool", "pages": "list:enum:PageKey", "assuranceRouteId": "string?"
+    },
+    "StateTransition": {
+      "caseId": "string", "fromState": "enum:CaseState", "toState": "enum:CaseState", "actorType": "enum:ActorType", "actorId": "string?",
+      "reasonCategory": "enum:ReasonCategory?", "occurredAt": "datetime", "workflowVersion": "string", "idempotencyKey": "string?"
+    },
+    "EvidenceMetadata": {
+      "evidenceId": "string", "caseId": "string", "artifactClass": "enum:ArtifactClass", "requirementKey": "string?", "pageKey": "enum:PageKey?",
+      "attempt": "int", "capturedAt": "datetime", "contentType": "string", "sizeBytes": "int", "supersededByEvidenceId": "string?"
+    },
+    "EvidenceProvenance": {
+      "evidenceId": "string", "captureChannel": "enum:CaptureChannel", "receivedAt": "datetime", "challengeBound": "bool", "deviceAttested": "bool"
+    },
+    "CaptureQualityAssessment": {
+      "outcome": "enum:CheckOutcome", "issues": "list:string", "boundaryFound": "bool?", "detectedPageKey": "enum:PageKey?", "providerRef": "record:ProviderRef"
+    },
+    "OcrFieldAssessment": {
+      "fieldKey": "string", "registryVersion": "string", "outcome": "enum:CheckOutcome", "maskedValue": "string?", "confidence": "double?",
+      "source": "string", "conflict": "bool", "evidenceRef": "string?"
+    },
+    "PageAssessment": {
+      "requirementKey": "string", "documentKind": "enum:DocumentKind", "pageKey": "enum:PageKey", "routeId": "string", "routeVersion": "string",
+      "layer": "enum:AssuranceLayer", "outcome": "enum:CheckOutcome", "reasonCategory": "enum:ReasonCategory?", "explanation": "string",
+      "evidenceRefs": "list:string", "providerRef": "record:ProviderRef?"
+    },
+    "AuthenticityAssessment": {
+      "requirementKey": "string", "documentKind": "enum:DocumentKind", "routeId": "string", "routeVersion": "string",
+      "outcome": "enum:CheckOutcome", "pages": "list:record:PageAssessment"
+    },
+    "LivenessAssessment": {
+      "outcome": "enum:CheckOutcome", "challenges": "list:string", "heuristicOnly": "bool", "explanation": "string", "providerRef": "record:ProviderRef"
+    },
+    "PadAssessment": {
+      "outcome": "enum:CheckOutcome", "score": "double?", "explanation": "string", "providerRef": "record:ProviderRef"
+    },
+    "InjectionAssessment": {
+      "outcome": "enum:CheckOutcome", "signals": "list:string", "explanation": "string", "providerRef": "record:ProviderRef"
+    },
+    "FaceMatchAssessment": {
+      "requirementKey": "string", "outcome": "enum:CheckOutcome", "score": "double?", "explanation": "string", "providerRef": "record:ProviderRef"
+    },
+    "UnifiedCheckResult": {
+      "caseId": "string", "checkType": "string", "requirementKey": "string?", "pageKey": "enum:PageKey?", "outcome": "enum:CheckOutcome",
+      "reasonCategory": "enum:ReasonCategory?", "explanation": "string", "evidenceRefs": "list:string", "providerRef": "record:ProviderRef?",
+      "policyVersion": "string", "checkedAt": "datetime"
+    },
+    "DecisionEvent": {
+      "eventId": "string", "caseId": "string", "eventType": "enum:EventType", "checkType": "string?", "requirementKey": "string?",
+      "pageKey": "enum:PageKey?", "outcome": "enum:CheckOutcome?", "reasonCategory": "enum:ReasonCategory?", "explanation": "string",
+      "evidenceRefs": "list:string", "actorType": "enum:ActorType", "actorId": "string?", "occurredAt": "datetime",
+      "policyVersion": "string", "workflowVersion": "string", "providerRef": "record:ProviderRef?",
+      "previousState": "enum:CaseState?", "resultingState": "enum:CaseState?", "reviewerComment": "string?",
+      "secondApproverId": "string?", "correctsEventId": "string?"
+    },
+    "RetentionRecord": {
+      "caseId": "string", "reason": "enum:DeletionReason", "artifactClasses": "list:enum:ArtifactClass", "lastMeaningfulActivityAt": "datetime",
+      "expiresAt": "datetime?", "extensionJustification": "string?", "deletedAt": "datetime?", "actorType": "enum:ActorType"
+    },
+    "ServiceError": {
+      "code": "enum:ServiceErrorCode", "message": "string", "correlationId": "string?", "retryable": "bool"
+    }
+  },
+  "legacyMappings": {
+    "note": "Fail-closed mapping of the older status enums. Only PASSED and PASS ever map to PASSED.",
+    "CheckStatus": { "PASSED": "PASSED", "FAILED": "FAILED", "WARNING": "INCONCLUSIVE", "SKIPPED": "INCONCLUSIVE", "INCONCLUSIVE": "INCONCLUSIVE", "SIMULATED": "SIMULATED" },
+    "AssessmentStatus": { "PASS": "PASSED", "FAIL": "FAILED", "INCONCLUSIVE": "INCONCLUSIVE", "UNAVAILABLE": "UNAVAILABLE", "UNSUPPORTED": "UNSUPPORTED", "SIMULATED": "SIMULATED", "SKIPPED": "INCONCLUSIVE" }
+  },
+  "conventions": {
+    "serviceKeyHeader": "X-EKYC-Service-Key",
+    "serviceKeyEnvironment": "EKYC_SERVICE_KEY",
+    "syntheticTestModeEnvironment": "EKYC_SYNTHETIC_TEST_MODE",
+    "correlationHeader": "X-Correlation-ID",
+    "finalDecisionStates": ["APPROVED", "REJECTED"],
+    "maxPendingRetentionDays": 30
+  }
+}

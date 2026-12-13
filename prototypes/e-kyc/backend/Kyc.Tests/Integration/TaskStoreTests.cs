@@ -25,7 +25,7 @@ public sealed class TaskTestHost : IDisposable
             RetryBaseDelaySeconds = 10, RetryMaxDelaySeconds = 120, EnableDiagnosticTasks = true,
         };
         configure?.Invoke(options);
-        var cs = $@"Server=(localdb)\MSSQLLocalDB;Database={_db};Trusted_Connection=True;TrustServerCertificate=True";
+        var cs = $@"Server={Kyc.Tests.TestSql.Server};Database={_db};Trusted_Connection=True;TrustServerCertificate=True";
         var s = new ServiceCollection();
         s.AddLogging();
         s.AddSingleton<TimeProvider>(Clock);
@@ -500,7 +500,7 @@ public class TaskStoreTests
     {
         var name = $"EKyc_Restart_{Guid.NewGuid():N}";
         Guid queued, running;
-        var cs = $@"Server=(localdb)\MSSQLLocalDB;Database={name};Trusted_Connection=True;TrustServerCertificate=True";
+        var cs = $@"Server={Kyc.Tests.TestSql.Server};Database={name};Trusted_Connection=True;TrustServerCertificate=True";
         ServiceProvider Build(FakeClock clock)
         {
             var s = new ServiceCollection();

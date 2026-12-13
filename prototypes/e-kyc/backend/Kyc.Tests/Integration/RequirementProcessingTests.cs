@@ -280,15 +280,15 @@ public class RequirementProcessingTests(KycApiFactory factory) : IClassFixture<K
     [Fact]
     public async Task An_unsuccessful_alternative_does_not_block_the_other()
     {
-        var admin = await UseAsync(R("AADHAAR_ID", RequiredDocumentType.AADHAAR, 1, "PROOF", max: 1, sides: ["FRONT"]), R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 2, "PROOF"));
+        var admin = await UseAsync(R("VOTER_ID", RequiredDocumentType.VOTER_ID, 1, "PROOF", max: 1, sides: ["FRONT"]), R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 2, "PROOF"));
         try
         {
             var (state, client) = await StartedAsync();
-            Fake.AnalyzeActionByHint["AADHAAR"] = "RETRY";
-            var r = await Ok(await Cap(client, state.Id, "AADHAAR_ID", "FRONT", 0));
+            Fake.AnalyzeActionByHint["VOTER_ID"] = "RETRY";
+            var r = await Ok(await Cap(client, state.Id, "VOTER_ID", "FRONT", 0));
             Fake.AnalyzeActionByHint.Clear();
             Assert.Equal(StationKey.DOCUMENT_CAPTURE, r.Session.CurrentStation);          // the Aadhaar used its only attempt...
-            Assert.Equal("FAILED", Item(r.Requirements, "AADHAAR_ID").State);
+            Assert.Equal("FAILED", Item(r.Requirements, "VOTER_ID").State);
             await Ok(await Cap(client, state.Id, "PASSPORT_ID", "INFO_PAGE", 0));             // ...and the passport still works
             var done = await Ok(await Cap(client, state.Id, "PASSPORT_ID", "ADDRESS_PAGE", 0));
             Assert.NotEqual(StationKey.DOCUMENT_CAPTURE, done.Session.CurrentStation);

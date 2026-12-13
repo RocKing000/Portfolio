@@ -1,3 +1,4 @@
+import type { CaseState, CheckOutcome, ReasonCategory } from './programme-contracts';
 /** TypeScript mirror of the ASP.NET Core API contracts (backend/Kyc.API/DTOs). */
 
 export type StationKey =
@@ -29,13 +30,15 @@ export type VerificationOutcome =
   | 'REVIEW_APPROVED'
   | 'REVIEW_REJECTED';
 export type ReviewStatus = 'NOT_REQUIRED' | 'PENDING' | 'INFO_REQUESTED' | 'APPROVED' | 'REJECTED';
-export type ReviewAction = 'COMMENT' | 'APPROVE' | 'REJECT' | 'REQUEST_INFO';
+export type ReviewAction =
+  | 'COMMENT' | 'APPROVE' | 'REJECT' | 'REQUEST_INFO'
+  | 'RECOMMEND_APPROVAL' | 'RECOMMEND_REJECTION' | 'REQUEST_EXCEPTION' | 'APPROVE_EXCEPTION' | 'REFUSE_EXCEPTION';
 export type RecaptureTarget = 'DOCUMENT' | 'SELFIE';
 export type CaptureType = 'NONE' | 'DOCUMENT' | 'SELFIE';
 export type EvidenceType = 'DOCUMENT_FRONT' | 'DOCUMENT_BACK' | 'SELFIE';
 export type WorkflowVersionStatus = 'DRAFT' | 'PUBLISHED' | 'RETIRED';
 export type FailureAction = 'FAIL_SESSION' | 'MANUAL_REVIEW';
-export type CheckStatus = 'PASSED' | 'FAILED' | 'WARNING' | 'SKIPPED';
+export type CheckStatus = 'PASSED' | 'FAILED' | 'WARNING' | 'SKIPPED' | 'INCONCLUSIVE' | 'SIMULATED';
 export type CheckType =
   | 'DOCUMENT_DETECTION'
   | 'DOCUMENT_CLASSIFICATION'
@@ -169,7 +172,7 @@ export interface CheckResult {
   contractVersion?: string | null;
 }
 
-export type FaceMatchOutcome = 'MATCH' | 'NO_MATCH' | 'INCONCLUSIVE' | 'PORTRAIT_NOT_FOUND' | 'FACE_NOT_FOUND' | 'MULTIPLE_FACES' | 'PROCESSING_ERROR';
+export type FaceMatchOutcome = 'MATCH' | 'NO_MATCH' | 'INCONCLUSIVE' | 'PORTRAIT_NOT_FOUND' | 'FACE_NOT_FOUND' | 'MULTIPLE_FACES' | 'PROCESSING_ERROR' | 'UNAVAILABLE';
 
 export interface KycResult {
   sessionId: string;
@@ -571,6 +574,7 @@ export interface ReviewQueueItem {
   waitingSince: string;
   waitingMinutes?: number;
   ageState?: ReviewAgeState;
+  awaitingSecondApproval?: boolean;
 }
 
 export interface ReviewActionRequest {
@@ -578,6 +582,35 @@ export interface ReviewActionRequest {
   comment: string;
   recaptureTarget?: RecaptureTarget | null;
   applicantMessage?: string | null;
+  reasonCategory?: ReasonCategory;
+  evidenceRefs?: string[];
+}
+
+export interface ReviewBlocker {
+  code: string;
+  outcome: CheckOutcome;
+  explanation: string;
+}
+
+export interface PendingException {
+  requestedBy: string;
+  requestedByYou: boolean;
+  reasonCategory: ReasonCategory | null;
+  explanation: string;
+  evidenceRefs: string[];
+  requestedAt: string;
+}
+
+/** What the signed-in person may do with a case and what stands against approving it (server's verdict). */
+export interface ReviewContext {
+  caseState: CaseState;
+  canDecide: boolean;
+  exceptionRequired: boolean;
+  blockers: ReviewBlocker[];
+  pendingException: PendingException | null;
+  glossary: Record<string, string>;
+  /** Why no approval is possible at all (the original images are gone); rejection stays possible. */
+  approvalUnavailable?: string | null;
 }
 
 export interface DeleteEvidenceResponse {

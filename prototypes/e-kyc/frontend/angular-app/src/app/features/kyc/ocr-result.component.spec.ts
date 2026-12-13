@@ -67,6 +67,12 @@ describe('OcrResultComponent', () => {
     expect(el.textContent).not.toContain(FULL_PAN);
   });
 
+  it('shows a mock reading as simulated, never with its success recommendation', () => {
+    const action = render(ocr({ isMock: true, recommendedAction: 'PROCEED' })).q('ocr-action')!;
+    expect(action.textContent).toContain('Simulated, not verified');
+    expect(action.getAttribute('data-tone')).toBe('warning');
+  });
+
   it('labels mock OCR results as demo', () => {
     expect(render(ocr({ isMock: true })).q('ocr-demo')).not.toBeNull();
   });

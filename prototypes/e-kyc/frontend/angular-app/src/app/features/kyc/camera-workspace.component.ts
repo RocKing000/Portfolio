@@ -43,6 +43,9 @@ export class CameraWorkspaceComponent implements AfterViewInit, OnDestroy {
   readonly showVideo = computed(() => this.camera.isActive() && !this.preview());
   readonly isPreparing = computed(() => this.state() === 'DOCUMENT_CAPTURE_PREPARATION' || this.state() === 'SELFIE_PREPARATION');
   readonly autoLiveness = computed(() => this.ctrl.livenessEnabled() && this.state() === 'SELFIE_CAPTURE');
+  /** What a screen reader is told about the selfie check: the current instruction, then the final outcome. */
+  readonly announcement = computed(() => (this.autoLiveness() && this.ctrl.livenessView()?.instruction) || this.ctrl.livenessOutcome());
+  readonly hintAnnouncement = computed(() => (this.autoLiveness() && this.ctrl.livenessView()?.hint) || '');
   readonly phaseLabel = computed(() => PHASE_LABELS[this.ctrl.auto().phase]);
   readonly captureLabel = computed(() => {
     const t = this.ctrl.store.usesRequirements() ? this.ctrl.store.captureTarget() : null;

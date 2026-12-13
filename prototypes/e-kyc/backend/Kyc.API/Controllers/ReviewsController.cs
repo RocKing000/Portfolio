@@ -6,7 +6,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Kyc.API.Controllers;
 
-/// <summary>Manual review of flagged sessions. Administrators and KYC operators act as reviewers.</summary>
+/// <summary>
+/// Manual review of flagged sessions. KYC operators examine, comment and recommend; only Administrators decide, and an
+/// approval over checks that did not pass needs a second Administrator (ReviewPolicy).
+/// </summary>
 [Route("api/reviews")]
 [Authorize(Roles = Roles.AdminOrOperator)]
 [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
@@ -29,12 +32,21 @@ public sealed class ReviewsController(IReviewService reviews) : ApiControllerBas
     public async Task<ActionResult<List<ReviewRecordDto>>> History(Guid sessionId, CancellationToken ct) =>
         Ok(await reviews.GetHistoryAsync(sessionId, ct));
 
+    /// <summary>Approval blockers, the pending exception request, what the caller may do, and the case's decision events.</summary>
+    [HttpGet("{sessionId:guid}/decision")]
+    public async Task<ActionResult<ReviewContextDto>> Context(Guid sessionId, CancellationToken ct) =>
+        Ok(await reviews.GetContextAsync(sessionId, Actor, IsReviewer, ct));
+
+    private bool IsReviewer => User.IsInRole(Roles.Administrator);
+
     /// <summary>
-    /// Records a reviewer action: COMMENT (any time), or APPROVE / REJECT / REQUEST_INFO while the session is awaiting
-    /// review. REQUEST_INFO needs <c>recaptureTarget</c> and <c>applicantMessage</c>; it reopens that capture station.
+    /// Records a staff action: COMMENT (any time); the others while the session is awaiting review. Operators may only
+    /// recommend. APPROVE is possible only when nothing blocks approval; otherwise REQUEST_EXCEPTION, then
+    /// APPROVE_EXCEPTION or REFUSE_EXCEPTION by a different reviewer. REQUEST_INFO needs <c>recaptureTarget</c> and
+    /// <c>applicantMessage</c>; it reopens that capture station.
     /// </summary>
     [HttpPost("{sessionId:guid}/actions")]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     public async Task<ActionResult<ReviewRecordDto>> Act(Guid sessionId, [FromBody] ReviewActionRequest request, CancellationToken ct) =>
-        Ok(await reviews.SubmitAsync(sessionId, request, Actor, ct));
+        Ok(await reviews.SubmitAsync(sessionId, request, Actor, IsReviewer, ct));
 }

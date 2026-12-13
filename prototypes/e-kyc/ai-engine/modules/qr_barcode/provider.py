@@ -1,11 +1,17 @@
-"""QR / barcode reading. Interface: ``QrBarcodeProvider``; mock returns a synthetic payload."""
+"""QR / barcode reading. Interface: ``QrBarcodeProvider``.
+
+Decoding a code is not verifying it: no provider here checks a signature. The mock returns a synthetic payload and runs only
+under EKYC_SYNTHETIC_TEST_MODE=true (its answer is then SIMULATED); otherwise it answers UNAVAILABLE.
+"""
 from __future__ import annotations
 
 from typing import Protocol
 
 from app.common.imaging import assess_quality, decode_image
-from app.schemas.contracts import DocumentImageRequest, DocumentSide, DocumentType, MockScenario, QrBarcodeResponse
+from app.schemas.contracts import (DocumentImageRequest, DocumentSide, DocumentType, MockScenario, ProcessingStatus,
+                                   QrBarcodeResponse)
 from modules._shared import digits, resolve_outcome, status_for
+from modules.liveness.pad import synthetic_test_mode
 
 
 class QrBarcodeProvider(Protocol):
@@ -19,6 +25,8 @@ class MockQrBarcodeProvider:
 
     def read(self, request: DocumentImageRequest) -> QrBarcodeResponse:
         img = decode_image(request.image)
+        if not synthetic_test_mode():
+            return QrBarcodeResponse(status=ProcessingStatus.UNAVAILABLE, is_mock=False, provider="none", code_detected=False)
         outcome = resolve_outcome(request.scenario, assess_quality(img))
         has_code = (
             request.document_type_hint in (DocumentType.AADHAAR, DocumentType.DRIVING_LICENSE)
@@ -32,7 +40,7 @@ class MockQrBarcodeProvider:
             status=status_for(outcome),
             code_detected=True,
             symbology="QR_CODE",
-            payload={"referenceId": f"MOCK-{digits(rng, 8)}", "signatureValid": "NOT_CHECKED_MOCK"},
+            payload={"referenceId": f"MOCK-{digits(rng, 8)}", "verification": "NOT_VERIFIED"},
         )
 
 
@@ -42,6 +50,8 @@ class OpenCvQrBarcodeProvider:
     Decode-only: a decoded QR code is NOT verified. No signature check is made (Aadhaar secure QR, PAN QR and EPIC QR
     formats are not specified in the sources available to this project), and the payload is never returned: the
     response says only that something decoded, its length and its kind. It does not assume any particular QR format.
+    A decoded code is answered with status UNAVAILABLE, because the check a caller needs (verification) cannot be made; this
+    keeps a decode from being recorded as a passed check.
     """
 
     name = "opencv"
@@ -54,9 +64,10 @@ class OpenCvQrBarcodeProvider:
         bgr = cv2.imdecode(np.frombuffer(img.raw, np.uint8), cv2.IMREAD_COLOR)
         text = _decode_qr(bgr)
         if text is None:
-            return QrBarcodeResponse(status=status_for(MockScenario.SUCCESS), code_detected=False)
+            return QrBarcodeResponse(status=ProcessingStatus.SUCCESS, is_mock=False, provider=self.name, code_detected=False)
         return QrBarcodeResponse(
-            status=status_for(MockScenario.SUCCESS), code_detected=True, symbology="QR_CODE",
+            status=ProcessingStatus.UNAVAILABLE, is_mock=False, provider=self.name, code_detected=True, symbology="QR_CODE",
+            warnings=["QR_DECODED_NOT_VERIFIED"],
             payload={"decodeStatus": "DECODED", "verification": "NOT_VERIFIED", "payloadLength": str(len(text)),
                      "payloadKind": "TEXT"})
 

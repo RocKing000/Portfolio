@@ -35,6 +35,14 @@ using (var scope = app.Services.CreateScope())
     if (dbOptions.ApplyMigrationsOnStartup)
     {
         var db = scope.ServiceProvider.GetRequiredService<KycDbContext>();
+        // A preserved database is never upgraded as a side effect of starting. A new, empty one may be created.
+        var preservation = scope.ServiceProvider.GetRequiredService<Kyc.API.Services.EvidencePreservation>();
+        if (preservation.Active && (await db.Database.GetAppliedMigrationsAsync()).Any()
+            && (await db.Database.GetPendingMigrationsAsync()).Any()
+            && !app.Configuration.GetValue<bool>("Preservation:AllowMigrations"))
+            throw new InvalidOperationException(
+                "Evidence preservation is active and the database has pending migrations. Back up the database, then start once " +
+                "with Preservation__AllowMigrations=true. This permits the schema upgrade only; nothing is deleted.");
         await db.Database.MigrateAsync();
     }
     await scope.ServiceProvider.GetRequiredService<DatabaseSeeder>().SeedAsync();
@@ -44,12 +52,16 @@ using (var scope = app.Services.CreateScope())
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-app.UseSwagger();
-app.UseSwaggerUI(o =>
+// The API description is for developers: it is not served by an installation that is not one.
+if (app.Environment.IsDevelopment())
 {
-    o.SwaggerEndpoint("/swagger/v1/swagger.json", "E-KYC API v1");
-    o.DocumentTitle = "E-KYC API";
-});
+    app.UseSwagger();
+    app.UseSwaggerUI(o =>
+    {
+        o.SwaggerEndpoint("/swagger/v1/swagger.json", "E-KYC API v1");
+        o.DocumentTitle = "E-KYC API";
+    });
+}
 
 app.UseCors();
 app.UseAuthentication();

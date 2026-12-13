@@ -47,16 +47,19 @@ public sealed class EvidenceRetentionJob(
     IAuditService audit,
     IDocumentOcrService ocr,
     ExpiredEvidenceService expiredSessions,
+    EvidencePreservation preservation,
     IOptions<RetentionOptions> options,
     TimeProvider clock,
     ILogger<EvidenceRetentionJob> logger)
 {
     public async Task<int> RunOnceAsync(CancellationToken ct)
     {
+        if (preservation.Active) return 0;
         var o = options.Value;
         var now = clock.GetUtcNow();
         var cutoff = now.AddDays(-o.EvidenceRetentionDays);
-        var supersededCutoff = now.AddDays(-o.SupersededEvidenceRetentionDays);
+        // Null: replaced images are not touched by this sweep.
+        var supersededCutoff = o.SupersededEvidenceRetentionDays is { } early ? now.AddDays(-early) : (DateTimeOffset?)null;
         var finished = EvidenceRetentionPolicy.Finished;
 
         await PurgeMaskedTextAsync(o, now, ct);
@@ -71,7 +74,8 @@ public sealed class EvidenceRetentionJob(
                 && e.KycSession.ReviewStatus != ReviewStatus.PENDING
                 && e.KycSession.ReviewStatus != ReviewStatus.INFO_REQUESTED
                 && e.KycSession.CompletedAt != null
-                && (e.KycSession.CompletedAt < cutoff || (!e.IsCurrent && e.KycSession.CompletedAt < supersededCutoff)))
+                && ((e.IsCurrent && e.KycSession.CompletedAt < cutoff)
+                    || (!e.IsCurrent && supersededCutoff != null && e.KycSession.CompletedAt < supersededCutoff)))
             .OrderBy(e => e.CapturedAt)
             .Take(200)
             .ToListAsync(ct);
@@ -79,7 +83,7 @@ public sealed class EvidenceRetentionJob(
 
         foreach (var e in due)
         {
-            var days = e.IsCurrent ? o.EvidenceRetentionDays : o.SupersededEvidenceRetentionDays;
+            var days = e.IsCurrent ? o.EvidenceRetentionDays : o.SupersededEvidenceRetentionDays!.Value;
             await storage.DeleteAsync(e.StorageKey, ct);
             e.DeletedAt = now;
             e.DeletedBy = SystemActors.Retention.UserName;
@@ -212,17 +216,25 @@ public sealed class MaintenanceService(
     IServiceScopeFactory scopes,
     IOptions<SessionExpiryOptions> expiry,
     IOptions<RetentionOptions> retention,
+    EvidencePreservation preservation,
     ILogger<MaintenanceService> logger) : BackgroundService
 {
     protected override Task ExecuteAsync(CancellationToken stoppingToken)
     {
         var loops = new List<Task>();
+        if (preservation.Active)
+            logger.LogWarning("EVIDENCE PRESERVATION IS ACTIVE ({Reason}): no stored image, text or identifier is deleted", preservation.Reason);
+        else if (!retention.Value.Enabled)
+            logger.LogWarning("Retention is DISABLED: nothing is deleted automatically, including after a final decision");
         if (expiry.Value.Enabled)
             loops.Add(LoopAsync("session expiry", TimeSpan.FromSeconds(Math.Max(5, expiry.Value.SweepIntervalSeconds)),
                 sp => sp.GetRequiredService<SessionExpiryJob>().RunOnceAsync(stoppingToken), stoppingToken));
         if (retention.Value.Enabled)
             loops.Add(LoopAsync("evidence retention", TimeSpan.FromMinutes(Math.Max(1, retention.Value.SweepIntervalMinutes)),
                 sp => sp.GetRequiredService<EvidenceRetentionJob>().RunOnceAsync(stoppingToken), stoppingToken));
+        if (retention.Value.Enabled)
+            loops.Add(LoopAsync("pending originals retention", TimeSpan.FromMinutes(Math.Max(1, retention.Value.SweepIntervalMinutes)),
+                sp => sp.GetRequiredService<PendingOriginalsService>().RunDueAsync(stoppingToken), stoppingToken));
         if (retention.Value.PurgeWorkerEnabled)
             loops.Add(LoopAsync("final-decision purge", TimeSpan.FromSeconds(Math.Max(5, retention.Value.PurgeSweepSeconds)),
                 sp => sp.GetRequiredService<CasePurgeService>().RunDueAsync(stoppingToken), stoppingToken));

@@ -18,6 +18,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from app.common.imaging import MAX_PIXELS, InvalidImageError
 from app.core.config import settings
 
 DETECTOR_ID = "yunet"
@@ -294,6 +295,11 @@ def get_engine() -> FaceEngine:
 
 
 def decode_frame(raw: bytes) -> Image.Image:
+    """JPEG or PNG only, with the pixel cap checked from the header before any pixel is decoded."""
+    if not (raw[:3] == b"\xff\xd8\xff" or raw[:8] == b"\x89PNG\r\n\x1a\n"):
+        raise InvalidImageError("Only JPEG and PNG images are accepted")
     img = Image.open(io.BytesIO(raw))
+    if img.width * img.height > MAX_PIXELS:
+        raise InvalidImageError("Image has too many pixels")
     img.load()
     return img

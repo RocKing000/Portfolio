@@ -150,12 +150,12 @@ def extract_data_page(raw_lines: list[OcrLine], spec: DocumentSpec, today: date)
     score = src.confidence if src.confidence is not None else 1.0
     if not r.parsed:
         ex.put("mrzStatus", Candidate("NOT_READ", score, ANCHORED, "derived"))
-        ex.warn("MRZ_NOT_READ")
+        ex.warn("MRZ_NOT_READ", review=True)
     else:
         ok = r.all_checks_valid
         ex.put("mrzStatus", Candidate("CHECK_DIGITS_VALID" if ok else "CHECK_DIGITS_FAILED", score, ANCHORED, "derived"))
         if not ok:
-            ex.warn("MRZ_CHECKSUM_FAILED")
+            ex.warn("MRZ_CHECKSUM_FAILED", review=True)
         if r.issuing_state != "IND":
             ex.warn("MRZ_ISSUER_NOT_IND", review=True)
     if src.repair_proposed:

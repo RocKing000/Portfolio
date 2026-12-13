@@ -197,11 +197,20 @@ describe('WorkflowRequirementsEditorComponent', () => {
   });
 
   it('keeps each side independent: optional second side, own label and requirement flag', async () => {
-    const h = render(draft({ requirements: [requirement()] }));
+    const h = render(draft({ requirements: [requirement({ key: 'DL_ID', name: 'Driving licence', documentType: 'DRIVING_LICENSE', ocrProfile: 'DRIVING_LICENSE' })] }));
     h.check(h.all('side-required')[1], false);
     h.type(h.all('side-label')[0], 'Photo side');
     const body = await save(h);
     expect(body.requirements[0].sides.map((s) => [s.sideKey, s.label, s.isRequired])).toEqual([['FRONT', 'Photo side', true], ['BACK', 'Back', false]]);
+  });
+
+  it('does not let an Aadhaar back be made optional, even for a stored front-and-optional-back requirement', async () => {
+    const stored = requirement();
+    const h = render(draft({ requirements: [{ ...stored, sides: stored.sides.map((s) => ({ ...s, isRequired: s.sideKey === 'FRONT' })) }] }));
+    expect((h.all('side-required')[1] as HTMLInputElement).disabled).toBe(true);
+    h.type(h.all('side-label')[0], 'Photo side');
+    const body = await save(h);
+    expect(body.requirements[0].sides.map((s) => [s.sideKey, s.isRequired])).toEqual([['FRONT', true], ['BACK', true]]);
   });
 
   it('describes alternative groups and warns about a group with a single member', async () => {

@@ -22,8 +22,12 @@ public class HardeningTests(RetainedEvidenceFactory factory) : IClassFixture<Ret
     private Task<HttpClient> Admin() => factory.LoginAsync("admin", KycApiFactory.AdminPassword);
     private Task<HttpClient> Operator() => factory.LoginAsync("operator", KycApiFactory.OperatorPassword);
 
-    private static object Act(ReviewAction action, string comment = "Checked the evidence carefully", RecaptureTarget? target = null, string? message = null) =>
-        new { action = action.ToString(), comment, recaptureTarget = target?.ToString(), applicantMessage = message };
+    private static object Act(ReviewAction action, string comment = "Checked the evidence of this case carefully", RecaptureTarget? target = null, string? message = null) =>
+        new
+        {
+            action = action.ToString(), comment, recaptureTarget = target?.ToString(), applicantMessage = message,
+            reasonCategory = action == ReviewAction.REJECT ? "DOCUMENT_MISMATCH" : null,
+        };
 
     private async Task<T> WithDb<T>(Func<KycDbContext, Task<T>> f)
     {
@@ -34,11 +38,11 @@ public class HardeningTests(RetainedEvidenceFactory factory) : IClassFixture<Ret
     // manual review
 
     [Fact]
-    public async Task Reviewer_sees_queue_and_approves_with_mandatory_comment()
+    public async Task Reviewers_see_the_queue_and_two_of_them_approve_with_mandatory_rationales()
     {
         var (state, applicant) = await factory.ManualReviewSessionAsync();
         Assert.Equal(ReviewStatus.PENDING, state.ReviewStatus);
-        var reviewer = await Operator();
+        var reviewer = await Admin();
 
         var queue = await (await reviewer.GetAsync("/api/reviews/queue")).ReadAsync<PagedResult<ReviewQueueItemDto>>();
         var item = Assert.Single(queue.Items, i => i.SessionId == state.Id);
@@ -51,16 +55,16 @@ public class HardeningTests(RetainedEvidenceFactory factory) : IClassFixture<Ret
         Assert.Equal(3, detail.Evidence.Count(e => e.IsCurrent));
         Assert.True(detail.Retention.OnHold);
 
-        var noComment = await reviewer.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", Act(ReviewAction.APPROVE, comment: " "));
+        var noComment = await factory.ApproveByExceptionAsync(reviewer, state.Id, " ");
         Assert.Equal(HttpStatusCode.BadRequest, noComment.StatusCode);
 
-        var ok = await reviewer.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", Act(ReviewAction.APPROVE, "Selfie matches the document portrait on visual inspection"));
+        var ok = await factory.ApproveByExceptionAsync(reviewer, state.Id);
         ok.EnsureSuccessStatusCode();
         var record = await ok.ReadAsync<ReviewRecordDto>();
         Assert.Equal(SessionStatus.MANUAL_REVIEW, record.StatusBefore);
         Assert.Equal(SessionStatus.COMPLETED, record.StatusAfter);
         Assert.Equal(VerificationOutcome.REVIEW_APPROVED, record.OutcomeAfter);
-        Assert.Equal("operator", record.ReviewerName);
+        Assert.Equal("approver", record.ReviewerName);
 
         // Applicant sees the reviewed (still DEMO) outcome.
         var applicantView = await (await applicant.GetAsync($"/api/kyc/sessions/{state.Id}")).ReadAsync<SessionStateDto>();
@@ -80,7 +84,7 @@ public class HardeningTests(RetainedEvidenceFactory factory) : IClassFixture<Ret
         var events = await (await applicant.GetAsync($"/api/kyc/sessions/{state.Id}/events")).ReadAsync<List<SessionEventDto>>();
         Assert.Contains(events, e => e.EventType == KycEventType.REVIEW_APPROVED);
         var audit = await (await (await Admin()).GetAsync("/api/admin/audit-logs?entityType=KycSession&pageSize=200")).ReadAsync<PagedResult<AuditLogDto>>();
-        Assert.Contains(audit.Items, a => a.Action == "REVIEW_APPROVE" && a.EntityId == state.Id.ToString() && a.UserName == "operator");
+        Assert.Contains(audit.Items, a => a.Action == "REVIEW_APPROVE_EXCEPTION" && a.EntityId == state.Id.ToString() && a.UserName == "approver");
     }
 
     [Fact]
@@ -93,7 +97,7 @@ public class HardeningTests(RetainedEvidenceFactory factory) : IClassFixture<Ret
             .ReadAsync<ReviewRecordDto>();
         Assert.Equal(SessionStatus.MANUAL_REVIEW, note.StatusAfter);
 
-        (await reviewer.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", Act(ReviewAction.REJECT, "Portrait clearly differs"))).EnsureSuccessStatusCode();
+        (await reviewer.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", Act(ReviewAction.REJECT, "Portrait clearly differs from the selfie"))).EnsureSuccessStatusCode();
         var history = await (await reviewer.GetAsync($"/api/reviews/{state.Id}")).ReadAsync<List<ReviewRecordDto>>();
         Assert.Equal([ReviewAction.COMMENT, ReviewAction.REJECT], history.Select(h => h.Action));
         Assert.Equal(VerificationOutcome.REVIEW_REJECTED, history[1].OutcomeAfter);
@@ -106,7 +110,7 @@ public class HardeningTests(RetainedEvidenceFactory factory) : IClassFixture<Ret
     public async Task Request_info_reopens_capture_for_the_applicant_and_returns_to_queue()
     {
         var (state, applicant) = await factory.ManualReviewSessionAsync();
-        var reviewer = await Operator();
+        var reviewer = await Admin();
 
         var missing = await reviewer.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", Act(ReviewAction.REQUEST_INFO));
         Assert.Equal(HttpStatusCode.BadRequest, missing.StatusCode); // target + applicant message required
@@ -136,21 +140,24 @@ public class HardeningTests(RetainedEvidenceFactory factory) : IClassFixture<Ret
         Assert.Contains(detail.Evidence, e => e.EvidenceType == EvidenceType.SELFIE && !e.IsCurrent); // earlier selfies kept for comparison
         Assert.Single(detail.Evidence, e => e.EvidenceType == EvidenceType.SELFIE && e.IsCurrent);
         Assert.Single(detail.ReviewHistory);
-        (await reviewer.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", Act(ReviewAction.APPROVE, "New selfie is clear"))).EnsureSuccessStatusCode();
+        (await factory.ApproveByExceptionAsync(reviewer, state.Id)).EnsureSuccessStatusCode();
     }
 
     [Fact]
     public async Task Concurrent_decisions_cannot_both_apply()
     {
         var (state, _) = await factory.ManualReviewSessionAsync();
-        var a = await Operator();
+        var a = await factory.ApproverAsync();
         var b = await Admin();
+        (await factory.RequestExceptionAsync(b, state.Id)).EnsureSuccessStatusCode();
+        var refs = await factory.CurrentEvidenceAsync(state.Id);
         var results = await Task.WhenAll(
-            a.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", Act(ReviewAction.APPROVE)),
+            a.ReviewAsync(state.Id, ReviewAction.APPROVE_EXCEPTION, evidence: refs),
             b.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", Act(ReviewAction.REJECT)));
         Assert.Single(results, r => r.StatusCode == HttpStatusCode.OK);
         Assert.Single(results, r => r.StatusCode == HttpStatusCode.Conflict);
-        var decisions = await WithDb(db => db.ReviewRecords.CountAsync(r => r.KycSessionId == state.Id && r.Action != ReviewAction.COMMENT));
+        var decisions = await WithDb(db => db.ReviewRecords.CountAsync(r => r.KycSessionId == state.Id
+            && (r.Action == ReviewAction.APPROVE_EXCEPTION || r.Action == ReviewAction.REJECT)));
         Assert.Equal(1, decisions);
     }
 
@@ -314,7 +321,7 @@ public class HardeningTests(RetainedEvidenceFactory factory) : IClassFixture<Ret
         var (started, startedClient) = await factory.NewSessionAsync();
         (await startedClient.PostAsJsonAsync($"/api/kyc/sessions/{started.Id}/start", new { })).EnsureSuccessStatusCode();
         var (reopened, _) = await factory.ManualReviewSessionAsync();
-        (await (await Operator()).PostAsJsonAsync($"/api/reviews/{reopened.Id}/actions",
+        (await (await Admin()).PostAsJsonAsync($"/api/reviews/{reopened.Id}/actions",
             Act(ReviewAction.REQUEST_INFO, "Need document again", RecaptureTarget.DOCUMENT, "Please capture your document again"))).EnsureSuccessStatusCode();
         var (done, _, _) = await factory.CompletedSessionAsync();
 

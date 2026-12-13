@@ -42,6 +42,7 @@ public class OcrIntegrationTests(RetainedEvidenceFactory factory) : IClassFixtur
 
     private void Reset(string? type = "PAN", string action = "PROCEED")
     {
+        factory.AssumeModelsApproved = true; // what follows a pass is under test; the gate has its own tests
         var p = factory.Processing;
         p.Outcome = "SUCCESS";
         p.AnalyzeDocumentType = type;

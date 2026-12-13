@@ -82,7 +82,7 @@ def decode(raw: bytes, opts: PreprocessOptions) -> np.ndarray:
         rgb = np.asarray(img.convert("RGB"))
     except ImageRejected:
         raise
-    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError) as exc:
+    except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
         raise ImageRejected("IMAGE_UNREADABLE", "Image could not be decoded") from exc
     return cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
 

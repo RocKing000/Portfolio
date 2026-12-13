@@ -56,22 +56,60 @@ public sealed class StationExecutionContext(
 
     public string RequestId => $"{session.Reference}-{runtime.CurrentStation}-{Attempt}";
 
-    public void AddResult(CheckType type, CheckStatus status, double? score, decimal? threshold, ProcessingResponse raw, string summary) =>
+    /// <summary>Machine code for a check that got no answer (D7): PROCESSING_UNAVAILABLE, _UNSUPPORTED or _FAILED.</summary>
+    public static string NoAnswerCode(ProcessingResponse raw) =>
+        raw.Status is "UNSUPPORTED" or "FAILED" ? $"PROCESSING_{raw.Status}" : "PROCESSING_UNAVAILABLE";
+
+    /// <summary>Records a check that could not be made: never a pass, never the applicant's fault. Returns the review reason.</summary>
+    public string CouldNotCheck(CheckType type, ProcessingResponse raw, string what, string tag = "")
+    {
+        var message = $"{what} could not be performed ({NoAnswerCode(raw)})";
+        AddResult(type, CheckStatus.INCONCLUSIVE, null, null, raw, tag + message);
+        return message;
+    }
+
+    /// <summary>WARNING or INCONCLUSIVE when a real detector is not satisfied; null when it has no doubt.</summary>
+    public static CheckStatus? DoubtStatus(DocumentDetectionResponse detection) => detection switch
+    {
+        { IsMock: true } => null,
+        { Status: "FAILED" } => CheckStatus.INCONCLUSIVE,
+        { Status: "LOW_CONFIDENCE", DocumentDetected: true } => CheckStatus.WARNING,
+        _ => null,
+    };
+
+    /// <summary>
+    /// Records a real detector's doubt and returns why a person is needed; null when it has none. Quality issues are a warning
+    /// and a missing outline is inconclusive: neither is a pass (D8), and neither means the service did not run.
+    /// </summary>
+    public string? DetectionDoubt(DocumentDetectionResponse detection, string tag = "")
+    {
+        if (DoubtStatus(detection) is not { } status) return null;
+        var issues = detection.Quality?.Issues is { Count: > 0 } found ? $" ({string.Join(", ", found)})" : "";
+        var message = (status == CheckStatus.WARNING ? "Document detected with quality issues" : "No document outline was found") + issues;
+        AddResult(CheckType.DOCUMENT_DETECTION, status, null, null, detection, tag + message);
+        return message;
+    }
+
+    /// <summary>Every check result is created here, so a mock can never be recorded as passed (or as anything but simulated).</summary>
+    public void AddResult(CheckType type, CheckStatus status, double? score, decimal? threshold, ProcessingResponse raw, string summary)
+    {
+        var simulated = raw.IsMock || raw.Status == "SIMULATED";
         Results.Add(new VerificationResult
         {
             Id = Guid.NewGuid(),
             KycSessionId = session.Id,
             Station = runtime.CurrentStation,
             CheckType = type,
-            Status = status,
+            Status = simulated ? CheckStatus.SIMULATED : status,
             Score = score is null ? null : Math.Round((decimal)score.Value, 4),
             Threshold = threshold,
-            IsMock = raw.IsMock,
+            IsMock = simulated,
             Attempt = Attempt,
             Summary = summary,
             ResultJson = JsonSerializer.Serialize(raw, raw.GetType(), Json),
             CreatedAt = clock.GetUtcNow(),
         });
+    }
 }
 
 public interface IStationProcessor
@@ -80,6 +118,10 @@ public interface IStationProcessor
     Task<StepOutcome> ExecuteAsync(StationExecutionContext ctx, CancellationToken ct);
 }
 
+/// <remarks>
+/// Contained (D6): apart from <see cref="RequirementDocumentVerifier"/>, this is the legacy single-document path. Safety fixes only;
+/// new behaviour belongs to the requirements-driven workflow. See docs/programme/WORKFLOW_MIGRATION_PLAN.md.
+/// </remarks>
 public sealed class DocumentVerificationProcessor(IProcessingClient processing, IDocumentOcrService ocr, ShadowQualityCapture shadow, TimeProvider clock,
     RequirementDocumentVerifier requirementVerifier) : IStationProcessor
 {
@@ -104,22 +146,30 @@ public sealed class DocumentVerificationProcessor(IProcessingClient processing, 
         var detectStarted = clock.GetUtcNow();
         var detectTimer = System.Diagnostics.Stopwatch.StartNew();
         var detection = await processing.DetectDocumentAsync(new(ctx.RequestId, frontPayload, ctx.Scenario), ct);
-        await RecordShadowBaselineAsync(ctx, front, detection, detectStarted, detectTimer.ElapsedMilliseconds, ct);
-        ctx.AddResult(CheckType.DOCUMENT_DETECTION, detection.DocumentDetected ? CheckStatus.PASSED : CheckStatus.FAILED,
-            null, null, detection, detection.DocumentDetected ? "Document detected" : "No document detected");
-        if (!detection.DocumentDetected)
+        if (ctx.DetectionDoubt(detection) is { } doubt)
+            reviewReason = doubt;
+        else if (detection.NotAnswered)
+            reviewReason = ctx.CouldNotCheck(CheckType.DOCUMENT_DETECTION, detection, "Document detection");
+        else
         {
-            var issues = detection.Quality?.Issues is { Count: > 0 } q ? $" ({string.Join(", ", q)})" : "";
-            return Fail(ctx, $"No document detected in the image{issues}");
+            await RecordShadowBaselineAsync(ctx, front, detection, detectStarted, detectTimer.ElapsedMilliseconds, ct);
+            ctx.AddResult(CheckType.DOCUMENT_DETECTION, detection.DocumentDetected ? CheckStatus.PASSED : CheckStatus.FAILED,
+                null, null, detection, detection.DocumentDetected ? "Document detected" : "No document detected");
+            if (!detection.DocumentDetected)
+            {
+                var issues = detection.Quality?.Issues is { Count: > 0 } q ? $" ({string.Join(", ", q)})" : "";
+                return Fail(ctx, $"No document detected in the image{issues}");
+            }
         }
 
-        string docType;
+        string? docType = null;
         if (cfg.OcrEnabled)
         {
             // Phase 2: OCR reads the document and classifies it from its text (one OCR pass per image).
             var (failure, analysedType, review) = await AnalyseAsync(ctx, front, back, ct);
             if (failure is not null) return failure;
-            (docType, reviewReason) = (analysedType!, review);
+            docType = analysedType;
+            reviewReason ??= review;
             // The back was waived because the front looked like a PAN; a full reading that says otherwise needs a person.
             if (back is null && ctx.Runtime.Snapshot[StationKey.DOCUMENT_CAPTURE].RequireBackSide && docType != "PAN") reviewReason ??= "The back of this document was not captured";
 
@@ -128,28 +178,51 @@ public sealed class DocumentVerificationProcessor(IProcessingClient processing, 
                 // Simulated (mock) QR / barcode check on the back side, unchanged from Phase 1.
                 var qr = await processing.ReadQrBarcodeAsync(
                     new(ctx.RequestId, StationExecutionContext.Payload(back), ctx.Scenario, docType, "BACK"), ct);
-                ctx.AddResult(CheckType.QR_BARCODE, qr.CodeDetected ? CheckStatus.PASSED : CheckStatus.SKIPPED, null, null, qr,
-                    qr.CodeDetected ? $"{qr.Symbology} decoded" : "No QR / barcode present");
+                if (qr.NotAnswered)
+                {
+                    var noQr = ctx.CouldNotCheck(CheckType.QR_BARCODE, qr, "The QR / barcode check");
+                    reviewReason ??= noQr;
+                }
+                else
+                    ctx.AddResult(CheckType.QR_BARCODE, qr.CodeDetected ? CheckStatus.PASSED : CheckStatus.SKIPPED, null, null, qr,
+                        qr.CodeDetected ? $"{qr.Symbology} decoded" : "No QR / barcode present");
             }
         }
         else
         {
             var classification = await processing.ClassifyDocumentAsync(new(ctx.RequestId, frontPayload, ctx.Scenario), ct);
-            var classified = classification.DocumentType != "UNKNOWN" && (decimal)classification.Confidence >= cfg.MinConfidence;
-            ctx.AddResult(CheckType.DOCUMENT_CLASSIFICATION, classified ? CheckStatus.PASSED : CheckStatus.FAILED,
-                classification.Confidence, cfg.MinConfidence, classification, $"Classified as {classification.DocumentType}");
-            if (!classified) return Fail(ctx, "The document type could not be determined confidently");
-            docType = classification.DocumentType;
-            ctx.Session.DocumentType = docType;
+            if (classification.NotAnswered)
+            {
+                var noType = ctx.CouldNotCheck(CheckType.DOCUMENT_CLASSIFICATION, classification, "Document classification");
+                reviewReason ??= noType;
+            }
+            else
+            {
+                var classified = classification.DocumentType != "UNKNOWN" && (decimal)classification.Confidence >= cfg.MinConfidence;
+                ctx.AddResult(CheckType.DOCUMENT_CLASSIFICATION, classified ? CheckStatus.PASSED : CheckStatus.FAILED,
+                    classification.Confidence, cfg.MinConfidence, classification, $"Classified as {classification.DocumentType}");
+                if (!classified) return Fail(ctx, "The document type could not be determined confidently");
+                docType = classification.DocumentType;
+                ctx.Session.DocumentType = docType;
+            }
         }
 
         if (cfg.FraudCheckEnabled)
         {
             var fraud = await processing.DetectFraudAsync(new(ctx.RequestId, frontPayload, ctx.Scenario, docType, "FRONT"), ct);
-            var status = fraud.RiskLevel switch { "HIGH" => CheckStatus.FAILED, "MEDIUM" => CheckStatus.WARNING, _ => CheckStatus.PASSED };
-            ctx.AddResult(CheckType.FRAUD_DETECTION, status, fraud.RiskScore, null, fraud,
-                $"Risk {fraud.RiskLevel}" + (fraud.Signals.Count > 0 ? $": {string.Join(", ", fraud.Signals.Select(s => s.Code))}" : ""));
-            if (fraud.RiskLevel == "HIGH") reviewReason ??= "Document fraud signals detected (simulated)";
+            if (fraud.NotAnswered)
+            {
+                var noFraud = ctx.CouldNotCheck(CheckType.FRAUD_DETECTION, fraud, "The fraud check");
+                reviewReason ??= noFraud;
+            }
+            else
+            {
+                var status = fraud.RiskLevel switch { "HIGH" => CheckStatus.FAILED, "MEDIUM" => CheckStatus.WARNING, "LOW" => CheckStatus.PASSED, _ => CheckStatus.INCONCLUSIVE };
+                ctx.AddResult(CheckType.FRAUD_DETECTION, status, fraud.RiskScore, null, fraud,
+                    $"Risk {fraud.RiskLevel}" + (fraud.Signals.Count > 0 ? $": {string.Join(", ", fraud.Signals.Select(s => s.Code))}" : ""));
+                if (fraud.RiskLevel == "HIGH") reviewReason ??= "Document fraud signals detected (simulated)";
+                else if (status == CheckStatus.INCONCLUSIVE) reviewReason ??= "The fraud check was inconclusive";
+            }
         }
 
         ctx.Runtime.RecordActivity(KycEventType.DOCUMENT_VALIDATED, "Document validation completed",
@@ -195,12 +268,19 @@ public sealed class DocumentVerificationProcessor(IProcessingClient processing, 
                     _ => "The photo could not be read. Please retake it.",
                 }), null, null);
             }
+            // Nothing was read: nothing is stored as a reading, and the applicant is not asked to retake a photo for it.
+            if (response.Unavailable)
+            {
+                var reason = ctx.CouldNotCheck(CheckType.OCR, new OcrSummaryResponse { Status = response.Status, IsMock = response.IsMock, Provider = response.Provider }, "Document reading");
+                ctx.Runtime.RecordActivity(KycEventType.OCR_COMPLETED, "OCR was not available", new { reason = StationExecutionContext.NoAnswerCode(response) });
+                return (null, null, reason);
+            }
             result = await ocr.RecordAsync(ctx.Session.Id, ctx.Attempt, frontEvidence.Id, backEvidence?.Id, response, ct);
         }
 
         var summary = new OcrSummaryResponse
         {
-            Status = result.RecommendedAction switch { "PROCEED" => "SUCCESS", "MANUAL_REVIEW" => "LOW_CONFIDENCE", _ => "FAILED" },
+            Status = result.IsMock ? "SIMULATED" : result.RecommendedAction switch { "PROCEED" => "SUCCESS", "MANUAL_REVIEW" => "LOW_CONFIDENCE", _ => "FAILED" },
             IsMock = result.IsMock,
             Provider = result.Engine,
             ProcessingTimeMs = result.TotalMs,
@@ -241,7 +321,8 @@ public sealed class DocumentVerificationProcessor(IProcessingClient processing, 
         if (docType == "PASSPORT" && result.Fields.FirstOrDefault(f => f.FieldName == "mrzStatus") is { } mrz)
         {
             var mrzOk = mrz.DisplayValue == "CHECK_DIGITS_VALID";
-            ctx.AddResult(CheckType.MRZ, mrzOk ? CheckStatus.PASSED : CheckStatus.WARNING, null, null, summary,
+            ctx.AddResult(CheckType.MRZ, mrzOk ? CheckStatus.PASSED : mrz.DisplayValue == "CHECK_DIGITS_FAILED" ? CheckStatus.FAILED : CheckStatus.INCONCLUSIVE,
+                null, null, summary,
                 mrzOk ? "MRZ read by OCR, check digits valid" : $"MRZ {mrz.DisplayValue?.Replace('_', ' ').ToLowerInvariant()}");
         }
 
@@ -278,6 +359,8 @@ public sealed class DocumentVerificationProcessor(IProcessingClient processing, 
         string? reviewReason = result.RecommendedAction == "MANUAL_REVIEW"
             ? "OCR needs review: " + string.Join(", ", summary.ReviewReasons.DefaultIfEmpty("uncertain fields"))
             : null;
+        var held = DocumentAssurance.ReviewReasons(result).ToList();
+        if (held.Count > 0) reviewReason ??= "Document held for a person: " + string.Join(", ", held);
         // An unresolved licence expiry never passes automatically, whatever the recommendation.
         if (result.ExpiryStatus == ExpiryStatuses.Unresolved
             || (result.ExpiryStatus is null && docType == DocumentOcrService.DrivingLicence))
@@ -342,15 +425,22 @@ public sealed class BiometricVerificationProcessor(IProcessingClient processing,
         var selfie = await ctx.LoadAsync(EvidenceType.SELFIE, ct)
             ?? throw new WorkflowViolationException("EVIDENCE_MISSING", "Selfie image is missing.");
         var selfiePayload = StationExecutionContext.Payload(selfie);
+        string? notChecked = null; // a check with no answer: a person decides, never a pass and never a retake
 
         // The simulated face detector is skipped when Phase 4 is on: the real YuNet measurement (inside the face-match step) replaces it.
         if (!faceMatchOptions.Value.Enabled)
         {
             var face = await processing.DetectFaceAsync(new(ctx.RequestId, selfiePayload, ctx.Scenario), ct);
-            ctx.AddResult(CheckType.FACE_DETECTION, face.FaceCount == 1 ? CheckStatus.PASSED : CheckStatus.FAILED,
-                face.Confidence, null, face, $"{face.FaceCount} face(s) detected");
-            if (face.FaceCount == 0) return new StepOutcome.Failed("No face was detected in the selfie");
-            if (face.FaceCount > 1) return new StepOutcome.Failed("More than one face was detected in the selfie");
+            // FAILED is this detector's answer for "not exactly one face", so only unavailable means no answer.
+            if (face.Unavailable)
+                notChecked = ctx.CouldNotCheck(CheckType.FACE_DETECTION, face, "Face detection");
+            else
+            {
+                ctx.AddResult(CheckType.FACE_DETECTION, face.FaceCount == 1 ? CheckStatus.PASSED : CheckStatus.FAILED,
+                    face.Confidence, null, face, $"{face.FaceCount} face(s) detected");
+                if (face.FaceCount == 0) return new StepOutcome.Failed("No face was detected in the selfie");
+                if (face.FaceCount > 1) return new StepOutcome.Failed("More than one face was detected in the selfie");
+            }
         }
 
         // Phase 4: the real (gated) face-match path replaces the mock whenever FaceMatch:Enabled is true.
@@ -365,27 +455,44 @@ public sealed class BiometricVerificationProcessor(IProcessingClient processing,
             ctx.Runtime.RecordActivity(KycEventType.FACE_MATCH_STARTED, "Face matching started");
             var match = await processing.MatchFacesAsync(
                 new(ctx.RequestId, StationExecutionContext.Payload(document), selfiePayload, ctx.Scenario), ct);
-            var passed = (decimal)match.Similarity >= cfg.MinConfidence;
-            ctx.AddResult(CheckType.FACE_MATCH, passed ? CheckStatus.PASSED : CheckStatus.FAILED,
-                match.Similarity, cfg.MinConfidence, match, $"Similarity {match.Similarity:0.000}");
-            ctx.Runtime.RecordActivity(KycEventType.FACE_MATCH_COMPLETED, "Face matching completed",
-                new { similarity = match.Similarity, threshold = cfg.MinConfidence, passed, isMock = match.IsMock });
-            if (!passed) return new StepOutcome.Failed("The selfie did not match the document photo closely enough");
+            if (match.NotAnswered)
+            {
+                var noMatch = ctx.CouldNotCheck(CheckType.FACE_MATCH, match, "Face matching");
+                notChecked ??= noMatch;
+            }
+            else
+            {
+                var passed = (decimal)match.Similarity >= cfg.MinConfidence;
+                ctx.AddResult(CheckType.FACE_MATCH, passed ? CheckStatus.PASSED : CheckStatus.FAILED,
+                    match.Similarity, cfg.MinConfidence, match, $"Similarity {match.Similarity:0.000}");
+                ctx.Runtime.RecordActivity(KycEventType.FACE_MATCH_COMPLETED, "Face matching completed",
+                    new { similarity = match.Similarity, threshold = cfg.MinConfidence, passed, isMock = match.IsMock });
+                if (!passed) return new StepOutcome.Failed("The selfie did not match the document photo closely enough");
+            }
         }
 
         if (cfg.LivenessEnabled)
         {
             ctx.Runtime.RecordActivity(KycEventType.LIVENESS_STARTED, "Liveness check started");
             var live = await processing.CheckLivenessAsync(new(ctx.RequestId, selfiePayload, ctx.Scenario), ct);
-            var passed = (decimal)live.LivenessScore >= cfg.LivenessThreshold;
-            ctx.AddResult(CheckType.LIVENESS, passed ? CheckStatus.PASSED : CheckStatus.FAILED,
-                live.LivenessScore, cfg.LivenessThreshold, live, $"Liveness score {live.LivenessScore:0.000} ({live.Method})");
-            ctx.Runtime.RecordActivity(KycEventType.LIVENESS_COMPLETED, "Liveness check completed",
-                new { score = live.LivenessScore, threshold = cfg.LivenessThreshold, passed, isMock = live.IsMock });
-            if (!passed) return new StepOutcome.Failed("The liveness check did not pass");
+            if (live.NotAnswered)
+            {
+                var noLive = ctx.CouldNotCheck(CheckType.LIVENESS, live, "The liveness check");
+                notChecked ??= noLive;
+            }
+            else
+            {
+                var passed = (decimal)live.LivenessScore >= cfg.LivenessThreshold;
+                ctx.AddResult(CheckType.LIVENESS, passed ? CheckStatus.PASSED : CheckStatus.FAILED,
+                    live.LivenessScore, cfg.LivenessThreshold, live, $"Liveness score {live.LivenessScore:0.000} ({live.Method})");
+                ctx.Runtime.RecordActivity(KycEventType.LIVENESS_COMPLETED, "Liveness check completed",
+                    new { score = live.LivenessScore, threshold = cfg.LivenessThreshold, passed, isMock = live.IsMock });
+                if (!passed) return new StepOutcome.Failed("The liveness check did not pass");
+            }
         }
 
-        return faceMatchOutcome is StepOutcome.NeedsReview nr ? nr : new StepOutcome.Passed("Biometric checks passed (simulated)");
+        if (faceMatchOutcome is StepOutcome.NeedsReview nr) return nr;
+        return notChecked is not null ? new StepOutcome.NeedsReview(notChecked) : new StepOutcome.Passed("Biometric checks passed (simulated)");
     }
 
     private static StepOutcome Combine(StepOutcome liveness, StepOutcome match) => (liveness, match) switch

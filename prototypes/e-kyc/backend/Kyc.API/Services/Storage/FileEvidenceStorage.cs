@@ -64,8 +64,12 @@ public sealed class FileEvidenceStorage : IEvidenceStorage
     private readonly string _root;
     private readonly EvidenceKeyProvider _keys;
 
-    public FileEvidenceStorage(IOptions<StorageOptions> options, IWebHostEnvironment env, EvidenceKeyProvider keys)
+    private readonly EvidencePreservation _preservation;
+
+    public FileEvidenceStorage(IOptions<StorageOptions> options, IWebHostEnvironment env, EvidenceKeyProvider keys,
+        EvidencePreservation preservation)
     {
+        _preservation = preservation;
         _root = PathResolver.Resolve(env.ContentRootPath, options.Value.RootPath);
         _keys = keys;
         Directory.CreateDirectory(_root);
@@ -97,6 +101,8 @@ public sealed class FileEvidenceStorage : IEvidenceStorage
     {
         var path = ResolveKey(storageKey);
         if (!File.Exists(path)) return Task.FromResult(false);
+        // The one place a stored file is removed: preservation stops every caller here, whatever it checked itself.
+        _preservation.ThrowIfActive();
         File.Delete(path);
         var dir = Path.GetDirectoryName(path)!;
         try
@@ -128,6 +134,7 @@ public sealed class FileEvidenceStorage : IEvidenceStorage
         if (!File.Exists(path)) return false;
         var data = await File.ReadAllBytesAsync(path, ct);
         if (IsEncrypted(data)) return false;
+        _preservation.ThrowIfActive();
         // Write the encrypted copy next to the original, then atomically replace it.
         var tmp = path + ".tmp";
         await File.WriteAllBytesAsync(tmp, Encrypt(data, storageKey), ct);

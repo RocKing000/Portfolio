@@ -1,4 +1,7 @@
 <section class="workspace" [attr.data-state]="state()" aria-label="Camera workspace">
+  <!-- Always in the page: a screen reader reliably announces changes only inside a region that already exists. -->
+  <div class="sr-only" role="status" aria-live="assertive" data-testid="liveness-announcement">{{ announcement() }}</div>
+  <div class="sr-only" aria-live="polite" data-testid="liveness-hint-announcement">{{ hintAnnouncement() }}</div>
   <div class="stage">
     <!-- The video element is never destroyed during the journey. -->
     <video #video autoplay playsinline muted [class.mirror]="mirror()" [class.hidden]="!showVideo()"
@@ -60,8 +63,8 @@
 
     @if (camera.isActive() && !ctrl.isProcessing() && !ctrl.isDone()) {
       @if (autoLiveness() && ctrl.livenessView(); as view) {
-        <div class="headline" role="status" aria-live="assertive" data-testid="liveness-instruction">{{ view.instruction }}</div>
-        @if (view.hint) { <div class="liveness-hint" role="status" aria-live="polite" data-testid="liveness-hint">{{ view.hint }}</div> }
+        <div class="headline" aria-hidden="true" data-testid="liveness-instruction">{{ view.instruction }}</div>
+        @if (view.hint) { <div class="liveness-hint" aria-hidden="true" data-testid="liveness-hint">{{ view.hint }}</div> }
       } @else {
         <div class="headline" role="status" aria-live="polite">{{ guidance().headline }}</div>
       }
@@ -159,7 +162,8 @@
         @if (ctrl.livenessPrompt(); as prompt) {
           <span role="alert" data-testid="liveness-prompt">{{ prompt.message }}</span>
           @if (prompt.canRetry) {
-            <button type="button" class="btn btn-primary" (click)="ctrl.retryLiveness()" data-testid="liveness-retry">Try again</button>
+            <!-- This button disappears when used: keyboard focus moves on to the one that stays. -->
+            <button type="button" class="btn btn-primary" (click)="ctrl.retryLiveness(); assist.focus()" data-testid="liveness-retry">Try again</button>
           }
         } @else {
           <span class="muted hint">Follow the instructions. Your selfie is taken automatically.</span>
@@ -169,8 +173,9 @@
             <span class="muted">{{ view.completedActions }} of {{ view.totalActions }} actions</span>
           }
         }
-        <span class="muted hint" id="liveness-assist-help">Cannot do the actions? A reviewer can complete this step instead.</span>
-        <button type="button" class="btn btn-ghost" (click)="ctrl.requestAssistedReview()" [disabled]="ctrl.uploading()"
+        <span class="muted hint" id="liveness-assist-help">Each instruction has a short time limit. If you need more time or cannot do the
+          actions, a reviewer can complete this step instead.</span>
+        <button #assist type="button" class="btn btn-ghost" (click)="ctrl.requestAssistedReview()" [disabled]="ctrl.uploading()"
                 aria-describedby="liveness-assist-help" data-testid="liveness-assist">I can’t do this, ask a person</button>
       </div>
     } @else if (ctrl.isCapturing() && ctrl.captureTimedOut() && state() !== 'SELFIE_CAPTURE') {

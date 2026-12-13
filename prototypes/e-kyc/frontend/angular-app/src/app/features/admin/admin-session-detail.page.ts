@@ -3,9 +3,9 @@ import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject, input, s
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AdminApiService } from '../../core/api/api.services';
+import { AdminApiService, ReviewApiService } from '../../core/api/api.services';
 import { AuthStore } from '../../core/auth/auth.store';
-import { AdminSessionDetail, ApiError, Evidence } from '../../core/models/api.models';
+import { AdminSessionDetail, ApiError, Evidence, ReviewContext, SessionEvent } from '../../core/models/api.models';
 import { IconComponent } from '../../shared/components/icon.component';
 import { MetroNavigatorComponent } from '../../shared/components/metro-navigator.component';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
@@ -42,7 +42,8 @@ import { BiometricReviewComponent } from './biometric-review.component';
         <div class="stack">
           @if (d.state.reviewStatus !== 'NOT_REQUIRED' || d.reviewHistory.length) {
             <app-review-panel [sessionId]="d.state.id" [sessionStatus]="d.state.status" [reviewStatus]="d.state.reviewStatus"
-                              [history]="d.reviewHistory" [ocr]="d.result.ocr ?? null" (changed)="load()" />
+                              [history]="d.reviewHistory" [ocr]="d.result.ocr ?? null" [context]="review()" [evidence]="d.evidence"
+                              (changed)="load()" />
           }
 
           <app-ocr-documents [sessionId]="d.state.id" [version]="d" />
@@ -144,10 +145,10 @@ import { BiometricReviewComponent } from './biometric-review.component';
               <tbody>
                 @for (c of d.allChecks; track $index) {
                   <tr>
-                    <td>{{ c.checkType }} @if (c.isMock) { <span class="mock">MOCK</span> }</td>
+                    <td>{{ c.checkType }} @if (c.isMock) { <span class="mock">SIMULATED</span> }</td>
                     <td class="small">{{ c.station.replace('_', ' ') }}</td>
                     <td>{{ c.attempt }}</td>
-                    <td><app-status-badge [status]="c.status" /></td>
+                    <td><app-status-badge [status]="c.isMock ? 'SIMULATED' : c.status" /></td>
                     <td>{{ c.score !== null ? (c.score | number: '1.2-3') : '-' }}@if (c.threshold !== null) { <span class="muted"> / {{ c.threshold | number: '1.2-2' }}</span> }</td>
                     <td class="small">{{ c.summary }}</td>
                   </tr>
@@ -165,7 +166,11 @@ import { BiometricReviewComponent } from './biometric-review.component';
                   <div>
                     <code>{{ e.eventType }}</code> @if (e.station) { <span class="muted small">· {{ e.station }}</span> }
                     <div class="small">{{ e.message }}</div>
-                    @if (e.data) { <pre>{{ e.data | json }}</pre> }
+                    @if (blockerCodes(e); as codes) {
+                      <ul class="blocked" data-testid="timeline-blockers">
+                        @for (code of codes; track code) { <li>{{ explain(code) }} <code>{{ code }}</code></li> }
+                      </ul>
+                    } @else if (e.data) { <pre>{{ e.data | json }}</pre> }
                   </div>
                 </li>
               }
@@ -215,12 +220,17 @@ import { BiometricReviewComponent } from './biometric-review.component';
     .timeline li[data-kind='info']::before { background: var(--c-primary); }
     .time { font-size: 11.5px; color: var(--c-muted); padding-top: 2px; }
     code { font-size: 12px; color: var(--c-primary-600); }
+    .timeline .blocked { margin: 4px 0 0; padding-left: 16px; font-size: 12px; }
+    .timeline .blocked li { display: list-item; border: 0; padding: 0; }
+    .timeline .blocked li::before { content: none; }
     pre { margin: 4px 0 0; padding: 6px 8px; font-size: 11px; background: var(--c-surface-2); border-radius: 6px; white-space: pre-wrap; }
     @media (max-width: 1280px) { .cols { grid-template-columns: 1fr; } }
   `,
 })
 export class AdminSessionDetailPage implements OnInit, OnDestroy {
   private readonly api = inject(AdminApiService);
+  private readonly reviewApi = inject(ReviewApiService);
+  readonly review = signal<ReviewContext | null>(null);
   readonly id = input.required<string>();
   readonly detail = signal<AdminSessionDetail | null>(null);
   readonly error = signal<string | null>(null);
@@ -235,10 +245,26 @@ export class AdminSessionDetailPage implements OnInit, OnDestroy {
 
   async load(): Promise<void> {
     try {
-      this.detail.set(await firstValueFrom(this.api.session(this.id())));
+      const detail = await firstValueFrom(this.api.session(this.id()));
+      // A stale context must never offer a decision on a case that has since changed.
+      this.review.set(null);
+      this.detail.set(detail);
+      if (detail.state.reviewStatus !== 'NOT_REQUIRED' || detail.reviewHistory.length) {
+        this.review.set(await firstValueFrom(this.reviewApi.context(this.id())));
+      }
     } catch (e) {
       this.error.set((e as ApiError).message);
     }
+  }
+
+  /** Approval-gate blocker codes of a timeline entry; null when the entry carries something else. */
+  blockerCodes(e: SessionEvent): string[] | null {
+    const codes = e.data?.['approvalBlockers'];
+    return Array.isArray(codes) ? (codes as string[]) : null;
+  }
+
+  explain(code: string): string {
+    return this.review()?.glossary[code] ?? 'A mandatory check has not passed.';
   }
 
   async deleteAll(sessionId: string): Promise<void> {

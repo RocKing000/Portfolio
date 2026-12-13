@@ -12,6 +12,7 @@ public sealed class PythonServiceFixture : IAsyncLifetime
 {
     private Process? _process;
     public HttpProcessingClient? Client { get; private set; }
+    public Uri? BaseAddress { get; private set; }
     public string? SkipReason { get; private set; }
 
     public async Task InitializeAsync()
@@ -37,11 +38,19 @@ public sealed class PythonServiceFixture : IAsyncLifetime
         // Contract tests use the mock OCR engine (synthetic text, instant start); the real engine is covered by the
         // Python test suite (ai-engine/tests/test_ocr_engine.py) and the system e2e tests.
         psi.Environment["EKYC_OCR_ENGINE"] = "mock";
+        psi.Environment["EKYC_SYNTHETIC_TEST_MODE"] = "true"; // mock providers exist only in this mode (D7)
+        // Decision D11: the service serves nothing but health without a key.
+        var key = Guid.NewGuid().ToString("N");
+        psi.Environment["EKYC_SERVICE_KEY"] = key;
         _process = Process.Start(psi)!;
         _process.BeginOutputReadLine();
         _process.BeginErrorReadLine();
 
-        var http = new HttpClient { BaseAddress = new Uri($"http://127.0.0.1:{port}/"), Timeout = TimeSpan.FromSeconds(20) };
+        BaseAddress = new Uri($"http://127.0.0.1:{port}/");
+        var http = new HttpClient(new ProcessingServiceHandler(key, null) { InnerHandler = new HttpClientHandler() })
+        {
+            BaseAddress = BaseAddress, Timeout = TimeSpan.FromSeconds(20),
+        };
         Client = new HttpProcessingClient(http, NullLogger<HttpProcessingClient>.Instance);
         for (var i = 0; i < 60; i++)
         {
@@ -104,7 +113,8 @@ public class PythonServiceContractTests(PythonServiceFixture fx) : IClassFixture
     public async Task Ocr_contract_deserialises_into_typed_dto()
     {
         var r = await Client.ExtractTextAsync(new DocumentImageRequest("t1", Image(), "SUCCESS", "PAN", "FRONT"));
-        Assert.Equal("SUCCESS", r.Status);
+        Assert.Equal("SIMULATED", r.Status);
+        Assert.False(r.Succeeded);
         Assert.True(r.IsMock);
         Assert.Equal("PAN", r.DocumentType);
         Assert.True(r.ExtractedData.ContainsKey("documentNumber"));
@@ -143,7 +153,8 @@ public class PythonServiceContractTests(PythonServiceFixture fx) : IClassFixture
         Assert.Equal("ocr-result/1.2", pan.SchemaVersion);
         Assert.False(string.IsNullOrEmpty(pan.CatalogueVersion));
         Assert.Equal("PAN", pan.DocumentType);
-        Assert.Equal("PROCEED", pan.RecommendedAction);
+        Assert.Equal("MANUAL_REVIEW", pan.RecommendedAction);
+        Assert.Contains("PAN_STRUCTURE_NOT_ESTABLISHED", pan.ReviewReasons);
         Assert.Equal("panNumber", pan.PrimaryIdentifierField);
         Assert.All(pan.Fields, f => Assert.InRange(f.OcrConfidence, 0, 1));
         Assert.Contains(pan.Fields, f => f.Name == "name" && f.Band == "HIGH");

@@ -17,6 +17,10 @@ class Settings:
     host: str = field(default_factory=lambda: _env("AI_HOST", "127.0.0.1"))
     port: int = field(default_factory=lambda: int(_env("AI_PORT", "8000")))
     max_image_bytes: int = field(default_factory=lambda: int(_env("AI_MAX_IMAGE_BYTES", str(6 * 1024 * 1024))))
+    # Decision D11: callers prove themselves with this key (EKYC_SERVICE_KEY, header X-EKYC-Service-Key). With no key only
+    # health is served, unless EKYC_ALLOW_UNAUTHENTICATED=true is set explicitly. Kept out of repr so it is never logged.
+    service_key: str = field(default_factory=lambda: _env("SERVICE_KEY", "").strip(), repr=False)
+    allow_unauthenticated: bool = field(default_factory=lambda: _env("ALLOW_UNAUTHENTICATED", "").strip().lower() == "true")
     # Simple (non-ML) image quality gates used by the mock providers.
     min_brightness: float = 35.0
     max_brightness: float = 245.0

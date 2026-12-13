@@ -108,6 +108,21 @@ public class FaceMatchPolicyTests
     }
 
     [Theory]
+    [InlineData("MODEL_UNAVAILABLE")]
+    [InlineData("MODEL_NOT_APPROVED")]
+    [InlineData("THRESHOLD_NOT_CALIBRATED")]
+    [InlineData("SCORE_UNAVAILABLE")]
+    public void A_case_nothing_could_compare_is_unavailable(string reason)
+    {
+        var c = (ComparisonOutcome.UNAVAILABLE, reason);
+        Assert.Equal(FaceMatchOutcome.UNAVAILABLE, FaceMatchPolicy.Combine([c, c]));
+        Assert.Equal(FaceMatchOutcome.UNAVAILABLE, FaceMatchPolicy.Combine([c, (ComparisonOutcome.NO_PORTRAIT, "y")]));
+        // One document's pass does not carry the other, and a result that was actually inconclusive stays so.
+        Assert.Equal(FaceMatchOutcome.INCONCLUSIVE, FaceMatchPolicy.Combine([c, (ComparisonOutcome.PASSED, "x")]));
+        Assert.Equal(FaceMatchOutcome.INCONCLUSIVE, FaceMatchPolicy.Combine([c, (ComparisonOutcome.INCONCLUSIVE, "z")]));
+    }
+
+    [Theory]
     [InlineData(0.4, null, false)]
     [InlineData(0.0, "E", false)]
     [InlineData(1.0, "E", false)]

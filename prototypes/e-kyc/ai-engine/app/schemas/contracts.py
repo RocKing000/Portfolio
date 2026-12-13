@@ -6,10 +6,12 @@ consumers can never confuse simulated output with real verification output.
 from __future__ import annotations
 
 from enum import Enum
-from typing import Optional
+from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pydantic.alias_generators import to_camel
+
+from app.schemas.programme_contracts import AssuranceLayer, CheckOutcome, ReasonCategory
 
 
 class ApiModel(BaseModel):
@@ -21,6 +23,10 @@ class ProcessingStatus(str, Enum):
     SUCCESS = "SUCCESS"
     LOW_CONFIDENCE = "LOW_CONFIDENCE"
     FAILED = "FAILED"
+    SIMULATED = "SIMULATED"  # produced by a mock: never a success, whatever outcome the other fields describe
+    # No answer (decision D7): the other fields mean nothing. The backend sends the case to a person.
+    UNAVAILABLE = "UNAVAILABLE"  # supported, but nothing approved can run it now
+    UNSUPPORTED = "UNSUPPORTED"  # no route exists for this case
 
 
 class DocumentType(str, Enum):
@@ -72,6 +78,12 @@ class BaseResponse(ApiModel):
     provider: str = "mock"
     processing_time_ms: int = 0
     warnings: list[str] = []
+
+    @model_validator(mode="after")
+    def _mock_is_simulated(self):
+        if self.is_mock and self.status not in (ProcessingStatus.UNAVAILABLE, ProcessingStatus.UNSUPPORTED):
+            self.status = ProcessingStatus.SIMULATED
+        return self
 
 
 class SingleImageRequest(ApiModel):
@@ -445,3 +457,46 @@ class FaceMatchAssessResponse(BaseResponse):
     selfie_sha256: Optional[str] = None
     similarity: Optional[float] = None
     timings: dict[str, int] = {}
+
+
+# cross-document field consistency (D8 layer CROSS_DOCUMENT)
+class CrossDocumentField(ApiModel):
+    name: str = Field(..., max_length=64)  # registry field name, as returned by /document/analyze
+    value: Optional[str] = Field(None, max_length=1024)
+    status: Literal["USABLE", "AMBIGUOUS", "UNAVAILABLE"]  # required: an unstated status is never assumed usable
+
+
+class CrossDocumentDocument(ApiModel):
+    document_ref: str = Field(..., pattern=r"^[A-Za-z0-9_.:\-]{1,64}$")
+    document_type: str = Field(..., max_length=32)
+    is_mock: bool  # required: from the analysis that produced the fields
+    fields: list[CrossDocumentField] = Field(default_factory=list, max_length=40)
+
+
+class CrossDocumentRequest(ApiModel):
+    """The extracted fields of the documents of ONE case."""
+
+    request_id: Optional[str] = Field(None, max_length=64)
+    documents: list[CrossDocumentDocument] = Field(..., min_length=1, max_length=10)
+
+
+class CrossDocumentFieldResult(ApiModel):
+    canonical_key: str
+    outcome: CheckOutcome
+    reasons: list[str]
+    compared_document_refs: list[str]
+    uncompared_document_refs: list[str]
+    explanation: str  # constant wording: never a value
+
+
+class CrossDocumentResponse(BaseResponse):
+    """Consistency between documents. Never evidence that a document is genuine."""
+
+    outcome: CheckOutcome
+    reason_category: Optional[ReasonCategory] = None
+    explanation: str
+    layer: AssuranceLayer
+    route_id: str
+    route_version: str
+    fields: list[CrossDocumentFieldResult] = []
+    unsupported_document_refs: list[str] = []

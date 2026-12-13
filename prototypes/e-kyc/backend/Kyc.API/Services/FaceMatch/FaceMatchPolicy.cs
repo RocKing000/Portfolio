@@ -58,6 +58,10 @@ public static class FaceMatchPolicy
         if (applicable.Any(c => c.Outcome == ComparisonOutcome.BELOW_THRESHOLD)) return FaceMatchOutcome.NO_MATCH;
         if (applicable.Any(c => c.Reason is FaceMatchReasons.ServiceUnavailable or FaceMatchReasons.InvalidResponse or FaceMatchReasons.EvidenceUnavailable))
             return FaceMatchOutcome.PROCESSING_ERROR;
+        // Nothing was compared because nothing can be (no approved model, threshold or score): that is not "could not decide".
+        if (applicable.Any(c => c.Outcome == ComparisonOutcome.UNAVAILABLE)
+            && applicable.All(c => c.Outcome is ComparisonOutcome.UNAVAILABLE or ComparisonOutcome.NO_PORTRAIT))
+            return FaceMatchOutcome.UNAVAILABLE;
         if (applicable.All(c => c.Outcome is ComparisonOutcome.NO_PORTRAIT or ComparisonOutcome.PASSED)) return FaceMatchOutcome.PORTRAIT_NOT_FOUND;
         return FaceMatchOutcome.INCONCLUSIVE;
     }

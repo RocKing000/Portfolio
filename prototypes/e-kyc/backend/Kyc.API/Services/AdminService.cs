@@ -32,6 +32,7 @@ public sealed class AdminService(
     IProcessingClient processing,
     IReviewRepository reviews,
     IDocumentOcrService ocr,
+    EvidencePreservation preservation,
     IOptions<RetentionOptions> retention,
     KycDbContext db,
     IOptions<SessionExpiryOptions> expiry,
@@ -125,6 +126,8 @@ public sealed class AdminService(
 
     public async Task<DeleteEvidenceResponse> DeleteEvidenceAsync(Guid sessionId, DeleteEvidenceRequest request, AdminActor actor, CancellationToken ct)
     {
+        if (preservation.Active)
+            throw new WorkflowViolationException("EVIDENCE_PRESERVED", "Images cannot be deleted: evidence preservation is active.");
         var session = await sessions.GetAsync(sessionId, ct) ?? throw new KeyNotFoundException("Session not found.");
         if (EvidenceRetentionPolicy.HoldReason(session) is { } hold)
             throw new WorkflowViolationException("EVIDENCE_ON_HOLD", $"Images cannot be deleted: {hold}.");

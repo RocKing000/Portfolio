@@ -14,6 +14,7 @@ import time
 from typing import Callable, TypeVar
 
 from fastapi import APIRouter, Depends
+from fastapi.exceptions import RequestValidationError
 
 from app.common.imaging import QUALITY_IMPLEMENTATION_VERSION, quality_config_version
 from app.core.config import settings
@@ -22,6 +23,9 @@ from app.schemas.contracts import (
     CapabilityInfo,
     CaptureCheckRequest,
     CaptureCheckResponse,
+    CrossDocumentFieldResult,
+    CrossDocumentRequest,
+    CrossDocumentResponse,
     DocumentClassificationResponse,
     DocumentDetectionResponse,
     DocumentAnalyzeRequest,
@@ -56,6 +60,7 @@ from app.schemas.contracts import (
     SingleImageRequest,
 )
 from modules.capture_check import check_document, check_selfie
+from modules.cross_document import compare as cross_document
 from modules.document_validation.expiry import today_in
 from modules.image_preprocessing.preprocess import ImageRejected, PreprocessOptions
 from modules.ocr.pipeline import AnalysisResult, SideInput, analyse
@@ -243,7 +248,15 @@ async def detect_document(req: DocumentImageRequest, p: Providers = Depends(get_
 
 
 @v1.post("/document/classify", response_model=DocumentClassificationResponse, tags=["document"])
-async def classify_document(req: DocumentImageRequest, p: Providers = Depends(get_providers)):
+async def classify_document(req: DocumentImageRequest, p: Providers = Depends(get_providers),
+                            ocr: OcrService = Depends(get_ocr_service)):
+    if getattr(p.document_classification, "uses_ocr", False) and not ocr.engine.is_mock:
+        started = time.perf_counter()
+        result = await ocr.run(lambda: p.document_classification.classify(req))  # off the event loop, bounded, timed out
+        result.processing_time_ms = int((time.perf_counter() - started) * 1000)
+        log.info("processed", extra={"processing_module": "document_classification", "request_id": req.request_id or "-",
+                                     "status": result.status.value, "duration_ms": result.processing_time_ms})
+        return result
     return await _run("document_classification", req.request_id, lambda: p.document_classification.classify(req))
 
 
@@ -280,6 +293,31 @@ async def match_face(req: FaceMatchRequest, p: Providers = Depends(get_providers
 @v1.post("/face/liveness", response_model=LivenessResponse, tags=["face"])
 async def liveness(req: SingleImageRequest, p: Providers = Depends(get_providers)):
     return await _run("liveness", req.request_id, lambda: p.liveness.check(req))
+
+
+@v1.post("/document/cross-check", response_model=CrossDocumentResponse, tags=["document"])
+async def cross_check(req: CrossDocumentRequest):
+    """Compare already-extracted fields of one case's documents. No images, no OCR, nothing stored; never authenticity."""
+    started = time.perf_counter()
+    documents = [cross_document.DocumentInput(
+        d.document_ref, d.document_type,
+        tuple(cross_document.FieldInput(f.name, f.value, f.status) for f in d.fields), d.is_mock) for d in req.documents]
+    try:
+        r = cross_document.compare_documents(documents)
+    except ValueError as exc:  # duplicate reference or unknown field; the handler reports the location only
+        raise RequestValidationError([{"loc": ("body", "documents"), "msg": str(exc), "type": "value_error"}]) from exc
+    total = int((time.perf_counter() - started) * 1000)
+    log.info("cross-document compared", extra={"processing_module": "cross_document", "request_id": req.request_id or "-",
+                                               "status": r.outcome.value, "duration_ms": total})
+    return CrossDocumentResponse(
+        status=ProcessingStatus.SUCCESS, is_mock=r.simulated, provider=cross_document.PROVIDER, processing_time_ms=total,
+        outcome=r.outcome, reason_category=r.reason_category, explanation=r.explanation, layer=cross_document.LAYER,
+        route_id=cross_document.ROUTE_ID, route_version=cross_document.ROUTE_VERSION,
+        fields=[CrossDocumentFieldResult(canonical_key=f.canonical_key, outcome=f.outcome, reasons=list(f.reasons),
+                                         compared_document_refs=list(f.compared_refs),
+                                         uncompared_document_refs=list(f.uncompared_refs), explanation=f.explanation)
+                for f in r.fields],
+        unsupported_document_refs=list(r.unsupported_refs))
 
 
 router.include_router(v1)

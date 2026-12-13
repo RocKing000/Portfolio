@@ -25,7 +25,7 @@ from modules.document_validation.validators import (
     VALID,
     VALIDATORS,
 )
-from modules.field_extraction.classify import classify
+from modules.field_extraction.classify import classify, is_address_page
 from modules.field_extraction.extractors import EXTRACTORS, Candidate, Extraction
 from modules.field_extraction.text import Lines
 from modules.image_preprocessing.preprocess import PreprocessOptions, Quality, preprocess, rotate
@@ -285,8 +285,22 @@ def analyse(inputs: list[SideInput], engine: OcrEngine, cat: Catalogue, *, hint:
         if f.required_group and f.name in merged.fields and _validate(f, merged.fields[f.name])[0] in (VALID, UNCERTAIN)
     }
     human_review = spec.uncertainty_policy == "HUMAN_REVIEW"
-    if doc_type == "PASSPORT" and not any(s == "BACK" for s, _ in outputs):
-        warnings.append("ADDRESS_PAGE_NOT_PROVIDED")
+    # Containment: what cannot be established from these images goes to a person. None of these claims anything was checked.
+    back = next((out for s, out in outputs if s == "BACK"), None)
+    held = []
+    if doc_type == "PAN":
+        held.append("PAN_STRUCTURE_NOT_ESTABLISHED")  # wording and a well-shaped number do not make a PAN card
+    elif doc_type == "AADHAAR" and back is None:
+        held.append("AADHAAR_BACK_NOT_PROVIDED")
+    elif doc_type == "PASSPORT":
+        if back is None:
+            held.append("ADDRESS_PAGE_NOT_PROVIDED")
+        elif not is_address_page([l.text for l in back.lines]):
+            held.append("ADDRESS_PAGE_NOT_IDENTIFIED")
+        else:  # nothing reliably ties an address page to this data page
+            held.append("ADDRESS_PAGE_LINK_UNAVAILABLE")
+    warnings.extend(r for r in held if r not in warnings)
+    review.extend(r for r in held if r not in review)
     results: list[FieldResult] = []
     for f in spec.fields:
         cand = merged.fields.get(f.name)

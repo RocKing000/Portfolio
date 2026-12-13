@@ -196,7 +196,10 @@ export class OcrResultComponent implements OnDestroy {
 
   readonly primary = computed(() => this.ocr().fields.find((f) => f.isPrimaryIdentifier) ?? null);
   readonly docName = computed(() => documentName(this.ocr().documentType));
-  readonly action = computed(() => ACTION_TEXT[this.ocr().recommendedAction] ?? ACTION_TEXT['MANUAL_REVIEW']);
+  /** A mock engine's recommendation is never presented as a result. */
+  readonly action = computed(() => this.ocr().isMock
+    ? { text: 'Simulated, not verified', tone: 'warning' }
+    : ACTION_TEXT[this.ocr().recommendedAction] ?? ACTION_TEXT['MANUAL_REVIEW']);
   readonly expiry = computed(() => {
     const s = this.ocr().expiryStatus;
     return s ? EXPIRY_TEXT[s] ?? EXPIRY_TEXT['UNRESOLVED'] : null;

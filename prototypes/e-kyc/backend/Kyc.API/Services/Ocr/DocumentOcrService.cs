@@ -60,6 +60,7 @@ public sealed class DocumentOcrService(
     IProcessingClient processing,
     TimeProvider clock,
     IOptions<ProcessingOptions> processingOptions,
+    EvidencePreservation preservation,
     ILogger<DocumentOcrService> logger) : IDocumentOcrService
 {
     public const string DrivingLicence = "DRIVING_LICENSE";
@@ -536,6 +537,7 @@ public sealed class DocumentOcrService(
     public async Task<int> PurgeForEvidenceAsync(Guid sessionId, IReadOnlyCollection<Guid> evidenceIds, AdminActor actor, CancellationToken ct)
     {
         if (evidenceIds.Count == 0) return 0;
+        preservation.ThrowIfActive();
         var resultIds = await db.DocumentOcrResults.Where(r => r.KycSessionId == sessionId
                 && (evidenceIds.Contains(r.FrontEvidenceId) || (r.BackEvidenceId != null && evidenceIds.Contains(r.BackEvidenceId.Value))))
             .Select(r => r.Id).ToListAsync(ct);
@@ -562,6 +564,7 @@ public sealed class DocumentOcrService(
     public async Task<int> PurgeSessionAsync(Guid sessionId, AdminActor actor, CancellationToken ct)
     {
         const string reason = "Final decision";
+        preservation.ThrowIfActive();
         var texts = await db.DocumentOcrTexts.Where(t => t.KycSessionId == sessionId && t.UnmaskedCiphertext != null).ToListAsync(ct);
         foreach (var t in texts)
         {

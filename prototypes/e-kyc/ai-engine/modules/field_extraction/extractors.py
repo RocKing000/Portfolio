@@ -31,7 +31,7 @@ from modules.field_extraction.text import (
 
 ANCHORED, PATTERN, RELATIVE, POSITIONAL = 1.0, 0.9, 0.85, 0.6
 
-HEADER_WORDS = ("GOVERNMENT", "INDIA", "INCOME TAX", "DEPARTMENT", "AUTHORITY", "COMMISSION", "ELECTION", "REPUBLIC",
+HEADER_WORDS = ("GOVERNMENT", "GOVT", "INDIA", "INCOME TAX", "DEPARTMENT", "AUTHORITY", "COMMISSION", "ELECTION", "REPUBLIC",
                 "PASSPORT", "LICENCE", "LICENSE", "CARD", "PERMANENT", "ACCOUNT", "AADHAAR", "IDENTITY", "ELECTOR",
                 "TRANSPORT", "UNION", "SIGNATURE", "MALE", "FEMALE", "ADDRESS", "DOB", "BIRTH", "PEHCHAN",
                 # printed overlays that are never part of a name (specimen / sample marks, security text)
@@ -247,8 +247,9 @@ def extract_pan(lines: Lines, spec: DocumentSpec) -> Extraction:
     ex.put("dateOfBirth", _labelled_text(lines, spec, "dateOfBirth", _date))
     if "name" not in ex.fields:
         # Older PAN layout has no labels: name, father's name, date of birth in that order under the header.
-        names = [(clean_name(l.text), l.score) for l in lines.lines if looks_like_name(clean_name(l.text), HEADER_WORDS)
-                 and not re.search(r"[0-9]", l.text)]
+        names = [(clean_name(l.text), l.score) for k, l in enumerate(lines.lines)
+                 if looks_like_name(clean_name(l.text), HEADER_WORDS) and not re.search(r"[0-9]", l.text)
+                 and not lines.is_label(k)]  # "Name" itself is never a name
         if names:
             ex.put("name", Candidate(names[0][0], names[0][1], POSITIONAL, "position"))
         if len(names) > 1:
@@ -352,8 +353,11 @@ def extract_driving_licence(lines: Lines, spec: DocumentSpec) -> Extraction:
     hit = lines.value_for(_aliases(spec, "licenceNumber"))
     if hit:
         compact = re.sub(r"[\s\-/]", "", hit[0]).upper()
-        fixed = fix_by_shape(compact[:15], "AA9999999999999") if len(compact) >= 15 else None
-        ex.put("licenceNumber", Candidate(fixed or compact[:20], hit[1], ANCHORED, "label"))
+        # A 16th digit means the line ran into something else: cutting it to 15 would invent a plausible number, and
+        # keeping it would hide a clean reading from the other side. This side then gives no number.
+        if len(compact) <= 15 or not compact[15].isdigit():
+            fixed = fix_by_shape(compact[:15], "AA9999999999999") if len(compact) >= 15 else None
+            ex.put("licenceNumber", Candidate(fixed or compact[:20], hit[1], ANCHORED, "label"))
     if "licenceNumber" not in ex.fields:
         for ln in lines.lines:
             m = re.search(r"\b([A-Z]{2})[ -]?([0-9OIlSB]{2})[ -]?((?:19|20)[0-9OIlSB]{2})[ -]?([0-9OIlSB]{7})\b", ln.text.upper())

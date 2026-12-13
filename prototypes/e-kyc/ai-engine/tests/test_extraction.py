@@ -123,7 +123,7 @@ def test_masked_aadhaar_keeps_only_visible_digits():
     f = field(r, "aadhaarNumber")
     assert f.value == "XXXXXXXX" + TEST_AADHAAR[-4:] and f.validation_code == "MASKED_AADHAAR"
     assert field(r, "aadhaarFormat").value == "MASKED"
-    assert r.recommended_action == PROCEED
+    assert r.recommended_action == MANUAL_REVIEW and r.review_reasons == ["AADHAAR_BACK_NOT_PROVIDED"]
 
 
 def test_full_aadhaar_is_checked_then_reduced_to_last_four_and_sent_to_review():
@@ -160,7 +160,7 @@ def test_year_of_birth_satisfies_the_birth_group():
     r = run(texts, hint="AADHAAR")
     assert field(r, "yearOfBirth").value == "1990"
     assert field(r, "dateOfBirth").validation_status == "NOT_APPLICABLE"
-    assert r.recommended_action == PROCEED
+    assert r.recommended_action == MANUAL_REVIEW and r.review_reasons == ["AADHAAR_BACK_NOT_PROVIDED"]
 
 
 # PAN / passport / DL / EPIC

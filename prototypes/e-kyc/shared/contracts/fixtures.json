@@ -1,0 +1,23 @@
+{
+  "note": "One synthetic example per contract record, with optional members both present and absent. Parsed by the contract tests in every language.",
+  "contractVersion": "1.0.0-provisional",
+  "records": {
+    "ProviderRef": { "provider": "synthetic-fixture", "simulated": true },
+    "WorkflowRequirementContract": { "requirementKey": "identity-1", "documentKind": "AADHAAR", "mandatory": true, "pages": ["FRONT", "BACK"] },
+    "StateTransition": { "caseId": "case-1", "fromState": "IN_PROGRESS", "toState": "PENDING_EXCEPTION", "actorType": "SYSTEM", "reasonCategory": "SERVICE_FAILURE", "occurredAt": "2026-12-13T10:00:00Z", "workflowVersion": "1" },
+    "EvidenceMetadata": { "evidenceId": "ev-1", "caseId": "case-1", "artifactClass": "RAW_DOCUMENT_IMAGE", "requirementKey": "identity-1", "pageKey": "FRONT", "attempt": 1, "capturedAt": "2026-12-13T10:00:00Z", "contentType": "image/jpeg", "sizeBytes": 2048 },
+    "EvidenceProvenance": { "evidenceId": "ev-1", "captureChannel": "CAMERA_UI", "receivedAt": "2026-12-13T10:00:01Z", "challengeBound": false, "deviceAttested": false },
+    "CaptureQualityAssessment": { "outcome": "UNAVAILABLE", "issues": [], "providerRef": { "provider": "none", "simulated": false } },
+    "OcrFieldAssessment": { "fieldKey": "documentNumber", "registryVersion": "OCR-REG-2026.12-v1", "outcome": "INCONCLUSIVE", "maskedValue": "XXXX-XXXX-1234", "confidence": 0.5, "source": "VIZ", "conflict": false },
+    "PageAssessment": { "requirementKey": "identity-1", "documentKind": "PAN", "pageKey": "FRONT", "routeId": "pan-manual", "routeVersion": "1", "layer": "ISSUER_OFFLINE", "outcome": "UNSUPPORTED", "reasonCategory": "UNSUPPORTED_CASE", "explanation": "No issuer route is approved.", "evidenceRefs": ["ev-1"] },
+    "AuthenticityAssessment": { "requirementKey": "identity-1", "documentKind": "PAN", "routeId": "pan-manual", "routeVersion": "1", "outcome": "UNSUPPORTED", "pages": [] },
+    "LivenessAssessment": { "outcome": "INCONCLUSIVE", "challenges": ["TURN_LEFT"], "heuristicOnly": true, "explanation": "Pose heuristic only.", "providerRef": { "provider": "local-pose", "version": "1", "simulated": false } },
+    "PadAssessment": { "outcome": "UNAVAILABLE", "explanation": "No approved PAD provider.", "providerRef": { "provider": "none", "simulated": false } },
+    "InjectionAssessment": { "outcome": "UNAVAILABLE", "signals": [], "explanation": "No approved injection detector.", "providerRef": { "provider": "none", "simulated": false } },
+    "FaceMatchAssessment": { "requirementKey": "identity-1", "outcome": "UNAVAILABLE", "explanation": "No approved model or threshold.", "providerRef": { "provider": "none", "simulated": false } },
+    "UnifiedCheckResult": { "caseId": "case-1", "checkType": "FACE_MATCH", "requirementKey": "identity-1", "outcome": "UNAVAILABLE", "reasonCategory": "PROVIDER_UNAVAILABLE", "explanation": "No approved model.", "evidenceRefs": [], "policyVersion": "1", "checkedAt": "2026-12-13T10:00:02Z" },
+    "DecisionEvent": { "eventId": "evt-1", "caseId": "case-1", "eventType": "DECISION", "explanation": "Synthetic example of a rejection with a stated reason.", "reasonCategory": "DOCUMENT_MISMATCH", "evidenceRefs": ["ev-1"], "actorType": "REVIEWER", "actorId": "user-1", "occurredAt": "2026-12-13T10:05:00Z", "policyVersion": "1", "workflowVersion": "1", "previousState": "AWAITING_REVIEW", "resultingState": "REJECTED" },
+    "RetentionRecord": { "caseId": "case-1", "reason": "PENDING_RETENTION_LIMIT", "artifactClasses": ["RAW_DOCUMENT_IMAGE", "SELFIE"], "lastMeaningfulActivityAt": "2026-11-13T10:00:00Z", "expiresAt": "2026-12-13T10:00:00Z", "actorType": "SYSTEM" },
+    "ServiceError": { "code": "UNAUTHENTICATED", "message": "Service key missing.", "retryable": false }
+  }
+}

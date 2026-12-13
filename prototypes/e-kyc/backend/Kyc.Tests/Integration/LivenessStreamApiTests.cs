@@ -9,6 +9,8 @@ using Kyc.API.DTOs.Processing;
 using Kyc.API.Entities;
 using Kyc.API.Models;
 using Kyc.API.Services.Liveness;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,6 +18,12 @@ namespace Kyc.Tests.Integration;
 
 public sealed class StreamLivenessFactory : KycApiFactory
 {
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        base.ConfigureWebHost(builder);
+        builder.ConfigureTestServices(TestPad.Approve);
+    }
+
     protected override IReadOnlyDictionary<string, string?> ExtraSettings => new Dictionary<string, string?>
     {
         ["Liveness:Enabled"] = "true",
@@ -166,7 +174,7 @@ public class LivenessStreamApiTests(StreamLivenessFactory factory) : IClassFixtu
         // Pending review keeps the selfie; the reviewer's decision destroys it with the rest.
         Assert.Equal(3, await WithDb(db => db.CapturedEvidence.CountAsync(e => e.KycSessionId == c.SessionId && e.DeletedAt == null)));
         var admin = await factory.LoginAsync("admin", KycApiFactory.AdminPassword);
-        (await admin.PostAsJsonAsync($"/api/reviews/{c.SessionId}/actions", new { action = "APPROVE", comment = "Checked by a person" })).EnsureSuccessStatusCode();
+        (await factory.ApproveByExceptionAsync(admin, c.SessionId)).EnsureSuccessStatusCode();
         Assert.Equal(0, await WithDb(db => db.CapturedEvidence.CountAsync(e => e.KycSessionId == c.SessionId && e.DeletedAt == null)));
     }
 
@@ -183,7 +191,8 @@ public class LivenessStreamApiTests(StreamLivenessFactory factory) : IClassFixtu
         await StartAsync(c);
         await FollowInstructionsAsync(c);
         Assert.Equal((outcome, pad), (c.Stream.Outcome, c.Stream.PadStatus));
-        Assert.Equal(outcome == "LIVE_CONFIRMED", c.Session!.Status == SessionStatus.COMPLETED);
+        // Whatever it reports, a PAD model nobody approved never approves the case.
+        Assert.NotEqual(SessionStatus.COMPLETED, c.Session!.Status);
     }
 
     // what must not pass

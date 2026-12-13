@@ -5,6 +5,7 @@ using Kyc.API.Entities;
 using Kyc.API.Interfaces;
 using Kyc.API.Models;
 using Kyc.API.Services.Ocr;
+using Kyc.API.Services.Workflow;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -12,7 +13,8 @@ namespace Kyc.API.Services;
 
 /// <summary>
 /// Destroys the raw images, unmasked OCR text and stored full identifiers of a finally decided case (see
-/// <see cref="FinalDecision"/>). Masked text, structured results, statuses and the audit trail stay.
+/// <see cref="FinalDecision"/>), then every other copy of personal data it holds (decision D1, <see cref="CaseMinimisation"/>).
+/// The structured decision, statuses, reason codes and the audit trail stay.
 /// <para>
 /// The requirement is durable: a <see cref="CasePurge"/> row is written with the decision. Each attempt deletes what it can,
 /// carries on past failures, and reports COMPLETED only after checking that no file, unmasked text or identifier is left;
@@ -24,6 +26,7 @@ namespace Kyc.API.Services;
 public sealed class CasePurgeService(
     IServiceScopeFactory scopes,
     IOptions<RetentionOptions> options,
+    EvidencePreservation preservation,
     TimeProvider clock,
     ILogger<CasePurgeService> logger)
 {
@@ -52,7 +55,7 @@ public sealed class CasePurgeService(
     /// <summary>Works every record that is due. Called at startup and then periodically.</summary>
     public async Task<int> RunDueAsync(CancellationToken ct)
     {
-        if (!options.Value.PurgeRawOnFinalDecision) return 0;
+        if (preservation.Active || !options.Value.PurgeRawOnFinalDecision) return 0;
         await AdoptReviewedCasesAsync(ct);
         List<Guid> due;
         using (var scope = scopes.CreateScope())
@@ -91,7 +94,9 @@ public sealed class CasePurgeService(
 
     public async Task ExecuteAsync(Guid sessionId, AdminActor actor, CancellationToken ct)
     {
-        if (!options.Value.PurgeRawOnFinalDecision || !await ClaimAsync(sessionId, ct)) return;
+        if (preservation.Active || !options.Value.PurgeRawOnFinalDecision || !await ClaimAsync(sessionId, ct)) return;
+        if (!await MayPurgeAsync(sessionId, ct)) return;
+
 
         var failures = new List<string>();
         var images = 0;
@@ -100,6 +105,8 @@ public sealed class CasePurgeService(
         catch (Exception ex) when (ex is not OperationCanceledException) { Failed("IMAGE_PURGE_FAILED", ex); }
         try { values = await DeleteValuesAsync(sessionId, actor, ct); }
         catch (Exception ex) when (ex is not OperationCanceledException) { Failed("TEXT_PURGE_FAILED", ex); }
+        try { values += await MinimiseAsync(sessionId, actor, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { Failed("MINIMISATION_FAILED", ex); }
         try { await VerifyAsync(sessionId, failures, ct); }
         catch (Exception ex) when (ex is not OperationCanceledException) { Failed("VERIFICATION_FAILED", ex); }
         await RecordAsync(sessionId, actor, images, values, failures, ct);
@@ -109,6 +116,43 @@ public sealed class CasePurgeService(
             failures.Add(code);
             logger.LogError("Purge step {Code} of session {SessionId} failed ({Error})", code, sessionId, ex.GetType().Name);
         }
+    }
+
+    /// <summary>
+    /// Nothing is destroyed for a case whose outcome, as it stands now, is not a final decision, whatever its record says.
+    /// Such a record is withdrawn (it would otherwise bar recapture and keep a later decision from getting its own); one
+    /// that already completed is kept as history and is not swept again.
+    /// A purge that rests on an automated approval is carried out only if that approval still stands up: a simulated or
+    /// unapproved pass destroys nothing. The record stays visible as incomplete.
+    /// </summary>
+    private async Task<bool> MayPurgeAsync(Guid sessionId, CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<KycDbContext>();
+        var row = await db.CasePurges.SingleAsync(p => p.KycSessionId == sessionId, ct);
+        var outcome = await db.KycSessions.AsNoTracking().Where(s => s.Id == sessionId).Select(s => s.Outcome).SingleAsync(ct);
+        if (!FinalDecision.IsFinal(outcome))
+        {
+            if (row.Status == CasePurgeStatus.COMPLETED) row.NextAttemptAt = null;
+            else
+            {
+                db.CasePurges.Remove(row);
+                scope.ServiceProvider.GetRequiredService<IAuditService>().Record(SystemActors.Retention, "PURGE_WITHDRAWN", "KycSession",
+                    sessionId.ToString(), null, new { trigger = row.Trigger.ToString(), outcome = outcome.ToString() });
+            }
+            await db.SaveChangesAsync(ct);
+            logger.LogWarning("Session {SessionId} was not purged: its outcome {Outcome} is not a final decision", sessionId, outcome);
+            return false;
+        }
+        if (row.Trigger != VerificationOutcome.DEMO_PASSED) return true;
+        var blockers = await scope.ServiceProvider.GetRequiredService<IAutomatedApprovalGate>().BlockersAsync(sessionId, ct);
+        if (blockers.Count == 0) return true;
+        row.Status = CasePurgeStatus.INCOMPLETE;
+        row.LastFailure = "APPROVAL_NOT_VALID";
+        row.NextAttemptAt = null;
+        await db.SaveChangesAsync(ct);
+        logger.LogError("Session {SessionId} was not purged: its automated approval is not valid ({Blockers})", sessionId, string.Join(',', blockers));
+        return false;
     }
 
     /// <summary>Takes the record for one attempt. A concurrent attempt loses on the row version or sees the lease.</summary>
@@ -191,7 +235,21 @@ public sealed class CasePurgeService(
         return removed;
     }
 
-    /// <summary>Success is only reported after looking: no stored file, no live image record, no unmasked value.</summary>
+    /// <summary>Decision D1. Saved on its own, so that it neither depends on nor undoes the steps before it.</summary>
+    private async Task<int> MinimiseAsync(Guid sessionId, AdminActor actor, CancellationToken ct)
+    {
+        preservation.ThrowIfActive();
+        using var scope = scopes.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<KycDbContext>();
+        var removed = await CaseMinimisation.ApplyAsync(db, sessionId, clock.GetUtcNow(), ct);
+        if (removed.Total == 0) return 0;
+        scope.ServiceProvider.GetRequiredService<IAuditService>().Record(actor, "PERSONAL_DATA_MINIMISED", "KycSession",
+            sessionId.ToString(), null, removed);
+        await db.SaveChangesAsync(ct);
+        return removed.Total;
+    }
+
+    /// <summary>Success is only reported after looking: no stored file, no live image record, no unmasked or personal value.</summary>
     private async Task VerifyAsync(Guid sessionId, List<string> failures, CancellationToken ct)
     {
         using var scope = scopes.CreateScope();
@@ -202,6 +260,9 @@ public sealed class CasePurgeService(
         if (await db.DocumentOcrTexts.AnyAsync(t => t.KycSessionId == sessionId && t.UnmaskedCiphertext != null, ct)
             || await db.RestrictedIdentifiers.AnyAsync(x => x.KycSessionId == sessionId, ct))
             failures.Add("PROTECTED_VALUES_REMAIN");
+        // A dry run of the minimisation in a scope that is thrown away: anything it would still remove is still there.
+        var left = await CaseMinimisation.ApplyAsync(db, sessionId, clock.GetUtcNow(), ct);
+        if (left.Total > 0 || left.Deferred) failures.Add("PERSONAL_DATA_REMAINS");
     }
 
     private async Task RecordAsync(Guid sessionId, AdminActor actor, int images, int values, List<string> failures, CancellationToken ct)

@@ -2,7 +2,7 @@ using Kyc.API.Models;
 
 namespace Kyc.API.Services.Workflow;
 
-public enum FailureResolution { RetryScheduled, ManualReview, SessionFailed }
+public enum FailureResolution { RetryScheduled, ManualReview }
 
 /// <summary>
 /// The workflow engine. Pure domain logic over a session's snapshot + progress:
@@ -249,7 +249,10 @@ public sealed class WorkflowRuntime
         }
     }
 
-    /// <summary>Automatic verification failed: schedule a re-capture, route to review, or fail the session.</summary>
+    /// <summary>
+    /// Automatic verification failed: schedule a re-capture or, with no retry left, give the case to a person. An automated result
+    /// never rejects anyone (D3, D4), so <see cref="FailureAction.FAIL_SESSION"/> in a stored configuration behaves the same way.
+    /// </summary>
     public FailureResolution FailAutomaticStation(string reason)
     {
         EnsureAutomaticStationActive();
@@ -273,27 +276,23 @@ public sealed class WorkflowRuntime
         }
 
         Raise(KycEventType.STATION_FAILED, station, reason);
-        // A document that used up its attempts is never a dead end: a person decides, whatever the configured action.
-        var documentExhausted = station == StationKey.DOCUMENT_VERIFICATION;
-        if (documentExhausted)
-            Raise(KycEventType.DOCUMENT_UNVERIFIED, station, "The document could not be verified within the permitted attempts",
-                new { cause = "VERIFICATION_RETRIES_EXHAUSTED", retriesUsed = progress.RetriesUsed, maxRetries = cfg.MaxRetries, lastReason = reason });
-        if (documentExhausted || cfg.FailureAction == FailureAction.MANUAL_REVIEW && station != StationKey.VERIFICATION_RESULT)
+        if (station == StationKey.VERIFICATION_RESULT)
         {
-            ManualReviewRequired = true;
-            Raise(KycEventType.MANUAL_REVIEW_REQUIRED, station, $"{reason}. Routed to manual review.");
-            CompleteCurrent(StationStatus.MANUAL_REVIEW, reason);
+            RouteToPerson(reason);
             return FailureResolution.ManualReview;
         }
-
-        progress.Status = StationStatus.FAILED;
-        progress.Message = reason;
-        FailSession(reason);
-        return FailureResolution.SessionFailed;
+        if (station == StationKey.DOCUMENT_VERIFICATION)
+            Raise(KycEventType.DOCUMENT_UNVERIFIED, station, "The document could not be verified within the permitted attempts",
+                new { cause = "VERIFICATION_RETRIES_EXHAUSTED", retriesUsed = progress.RetriesUsed, maxRetries = cfg.MaxRetries, lastReason = reason });
+        ManualReviewRequired = true;
+        Raise(KycEventType.MANUAL_REVIEW_REQUIRED, station, $"{reason}. Routed to manual review.");
+        CompleteCurrent(StationStatus.MANUAL_REVIEW, reason);
+        return FailureResolution.ManualReview;
     }
 
     /// <summary>Final station: derive the overall DEMO outcome. Mock success is never reported as "verified".</summary>
-    public void FinalizeResult()
+    /// <param name="approvalBlockers">From <see cref="IAutomatedApprovalGate"/>. Anything in it sends the case to a person.</param>
+    public void FinalizeResult(IReadOnlyList<string> approvalBlockers)
     {
         EnsureAutomaticStationActive();
         if (CurrentStation != StationKey.VERIFICATION_RESULT)
@@ -305,18 +304,18 @@ public sealed class WorkflowRuntime
         progress.CompletedAt = now;
         CompletedAt = now;
 
-        if (ManualReviewRequired || cfg.AlwaysRequireManualReview)
+        if (ManualReviewRequired || cfg.AlwaysRequireManualReview || approvalBlockers.Count > 0)
         {
-            var reason = cfg.AlwaysRequireManualReview && !ManualReviewRequired
-                ? "Workflow policy requires manual review of every session"
-                : "One or more checks require manual review";
+            var reason = ManualReviewRequired ? "One or more checks require manual review"
+                : cfg.AlwaysRequireManualReview ? "Workflow policy requires manual review of every session"
+                : "Automated approval is not available: a person decides";
             ManualReviewRequired = true;
             progress.Status = StationStatus.MANUAL_REVIEW;
             progress.Message = reason;
             Status = SessionStatus.MANUAL_REVIEW;
             Outcome = VerificationOutcome.MANUAL_REVIEW;
             StatusMessage = "Demo journey finished - pending manual review.";
-            Raise(KycEventType.MANUAL_REVIEW_REQUIRED, StationKey.VERIFICATION_RESULT, reason);
+            Raise(KycEventType.MANUAL_REVIEW_REQUIRED, StationKey.VERIFICATION_RESULT, reason, new { approvalBlockers });
         }
         else
         {
@@ -337,7 +336,10 @@ public sealed class WorkflowRuntime
         Raise(KycEventType.PROCESSING_ERROR, CurrentStation, message);
     }
 
-    /// <summary>Applies the timeout policy to the active user-interaction station. Returns true if state changed.</summary>
+    /// <summary>
+    /// Applies the timeout policy to the active user-interaction station. Returns true if state changed. A timeout is never a
+    /// decision (D3): with no retry left the case waits for a person, or expires if nothing was ever started.
+    /// </summary>
     public bool CheckTimeout()
     {
         var deadline = CurrentDeadline;
@@ -368,9 +370,15 @@ public sealed class WorkflowRuntime
             return true;
         }
 
-        progress.Status = StationStatus.FAILED;
-        progress.Message = "Timed out";
-        FailSession($"{cfg.Title} timed out");
+        // Before the camera started there is nothing for a person to look at.
+        if (CurrentStation == StationKey.SESSION_INITIALIZATION)
+        {
+            Expire($"{cfg.Title} timed out");
+            return true;
+        }
+
+        progress.TimedOut = true;
+        RouteToPerson($"{cfg.Title} timed out");
         return true;
     }
 
@@ -387,10 +395,18 @@ public sealed class WorkflowRuntime
         Raise(KycEventType.SESSION_CANCELLED, CurrentStation, reason);
     }
 
-    /// <summary>Abandoned session: closed by the expiry service. Terminal, like cancellation.</summary>
+    /// <summary>
+    /// Abandoned session: closed by the expiry service. Terminal, like cancellation, and not a decision. A session still waiting
+    /// for processing was not abandoned by the applicant (the service failed), so it goes to a person instead (D3).
+    /// </summary>
     public void Expire(string reason)
     {
         EnsureNotTerminal();
+        if (RequiresProcessing)
+        {
+            RouteToPerson($"Processing did not complete ({reason.ToLowerInvariant()})");
+            return;
+        }
         var now = _clock.GetUtcNow();
         if (CurrentProgress.Status is StationStatus.ACTIVE or StationStatus.PENDING)
         {
@@ -416,6 +432,11 @@ public sealed class WorkflowRuntime
     public void CompleteReview(bool approved, string reviewer)
     {
         EnsureAwaitingReview();
+        // D4: an interrupted journey has a step that never ran. It can be rejected or reopened, not approved.
+        if (approved && Snapshot.Stations.Any(s => s.IsEnabled && s.Key != StationKey.VERIFICATION_RESULT
+                && this[s.Key].Status is not (StationStatus.COMPLETED or StationStatus.MANUAL_REVIEW)))
+            throw new WorkflowViolationException("REQUIRED_EVIDENCE_MISSING",
+                "A required step was never completed, so this case cannot be approved.");
         var result = this[StationKey.VERIFICATION_RESULT];
         result.CompletedAt = _clock.GetUtcNow();
         if (approved)
@@ -519,18 +540,26 @@ public sealed class WorkflowRuntime
         if (key == StationKey.SELFIE_CAPTURE) Raise(KycEventType.SELFIE_CAPTURE_STARTED, key, "Selfie capture started");
     }
 
-    private void FailSession(string reason)
+    /// <summary>
+    /// A pending exception (D3): the journey stops where it is and waits in the review queue. It is not a decision, so nothing
+    /// is deleted. The interrupted step stays marked as not done.
+    /// </summary>
+    private void RouteToPerson(string reason)
     {
         var now = _clock.GetUtcNow();
-        Status = SessionStatus.FAILED;
-        Outcome = VerificationOutcome.DEMO_FAILED;
-        CompletedAt = now;
-        StatusMessage = $"Session failed: {reason}.";
+        CurrentProgress.Status = StationStatus.FAILED;
+        CurrentProgress.Message = reason;
+        Raise(KycEventType.MANUAL_REVIEW_REQUIRED, CurrentStation, $"{reason}. Routed to manual review.");
         var result = this[StationKey.VERIFICATION_RESULT];
-        result.Status = StationStatus.FAILED;
+        result.Status = StationStatus.MANUAL_REVIEW;
         result.CompletedAt = now;
         result.Message = reason;
-        Raise(KycEventType.KYC_FAILED, CurrentStation, reason);
+        CurrentStation = StationKey.VERIFICATION_RESULT;
+        ManualReviewRequired = true;
+        Status = SessionStatus.MANUAL_REVIEW;
+        Outcome = VerificationOutcome.MANUAL_REVIEW;
+        CompletedAt = now;
+        StatusMessage = $"{reason}. A person will look at your case.";
     }
 
     private void EnsureNotTerminal()

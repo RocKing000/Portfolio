@@ -1,11 +1,17 @@
-"""Document fraud detection. Interface: ``FraudDetectionProvider``; mock emits synthetic signals."""
+"""Document fraud detection. Interface: ``FraudDetectionProvider``.
+
+No fraud detection exists. The mock emits synthetic signals and runs only under EKYC_SYNTHETIC_TEST_MODE=true (its answer is
+then SIMULATED, never a pass); otherwise it answers UNAVAILABLE with risk UNKNOWN, never LOW.
+"""
 from __future__ import annotations
 
 from typing import Protocol
 
 from app.common.imaging import assess_quality, decode_image
-from app.schemas.contracts import DocumentImageRequest, FraudDetectionResponse, FraudSignal, MockScenario
+from app.schemas.contracts import (DocumentImageRequest, FraudDetectionResponse, FraudSignal, MockScenario,
+                                   ProcessingStatus)
 from modules._shared import resolve_outcome, status_for
+from modules.liveness.pad import synthetic_test_mode
 
 
 class FraudDetectionProvider(Protocol):
@@ -19,6 +25,9 @@ class MockFraudDetectionProvider:
 
     def analyse(self, request: DocumentImageRequest) -> FraudDetectionResponse:
         img = decode_image(request.image)
+        if not synthetic_test_mode():
+            return FraudDetectionResponse(status=ProcessingStatus.UNAVAILABLE, is_mock=False, provider="none",
+                                          risk_score=0.0, risk_level="UNKNOWN")
         outcome = resolve_outcome(request.scenario, assess_quality(img))
         rng = img.rng("fraud")
         signals: list[FraudSignal] = []

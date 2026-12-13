@@ -10,7 +10,7 @@ namespace Kyc.API.Services.FaceMatch;
 /// (no approved model, no calibrated threshold) - see <see cref="FaceMatchPolicy"/>.
 /// </summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FaceMatchOutcome>))]
-public enum FaceMatchOutcome { MATCH, NO_MATCH, INCONCLUSIVE, PORTRAIT_NOT_FOUND, FACE_NOT_FOUND, MULTIPLE_FACES, PROCESSING_ERROR }
+public enum FaceMatchOutcome { MATCH, NO_MATCH, INCONCLUSIVE, PORTRAIT_NOT_FOUND, FACE_NOT_FOUND, MULTIPLE_FACES, PROCESSING_ERROR, UNAVAILABLE }
 
 public enum PortraitStatus { FOUND, NOT_FOUND, MULTIPLE_FACES, POOR_QUALITY, UNREADABLE, FAILED }
 

@@ -10,6 +10,11 @@ This is a demonstration build. It does not verify anyone's identity.
 2. No face matching model is approved, so no face match is made.
 3. There is no presentation attack detection, so a passed liveness check does not prove a live person.
 4. Document text is read locally and is not verified with the issuer.
+5. Document authenticity is not checked.
+
+## Reviews and approval
+
+Operators can comment and recommend. Only an administrator can decide. Approving a case that has a check which did not pass, which today means every case, needs a second administrator. Only one administrator account is created on first start, so no case can be approved until a second one is added. Rejection needs one administrator, a reason category and an explanation.
 
 ## Parts
 
@@ -56,7 +61,9 @@ The first start installs the dependencies, creates the `EKyc` database, applies 
 - Web app: http://localhost:4200
 - Admin console: http://localhost:4200/admin
 - API and Swagger: http://localhost:5080/swagger
-- Processing service: http://127.0.0.1:8000/docs
+- Processing service: http://127.0.0.1:8000/health
+
+The processing service accepts only callers that hold the key in `EKYC_SERVICE_KEY`. The launcher creates one in `.local` and gives it to both services. If you start the services yourself, set the same value for both. Mock providers answer only when `EKYC_SYNTHETIC_TEST_MODE=true`, which is for test environments.
 
 Admin and operator passwords are generated on first start and written to `.local\dev-credentials.txt`. Logs are in `.local\logs`.
 
@@ -66,18 +73,20 @@ The encryption key and signing key are generated in `.local`, and captured image
 
 ## Image retention
 
-Images are deleted automatically:
+Evidence preservation overrides every setting and deletes nothing when the database is named `EKyc` (the default) or the storage folder holds a `PRESERVATION-HOLD` file. It cannot be switched off by configuration. A preserved database with pending migrations does not start until it is backed up and started once with `Preservation__AllowMigrations=true`.
 
-- after a final review decision
-- 7 days after a session finishes, for replaced captures
+For any other store, images are deleted automatically, as set in `appsettings.json`:
+
+- after a final review decision, together with names, dates of birth, addresses, identifiers and recognised text
+- 30 days after the last activity, for the images of a case still waiting for a decision
 - 30 days after a session finishes, for other captures
 - 30 days after expiry, for expired sessions
 
-To start without scheduled deletion, set this before starting:
+Replaced captures follow the same events. No shorter period applies to them unless `Retention:SupersededEvidenceRetentionDays` is set.
 
-```powershell
-$env:Retention__Enabled = 'false'
-```
+`Retention__Enabled=false` turns off all automatic deletion, including the purge after a decision. If the setting is missing, nothing is deleted.
+
+No case is approved automatically. No liveness or face-match model is approved, so every completed journey waits for a person.
 
 ## Tests
 

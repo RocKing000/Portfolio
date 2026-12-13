@@ -31,6 +31,7 @@ public class DlExpiryTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
 
     private void Reset(string? validTill, string type = Licence, string action = "PROCEED", string? expiryOverride = null)
     {
+        factory.AssumeModelsApproved = true; // what follows a pass is under test; the gate has its own tests
         var p = factory.Processing;
         p.Outcome = "SUCCESS";
         p.AnalyzeDocumentType = type;
@@ -88,7 +89,9 @@ public class DlExpiryTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
         Assert.Equal(Iso(Today), ocr.ExpiryEvaluatedOn);
 
         var row = await CurrentResultAsync(s.Id);
-        Assert.Equal(Today.AddYears(10), row.ExpiryDate);
+        // Decision D1: the pass is final, so the date read from the licence is gone; the judgement on it stays.
+        Assert.Null(row.ExpiryDate);
+        Assert.Equal("VALID", row.ExpiryStatus);
         Assert.Equal("OCR", row.ExpiryDecidedBy);
         Assert.Equal(1, await AuditCountAsync("DOCUMENT_EXPIRY_CHECKED", s.Id));
         var events = await client.GetStringAsync($"/api/kyc/sessions/{s.Id}/events");
@@ -154,7 +157,7 @@ public class DlExpiryTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
         Assert.Equal(1, await AuditCountAsync("REVIEW_APPROVAL_BLOCKED", s.Id));
         Assert.Equal(ReviewStatus.PENDING, await WithDb(db => db.KycSessions.Where(x => x.Id == s.Id).Select(x => x.ReviewStatus).SingleAsync()));
 
-        (await admin.PostAsJsonAsync($"/api/reviews/{s.Id}/actions", new { action = "REJECT", comment = "Date not readable" })).EnsureSuccessStatusCode();
+        (await admin.RejectAsync(s.Id, "The validity date cannot be read")).EnsureSuccessStatusCode();
         Assert.Equal("UNRESOLVED", (await CurrentResultAsync(s.Id)).ExpiryStatus);
     }
 
@@ -318,7 +321,7 @@ public class DlExpiryTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
     [InlineData("PAN")]
     [InlineData("PASSPORT")]
     [InlineData("VOTER_ID")]
-    public async Task Other_document_types_have_no_expiry_decision_and_approve_as_before(string type)
+    public async Task Other_document_types_have_no_expiry_decision_and_can_be_approved_by_a_reviewer(string type)
     {
         Reset(validTill: null, type: type, action: "MANUAL_REVIEW");
         var (s, client) = await RunAsync();
@@ -327,6 +330,8 @@ public class DlExpiryTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
         Assert.Null(ocr.ExpiryStatus);
         Assert.Empty(ocr.RejectReasons);
         Assert.Equal(0, await AuditCountAsync("DOCUMENT_EXPIRY_CHECKED", s.Id));
-        Assert.Equal(HttpStatusCode.OK, (await ApproveAsync(await Admin(), s.Id)).StatusCode);
+        // This factory stands in approved models, so nothing blocks and one reviewer decides.
+        var approved = await (await Admin()).ReviewAsync(s.Id, ReviewAction.APPROVE, evidence: await factory.CurrentEvidenceAsync(s.Id));
+        Assert.True(approved.IsSuccessStatusCode, await approved.Content.ReadAsStringAsync());
     }
 }

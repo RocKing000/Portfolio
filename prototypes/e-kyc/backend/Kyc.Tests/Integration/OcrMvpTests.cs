@@ -58,8 +58,13 @@ public class OcrMvpTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
     private static async Task<OcrResultDto> ResultAsync(HttpClient staff, Guid sessionId) =>
         (await (await staff.GetAsync($"/api/admin/sessions/{sessionId}/ocr")).ReadAsync<List<OcrResultDto>>()).Single();
 
-    private static Task<HttpResponseMessage> DecideAsync(HttpClient staff, Guid id, ReviewAction action, string comment = "Checked the images") =>
-        staff.PostAsJsonAsync($"/api/reviews/{id}/actions", new { action = action.ToString(), comment });
+    private Task<HttpResponseMessage> DecideAsync(HttpClient staff, Guid id, ReviewAction action, string comment = ReviewSupport.ExceptionRationale) =>
+        action switch
+        {
+            ReviewAction.APPROVE => factory.ApproveByExceptionAsync(staff, id, comment),
+            ReviewAction.REJECT => staff.RejectAsync(id, comment),
+            _ => staff.ReviewAsync(id, action, comment),
+        };
 
     private static Task<HttpResponseMessage> RevealAsync(HttpClient staff, Guid id, Guid resultId) =>
         staff.PostAsJsonAsync($"/api/admin/sessions/{id}/ocr/{resultId}/text/unmask", new { reason = "Checking the reading for review" });
@@ -117,7 +122,7 @@ public class OcrMvpTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
     [Theory]
     [InlineData(ReviewAction.APPROVE)]
     [InlineData(ReviewAction.REJECT)]
-    public async Task A_final_decision_purges_raw_material_and_changes_no_reading(ReviewAction decision)
+    public async Task A_final_decision_purges_raw_material_and_every_personal_value(ReviewAction decision)
     {
         var (id, _) = await PendingReviewAsync();
         var admin = await Admin();
@@ -131,16 +136,16 @@ public class OcrMvpTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
         Assert.Equal(counts, await CountsAsync(id));
 
         (await DecideAsync(admin, id, decision)).EnsureSuccessStatusCode();
-        Assert.Equal((0, 0, 1, 0), await CountsAsync(id));
+        Assert.Equal((0, 0, 0, 0), await CountsAsync(id));
 
+        // Decision D1: what was read and how it was judged stays; the values and the text do not.
         var after = await ResultAsync(admin, id);
-        Assert.Equal(before.Fields.Select(f => (f.Name, f.Value, f.MaskedValue, f.Status, f.ValidationStatus)),
-            after.Fields.Select(f => (f.Name, f.Value, f.MaskedValue, f.Status, f.ValidationStatus)));
-        Assert.True(after is { HasText: true, CanUnmaskText: false, CanUnmask: false });
-        var masked = await (await admin.GetAsync($"/api/admin/sessions/{id}/ocr/{after.Id}/text")).ReadAsync<OcrTextDto>();
-        Assert.False(masked.UnmaskedAvailable);
-        Assert.NotNull(masked.UnmaskedPurgedAt);
-        Assert.Equal(HttpStatusCode.Gone, (await RevealAsync(admin, id, after.Id)).StatusCode);
+        Assert.Equal(before.Fields.Select(f => (f.Name, f.Status, f.ValidationStatus)),
+            after.Fields.Select(f => (f.Name, f.Status, f.ValidationStatus)));
+        Assert.All(after.Fields, f => Assert.Null(f.Value));
+        Assert.True(after is { HasText: false, CanUnmaskText: false, CanUnmask: false });
+        Assert.Equal(HttpStatusCode.NotFound, (await admin.GetAsync($"/api/admin/sessions/{id}/ocr/{after.Id}/text")).StatusCode);
+        Assert.False((await RevealAsync(admin, id, after.Id)).IsSuccessStatusCode);
     }
 
     [Fact]
@@ -158,8 +163,11 @@ public class OcrMvpTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
     [Fact]
     public async Task An_automated_pass_is_a_final_decision_and_purges_the_raw_material()
     {
-        var (id, _) = await SessionAsync("PROCEED");
-        Assert.Equal((0, 0, 1, 0), await CountsAsync(id));
+        factory.AssumeModelsApproved = true; // no real case can pass today; this is the rule for one that does
+        Guid id;
+        try { (id, _) = await SessionAsync("PROCEED"); }
+        finally { factory.AssumeModelsApproved = false; }
+        Assert.Equal((0, 0, 0, 0), await CountsAsync(id));
         var purge = await WithDb(db => db.CasePurges.AsNoTracking().SingleAsync(x => x.KycSessionId == id));
         Assert.Equal((CasePurgeStatus.COMPLETED, VerificationOutcome.DEMO_PASSED, 3), (purge.Status, purge.Trigger, purge.ImagesDeleted));
     }

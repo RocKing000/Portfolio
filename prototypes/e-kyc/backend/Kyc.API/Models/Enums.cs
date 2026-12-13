@@ -97,7 +97,10 @@ public enum EvidenceType { DOCUMENT_FRONT, DOCUMENT_BACK, SELFIE }
 [JsonConverter(typeof(JsonStringEnumConverter<WorkflowVersionStatus>))]
 public enum WorkflowVersionStatus { DRAFT, PUBLISHED, RETIRED }
 
-/// <summary>What happens when a station exhausts its retries.</summary>
+/// <summary>
+/// What a workflow configures for a station that exhausts its retries. Since D3/D4 both values end the same way, with a person:
+/// FAIL_SESSION is kept only because published versions and session snapshots store it.
+/// </summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FailureAction>))]
 public enum FailureAction { FAIL_SESSION, MANUAL_REVIEW }
 
@@ -117,14 +120,19 @@ public enum CheckType
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<CheckStatus>))]
-public enum CheckStatus { PASSED, FAILED, WARNING, SKIPPED }
+public enum CheckStatus { PASSED, FAILED, WARNING, SKIPPED, INCONCLUSIVE, SIMULATED }
 
 /// <summary>State of the human review of a session (independent of the automated demo outcome).</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<ReviewStatus>))]
 public enum ReviewStatus { NOT_REQUIRED, PENDING, INFO_REQUESTED, APPROVED, REJECTED }
 
 [JsonConverter(typeof(JsonStringEnumConverter<ReviewAction>))]
-public enum ReviewAction { COMMENT, APPROVE, REJECT, REQUEST_INFO }
+public enum ReviewAction
+{
+    COMMENT, APPROVE, REJECT, REQUEST_INFO,
+    // Decision D4: an operator only recommends; a departure from failed or unavailable checks needs two people.
+    RECOMMEND_APPROVAL, RECOMMEND_REJECTION, REQUEST_EXCEPTION, APPROVE_EXCEPTION, REFUSE_EXCEPTION,
+}
 
 /// <summary>What the applicant must re-capture when a reviewer requests more information.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<RecaptureTarget>))]
@@ -149,11 +157,12 @@ public enum CasePurgeStatus { PENDING, INCOMPLETE, COMPLETED }
 
 /// <summary>
 /// Which outcomes end a case for good and therefore require its raw material to be destroyed: a reviewer's approval or rejection,
-/// and the automated journey's terminal pass or failure. A case awaiting review or recapture, a cancelled or expired session and
-/// any intermediate station result are not final decisions.
+/// and an automated approval (only possible through the approval gate, which is re-checked before anything is deleted). A case
+/// awaiting review or recapture, a cancelled or expired session, a timeout, a failure and any intermediate station result are not
+/// final decisions. DEMO_FAILED is no longer produced and, not being an authorized decision, destroys nothing.
 /// </summary>
 public static class FinalDecision
 {
     public static bool IsFinal(VerificationOutcome outcome) => outcome is VerificationOutcome.REVIEW_APPROVED
-        or VerificationOutcome.REVIEW_REJECTED or VerificationOutcome.DEMO_PASSED or VerificationOutcome.DEMO_FAILED;
+        or VerificationOutcome.REVIEW_REJECTED or VerificationOutcome.DEMO_PASSED;
 }

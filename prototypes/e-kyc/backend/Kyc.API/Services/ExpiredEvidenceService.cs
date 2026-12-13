@@ -26,6 +26,7 @@ namespace Kyc.API.Services;
 public sealed class ExpiredEvidenceService(
     IServiceScopeFactory scopes,
     IOptions<RetentionOptions> options,
+    EvidencePreservation preservation,
     TimeProvider clock,
     ILogger<ExpiredEvidenceService> logger)
 {
@@ -44,6 +45,7 @@ public sealed class ExpiredEvidenceService(
     /// <summary>Records sessions that expired before records existed, then works everything that is due. Returns images deleted.</summary>
     public async Task<int> RunDueAsync(CancellationToken ct)
     {
+        if (preservation.Active) return 0;
         List<Guid> due;
         using (var scope = scopes.CreateScope())
         {

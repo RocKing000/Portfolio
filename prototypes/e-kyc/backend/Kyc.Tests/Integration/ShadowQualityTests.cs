@@ -529,7 +529,8 @@ public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<Shad
     [Fact]
     public async Task The_synchronous_detection_result_is_stored_exactly_as_before_when_the_shadow_is_enabled()
     {
-        using var control = new KycApiFactory();
+        // Neither run is purged: decision D1 minimises the stored results of a purged case, so only like may be compared with like.
+        using var control = new UnpurgedFactory();
         var a = await control.CompletedSessionAsync();
         var b = await f.CompletedSessionAsync();
         static async Task<List<string>> Results(KycApiFactory fac, Guid id)
@@ -544,6 +545,11 @@ public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<Shad
         for (var i = 0; i < Math.Min(ra.Count, rb.Count); i++) Assert.True(ra[i] == rb[i], $"result {i}: {ra[i]} <> {rb[i]}");
         Assert.Equal(ra.Count, rb.Count);
     }
+}
+
+file sealed class UnpurgedFactory : KycApiFactory
+{
+    protected override bool PurgeOnDecision => false;
 }
 
 /// <summary>The per-type concurrency cap is enforced when tasks are claimed, so a backlog can never exceed it. Coordinator off: the test drives claims.</summary>

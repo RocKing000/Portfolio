@@ -162,7 +162,7 @@ public class RequirementOptionalApiTests(KycApiFactory factory) : IClassFixture<
     {
         var admin = await UseAsync(R("PAN_ID", RequiredDocumentType.PAN, 1), R("VOTER_ID", RequiredDocumentType.VOTER_ID, 2, "EXTRA", required: false, sides: ["FRONT"]),
             R("DL_ID", RequiredDocumentType.DRIVING_LICENSE, 3, "EXTRA", required: false, sides: ["FRONT"]),
-            R("AADHAAR_ID", RequiredDocumentType.AADHAAR, 4, required: false, sides: ["FRONT"]));
+            R("AADHAAR_ID", RequiredDocumentType.AADHAAR, 4, required: false));
         try
         {
             var (state, client) = await StartedAsync();
@@ -172,6 +172,7 @@ public class RequirementOptionalApiTests(KycApiFactory factory) : IClassFixture<
             Assert.Equal("SKIPPED", Item(r.Requirements, "DL_ID").State);
             Assert.Equal(StationKey.DOCUMENT_CAPTURE, r.Session.CurrentStation);   // the ungrouped optional is still open
             await Ok(await Cap(client, state.Id, "AADHAAR_ID", "FRONT", 0));
+            await Ok(await Cap(client, state.Id, "AADHAAR_ID", "BACK", 0));
         }
         finally { await ResetAsync(admin); }
     }
@@ -243,14 +244,14 @@ public class RequirementOptionalApiTests(KycApiFactory factory) : IClassFixture<
     [Fact]
     public async Task Verification_failure_of_the_first_alternative_reopens_the_other()
     {
-        var admin = await UseAsync(R("AADHAAR_ID", RequiredDocumentType.AADHAAR, 1, "PROOF", max: 1, sides: ["FRONT"]), R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 2, "PROOF"));
+        var admin = await UseAsync(R("VOTER_ID", RequiredDocumentType.VOTER_ID, 1, "PROOF", max: 1, sides: ["FRONT"]), R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 2, "PROOF"));
         try
         {
             var (state, client) = await StartedAsync();
             factory.Processing.Outcome = "FAILURE";
-            var r = await Ok(await Cap(client, state.Id, "AADHAAR_ID", "FRONT", 0));
+            var r = await Ok(await Cap(client, state.Id, "VOTER_ID", "FRONT", 0));
             factory.Processing.Outcome = "SUCCESS";
-            Assert.Equal("FAILED", Item(r.Requirements, "AADHAAR_ID").State);                  // used its one attempt
+            Assert.Equal("FAILED", Item(r.Requirements, "VOTER_ID").State);                  // used its one attempt
             Assert.Equal("NOT_STARTED", Item(r.Requirements, "PASSPORT_ID").State);            // and does not block the passport
             Assert.False(r.Requirements.Blocked);
             Assert.Equal(StationKey.DOCUMENT_CAPTURE, r.Session.CurrentStation);
@@ -262,13 +263,13 @@ public class RequirementOptionalApiTests(KycApiFactory factory) : IClassFixture<
     [Fact]
     public async Task Concurrent_completion_of_different_alternatives_has_one_consistent_winner_and_late_requests_cannot_overwrite_it()
     {
-        var admin = await UseAsync(R("AADHAAR_ID", RequiredDocumentType.AADHAAR, 1, "PROOF", sides: ["FRONT"]), R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 2, "PROOF"), R("PAN_ID", RequiredDocumentType.PAN, 3));
+        var admin = await UseAsync(R("VOTER_ID", RequiredDocumentType.VOTER_ID, 1, "PROOF", sides: ["FRONT"]), R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 2, "PROOF"), R("PAN_ID", RequiredDocumentType.PAN, 3));
         try
         {
             for (var i = 0; i < 3; i++)
             {
                 var (state, client) = await StartedAsync();
-                var both = await Task.WhenAll(Cap(client, state.Id, "AADHAAR_ID", "FRONT", 0), Cap(client, state.Id, "PASSPORT_ID", "INFO_PAGE", 0));
+                var both = await Task.WhenAll(Cap(client, state.Id, "VOTER_ID", "FRONT", 0), Cap(client, state.Id, "PASSPORT_ID", "INFO_PAGE", 0));
                 Assert.Equal(1, both.Count(r => r.IsSuccessStatusCode));
                 var winner = (await Db(db => db.SessionRequirementProgress.AsNoTracking()
                     .Where(p => p.KycSessionId == state.Id && p.Status == RequirementSideStatus.CAPTURED).Select(p => p.RequirementKey).ToListAsync())).Single();
@@ -276,7 +277,7 @@ public class RequirementOptionalApiTests(KycApiFactory factory) : IClassFixture<
                 if (winner == "PASSPORT_ID") await Ok(await Cap(client, state.Id, "PASSPORT_ID", "ADDRESS_PAGE", 0));
                 var pages = winner == "PASSPORT_ID" ? 2 : 1;
                 // A late retry of the loser (any attempt count) is refused and the winner's evidence is untouched.
-                var loser = winner == "AADHAAR_ID" ? ("PASSPORT_ID", "INFO_PAGE") : ("AADHAAR_ID", "FRONT");
+                var loser = winner == "VOTER_ID" ? ("PASSPORT_ID", "INFO_PAGE") : ("VOTER_ID", "FRONT");
                 Assert.Equal("ALTERNATIVE_ALREADY_CHOSEN", await Code(await Cap(client, state.Id, loser.Item1, loser.Item2, 0)));
                 Assert.Equal(pages, await Db(db => db.CapturedEvidence.CountAsync(e => e.KycSessionId == state.Id)));
             }

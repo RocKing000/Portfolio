@@ -27,6 +27,7 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
     public const string ContractVersion = "face-match-outcome/2.0";
     private const string ExtractorVersion = "face-match-observation/1.0";
     private const string LegacyDocumentKey = "DOCUMENT";
+    private static readonly HashSet<string> CardsWithEitherSide = new(StringComparer.Ordinal) { "AADHAAR", "PAN", "DRIVING_LICENSE", "VOTER_ID" };
     private FaceMatchOptions O => options.Value;
 
     public bool Enabled => O.Enabled;
@@ -176,13 +177,19 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
             .ToListAsync(ct);
         var progress = await db.SessionRequirementProgress.AsNoTracking().Where(p => p.KycSessionId == sessionId).ToListAsync(ct);
 
-        static IReadOnlyList<CapturedEvidence> Ordered(IEnumerable<CapturedEvidence> e) =>
-            e.OrderBy(x => x.EvidenceType).ThenBy(x => x.CapturedAt).ToList();
+        // The passport address page is never a portrait target: it is not read, sent or measured. A back page is used only for
+        // card types known not to be a passport, so an unclassified document is searched on its first page alone.
+        static IReadOnlyList<CapturedEvidence> PortraitPages(IEnumerable<CapturedEvidence> e, params string[] types)
+        {
+            var backAllowed = types.All(CardsWithEitherSide.Contains);
+            return e.Where(x => x.SideKey != "ADDRESS_PAGE" && (backAllowed || x.EvidenceType == EvidenceType.DOCUMENT_FRONT))
+                .OrderBy(x => x.EvidenceType).ThenBy(x => x.CapturedAt).ToList();
+        }
 
         if (progress.Count == 0)
         {
             var type = ocr.FirstOrDefault(r => r.RequirementKey == null)?.DocumentType ?? "UNKNOWN";
-            return evidence.Count == 0 ? [] : [new(LegacyDocumentKey, type, Ordered(evidence))];
+            return evidence.Count == 0 ? [] : [new(LegacyDocumentKey, type, PortraitPages(evidence, type))];
         }
 
         var documents = new List<Document>();
@@ -190,8 +197,11 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
                      .GroupBy(p => p.RequirementKey).OrderBy(g => g.Key, StringComparer.Ordinal))
         {
             var ids = group.Select(p => p.CurrentEvidenceId!.Value).ToHashSet();
-            var pages = Ordered(evidence.Where(e => ids.Contains(e.Id)));
-            var type = ocr.FirstOrDefault(r => r.RequirementKey == group.Key)?.DocumentType ?? group.First().ExpectedDocumentType;
+            var expected = group.First().ExpectedDocumentType;
+            var type = ocr.FirstOrDefault(r => r.RequirementKey == group.Key)?.DocumentType ?? expected;
+            // What was asked for counts too: a passport requirement misread as a card is still a passport.
+            var pages = PortraitPages(evidence.Where(e => ids.Contains(e.Id)),
+                expected == nameof(RequiredDocumentType.ANY_SUPPORTED) ? [type] : [type, expected]);
             // A submitted document whose images are gone still gets a row (it will be UNAVAILABLE), never silently nothing.
             documents.Add(new(group.Key, type, pages));
         }

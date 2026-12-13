@@ -15,6 +15,8 @@ const TONES: Record<string, Tone> = {
   PUBLISHED: 'success',
   MANUAL_REVIEW: 'warning',
   WARNING: 'warning',
+  SIMULATED: 'warning',
+  INCONCLUSIVE: 'warning',
   FAILED: 'danger',
   DEMO_FAILED: 'danger',
   CANCELLED: 'neutral',

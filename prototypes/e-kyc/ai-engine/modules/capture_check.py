@@ -13,14 +13,13 @@ from typing import Optional
 
 import numpy as np
 
-from modules.field_extraction.classify import classify
+from modules.field_extraction.classify import classify, is_address_page
 from modules.image_preprocessing.preprocess import PreprocessOptions, decode, find_document_quad, preprocess
 
 # Heuristics for synthetic and bench use; not calibrated on real documents.
 EDGE = 0.01              # a detected corner or line closer to the frame edge than this means the document is cut off
 MIN_TEXT_WIDTH = 0.30    # without a detected card outline, the text must span at least this share of the frame
 DARK_BELOW, BRIGHT_ABOVE = 40, 230   # whole-picture mean grey level, used only when there is no face to measure
-_ADDRESS = re.compile(r"ADDRESS|FATHER|SPOUSE|LEGAL GUARDIAN|FILE NO")
 # Printed on the front of the two-sided documents. A "back" showing one of these and no address is the front again.
 _FRONT_ONLY = re.compile(r"DATE OF BIRTH|\bDOB\b|PHOTO IDENTITY CARD")
 
@@ -80,7 +79,7 @@ def check_document(raw: bytes, engine, catalogue, *, expected_type: Optional[str
     if expected_type == "PASSPORT":
         if has_mrz:
             return _result(["SAME_PAGE_AS_BEFORE"], detected)
-        if not _ADDRESS.search(joined):
+        if not is_address_page(texts):
             return _result(["WRONG_PAGE"], detected)
     elif expected_type and detected and detected != expected_type and found.confidence >= catalogue.high:
         return _result(["WRONG_DOCUMENT"], detected)

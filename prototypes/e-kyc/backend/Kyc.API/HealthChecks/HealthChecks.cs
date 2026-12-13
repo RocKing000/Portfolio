@@ -23,3 +23,14 @@ public sealed class ProcessingServiceHealthCheck(IProcessingClient client) : IHe
             : HealthCheckResult.Healthy($"{health.Service} {health.Version} ({health.Mode})");
     }
 }
+
+/// <summary>States whether anything is deleted automatically, so that "disabled" is never a silent condition.</summary>
+public sealed class EvidenceRetentionHealthCheck(
+    Kyc.API.Services.EvidencePreservation preservation,
+    Microsoft.Extensions.Options.IOptions<Kyc.API.Configuration.RetentionOptions> retention) : IHealthCheck
+{
+    public Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken ct = default) =>
+        Task.FromResult(HealthCheckResult.Healthy(
+            preservation.Active ? "Evidence preservation is active: nothing is deleted"
+            : retention.Value.Enabled ? "Automatic retention is enabled" : "Retention is disabled: nothing is deleted automatically"));
+}

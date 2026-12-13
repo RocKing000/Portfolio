@@ -74,6 +74,14 @@ describe('ResultPanel: Phase 4 face match', () => {
     expect(el.querySelector('.bio')!.textContent).toContain('93');
   });
 
+  it('shows a simulated check as simulated even if it arrives marked as passed', () => {
+    const legacy = fm({ outcomeCode: null, reasonCodes: null, score: 0.93, threshold: 0.8, isMock: true, status: 'PASSED', summary: 'Similarity 0.930' });
+    const metric = render(result(legacy, null)).querySelector('.bio .metric')!;
+    expect(metric.getAttribute('data-status')).toBe('SIMULATED');
+    expect(metric.textContent).toContain('SIMULATED');
+    expect(metric.textContent).not.toContain('PASSED');
+  });
+
   it('says not performed when no face-match check exists', () => {
     const el = render(result(null, null));
     expect(el.querySelector('.bio')!.textContent).toContain('not performed');

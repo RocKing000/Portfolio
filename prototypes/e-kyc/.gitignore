@@ -12,7 +12,9 @@
 *.ldf
 
 # Kept on this machine only: documents, reference material, data sets and snapshots
-/docs/
+/docs/*
+!/docs/programme/
+/.work/
 /Reference Code/
 /E-KYC.md
 /baselines/
@@ -21,6 +23,8 @@
 # One readme for the whole repository
 *.md
 !/README.md
+# Approved decisions and contracts live with the source
+!/docs/programme/*.md
 
 # .NET
 bin/
@@ -52,6 +56,3 @@ tests/isolated-stack/.state/
 .idea/
 Thumbs.db
 .DS_Store
-
-# The repository root ignores data folders; this project keeps its database code in one
-!**/Data/

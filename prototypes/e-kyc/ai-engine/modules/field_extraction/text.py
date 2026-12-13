@@ -69,7 +69,7 @@ def match_label(text: str, aliases: Iterable[str]) -> Optional[str]:
             continue
         length = m.end() - m.start()
         if best is None or length > best[0]:  # prefer the longest alias ("DATE OF BIRTH" over "DOB")
-            best = (length, text[m.end():].lstrip(" :;.-_|/").strip())
+            best = (length, text[m.end():].lstrip(" :;.-_|/)]").strip())
     return None if best is None else best[1]
 
 
@@ -108,7 +108,10 @@ class Lines:
             if best_d is None or d < best_d:
                 best, best_d = j, d
         if best is not None and not self.is_label(best):
-            return best
+            # On a skewed page the next field's value can sit closer than its own label: never reach past a label.
+            between = any(k not in (i, best) and lab.cy < ln.cy < self.lines[best].cy and ln.x0 <= lab.x1
+                          and ln.x1 >= lab.x0 and self.is_label(k) for k, ln in enumerate(self.lines))
+            return None if between else best
         if best is not None:
             return None  # the line underneath is another label: the value is missing
         nxt = i + 1

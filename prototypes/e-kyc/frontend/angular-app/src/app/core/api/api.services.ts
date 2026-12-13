@@ -22,6 +22,7 @@ import {
   OcrText,
   PagedResult,
   ReviewActionRequest,
+  ReviewContext,
   ReviewQueueItem,
   ReviewRecord,
   ReviewStatus,
@@ -294,6 +295,10 @@ export class ReviewApiService {
 
   ageing(): Observable<ReviewAgeing> {
     return this.http.get<ReviewAgeing>('/api/reviews/ageing');
+  }
+
+  context(sessionId: string): Observable<ReviewContext> {
+    return this.http.get<ReviewContext>(`/api/reviews/${sessionId}/decision`);
   }
 
   history(sessionId: string): Observable<ReviewRecord[]> {

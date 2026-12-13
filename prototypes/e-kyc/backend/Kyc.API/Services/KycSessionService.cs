@@ -67,6 +67,7 @@ public sealed partial class KycSessionService(
     IOptions<LivenessOptions> livenessOptions,
     CasePurgeService casePurge,
     IOptions<RetentionOptions> retentionOptions,
+    IAutomatedApprovalGate approvalGate,
     ILogger<KycSessionService> logger) : IKycSessionService
 {
     public const string Disclaimer =
@@ -332,10 +333,11 @@ public sealed partial class KycSessionService(
         var (session, runtime) = await LoadAsync(id, ct);
         if (runtime.IsTerminal) return false;
         runtime.Expire(reason);
-        // The deletion schedule is recorded with the expiry itself.
-        if (runtime.CompletedAt is { } expiredAt) sessions.AddExpiredPurge(ExpiredEvidenceService.NewRecord(id, expiredAt, retentionOptions.Value));
+        // The deletion schedule is recorded with the expiry itself. A case sent to a person instead has none.
+        if (runtime.Status == SessionStatus.EXPIRED && runtime.CompletedAt is { } expiredAt)
+            sessions.AddExpiredPurge(ExpiredEvidenceService.NewRecord(id, expiredAt, retentionOptions.Value));
         await SaveAsync(session, runtime, ct);
-        logger.LogInformation("KYC session {Reference} expired: {Reason}", session.Reference, reason);
+        logger.LogInformation("KYC session {Reference} closed by the expiry sweep as {Status}: {Reason}", session.Reference, runtime.Status, reason);
         return true;
     }
 
@@ -398,8 +400,13 @@ public sealed partial class KycSessionService(
         {
             warnings.Add("Document text was read by a local OCR engine. It has not been verified with the issuing authority.");
             // Name only what really was simulated: the face comparison and the automated liveness check are not mocks.
-            var simulated = results.Where(r => r.IsMock && r.CheckType is CheckType.FACE_MATCH or CheckType.LIVENESS or CheckType.FRAUD_DETECTION)
-                .Select(r => r.CheckType switch { CheckType.FACE_MATCH => "face match", CheckType.LIVENESS => "liveness", _ => "fraud" })
+            var simulated = results.Where(r => r.IsMock && r.CheckType is CheckType.FACE_MATCH or CheckType.LIVENESS or CheckType.FRAUD_DETECTION
+                    or CheckType.DOCUMENT_DETECTION or CheckType.QR_BARCODE)
+                .Select(r => r.CheckType switch
+                {
+                    CheckType.FACE_MATCH => "face match", CheckType.LIVENESS => "liveness", CheckType.DOCUMENT_DETECTION => "document detection",
+                    CheckType.QR_BARCODE => "QR code", _ => "fraud",
+                })
                 .Distinct().ToList();
             warnings.Add(simulated.Count == 0 ? "No identity has been verified."
                 : $"The {string.Join(", ", simulated)} check(s) were performed by MOCK services. No identity has been verified.");
@@ -442,7 +449,7 @@ public sealed partial class KycSessionService(
         {
             if (runtime.CurrentStation == StationKey.VERIFICATION_RESULT)
             {
-                runtime.FinalizeResult();
+                runtime.FinalizeResult(await approvalGate.BlockersAsync(session.Id, ct));
                 break;
             }
 
@@ -618,7 +625,7 @@ public sealed partial class KycSessionService(
         e.OccurredAt);
 
     public static CheckResultDto ToDto(VerificationResult r) =>
-        new CheckResultDto(r.CheckType, r.Station, r.Status, r.Score, r.Threshold, r.Summary, r.IsMock, r.Attempt, r.CreatedAt).WithFaceMatchOutcome(r);
+        new CheckResultDto(r.CheckType, r.Station, r.IsMock ? CheckStatus.SIMULATED : r.Status, r.Score, r.Threshold, r.Summary, r.IsMock, r.Attempt, r.CreatedAt).WithFaceMatchOutcome(r);
 
     private static string HashToken(string token) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 

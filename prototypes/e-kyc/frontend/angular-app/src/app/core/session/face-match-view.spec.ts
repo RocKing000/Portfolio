@@ -28,7 +28,7 @@ describe('faceMatchView', () => {
   });
 
   it('sends every outcome other than a match to a reviewer, never to a rejection or a recapture', () => {
-    const outcomes: FaceMatchOutcome[] = ['NO_MATCH', 'INCONCLUSIVE', 'PORTRAIT_NOT_FOUND', 'FACE_NOT_FOUND', 'MULTIPLE_FACES', 'PROCESSING_ERROR'];
+    const outcomes: FaceMatchOutcome[] = ['NO_MATCH', 'INCONCLUSIVE', 'PORTRAIT_NOT_FOUND', 'FACE_NOT_FOUND', 'MULTIPLE_FACES', 'PROCESSING_ERROR', 'UNAVAILABLE'];
     for (const o of outcomes) {
       const v = faceMatchView(check(o));
       expect(v.state).toBe('MANUAL_REVIEW');
@@ -46,7 +46,7 @@ describe('faceMatchView', () => {
   });
 
   it('never exposes a score, percentage or threshold for any outcome', () => {
-    const outcomes: FaceMatchOutcome[] = ['MATCH', 'NO_MATCH', 'INCONCLUSIVE', 'PORTRAIT_NOT_FOUND', 'FACE_NOT_FOUND', 'MULTIPLE_FACES', 'PROCESSING_ERROR'];
+    const outcomes: FaceMatchOutcome[] = ['MATCH', 'NO_MATCH', 'INCONCLUSIVE', 'PORTRAIT_NOT_FOUND', 'FACE_NOT_FOUND', 'MULTIPLE_FACES', 'PROCESSING_ERROR', 'UNAVAILABLE'];
     for (const o of outcomes) {
       const v = faceMatchView(check(o, { score: 0.97, threshold: 0.4 }));
       expect(v.showScore).toBe(false);

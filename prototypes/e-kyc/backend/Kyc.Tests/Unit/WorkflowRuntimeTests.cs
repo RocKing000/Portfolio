@@ -97,7 +97,7 @@ public class WorkflowRuntimeTests
         rt.RecordCapture(EvidenceType.SELFIE);
         rt.PassAutomaticStation("ok");
         Assert.Equal(StationKey.VERIFICATION_RESULT, rt.CurrentStation);
-        rt.FinalizeResult();
+        rt.FinalizeResult([]);
 
         Assert.Equal(SessionStatus.COMPLETED, rt.Status);
         Assert.Equal(VerificationOutcome.DEMO_PASSED, rt.Outcome);
@@ -138,14 +138,14 @@ public class WorkflowRuntimeTests
 
         rt.RecordCapture(EvidenceType.SELFIE);
         rt.PassAutomaticStation("ok");
-        rt.FinalizeResult();
+        rt.FinalizeResult([]);
         Assert.Equal(SessionStatus.MANUAL_REVIEW, rt.Status);
         Assert.Equal(VerificationOutcome.MANUAL_REVIEW, rt.Outcome);
         Assert.Contains(KycEventType.MANUAL_REVIEW_REQUIRED, Types(rt));
     }
 
     [Fact]
-    public void Exhausted_retries_with_fail_action_fails_session()
+    public void A_failed_biometric_check_is_never_an_automated_rejection()
     {
         var rt = Started(Snapshots.Default(s => s.Key == StationKey.BIOMETRIC_VERIFICATION
             ? s with { MaxRetries = 0, FailureAction = FailureAction.FAIL_SESSION } : s));
@@ -154,13 +154,12 @@ public class WorkflowRuntimeTests
         rt.PassAutomaticStation("ok");
         rt.RecordCapture(EvidenceType.SELFIE);
 
-        Assert.Equal(FailureResolution.SessionFailed, rt.FailAutomaticStation("No match"));
-        Assert.Equal(SessionStatus.FAILED, rt.Status);
-        Assert.Equal(VerificationOutcome.DEMO_FAILED, rt.Outcome);
-        Assert.Equal(StationStatus.FAILED, rt[StationKey.BIOMETRIC_VERIFICATION].Status);
-        Assert.Equal(StationStatus.FAILED, rt[StationKey.VERIFICATION_RESULT].Status);
-        Assert.Contains(KycEventType.KYC_FAILED, Types(rt));
-        Assert.Throws<WorkflowViolationException>(() => rt.Cancel("late"));
+        // Even with the station configured to fail the session.
+        Assert.Equal(FailureResolution.ManualReview, rt.FailAutomaticStation("No match"));
+        Assert.Equal(StationStatus.MANUAL_REVIEW, rt[StationKey.BIOMETRIC_VERIFICATION].Status);
+        rt.FinalizeResult([]);
+        Assert.Equal(VerificationOutcome.MANUAL_REVIEW, rt.Outcome);
+        Assert.DoesNotContain(KycEventType.KYC_FAILED, Types(rt));
     }
 
     [Fact]
@@ -204,15 +203,15 @@ public class WorkflowRuntimeTests
     }
 
     [Fact]
-    public void Another_capture_station_still_fails_when_its_retries_are_exhausted()
+    public void Another_capture_station_out_of_retries_waits_for_a_person()
     {
         var rt = Started(Snapshots.Default(s => s.Key == StationKey.DOCUMENT_CAPTURE ? s with { IsEnabled = false }
             : s.Key == StationKey.DOCUMENT_VERIFICATION ? s with { IsEnabled = false }
             : s.Key == StationKey.SELFIE_CAPTURE ? s with { MaxRetries = 0, TimeoutSeconds = 60 } : s));
         _clock.Advance(TimeSpan.FromSeconds(61));
         Assert.True(rt.CheckTimeout());
-        Assert.Equal(SessionStatus.FAILED, rt.Status);
-        Assert.Contains(KycEventType.KYC_FAILED, Types(rt));
+        Assert.Equal(SessionStatus.MANUAL_REVIEW, rt.Status);
+        Assert.DoesNotContain(KycEventType.KYC_FAILED, Types(rt));
     }
 
     [Fact]
@@ -236,7 +235,7 @@ public class WorkflowRuntimeTests
         rt.PassAutomaticStation("ok");
         rt.RecordCapture(EvidenceType.SELFIE);
         rt.PassAutomaticStation("ok");
-        rt.FinalizeResult();
+        rt.FinalizeResult([]);
         Assert.Equal(VerificationOutcome.MANUAL_REVIEW, rt.Outcome);
     }
 

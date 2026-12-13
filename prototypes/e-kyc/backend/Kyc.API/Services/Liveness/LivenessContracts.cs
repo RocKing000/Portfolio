@@ -28,6 +28,8 @@ public static class LivenessMessages
     public static string For(LivenessOutcome outcome, string? primaryReason) => (outcome, primaryReason) switch
     {
         (LivenessOutcome.LIVE_CONFIRMED, _) => "Liveness confirmed for this check. Your face has not been matched to your passport photo.",
+        (LivenessOutcome.RETRY_REQUIRED, LivenessReasons.AttemptsExhausted) => "There are no automated attempts left. Ask a person to complete this step.",
+        (_, LivenessReasons.AttemptsExhausted) => "We could not confirm liveness automatically. A reviewer will look at this session.",
         (_, LivenessReasons.NoFace) => "We could not see a face. Centre your face in the frame and try again.",
         (_, LivenessReasons.MultipleFaces) => "More than one face was visible. Make sure only you are in the frame.",
         (_, LivenessReasons.FaceTooSmall) => "Move a little closer to the camera and try again.",

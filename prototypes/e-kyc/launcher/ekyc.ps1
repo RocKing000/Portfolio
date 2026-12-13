@@ -345,6 +345,17 @@ function Invoke-Start {
   # Wire the chosen ports together (environment variables override appsettings.json; nothing on disk is changed).
   $env:EKYC_AI_PORT = "$ProcessingPort"
   $env:Processing__BaseUrl = "http://127.0.0.1:$ProcessingPort/"
+  # Decision D11: the API authenticates to the processing service with a key both read from EKYC_SERVICE_KEY. It is created
+  # once and kept in .local, so that a service restarted on its own still matches the one left running.
+  $serviceKeyFile = Join-Path $LocalDir 'processing-service.key'
+  if (-not (Test-Path $serviceKeyFile)) {
+    New-Item -ItemType Directory -Force -Path $LocalDir | Out-Null
+    $bytes = New-Object byte[] 32
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
+    [System.IO.File]::WriteAllText($serviceKeyFile, [Convert]::ToBase64String($bytes))
+  }
+  $env:EKYC_SERVICE_KEY = ([System.IO.File]::ReadAllText($serviceKeyFile)).Trim()
   $env:Cors__AllowedOrigins__0 = "http://localhost:$WebPort"
   # Dev-server proxy for /api, /health and /swagger -> the API port (the committed proxy.conf.json is left untouched).
   $proxy = [ordered]@{}

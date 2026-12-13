@@ -26,6 +26,8 @@ public sealed record RequirementWork(RequirementSnapshot Requirement, IReadOnlyL
 /// </summary>
 public sealed class RequirementDocumentVerifier(IProcessingClient processing, IDocumentOcrService ocr)
 {
+    /// <summary>The reading itself was unavailable or unsupported: the document is unverified and held for a person.</summary>
+    public const string DocumentNotRead = "PROCESSING_UNAVAILABLE";
 
     public async Task<StepOutcome> ExecuteAsync(StationExecutionContext ctx, CancellationToken ct)
     {
@@ -66,24 +68,45 @@ public sealed class RequirementDocumentVerifier(IProcessingClient processing, ID
         // Idempotent: the same evidence is never analysed twice (a retry after another requirement failed, or after an outage).
         var result = await ocr.FindForRequirementEvidenceAsync(ctx.Session.Id, req.Key, frontSide.EvidenceId, backSide?.EvidenceId, ct);
         var reused = result is not null;
+        // A reading saved before its checks finished (a later call was unavailable) has no outcome yet. It is picked up again:
+        // the same evidence cannot be recorded twice.
+        if (result is null && await ocr.FindForAttemptAsync(ctx.Session.Id, ctx.Attempt, frontSide.EvidenceId, ct) is { } unfinished
+            && unfinished.RequirementKey == req.Key && unfinished.BackEvidenceId == backSide?.EvidenceId)
+            result = unfinished;
         DocumentAnalyzeResponse? response = null;
+        // Checks with no answer (D7): each sends the requirement to a person, never to a pass or a retake.
+        List<string> unanswered = [];
+
+        var requestId = $"{ctx.Session.Reference}-R{index}-{ctx.Attempt}";
+        // Until an outcome is recorded every check runs, so a missing detection answer is not forgotten on a retry.
+        if (result?.RequirementOutcome is null)
+        {
+            var front = await ctx.ReadEvidenceAsync(frontSide.EvidenceId, ct);
+            var detection = await processing.DetectDocumentAsync(new(requestId, StationExecutionContext.Payload(front), ctx.Scenario), ct);
+            if (ctx.DetectionDoubt(detection, tag) is not null)
+                unanswered.Add("DOCUMENT_CAPTURE_DOUBTFUL");
+            else if (detection.NotAnswered)
+            {
+                ctx.CouldNotCheck(CheckType.DOCUMENT_DETECTION, detection, "Document detection", tag);
+                unanswered.Add("DOCUMENT_DETECTION_NOT_PERFORMED");
+            }
+            else
+            {
+                ctx.AddResult(CheckType.DOCUMENT_DETECTION, detection.DocumentDetected ? CheckStatus.PASSED : CheckStatus.FAILED, null, null, detection,
+                    tag + (detection.DocumentDetected ? "Document detected" : "No document detected"));
+                if (!detection.DocumentDetected)
+                {
+                    var issues = detection.Quality?.Issues is { Count: > 0 } q ? $" ({string.Join(", ", q)})" : "";
+                    return Done(ctx, req, RequirementOutcomeKind.RECAPTURE, ["NO_DOCUMENT_DETECTED"],
+                        $"No {req.Name} was detected in the image{issues}. Please retake it.", null, false);
+                }
+            }
+        }
 
         if (result is null)
         {
             var front = await ctx.ReadEvidenceAsync(frontSide.EvidenceId, ct);
             var back = backSide is null ? null : await ctx.ReadEvidenceAsync(backSide.EvidenceId, ct);
-            var requestId = $"{ctx.Session.Reference}-R{index}-{ctx.Attempt}";
-
-            var detection = await processing.DetectDocumentAsync(new(requestId, StationExecutionContext.Payload(front), ctx.Scenario), ct);
-            ctx.AddResult(CheckType.DOCUMENT_DETECTION, detection.DocumentDetected ? CheckStatus.PASSED : CheckStatus.FAILED, null, null, detection,
-                tag + (detection.DocumentDetected ? "Document detected" : "No document detected"));
-            if (!detection.DocumentDetected)
-            {
-                var issues = detection.Quality?.Issues is { Count: > 0 } q ? $" ({string.Join(", ", q)})" : "";
-                return Done(ctx, req, RequirementOutcomeKind.RECAPTURE, ["NO_DOCUMENT_DETECTED"],
-                    $"No {req.Name} was detected in the image{issues}. Please retake it.", null, false);
-            }
-
             ctx.Runtime.RecordActivity(KycEventType.OCR_STARTED, "OCR started", new { requirementKey = req.Key, sides = backSide is null ? 1 : 2 });
             var images = new List<AnalyzeImage> { new("FRONT", StationExecutionContext.Payload(front)) };
             if (back is not null) images.Add(new("BACK", StationExecutionContext.Payload(back)));
@@ -104,6 +127,12 @@ public sealed class RequirementDocumentVerifier(IProcessingClient processing, ID
                     _ => $"The photo of the {req.Name} could not be read. Please retake it.",
                 }, null, false);
             }
+            if (response.Unavailable)
+            {
+                // Nothing was read, so no reading is stored and there is nothing to judge.
+                ctx.CouldNotCheck(CheckType.OCR, new OcrSummaryResponse { Status = response.Status, IsMock = response.IsMock, Provider = response.Provider }, "Document reading", tag);
+                return Done(ctx, req, RequirementOutcomeKind.REVIEW, [DocumentNotRead], "", null, false);
+            }
             result = await ocr.RecordAsync(ctx.Session.Id, ctx.Attempt, frontSide.EvidenceId, backSide?.EvidenceId, response, ct, req.Key);
         }
 
@@ -112,8 +141,9 @@ public sealed class RequirementDocumentVerifier(IProcessingClient processing, ID
         List<string> recapture = [], review = [];
         var outcome = Judge(ctx, req, result, recapture, review);
 
-        // Simulated (mock) checks, unchanged from Phase 1, run only for a fresh analysis that otherwise passed.
-        if (!reused && outcome == RequirementOutcomeKind.PASSED && response is not null)
+        // Simulated (mock) checks, unchanged from Phase 1, run for an analysis that otherwise passed and has no recorded outcome
+        // yet. That includes a retry after one of them was unavailable: it must not be skipped just because the reading is reused.
+        if (result.RequirementOutcome is null && outcome == RequirementOutcomeKind.PASSED)
         {
             var docType = result.DocumentType!;
             if (backSide is not null)
@@ -121,18 +151,39 @@ public sealed class RequirementDocumentVerifier(IProcessingClient processing, ID
                 var back = await ctx.ReadEvidenceAsync(backSide.EvidenceId, ct);
                 var qr = await processing.ReadQrBarcodeAsync(
                     new($"{ctx.Session.Reference}-R{index}-{ctx.Attempt}", StationExecutionContext.Payload(back), ctx.Scenario, docType, "BACK"), ct);
-                ctx.AddResult(CheckType.QR_BARCODE, qr.CodeDetected ? CheckStatus.PASSED : CheckStatus.SKIPPED, null, null, qr,
-                    tag + (qr.CodeDetected ? $"{qr.Symbology} decoded" : "No QR / barcode present"));
+                if (qr.NotAnswered)
+                {
+                    ctx.CouldNotCheck(CheckType.QR_BARCODE, qr, "The QR / barcode check", tag);
+                    unanswered.Add("QR_CHECK_NOT_PERFORMED");
+                }
+                else
+                    ctx.AddResult(CheckType.QR_BARCODE, qr.CodeDetected ? CheckStatus.PASSED : CheckStatus.SKIPPED, null, null, qr,
+                        tag + (qr.CodeDetected ? $"{qr.Symbology} decoded" : "No QR / barcode present"));
             }
             if (ctx.Config.FraudCheckEnabled)
             {
                 var front = await ctx.ReadEvidenceAsync(frontSide.EvidenceId, ct);
                 var fraud = await processing.DetectFraudAsync(
                     new($"{ctx.Session.Reference}-R{index}-{ctx.Attempt}", StationExecutionContext.Payload(front), ctx.Scenario, docType, "FRONT"), ct);
-                var status = fraud.RiskLevel switch { "HIGH" => CheckStatus.FAILED, "MEDIUM" => CheckStatus.WARNING, _ => CheckStatus.PASSED };
-                ctx.AddResult(CheckType.FRAUD_DETECTION, status, fraud.RiskScore, null, fraud, tag + $"Risk {fraud.RiskLevel}");
-                if (fraud.RiskLevel == "HIGH") { review.Add("FRAUD_SIGNALS_HIGH_SIMULATED"); outcome = RequirementOutcomeKind.REVIEW; }
+                if (fraud.NotAnswered)
+                {
+                    ctx.CouldNotCheck(CheckType.FRAUD_DETECTION, fraud, "The fraud check", tag);
+                    unanswered.Add("FRAUD_CHECK_NOT_PERFORMED");
+                }
+                else
+                {
+                    var status = fraud.RiskLevel switch { "HIGH" => CheckStatus.FAILED, "MEDIUM" => CheckStatus.WARNING, "LOW" => CheckStatus.PASSED, _ => CheckStatus.INCONCLUSIVE };
+                    ctx.AddResult(CheckType.FRAUD_DETECTION, status, fraud.RiskScore, null, fraud, tag + $"Risk {fraud.RiskLevel}");
+                    if (fraud.RiskLevel == "HIGH") { review.Add("FRAUD_SIGNALS_HIGH_SIMULATED"); outcome = RequirementOutcomeKind.REVIEW; }
+                    else if (status == CheckStatus.INCONCLUSIVE) unanswered.Add("FRAUD_CHECK_INCONCLUSIVE");
+                }
             }
+        }
+
+        if (unanswered.Count > 0 && outcome is RequirementOutcomeKind.PASSED or RequirementOutcomeKind.REVIEW)
+        {
+            review.AddRange(unanswered);
+            outcome = RequirementOutcomeKind.REVIEW;
         }
 
         if (outcome == RequirementOutcomeKind.PASSED && req.ValidationPolicy == "ALWAYS_MANUAL_REVIEW")
@@ -195,6 +246,8 @@ public sealed class RequirementDocumentVerifier(IProcessingClient processing, ID
 
         if (recapture.Count > 0) return RequirementOutcomeKind.RECAPTURE;
 
+        review.AddRange(DocumentAssurance.ReviewReasons(r));
+
         if (r.RecommendedAction == "MANUAL_REVIEW") review.AddRange(Parse(r.ReviewReasonsJson).DefaultIfEmpty("UNCERTAIN_FIELDS"));
         // An unresolved licence expiry never passes automatically, whatever the recommendation.
         if (r.ExpiryStatus == ExpiryStatuses.Unresolved || (r.ExpiryStatus is null && r.DocumentType == DocumentOcrService.DrivingLicence))
@@ -236,7 +289,7 @@ public sealed class RequirementDocumentVerifier(IProcessingClient processing, ID
     {
         var summary = new OcrSummaryResponse
         {
-            Status = result.RecommendedAction switch { "PROCEED" => "SUCCESS", "MANUAL_REVIEW" => "LOW_CONFIDENCE", _ => "FAILED" },
+            Status = result.IsMock ? "SIMULATED" : result.RecommendedAction switch { "PROCEED" => "SUCCESS", "MANUAL_REVIEW" => "LOW_CONFIDENCE", _ => "FAILED" },
             IsMock = result.IsMock, Provider = result.Engine, ProcessingTimeMs = result.TotalMs, OcrResultId = result.Id,
             SchemaVersion = result.SchemaVersion, CatalogueVersion = result.CatalogueVersion, MaskingPolicyVersion = result.MaskingPolicyVersion,
             DocumentType = result.DocumentType, ClassificationConfidence = (double)result.ClassificationConfidence,
@@ -255,7 +308,8 @@ public sealed class RequirementDocumentVerifier(IProcessingClient processing, ID
         if (result.DocumentType == "PASSPORT" && result.Fields.FirstOrDefault(f => f.FieldName == "mrzStatus") is { } mrz)
         {
             var ok = mrz.DisplayValue == "CHECK_DIGITS_VALID";
-            ctx.AddResult(CheckType.MRZ, ok ? CheckStatus.PASSED : CheckStatus.WARNING, null, null, summary,
+            ctx.AddResult(CheckType.MRZ, ok ? CheckStatus.PASSED : mrz.DisplayValue == "CHECK_DIGITS_FAILED" ? CheckStatus.FAILED : CheckStatus.INCONCLUSIVE,
+                null, null, summary,
                 tag + (ok ? "MRZ read by OCR, check digits valid" : $"MRZ {mrz.DisplayValue?.Replace('_', ' ').ToLowerInvariant()}"));
         }
         // Event data holds counts, codes and ids only - never extracted values.

@@ -353,6 +353,7 @@ public sealed partial class KycSessionService
     private static bool ReconcileAfterProcessing(WorkflowRuntime runtime, List<SessionRequirementProgress> rows, IReadOnlyList<RequirementOutcome> outcomes)
     {
         var failing = outcomes.Where(o => o.Kind is RequirementOutcomeKind.RECAPTURE or RequirementOutcomeKind.FAILED).ToDictionary(o => o.Key);
+        HoldUnread(runtime, rows, outcomes);
         if (!runtime.DocumentCaptureOpen)
         {
             // The verification station ran out of retries and sent the case to review: say which documents are unverified.
@@ -411,6 +412,25 @@ public sealed partial class KycSessionService
         RequirementEngine.Evaluate(runtime.Snapshot, ToSideProgress(rows)).Items
             .Where(i => i.State is not (RequirementState.COMPLETE or RequirementState.NOT_NEEDED or RequirementState.SKIPPED or RequirementState.UNVERIFIED))
             .Select(i => i.Requirement.Key).ToList();
+
+    /// <summary>
+    /// A document the service could not read is marked as held for a person, like any other unverified one. That keeps the rules
+    /// which depend on it: an unread driving licence has no established expiry date and cannot be approved.
+    /// </summary>
+    private static void HoldUnread(WorkflowRuntime runtime, List<SessionRequirementProgress> rows, IReadOnlyList<RequirementOutcome> outcomes)
+    {
+        var unread = outcomes.Where(o => o.Codes.Contains(RequirementDocumentVerifier.DocumentNotRead)).Select(o => o.Key).ToHashSet();
+        if (unread.Count == 0) return;
+        foreach (var r in rows.Where(r => unread.Contains(r.RequirementKey) && RequirementEngine.IsDone(r.Status)))
+        {
+            r.Status = RequirementSideStatus.MANUAL_REVIEW;
+            r.LastReasonCode = RequirementDocumentVerifier.DocumentNotRead;
+        }
+        foreach (var key in unread)
+            runtime.RecordActivity(KycEventType.DOCUMENT_UNVERIFIED, $"{key}: unverified, reading was not available",
+                new { requirementKey = key, cause = RequirementDocumentVerifier.DocumentNotRead });
+        if (!runtime.ManualReviewRequired) runtime.RequireManualReview("A document could not be read and is unverified");
+    }
 
     /// <summary>Marks documents unverified, records why, and sends the whole case to a person. Evidence and attempt counts stay.</summary>
     private static void HoldUnverified(WorkflowRuntime runtime, List<SessionRequirementProgress> rows, IReadOnlyCollection<string> keys, string cause)

@@ -48,7 +48,8 @@ def test_contract(service):
     j = r.json()
     assert j["schemaVersion"] == "ocr-result/1.2" and j["catalogueVersion"].startswith("IND-DOCS-")
     assert j["isMock"] is True and j["provider"] == "mock" and j["engine"]["name"] == "mock"
-    assert j["documentType"] == "PAN" and j["recommendedAction"] == "PROCEED" and j["status"] == "SUCCESS"
+    assert j["documentType"] == "PAN" and j["recommendedAction"] == "MANUAL_REVIEW" and j["status"] == "SIMULATED"
+    assert j["reviewReasons"] == ["PAN_STRUCTURE_NOT_ESTABLISHED"]
     assert j["primaryIdentifierField"] == "panNumber"
     f = {x["name"]: x for x in j["fields"]}
     assert {"ocrConfidence", "extractionConfidence", "band", "validationStatus", "required", "sensitivity"} <= f["panNumber"].keys()

@@ -45,3 +45,14 @@ def classify(texts: list[str], catalogue: Catalogue, hint: Optional[str] = None)
     runner_up = max((v for k, v in scores.items() if k != best), default=0.0)
     margin_penalty = 0.5 if runner_up >= top - 1.0 else 1.0  # ambiguous between two types
     return Classification(best, round(min(1.0, top / catalogue.strong_score) * margin_penalty, 3), scores)
+
+
+# Printed on an Indian passport's address page and not, by themselves, on other proofs of address.
+_ADDRESS_PAGE_MARKS = re.compile(r"NAME OF (FATHER|MOTHER|SPOUSE)|LEGAL GUARDIAN|OLD PASSPORT|FILE NO")
+_OTHER_DOCUMENT_MARKS = re.compile(r"UNIQUE IDENTIFICATION|AADHAAR|ELECTION|ELECTORAL|DRIVING LICEN[CS]E|INCOME TAX|ELECTRICITY|\bBILL\b")
+
+
+def is_address_page(texts: list[str]) -> bool:
+    """Is this recognisably a passport address page? Says nothing about whose passport it belongs to, or whether it is genuine."""
+    joined = " ".join(texts).upper()
+    return "ADDRESS" in joined and bool(_ADDRESS_PAGE_MARKS.search(joined)) and not _OTHER_DOCUMENT_MARKS.search(joined)

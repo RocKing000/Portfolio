@@ -52,12 +52,23 @@ public sealed class LivenessRunContext
 /// "delete frames at the final outcome / after one hour when abandoned" is satisfied by construction.
 /// </summary>
 public sealed class LivenessService(KycDbContext db, IProcessingClient processing, IOptions<LivenessOptions> options,
-    TimeProvider clock, ILogger<LivenessService> logger)
+    TimeProvider clock, ApprovedVerificationModels approved, ILogger<LivenessService> logger)
 {
     public const string ContractVersion = "liveness-outcome/1.0";
     private LivenessOptions O => options.Value;
 
     public bool Enabled => O.Enabled;
+
+    /// <summary>
+    /// A PAD result counts only from a model approved in this build (none is). Anything else the analysis service reports is
+    /// treated as no PAD at all: its availability and scores are dropped, so it can neither confirm liveness nor suspect a spoof.
+    /// </summary>
+    private LivenessAssessResponse ApprovedPadOnly(LivenessAssessResponse r) =>
+        !r.Pad.Available || (r.Pad.ModelId is { } id && approved.Pad.Contains(id)) ? r : r with
+        {
+            Pad = r.Pad with { Available = false, Reason = "PAD_MODEL_NOT_APPROVED" },
+            Frames = r.Frames.Select(f => f with { PadScore = null }).ToList(),
+        };
 
     public async Task<LivenessChallengeDto> IssueAsync(Guid sessionId, CancellationToken ct)
     {
@@ -135,8 +146,8 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         {
             using var budget = CancellationTokenSource.CreateLinkedTokenSource(ct);
             budget.CancelAfter(TimeSpan.FromSeconds(O.AssessmentTimeoutSeconds));
-            response = await processing.AssessLivenessAsync(new LivenessAssessRequest(requestId,
-                frames.Select(f => new ImagePayload(Convert.ToBase64String(f), contentType)).ToList(), expected.ToList()), budget.Token);
+            response = ApprovedPadOnly(await processing.AssessLivenessAsync(new LivenessAssessRequest(requestId,
+                frames.Select(f => new ImagePayload(Convert.ToBase64String(f), contentType)).ToList(), expected.ToList()), budget.Token));
             decision = LivenessPolicy.Decide(response, expected, O, frames.Count);
         }
         catch (ProcessingRejectedException)
@@ -174,6 +185,16 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         attempt.ConfidenceJson = JsonSerializer.Serialize(decision.Confidence);
         attempt.CompletedAt = clock.GetUtcNow();
         attempt.EvidenceId = evidenceId;
+        DropFrameHash(attempt);
+    }
+
+    /// <summary>The last-frame hash only serves to skip a repeated frame while the attempt is open; no image hash is kept after.</summary>
+    private static void DropFrameHash(LivenessAttempt a)
+    {
+        if (a.ProgressJson is null) return;
+        var p = ReadProgress(a);
+        p.LastHash = null;
+        a.ProgressJson = WriteProgress(p);
     }
 
     public async Task<LivenessStatusDto> StatusAsync(Guid sessionId, CancellationToken ct)
@@ -274,8 +295,8 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         {
             using var budget = CancellationTokenSource.CreateLinkedTokenSource(ct);
             budget.CancelAfter(TimeSpan.FromSeconds(O.AssessmentTimeoutSeconds));
-            var response = await processing.AssessLivenessAsync(new LivenessAssessRequest(requestId,
-                [new ImagePayload(Convert.ToBase64String(image.Content), image.ContentType)], null), budget.Token);
+            var response = ApprovedPadOnly(await processing.AssessLivenessAsync(new LivenessAssessRequest(requestId,
+                [new ImagePayload(Convert.ToBase64String(image.Content), image.ContentType)], null), budget.Token));
             return (response.Frames.FirstOrDefault(), response);
         }
         catch (Exception ex) when (ex is ProcessingUnavailableException or ProcessingRejectedException or OperationCanceledException or HttpRequestException
@@ -305,12 +326,13 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
             : decision.Reasons.Contains(LivenessReasons.PadBonaFide) ? PadStates.Confirmed
             : decision.Reasons.Contains(LivenessReasons.PadScoreLow) || decision.Reasons.Contains(LivenessReasons.PadScoreBorderline) ? PadStates.NotConfirmed
             : PadStates.Unavailable;
+        var canRetry = decision is { Outcome: LivenessOutcome.RETRY_REQUIRED } && a.AttemptNumber < O.MaxAttempts;
         return new LivenessStreamDto(a.ChallengeId, a.AttemptNumber, O.MaxAttempts, state,
-            decision is null ? LivenessStreamMachine.Instruction(p) : captured ? "Your selfie has been captured." : "Let us try again.",
+            decision is null ? LivenessStreamMachine.Instruction(p) : captured ? "Your selfie has been captured."
+                : canRetry ? "Let us try again." : "The automated check has stopped.",
             LivenessStreamMachine.HintText(hint),
             decision is null && p.Phase != StreamPhase.NEUTRAL && p.Phase != StreamPhase.CAPTURE ? p.CurrentAction : null,
-            p.Index, p.Actions.Count, captured,
-            decision is { Outcome: LivenessOutcome.RETRY_REQUIRED } && a.AttemptNumber < O.MaxAttempts,
+            p.Index, p.Actions.Count, captured, canRetry,
             pad, decision?.Outcome.ToString(),
             decision is null ? null : LivenessMessages.For(decision.Outcome, decision.PrimaryReason),
             p.LastSequence + 1, a.ExpiresAt, "liveness-stream/1.0");
@@ -333,6 +355,7 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         a.Outcome = nameof(LivenessOutcome.RETRY_REQUIRED);
         a.ReasonCodesJson = JsonSerializer.Serialize(new[] { LivenessReasons.ChallengeExpired });
         a.CompletedAt = now;
+        DropFrameHash(a);
     }
 
     private LivenessChallengeDto ToChallenge(LivenessAttempt a) => new(a.ChallengeId, a.AttemptNumber, O.MaxAttempts, a.ExpiresAt,

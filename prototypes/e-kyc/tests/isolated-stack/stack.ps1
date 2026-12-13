@@ -21,6 +21,9 @@ $ldf = Join-Path $demo 'db\EKyc_OcrDemo_log.ldf'
 if ($LASTEXITCODE -ne 0) { throw 'could not create or reach the test database' }
 
 # Everything stateful is redirected: nothing of the development database, storage, keys or credentials file is used.
+# The processing service accepts only callers with this key. This is a synthetic test stack, so mock providers may answer.
+$env:EKYC_SERVICE_KEY = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+$env:EKYC_SYNTHETIC_TEST_MODE = 'true'
 $env:ConnectionStrings__KycDatabase = 'Server=(localdb)\MSSQLLocalDB;Database=EKyc_OcrDemo;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True'
 $env:Storage__RootPath = Join-Path $demo 'storage'
 $env:Storage__EncryptionKeyFile = Join-Path $demo 'evidence.key'

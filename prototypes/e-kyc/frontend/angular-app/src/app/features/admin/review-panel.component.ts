@@ -3,7 +3,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output, si
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ReviewApiService } from '../../core/api/api.services';
-import { ApiError, OcrResult, ReviewAction, ReviewRecord, ReviewStatus, SessionStatus } from '../../core/models/api.models';
+import { ApiError, Evidence, OcrResult, ReviewAction, ReviewActionRequest, ReviewContext, ReviewRecord, ReviewStatus, SessionStatus } from '../../core/models/api.models';
+import { REASON_CATEGORY_VALUES, ReasonCategory } from '../../core/models/programme-contracts';
 import { IconComponent } from '../../shared/components/icon.component';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
 
@@ -12,11 +13,19 @@ const ACTION_LABEL: Record<ReviewAction, string> = {
   APPROVE: 'Approved',
   REJECT: 'Rejected',
   REQUEST_INFO: 'Requested information',
+  RECOMMEND_APPROVAL: 'Recommended approval',
+  RECOMMEND_REJECTION: 'Recommended rejection',
+  REQUEST_EXCEPTION: 'Requested exceptional approval',
+  APPROVE_EXCEPTION: 'Approved by exception (second approval)',
+  REFUSE_EXCEPTION: 'Refused exceptional approval',
 };
 
+const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLowerCase().replaceAll('_', ' ');
+
 /**
- * Reviewer workspace on the session detail page: decision form (approve or reject, each with a comment), free comments
- * and the immutable review history. Extracted values cannot be edited.
+ * Staff workspace on the session detail page. Operators comment and recommend; reviewers decide, and approving over checks
+ * that did not pass needs a second reviewer. The server enforces every rule; without its context no decision is offered.
+ * Extracted values cannot be edited.
  */
 @Component({
   selector: 'app-review-panel',
@@ -31,13 +40,58 @@ const ACTION_LABEL: Record<ReviewAction, string> = {
 
       <div class="body">
         @if (canDecide()) {
-          <p class="lead">The automated (simulated) checks flagged this session. Inspect the evidence, extracted data and checks, then decide.</p>
+          <p class="lead">Inspect the evidence, extracted data and checks, then decide.</p>
+        } @else if (recommendOnly()) {
+          <p class="lead" data-testid="review-recommend-only">You can examine, comment and recommend. A reviewer (administrator) decides.</p>
+        } @else if (awaiting() && !context()) {
+          <p class="lead" role="alert" data-testid="review-no-context">The approval checks could not be loaded, so no decision is offered. Reload the page.</p>
         } @else if (reviewStatus() === 'INFO_REQUESTED') {
           <p class="lead">Waiting for the applicant to provide the requested information. The session returns to the queue afterwards.</p>
         }
 
+        @if (awaiting() && context(); as c) {
+          @if (c.approvalUnavailable) {
+            <div class="alert alert-danger" role="alert" data-testid="review-originals-gone">{{ c.approvalUnavailable }}</div>
+          }
+          @if (c.blockers.length) {
+            <div class="blockers" data-testid="review-blockers">
+              <strong>Not passed. Approval is only possible as an exception with a second approver.</strong>
+              <ul>
+                @for (b of c.blockers; track b.code) {
+                  <li><app-status-badge [status]="b.outcome" /> {{ b.explanation }} <code>{{ b.code }}</code></li>
+                }
+              </ul>
+            </div>
+          }
+          @if (c.pendingException; as p) {
+            <div class="alert alert-warning" data-testid="review-pending-exception">
+              <strong>Awaiting second approval.</strong> {{ p.requestedBy }} requested an exceptional approval
+              on {{ p.requestedAt | date: 'medium' }}@if (p.reasonCategory) { ({{ reasonText(p.reasonCategory) }}) }.
+              <p class="comment">{{ p.explanation }}</p>
+              <p class="small">Images cited: {{ cited(p.evidenceRefs) }}</p>
+              @if (p.requestedByYou) { <p class="small" data-testid="review-own-request">You cannot approve or refuse your own request. Another reviewer must.</p> }
+            </div>
+          }
+          <label class="field">
+            <span>Reason category <em>(required to reject or to request an exception)</em></span>
+            <select class="input" [(ngModel)]="reasonCategory" name="reasonCategory" data-testid="review-reason">
+              <option value="">Choose…</option>
+              @for (r of reasons; track r) { <option [value]="r">{{ reasonText(r) }}</option> }
+            </select>
+          </label>
+          <fieldset class="field" data-testid="review-evidence">
+            <legend>Images you examined <em>(required to approve)</em></legend>
+            @for (e of citable(); track e.id) {
+              <label class="check">
+                <input type="checkbox" [checked]="selected().has(e.id)" (change)="toggle(e.id)" [attr.data-evidence]="e.id" />
+                {{ evidenceLabel(e) }}
+              </label>
+            } @empty { <span class="muted">No current image of this case exists, so it cannot be approved.</span> }
+          </fieldset>
+        }
+
         <label class="field">
-          <span>Reviewer comment <em>(internal, required)</em></span>
+          <span>Comment or explanation <em>(internal, required; say what you examined and why. No identification numbers.)</em></span>
           <textarea class="input" rows="3" maxlength="2000" [(ngModel)]="comment" name="comment" data-testid="review-comment"
                     placeholder="What did you check and why did you decide this way?"></textarea>
         </label>
@@ -59,13 +113,25 @@ const ACTION_LABEL: Record<ReviewAction, string> = {
 
         <div class="actions">
           @if (canDecide()) {
-            <button type="button" class="btn btn-success" (click)="submit('APPROVE')" [disabled]="busy() || licenceExpired() || expiryUnresolved()"
-                    [title]="licenceExpired() ? 'An expired driving licence cannot be approved' : expiryUnresolved() ? 'The licence expiry is not established' : ''" data-testid="review-approve">
-              <app-icon name="check" [size]="16" /> Approve
-            </button>
+            @if (context()!.pendingException; as p) {
+              @if (!p.requestedByYou) {
+                <button type="button" class="btn btn-success" (click)="submit('APPROVE_EXCEPTION')" [disabled]="busy() || approvalImpossible()" data-testid="review-approve-exception">
+                  <app-icon name="check" [size]="16" /> Approve the exception
+                </button>
+                <button type="button" class="btn btn-ghost" (click)="submit('REFUSE_EXCEPTION')" [disabled]="busy()" data-testid="review-refuse-exception">Refuse the exception</button>
+              }
+            } @else {
+              <button type="button" class="btn btn-success" (click)="submit(approveAction())" [disabled]="busy() || approvalImpossible()"
+                      [title]="licenceExpired() ? 'An expired driving licence cannot be approved' : expiryUnresolved() ? 'The licence expiry is not established' : ''" data-testid="review-approve">
+                <app-icon name="check" [size]="16" /> {{ context()!.exceptionRequired ? 'Request exceptional approval' : 'Approve' }}
+              </button>
+            }
             <button type="button" class="btn btn-danger" (click)="submit('REJECT')" [disabled]="busy()" data-testid="review-reject">
               <app-icon name="x" [size]="16" /> Reject
             </button>
+          } @else if (recommendOnly()) {
+            <button type="button" class="btn" (click)="submit('RECOMMEND_APPROVAL')" [disabled]="busy()" data-testid="review-recommend-approval">Recommend approval</button>
+            <button type="button" class="btn" (click)="submit('RECOMMEND_REJECTION')" [disabled]="busy()" data-testid="review-recommend-rejection">Recommend rejection</button>
           }
           <span class="grow"></span>
           <button type="button" class="btn btn-ghost" (click)="submit('COMMENT')" [disabled]="busy()" data-testid="review-add-comment">Add comment only</button>
@@ -110,10 +176,16 @@ const ACTION_LABEL: Record<ReviewAction, string> = {
     .history h3 { font-size: 13px; margin: 0 0 8px; }
     ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     li { padding: 8px 10px; border-radius: 8px; background: var(--c-surface-2); border-left: 3px solid var(--c-pending); font-size: 12.5px; }
-    li[data-action='APPROVE'] { border-left-color: var(--c-success); }
+    li[data-action='APPROVE'], li[data-action='APPROVE_EXCEPTION'] { border-left-color: var(--c-success); }
     li[data-action='REJECT'] { border-left-color: var(--c-danger); }
     li[data-action='REQUEST_INFO'] { border-left-color: var(--c-warning); }
     .comment { margin: 4px 0 0; white-space: pre-wrap; }
+    .blockers { font-size: 12.5px; }
+    .blockers ul { list-style: none; margin: 6px 0 0; padding: 0; }
+    .blockers li { border-left-color: var(--c-warning); margin-bottom: 4px; }
+    .blockers code { font-size: 11px; color: var(--c-muted); }
+    fieldset.field { border: 1px solid var(--c-border); border-radius: 8px; margin: 0; }
+    .check { font-weight: 400; display: flex; gap: 6px; align-items: center; }
     .to-applicant { margin: 4px 0 0; }
     .small { font-size: 11.5px; margin: 4px 0 0; }
   `,
@@ -127,6 +199,9 @@ export class ReviewPanelComponent {
   readonly history = input.required<ReviewRecord[]>();
   /** Current OCR result of the session (expiry status of a driving licence, rule R1). */
   readonly ocr = input<OcrResult | null>(null);
+  /** The server's decision context; null while unknown, which offers no decision. */
+  readonly context = input<ReviewContext | null>(null);
+  readonly evidence = input<Evidence[]>([]);
   /** Emitted after every successful action so the page reloads the session. */
   readonly changed = output<ReviewRecord>();
 
@@ -134,6 +209,11 @@ export class ReviewPanelComponent {
   readonly error = signal<string | null>(null);
   readonly done = signal<string | null>(null);
   comment = '';
+  reasonCategory: ReasonCategory | '' = '';
+  readonly reasons = REASON_CATEGORY_VALUES;
+  readonly reasonText = reasonText;
+  readonly selected = signal<ReadonlySet<string>>(new Set<string>());
+  readonly citable = computed(() => this.evidence().filter((e) => e.isCurrent && !e.deletedAt));
 
   readonly licenceExpired = computed(() => this.ocr()?.expiryStatus === 'EXPIRED');
   readonly expiryUnresolved = computed(() => {
@@ -141,13 +221,36 @@ export class ReviewPanelComponent {
     return !!o && (o.expiryStatus === 'UNRESOLVED' || (o.documentType === 'DRIVING_LICENSE' && !o.expiryStatus));
   });
 
-  readonly canDecide = computed(() => this.reviewStatus() === 'PENDING' && this.sessionStatus() === 'MANUAL_REVIEW');
+  readonly awaiting = computed(() => this.reviewStatus() === 'PENDING' && this.sessionStatus() === 'MANUAL_REVIEW');
+  readonly canDecide = computed(() => this.awaiting() && this.context()?.canDecide === true);
+  readonly recommendOnly = computed(() => this.awaiting() && this.context()?.canDecide === false);
+  readonly approveAction = computed<ReviewAction>(() => (this.context()?.exceptionRequired === false ? 'APPROVE' : 'REQUEST_EXCEPTION'));
+  readonly approvalImpossible = computed(
+    () => this.licenceExpired() || this.expiryUnresolved() || !!this.context()?.approvalUnavailable,
+  );
   readonly reviewLabel = computed(() => ({
     NOT_REQUIRED: 'NOT REQUIRED', PENDING: 'AWAITING DECISION', INFO_REQUESTED: 'INFO REQUESTED', APPROVED: 'APPROVED', REJECTED: 'REJECTED',
   })[this.reviewStatus()]);
 
   actionLabel(a: ReviewAction): string {
     return ACTION_LABEL[a];
+  }
+
+  toggle(id: string): void {
+    this.selected.update((s) => {
+      const next = new Set(s);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }
+
+  evidenceLabel(e: Evidence): string {
+    return `${e.evidenceType.replaceAll('_', ' ').toLowerCase()} (attempt ${e.attempt})`;
+  }
+
+  cited(ids: string[]): string {
+    const known = this.evidence().filter((e) => ids.includes(e.id)).map((e) => this.evidenceLabel(e));
+    return known.join(', ') || `${ids.length} image(s)`;
   }
 
   async submit(action: ReviewAction): Promise<void> {
@@ -157,18 +260,33 @@ export class ReviewPanelComponent {
       this.error.set('Please enter a reviewer comment (at least 3 characters).');
       return;
     }
-    if (action === 'APPROVE' && this.licenceExpired()) {
+    const approves = action === 'APPROVE' || action === 'APPROVE_EXCEPTION' || action === 'REQUEST_EXCEPTION';
+    if (approves && this.licenceExpired()) {
       this.error.set('An expired driving licence cannot be approved.');
       return;
     }
-    if (action === 'APPROVE' && this.expiryUnresolved()) {
+    if (approves && this.expiryUnresolved()) {
       this.error.set('The licence expiry date could not be established, so it cannot be approved.');
       return;
     }
+    if ((action === 'REJECT' || action === 'REQUEST_EXCEPTION') && !this.reasonCategory) {
+      this.error.set('Choose a reason category.');
+      return;
+    }
+    const evidenceRefs = this.citable().map((e) => e.id).filter((id) => this.selected().has(id));
+    if (approves && !evidenceRefs.length) {
+      this.error.set('Select the images you examined.');
+      return;
+    }
+    const request: ReviewActionRequest = { action, comment: this.comment.trim() };
+    if (this.reasonCategory && action !== 'COMMENT') request.reasonCategory = this.reasonCategory;
+    if (evidenceRefs.length) request.evidenceRefs = evidenceRefs;
     this.busy.set(true);
     try {
-      const record = await firstValueFrom(this.api.act(this.sessionId(), { action, comment: this.comment.trim() }));
+      const record = await firstValueFrom(this.api.act(this.sessionId(), request));
       this.comment = '';
+      this.reasonCategory = '';
+      this.selected.set(new Set<string>());
       this.done.set(action === 'COMMENT' ? 'Comment recorded.' : `${ACTION_LABEL[action]}, recorded in the review history.`);
       this.changed.emit(record);
     } catch (e) {

@@ -242,11 +242,10 @@ try {
     await page.locator('[data-testid="session-row"]', { hasText: reference }).click();
     await page.locator('h1', { hasText: reference }).waitFor();
     await page.locator('text=Event timeline').waitFor();
-    // The automated pass is a final decision: the raw images are already gone.
-    await page.locator('[data-testid="evidence-deleted"]').first().waitFor({ timeout: 15000 });
-    assert.equal(await page.locator('[data-testid="evidence-deleted"]').count(), 3);
-    assert.equal(await page.locator('button', { hasText: 'View image' }).count(), 0, 'no image can be opened after the decision');
-    await page.locator('[data-testid="purge-status"]').waitFor();
+    // Nothing is approved automatically, so the case waits for a person and its images are still there.
+    await page.locator('button', { hasText: 'View image' }).first().waitFor({ timeout: 15000 });
+    assert.equal(await page.locator('button', { hasText: 'View image' }).count(), 3);
+    assert.equal(await page.locator('[data-testid="evidence-deleted"]').count(), 0, 'nothing is deleted before a decision');
     await page.screenshot({ path: join(artifacts, '06-session-detail.png'), fullPage: true });
   });
 
@@ -495,6 +494,11 @@ try {
     await open(ocrRefs.AADHAAR);
     assert.equal(await page.locator('[data-testid="unmask-open"]').count(), 0, 'Aadhaar is never unmaskable');
 
+    // A person decides first: nothing is approved automatically.
+    await open(ocrRefs.PAN);
+    await page.fill('[data-testid="review-comment"]', 'Document read and reviewed; approving (demo).');
+    await page.click('[data-testid="review-approve"]');
+    await page.locator('[data-testid="review-history"] li[data-action="APPROVE"]').waitFor();
     await open(ocrRefs.PAN);
     assert.equal(await page.locator('[data-testid="unmask-open"]').count(), 0, 'a finally decided case has no full number left to reveal');
 

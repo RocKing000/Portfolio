@@ -69,6 +69,8 @@ export class KycJourneyController implements OnDestroy {
   readonly livenessView = signal<LivenessStream | null>(null);
   /** Set when the check stopped and waits for the applicant (try again, or ask for a person). */
   readonly livenessPrompt = signal<{ message: string; canRetry: boolean } | null>(null);
+  /** The server's words for a selfie step that has finished, kept so they can be announced after the step has gone. */
+  readonly livenessOutcome = signal('');
   private livenessRun = 0;
   /** Whether the server has said if liveness is on; until then the selfie is not captured by either path. */
   private readonly livenessKnown = signal(false);
@@ -182,6 +184,7 @@ export class KycJourneyController implements OnDestroy {
         this.preview.set(null);
         this.stopLiveness();
         this.livenessPrompt.set(null);
+        this.livenessOutcome.set('');
         this.autoPaused.set(false);
         this.accepted = null;
         this.resetFallback();
@@ -598,6 +601,7 @@ export class KycJourneyController implements OnDestroy {
     this.notice.set(null);
     this.livenessPrompt.set(null);
     this.livenessView.set(null);
+    this.livenessOutcome.set(liveness.message ?? '');
     void this.store.loadLivenessStatus();
     this.machine.send('FRAME_CAPTURED');
     this.machine.send('CONFIRM');
@@ -795,6 +799,7 @@ export class KycJourneyController implements OnDestroy {
     this.stopLiveness();
     this.stopAutoCapture();
     this.livenessPrompt.set(null);
+    this.livenessOutcome.set('');
     this.camera.stop();
     this.preview.set(null);
     this.infoRequest.set(null);

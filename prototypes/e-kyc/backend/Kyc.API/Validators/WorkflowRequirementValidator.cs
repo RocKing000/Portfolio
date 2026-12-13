@@ -111,6 +111,8 @@ public static partial class WorkflowRequirementValidator
         if (first.SideKey != allowed[0] || !first.IsRequired) errors.Add(new($"{p}.sides", $"The first side must be {allowed[0]} and mandatory."));
         if (r.DocumentType == RequiredDocumentType.PASSPORT && !r.Sides.Any(s => s.SideKey == allowed[1] && s.IsRequired))
             errors.Add(new($"{p}.sides", $"A passport needs both pages: {allowed[1]} must be listed and mandatory."));
+        if (r.DocumentType == RequiredDocumentType.AADHAAR && !r.Sides.Any(s => s.SideKey == allowed[1] && s.IsRequired))
+            errors.Add(new($"{p}.sides", $"An Aadhaar needs both sides: {allowed[1]} must be listed and mandatory."));
     }
 
     private static void CheckThreshold(decimal? value, decimal? stationMin, string field, List<ValidationIssue> errors)

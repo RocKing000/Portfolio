@@ -73,7 +73,7 @@ const OUTCOME_TEXT: Record<string, { title: string; tone: string }> = {
 
       <h3>Biometric checks @if (r.faceMatch?.isMock || r.liveness?.isMock) { <span class="sim">mock services</span> }</h3>
       <div class="bio">
-        <div class="metric" [attr.data-status]="r.faceMatch?.status ?? 'SKIPPED'">
+        <div class="metric" [attr.data-status]="r.faceMatch?.isMock ? 'SIMULATED' : r.faceMatch?.status ?? 'SKIPPED'">
           <span class="eyebrow">Face match</span>
           @if (r.faceMatch; as fm) {
             @if (fm.outcomeCode) {
@@ -82,16 +82,16 @@ const OUTCOME_TEXT: Record<string, { title: string; tone: string }> = {
               <span class="muted" data-testid="face-match-detail">{{ faceMatch().detail }}</span>
             } @else {
             <strong>{{ (fm.score ?? 0) * 100 | number: '1.0-1' }}%</strong>
-            <span class="muted">threshold {{ (fm.threshold ?? 0) * 100 | number: '1.0-0' }}% · {{ fm.status }}</span>
+            <span class="muted">threshold {{ (fm.threshold ?? 0) * 100 | number: '1.0-0' }}% · {{ fm.isMock ? 'SIMULATED' : fm.status }}</span>
             }
           } @else { <strong>-</strong><span class="muted">not performed · your face is not compared with your document photo in this build</span> }
         </div>
-        <div class="metric" [attr.data-status]="r.liveness?.status ?? 'SKIPPED'">
+        <div class="metric" [attr.data-status]="r.liveness?.isMock ? 'SIMULATED' : r.liveness?.status ?? 'SKIPPED'">
           <span class="eyebrow">Liveness</span>
           @if (r.liveness; as lv) {
             @if (lv.score !== null) {
               <strong>{{ lv.score * 100 | number: '1.0-1' }}%</strong>
-              <span class="muted">threshold {{ (lv.threshold ?? 0) * 100 | number: '1.0-0' }}% · {{ lv.status }}</span>
+              <span class="muted">threshold {{ (lv.threshold ?? 0) * 100 | number: '1.0-0' }}% · {{ lv.isMock ? 'SIMULATED' : lv.status }}</span>
             } @else {
               <!-- Phase 3 liveness: outcome and reason codes only. No score is shown and nothing here is an identity match. -->
               <strong data-testid="liveness-summary">{{ lv.summary }}</strong>

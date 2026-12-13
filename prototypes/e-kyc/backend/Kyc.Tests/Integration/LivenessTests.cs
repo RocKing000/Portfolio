@@ -6,6 +6,8 @@ using Kyc.API.DTOs;
 using Kyc.API.Entities;
 using Kyc.API.Models;
 using Kyc.API.Services.Liveness;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,6 +15,12 @@ namespace Kyc.Tests.Integration;
 
 public sealed class LivenessFactory : KycApiFactory
 {
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        base.ConfigureWebHost(builder);
+        builder.ConfigureTestServices(TestPad.Approve);
+    }
+
     protected override IReadOnlyDictionary<string, string?> ExtraSettings => new Dictionary<string, string?>
     {
         ["Liveness:Enabled"] = "true",
@@ -106,7 +114,7 @@ public class LivenessTests(LivenessFactory factory) : IClassFixture<LivenessFact
         var res = await (await SubmitAsync(client, s.Id, ch.ChallengeId)).ReadAsync<LivenessSubmissionResult>();
         Assert.Equal("LIVE_CONFIRMED", res.Liveness.Outcome);
         Assert.False(res.Liveness.IdentityMatched);
-        Assert.Equal(SessionStatus.COMPLETED, res.Session.Status);
+        Assert.Equal(SessionStatus.MANUAL_REVIEW, res.Session.Status); // a PAD model nobody approved decides nothing
 
         var result = await (await client.GetAsync($"/api/kyc/sessions/{s.Id}/result")).ReadAsync<KycResultDto>();
         Assert.Null(result.FaceMatch);                       // no seeded similarity shown as identity verification

@@ -178,7 +178,9 @@ public sealed record ReviewQueueItemDto(
     int WorkflowVersion, string? DocumentType, IReadOnlyList<string> Reasons, int Round,
     DateTimeOffset CreatedAt, DateTimeOffset WaitingSince, long WaitingMinutes = 0,
     // NOT_CONFIGURED (no threshold set), ON_TIME, WARNING or ESCALATED. Display only: nothing happens to a case because of its age.
-    string AgeState = "NOT_CONFIGURED");
+    string AgeState = "NOT_CONFIGURED",
+    // An exceptional approval has been requested and waits for a second person.
+    bool AwaitingSecondApproval = false);
 
 public sealed record ReviewActionRequest(
     ReviewAction Action,
@@ -187,7 +189,27 @@ public sealed record ReviewActionRequest(
     [StringLength(256)] string? ApplicantMessage,
     // Rule R1, APPROVE only: the driving licence's "valid till" date as read by the reviewer from the image, required
     // when OCR could not establish it. A past date blocks approval; an established EXPIRED status cannot be overridden.
-    DateOnly? DocumentExpiryDate = null);
+    DateOnly? DocumentExpiryDate = null,
+    // Required to reject and to request an exceptional approval.
+    Kyc.API.Contracts.V1.ReasonCategory? ReasonCategory = null,
+    // Ids of this case's captured images that were examined; required for any approval.
+    IReadOnlyList<Guid>? EvidenceRefs = null,
+    // COMMENT only: the decision event this note corrects. The earlier event is never changed.
+    Guid? CorrectsEventId = null);
+
+public sealed record ReviewBlockerDto(string Code, Kyc.API.Contracts.V1.CheckOutcome Outcome, string Explanation);
+
+public sealed record PendingExceptionDto(string RequestedBy, bool RequestedByYou, Kyc.API.Contracts.V1.ReasonCategory? ReasonCategory,
+    string Explanation, IReadOnlyList<string> EvidenceRefs, DateTimeOffset RequestedAt);
+
+/// <summary>
+/// What the caller may do with a case and what stands against approving it. <c>Blockers</c> is filled only while the case
+/// awaits a decision; <c>Glossary</c> explains every blocker code, including ones recorded in older timeline entries.
+/// </summary>
+public sealed record ReviewContextDto(
+    Kyc.API.Contracts.V1.CaseState CaseState, bool CanDecide, bool ExceptionRequired, IReadOnlyList<ReviewBlockerDto> Blockers,
+    PendingExceptionDto? PendingException, IReadOnlyDictionary<string, string> Glossary,
+    IReadOnlyList<Kyc.API.Contracts.V1.DecisionEvent> Events, string? ApprovalUnavailable = null);
 
 // evidence lifecycle
 

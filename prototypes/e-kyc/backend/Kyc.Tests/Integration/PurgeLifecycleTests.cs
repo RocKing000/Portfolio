@@ -105,8 +105,8 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         return s;
     }
 
-    private static Task<HttpResponseMessage> DecideAsync(HttpClient staff, Guid id, ReviewAction action = ReviewAction.APPROVE) =>
-        staff.PostAsJsonAsync($"/api/reviews/{id}/actions", new { action = action.ToString(), comment = "Checked the images" });
+    private Task<HttpResponseMessage> DecideAsync(HttpClient staff, Guid id, ReviewAction action = ReviewAction.APPROVE) =>
+        action == ReviewAction.APPROVE ? factory.ApproveByExceptionAsync(staff, id) : staff.RejectAsync(id);
 
     private Task<(int Records, int Files, int UnmaskedText, int MaskedText, int Identifiers)> LeftAsync(Guid id) => WithDb(async db => (
         await db.CapturedEvidence.CountAsync(e => e.KycSessionId == id && e.DeletedAt == null),
@@ -136,7 +136,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
     [InlineData(VerificationOutcome.REVIEW_APPROVED, true)]
     [InlineData(VerificationOutcome.REVIEW_REJECTED, true)]
     [InlineData(VerificationOutcome.DEMO_PASSED, true)]
-    [InlineData(VerificationOutcome.DEMO_FAILED, true)]
+    [InlineData(VerificationOutcome.DEMO_FAILED, false)]
     [InlineData(VerificationOutcome.PENDING, false)]
     [InlineData(VerificationOutcome.MANUAL_REVIEW, false)]
     [InlineData(VerificationOutcome.CANCELLED, false)]
@@ -156,9 +156,10 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         var admin = await Admin();
         (await DecideAsync(admin, id, action)).EnsureSuccessStatusCode();
 
-        Assert.Equal((0, 0, 0, 1, 0), await LeftAsync(id));
+        Assert.Equal((0, 0, 0, 0, 0), await LeftAsync(id));
         var purge = (await PurgeAsync(id))!;
-        Assert.Equal((outcome, CasePurgeStatus.COMPLETED, 1, 3, 2), (purge.Trigger, purge.Status, purge.Attempts, purge.ImagesDeleted, purge.ValuesDeleted));
+        Assert.Equal((outcome, CasePurgeStatus.COMPLETED, 1, 3), (purge.Trigger, purge.Status, purge.Attempts, purge.ImagesDeleted));
+        Assert.True(purge.ValuesDeleted > 2); // the identifier, the unmasked text and, by decision D1, the other personal values
         Assert.Equal(1, await AuditCountAsync("PURGE_REQUIRED", id));
         Assert.Equal(1, await AuditCountAsync("PURGE_COMPLETED", id));
         var detail = await (await admin.GetAsync($"/api/admin/sessions/{id}")).ReadAsync<AdminSessionDetailDto>();
@@ -229,7 +230,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         (await DecideAsync(await Admin(), id)).EnsureSuccessStatusCode(); // the decision stands
 
         // Everything else is destroyed; the one file that could not be is reported, not claimed as deleted.
-        Assert.Equal((1, 1, 0, 1, 0), await LeftAsync(id));
+        Assert.Equal((1, 1, 0, 0, 0), await LeftAsync(id));
         var purge = (await PurgeAsync(id))!;
         Assert.Equal(CasePurgeStatus.INCOMPLETE, purge.Status);
         Assert.Contains("IMAGE_DELETE_FAILED", purge.LastFailure);
@@ -244,7 +245,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         await MakeDueAsync(id);
         await RunWorkerAsync();
 
-        Assert.Equal((0, 0, 0, 1, 0), await LeftAsync(id));
+        Assert.Equal((0, 0, 0, 0, 0), await LeftAsync(id));
         purge = (await PurgeAsync(id))!;
         Assert.Equal((CasePurgeStatus.COMPLETED, 2, 3, (string?)null), (purge.Status, purge.Attempts, purge.ImagesDeleted, purge.LastFailure));
         Assert.Equal(1, await AuditCountAsync("PURGE_COMPLETED", id));
@@ -272,7 +273,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         Assert.Equal(5, (await PurgeAsync(id))!.Attempts);
         Assert.Equal(TimeSpan.FromHours(1), CasePurgeService.RetryDelay(1000));
         Assert.Equal(1, await AuditCountAsync("PURGE_INCOMPLETE", id)); // identical retries are not re-audited
-        Assert.Equal((3, 3, 0, 1, 0), await LeftAsync(id)); // text and identifiers did not wait for the files
+        Assert.Equal((3, 3, 0, 0, 0), await LeftAsync(id)); // text and identifiers did not wait for the files
 
         var after = await WithDb(db => db.KycSessions.AsNoTracking().SingleAsync(s => s.Id == id));
         Assert.Equal((session.Status, session.Outcome, session.ReviewStatus), (after.Status, after.Outcome, after.ReviewStatus));
@@ -282,7 +283,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         await MakeDueAsync(id);
         await RunWorkerAsync();
         Assert.Equal(CasePurgeStatus.COMPLETED, (await PurgeAsync(id))!.Status);
-        Assert.Equal((0, 0, 0, 1, 0), await LeftAsync(id));
+        Assert.Equal((0, 0, 0, 0, 0), await LeftAsync(id));
     }
 
     [Fact]
@@ -301,7 +302,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
             Assert.Equal(CasePurgeStatus.INCOMPLETE, purge.Status);
             Assert.Contains("TEXT_PURGE_FAILED", purge.LastFailure);
             Assert.Contains("PROTECTED_VALUES_REMAIN", purge.LastFailure);
-            Assert.Equal((0, 0, 1, 1, 1), await LeftAsync(id));
+            Assert.Equal((0, 0, 0, 0, 1), await LeftAsync(id)); // minimisation still removed the text
         }
         finally
         {
@@ -310,7 +311,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
 #pragma warning restore EF1002
         await MakeDueAsync(id);
         await RunWorkerAsync();
-        Assert.Equal((0, 0, 0, 1, 0), await LeftAsync(id));
+        Assert.Equal((0, 0, 0, 0, 0), await LeftAsync(id));
         Assert.Equal(CasePurgeStatus.COMPLETED, (await PurgeAsync(id))!.Status);
     }
 
@@ -332,7 +333,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         for (var i = 0; i < 100 && (await PurgeAsync(id))!.Status != CasePurgeStatus.COMPLETED; i++) await Task.Delay(100);
 
         Assert.Equal(CasePurgeStatus.COMPLETED, (await PurgeAsync(id))!.Status);
-        Assert.Equal((0, 0, 0, 1, 0), await LeftAsync(id));
+        Assert.Equal((0, 0, 0, 0, 0), await LeftAsync(id));
     }
 
     [Fact]
@@ -340,7 +341,11 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
     {
         var (id, _) = await PendingReviewAsync();
         var admin = await Admin();
-        var decisions = await Task.WhenAll(DecideAsync(admin, id), DecideAsync(admin, id, ReviewAction.REJECT));
+        var approver = await factory.ApproverAsync();
+        (await factory.RequestExceptionAsync(admin, id)).EnsureSuccessStatusCode();
+        var refs = await factory.CurrentEvidenceAsync(id);
+        var decisions = await Task.WhenAll(approver.ReviewAsync(id, ReviewAction.APPROVE_EXCEPTION, evidence: refs),
+            DecideAsync(admin, id, ReviewAction.REJECT));
         Assert.Single(decisions, r => r.IsSuccessStatusCode);
         await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => WithService<CasePurgeService, bool>(async s =>
         {
@@ -396,7 +401,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         foreach (var f in new[] { "documents", "selfies" }) Directory.Delete(Path.Combine(factory.StoragePath, f, id.ToString("N")), true);
         (await DecideAsync(await Admin(), id)).EnsureSuccessStatusCode();
         Assert.Equal(CasePurgeStatus.COMPLETED, (await PurgeAsync(id))!.Status);
-        Assert.Equal((0, 0, 0, 1, 0), await LeftAsync(id));
+        Assert.Equal((0, 0, 0, 0, 0), await LeftAsync(id));
     }
 
     [Fact]
@@ -411,20 +416,26 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         var audit = await WithDb(db => db.AdminAuditLogs.AsNoTracking()
             .Where(a => a.EntityId == id.ToString() || a.NewValue!.Contains(id.ToString())).ToListAsync());
         Assert.True(audit.Count > before);
-        foreach (var action in new[] { "REVIEW_APPROVE", "PURGE_REQUIRED", "EVIDENCE_PURGED", "OCR_TEXT_PURGED", "IDENTIFIER_PURGED", "PURGE_COMPLETED" })
+        foreach (var action in new[] { "REVIEW_REQUEST_EXCEPTION", "REVIEW_APPROVE_EXCEPTION", "PURGE_REQUIRED", "EVIDENCE_PURGED", "OCR_TEXT_PURGED", "IDENTIFIER_PURGED", "PURGE_COMPLETED" })
             Assert.Contains(audit, a => a.Action == action);
         var everything = string.Join("\n", audit.Select(a => a.PreviousValue + a.NewValue)) + string.Join("\n", factory.Logs.Lines.Skip(logStart));
         Assert.DoesNotContain(FakeProcessingClient.FullIdentifiers["PAN"], everything);
     }
 
-    // masked text: undecided, configurable
+    // masked text: removed by a final decision (D1); the configurable period covers finished cases that had none
 
     [Fact]
-    public async Task Masked_text_is_kept_unless_a_period_is_configured()
+    public async Task Masked_text_goes_with_a_final_decision_and_otherwise_stays_unless_a_period_is_configured()
     {
         Assert.Null(new RetentionOptions().MaskedTextRetentionDays);
-        var (id, _) = await PendingReviewAsync();
-        (await DecideAsync(await Admin(), id)).EnsureSuccessStatusCode();
+        var (decided, _) = await PendingReviewAsync();
+        (await DecideAsync(await Admin(), decided)).EnsureSuccessStatusCode();
+        Assert.Equal(0, (await LeftAsync(decided)).MaskedText);
+
+        // Cancelled is finished but is no decision, so D1 does not reach it.
+        var (id, _) = await DocumentsCapturedAsync("PROCEED");
+        await WithDb(db => db.KycSessions.Where(s => s.Id == id).ExecuteUpdateAsync(u => u
+            .SetProperty(s => s.Status, SessionStatus.CANCELLED).SetProperty(s => s.CompletedAt, DateTimeOffset.UtcNow)));
 
         async Task SweepAsync(int? days)
         {
@@ -434,7 +445,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         }
 
         await SweepAsync(null);
-        Assert.Equal((0, 0, 0, 1, 0), await LeftAsync(id));
+        Assert.Equal(1, (await LeftAsync(id)).MaskedText);
         await SweepAsync(500);
         Assert.Equal(1, (await LeftAsync(id)).MaskedText);
         await SweepAsync(90);

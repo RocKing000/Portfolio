@@ -443,7 +443,7 @@ public partial class RequirementCaptureTests(KycApiFactory factory) : IClassFixt
         try
         {
             await UseWorkflowAsync(admin, R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 1, group: "PROOF", max: 1, recapture: false),
-                R("AADHAAR_ID", RequiredDocumentType.AADHAAR, 2, group: "PROOF", sides: "FRONT"));
+                R("VOTER_ID", RequiredDocumentType.VOTER_ID, 2, group: "PROOF", sides: "FRONT"));
             var (state, client) = await StartedAsync();
             // The passport is captured but fails verification; with one attempt it cannot be retaken.
             factory.Processing.Outcome = "FAILURE";
@@ -453,9 +453,9 @@ public partial class RequirementCaptureTests(KycApiFactory factory) : IClassFixt
             Assert.Equal("FAILED", Item(r.Requirements, "PASSPORT_ID").State);
             Assert.All(Item(r.Requirements, "PASSPORT_ID").Sides, side => Assert.False(side.CanCapture));
             Assert.False(r.Requirements.Blocked);
-            Assert.Equal("AADHAAR_ID", r.Requirements.Next!.RequirementKey);
+            Assert.Equal("VOTER_ID", r.Requirements.Next!.RequirementKey);
 
-            var done = await OkAsync(await CapReqAsync(client, state.Id, "AADHAAR_ID", "FRONT", 0));
+            var done = await OkAsync(await CapReqAsync(client, state.Id, "VOTER_ID", "FRONT", 0));
             Assert.True(done.Requirements.Satisfied);
         }
         finally { factory.Processing.Outcome = "SUCCESS"; await ResetAsync(admin); }
@@ -607,10 +607,10 @@ public partial class RequirementCaptureTests(KycApiFactory factory) : IClassFixt
         var admin = await AdminAsync();
         try
         {
-            await UseWorkflowAsync(admin, R("AADHAAR_ID", RequiredDocumentType.AADHAAR, 1, group: "PROOF", sides: "FRONT"),
+            await UseWorkflowAsync(admin, R("VOTER_ID", RequiredDocumentType.VOTER_ID, 1, group: "PROOF", sides: "FRONT"),
                 R("PASSPORT_ID", RequiredDocumentType.PASSPORT, 2, group: "PROOF"));
             var (state, client) = await StartedAsync();
-            var responses = await Task.WhenAll(CapReqAsync(client, state.Id, "AADHAAR_ID", "FRONT", 0), CapReqAsync(client, state.Id, "PASSPORT_ID", "INFO_PAGE", 0));
+            var responses = await Task.WhenAll(CapReqAsync(client, state.Id, "VOTER_ID", "FRONT", 0), CapReqAsync(client, state.Id, "PASSPORT_ID", "INFO_PAGE", 0));
             Assert.True(responses.Count(r => r.IsSuccessStatusCode) >= 1);
             // Whatever the interleaving, exactly one alternative holds a captured side.
             var captured = await WithDbAsync(db => db.SessionRequirementProgress.AsNoTracking()
@@ -662,9 +662,9 @@ public partial class RequirementCaptureTests(KycApiFactory factory) : IClassFixt
             factory.Processing.Outcome = "SUCCESS";
             Assert.Equal(SessionStatus.MANUAL_REVIEW, s.Status);
 
-            var op = await factory.LoginAsync("operator", KycApiFactory.OperatorPassword);
+            var reviewer = await factory.LoginAsync("admin", KycApiFactory.AdminPassword);
             var body = new { action = "REQUEST_INFO", comment = "Checked the evidence carefully", recaptureTarget = "DOCUMENT", applicantMessage = "Please capture your document again" };
-            (await op.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", body)).EnsureSuccessStatusCode();
+            (await reviewer.PostAsJsonAsync($"/api/reviews/{state.Id}/actions", body)).EnsureSuccessStatusCode();
 
             var o = await OverviewAsync(client, state.Id);
             Assert.True(o.CaptureOpen);
