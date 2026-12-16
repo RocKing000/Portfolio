@@ -1,0 +1,9 @@
+pandas>=1.5
+numpy>=1.23
+scikit-learn>=1.3
+joblib>=1.2
+polars>=0.19
+shap>=0.44
+
+pyxlsb>=1.0
+openpyxl>=3.1

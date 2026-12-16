@@ -17,6 +17,12 @@ MCP, OAuth 2.1, REST APIs, Git
 
 ---
 
+## Analytics and Modelling
+
+**[Predicting repayment risk](analytics-and-modelling/predictive-repayment-risk-modelling/)**
+Two models that help a lending team decide whom to contact first: one for accounts paying today, one for
+accounts already overdue. Includes the trained models and results as percentages. No account data is included.
+
 ## Engineering Projects
 
 **[SDLC Workflow - Multi-Agent Automation](prototypes/sdlc-workflow/)**  

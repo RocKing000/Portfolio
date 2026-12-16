@@ -1,0 +1,1833 @@
+stage,month,branch,event_rate_pct,accounts_listed_pct,listed_with_event_pct,events_found_pct
+prevention,Month 1,All branches,2.8,1.4,52,27
+prevention,Month 1,A,2.5,1.8,60,43
+prevention,Month 1,B,8.2,3.7,37,17
+prevention,Month 1,C,2.7,1.3,50,25
+prevention,Month 1,D,3.0,1.7,76,44
+prevention,Month 1,E,0.5,1.2,31,67
+prevention,Month 1,F,1.6,1.4,60,55
+prevention,Month 1,G,0.0,0.0,,
+prevention,Month 1,H,1.7,1.3,91,71
+prevention,Month 1,I,1.5,1.3,29,25
+prevention,Month 1,J,1.1,0.7,50,33
+prevention,Month 1,K,7.0,4.1,52,31
+prevention,Month 1,L,0.6,1.2,50,100
+prevention,Month 1,M,7.4,4.5,51,31
+prevention,Month 1,N,1.5,1.0,64,43
+prevention,Month 1,O,2.5,0.4,67,12
+prevention,Month 1,P,1.2,0.8,54,39
+prevention,Month 1,Q,3.7,0.7,14,3
+prevention,Month 1,R,3.0,2.0,33,22
+prevention,Month 1,S,1.4,1.2,29,25
+prevention,Month 1,T,1.6,1.2,43,31
+prevention,Month 1,U,3.1,2.9,61,57
+prevention,Month 1,V,1.2,0.6,33,17
+prevention,Month 1,W,2.6,0.3,100,11
+prevention,Month 1,X,2.0,0.6,33,11
+prevention,Month 1,Y,1.1,0.8,67,50
+prevention,Month 1,Z,1.8,0.5,50,14
+prevention,Month 1,AA,7.8,1.9,50,12
+prevention,Month 1,AB,1.5,1.4,62,56
+prevention,Month 1,AC,0.3,0.5,50,100
+prevention,Month 1,AD,0.5,0.3,33,20
+prevention,Month 1,AE,0.3,0.0,,0
+prevention,Month 1,AF,3.7,2.8,32,24
+prevention,Month 1,AG,0.9,0.9,60,60
+prevention,Month 1,AH,15.8,3.8,82,20
+prevention,Month 1,AI,1.7,1.1,33,22
+prevention,Month 1,AJ,3.7,0.9,58,15
+prevention,Month 1,AK,1.2,0.8,55,38
+prevention,Month 1,AL,1.1,1.0,44,40
+prevention,Month 1,AM,2.1,2.3,44,50
+prevention,Month 1,AN,0.3,0.0,,0
+prevention,Month 1,AO,1.5,1.3,70,58
+prevention,Month 1,AP,3.1,1.1,43,16
+prevention,Month 1,AQ,0.6,0.3,43,21
+prevention,Month 1,AR,2.4,1.1,54,25
+prevention,Month 1,AS,2.3,1.6,55,38
+prevention,Month 1,AT,0.0,0.0,,
+prevention,Month 1,AU,2.1,3.9,6,11
+prevention,Month 1,AV,0.8,0.8,75,75
+prevention,Month 1,AW,6.4,2.6,53,22
+prevention,Month 1,AX,1.2,0.9,50,38
+prevention,Month 1,AY,4.5,6.2,57,80
+prevention,Month 1,AZ,0.6,0.4,100,60
+prevention,Month 1,BA,0.8,0.7,43,38
+prevention,Month 1,BB,1.1,0.9,64,54
+prevention,Month 1,BC,0.0,0.0,,
+prevention,Month 1,BD,1.1,0.7,40,25
+prevention,Month 1,BE,1.5,0.6,100,42
+prevention,Month 1,BF,3.9,0.4,67,7
+prevention,Month 1,BG,3.6,3.4,21,20
+prevention,Month 1,BH,4.6,1.2,64,17
+prevention,Month 1,BI,3.0,1.3,42,18
+prevention,Month 1,BJ,0.9,1.2,33,44
+prevention,Month 1,BK,7.0,3.2,59,27
+prevention,Month 1,BL,2.5,0.8,40,12
+prevention,Month 1,BM,0.7,0.3,25,11
+prevention,Month 1,BN,1.6,1.5,50,45
+prevention,Month 1,BO,2.5,1.1,67,29
+prevention,Month 1,BP,3.7,0.7,43,9
+prevention,Month 1,BQ,10.6,3.5,54,18
+prevention,Month 1,BR,0.6,0.9,25,38
+prevention,Month 1,BS,5.1,3.3,42,26
+prevention,Month 1,BT,1.4,1.4,100,100
+prevention,Month 1,BU,1.6,0.8,50,26
+prevention,Month 1,BV,2.0,0.9,70,32
+prevention,Month 1,BW,1.4,0.8,67,40
+prevention,Month 1,BX,1.1,0.3,100,27
+prevention,Month 1,BY,0.4,0.1,100,33
+prevention,Month 1,BZ,3.7,1.7,38,18
+prevention,Month 1,CA,2.3,0.8,58,21
+prevention,Month 1,CB,5.6,2.1,83,32
+prevention,Month 1,CC,2.1,1.5,50,36
+prevention,Month 1,CD,1.1,0.9,71,62
+prevention,Month 1,CE,0.6,0.4,67,40
+prevention,Month 1,CF,0.0,0.7,0,
+prevention,Month 1,CG,1.2,1.1,41,39
+prevention,Month 1,CH,3.3,0.9,42,12
+prevention,Month 1,CI,1.0,1.4,40,57
+prevention,Month 1,CJ,2.0,1.3,56,36
+prevention,Month 1,CK,2.7,1.8,82,56
+prevention,Month 1,CL,1.3,1.2,50,45
+prevention,Month 1,CM,2.1,0.8,25,9
+prevention,Month 1,CN,0.4,0.2,0,0
+prevention,Month 1,CO,2.0,0.4,100,19
+prevention,Month 1,CP,1.3,0.9,53,36
+prevention,Month 1,CQ,3.9,0.9,50,11
+prevention,Month 1,CR,1.1,0.4,50,17
+prevention,Month 1,CS,0.4,0.0,,0
+prevention,Month 1,CT,2.5,1.1,92,41
+prevention,Month 1,CU,3.6,1.4,64,24
+prevention,Month 1,CV,7.5,10.2,40,54
+prevention,Month 1,CW,0.7,0.1,0,0
+prevention,Month 1,CX,1.6,1.0,86,55
+prevention,Month 1,CY,1.0,0.4,67,25
+prevention,Month 1,CZ,3.5,1.3,25,9
+prevention,Month 1,DA,3.3,1.6,50,25
+prevention,Month 1,DB,1.9,1.5,67,52
+prevention,Month 1,DC,2.8,1.4,40,20
+prevention,Month 1,DD,2.3,1.2,50,25
+prevention,Month 1,DE,13.1,4.4,75,25
+prevention,Month 1,DF,2.1,1.4,65,43
+prevention,Month 1,DG,11.4,0.8,90,6
+prevention,Month 1,DH,2.6,1.2,50,23
+prevention,Month 1,DI,2.6,2.6,33,33
+prevention,Month 1,DJ,1.3,0.5,83,36
+prevention,Month 1,DK,1.8,0.4,100,22
+prevention,Month 1,DL,2.9,3.3,29,33
+prevention,Month 1,DM,9.7,11.1,44,50
+prevention,Month 1,DN,0.2,0.4,33,50
+prevention,Month 1,DO,1.9,1.7,52,45
+prevention,Month 1,DP,1.5,1.1,47,35
+prevention,Month 1,DQ,2.8,0.9,50,16
+prevention,Month 1,DR,3.5,2.4,56,38
+prevention,Month 1,DS,0.0,0.0,,
+prevention,Month 1,DT,2.5,2.4,41,39
+prevention,Month 1,DU,2.3,1.0,75,32
+prevention,Month 1,DV,3.3,1.0,86,27
+prevention,Month 1,DW,1.3,0.7,60,33
+prevention,Month 1,DX,2.2,1.3,82,47
+prevention,Month 1,DY,1.0,0.6,56,33
+prevention,Month 1,DZ,2.3,2.0,54,47
+prevention,Month 1,EA,2.2,1.9,56,47
+prevention,Month 1,EB,1.5,0.6,100,42
+prevention,Month 1,EC,8.3,1.0,71,9
+prevention,Month 1,ED,2.2,2.5,32,35
+prevention,Month 1,EE,1.3,1.0,46,38
+prevention,Month 1,EF,0.4,0.0,,0
+prevention,Month 1,EG,3.8,1.3,94,33
+prevention,Month 1,EH,6.8,10.2,56,83
+prevention,Month 1,EI,4.8,2.5,39,20
+prevention,Month 1,EJ,0.2,0.0,,0
+prevention,Month 1,EK,0.5,0.0,,0
+prevention,Month 1,EL,1.6,0.5,75,25
+prevention,Month 1,EM,1.3,1.5,25,29
+prevention,Month 1,EN,12.3,3.1,80,20
+prevention,Month 1,EO,0.2,0.1,0,0
+prevention,Month 1,EP,0.0,0.0,,
+prevention,Month 1,EQ,6.3,2.6,33,14
+prevention,Month 1,ER,1.1,0.3,80,24
+prevention,Month 1,ES,2.8,1.8,32,20
+prevention,Month 1,ET,6.2,4.2,48,33
+prevention,Month 1,EU,8.3,3.7,42,19
+prevention,Month 1,EV,4.3,0.5,50,6
+prevention,Month 1,EW,3.1,1.6,80,40
+prevention,Month 2,All branches,3.3,1.4,60,26
+prevention,Month 2,A,1.3,0.3,0,0
+prevention,Month 2,B,11.2,4.6,43,18
+prevention,Month 2,C,1.6,1.3,50,40
+prevention,Month 2,D,2.2,1.0,75,33
+prevention,Month 2,E,1.4,0.3,33,6
+prevention,Month 2,F,3.8,1.1,62,19
+prevention,Month 2,G,0.8,0.0,,0
+prevention,Month 2,H,1.7,0.7,83,36
+prevention,Month 2,I,0.8,1.2,8,12
+prevention,Month 2,J,2.5,0.6,67,15
+prevention,Month 2,K,12.8,3.9,55,17
+prevention,Month 2,L,0.5,0.0,,0
+prevention,Month 2,M,9.8,4.3,64,28
+prevention,Month 2,N,2.2,0.5,71,17
+prevention,Month 2,O,6.5,1.1,75,13
+prevention,Month 2,P,2.1,0.6,70,21
+prevention,Month 2,Q,3.6,2.1,39,23
+prevention,Month 2,R,3.7,1.7,45,21
+prevention,Month 2,S,2.2,0.9,80,31
+prevention,Month 2,T,1.8,1.0,82,45
+prevention,Month 2,U,1.5,1.1,43,32
+prevention,Month 2,V,1.9,0.8,29,12
+prevention,Month 2,W,9.6,1.9,71,14
+prevention,Month 2,X,2.5,0.7,50,13
+prevention,Month 2,Y,1.4,0.3,100,20
+prevention,Month 2,Z,2.5,0.7,33,10
+prevention,Month 2,AA,3.1,6.7,29,64
+prevention,Month 2,AB,5.3,0.8,80,12
+prevention,Month 2,AC,0.9,0.0,,0
+prevention,Month 2,AD,1.1,0.4,100,33
+prevention,Month 2,AE,0.2,0.1,100,50
+prevention,Month 2,AF,5.9,2.2,79,30
+prevention,Month 2,AG,1.0,0.5,80,40
+prevention,Month 2,AH,14.4,11.0,64,49
+prevention,Month 2,AI,0.2,0.4,50,100
+prevention,Month 2,AJ,3.4,1.4,61,26
+prevention,Month 2,AK,0.7,0.6,38,30
+prevention,Month 2,AL,2.3,0.4,50,10
+prevention,Month 2,AM,1.9,0.6,75,25
+prevention,Month 2,AN,0.6,0.1,100,25
+prevention,Month 2,AO,4.3,0.9,100,20
+prevention,Month 2,AP,2.9,1.9,55,35
+prevention,Month 2,AQ,0.4,0.3,57,44
+prevention,Month 2,AR,3.0,1.3,79,33
+prevention,Month 2,AS,4.4,1.2,69,19
+prevention,Month 2,AT,0.0,0.0,,
+prevention,Month 2,AU,1.3,1.3,40,40
+prevention,Month 2,AV,0.9,0.0,,0
+prevention,Month 2,AW,5.4,3.5,55,35
+prevention,Month 2,AX,1.8,0.9,42,22
+prevention,Month 2,AY,5.2,1.2,0,0
+prevention,Month 2,AZ,0.9,0.2,50,12
+prevention,Month 2,BA,1.6,0.5,60,19
+prevention,Month 2,BB,1.5,0.6,71,28
+prevention,Month 2,BC,0.0,0.0,,
+prevention,Month 2,BD,1.1,0.1,0,0
+prevention,Month 2,BE,0.9,0.6,88,58
+prevention,Month 2,BF,14.4,1.5,70,7
+prevention,Month 2,BG,5.7,1.0,50,9
+prevention,Month 2,BH,5.4,2.4,68,30
+prevention,Month 2,BI,5.7,1.2,91,19
+prevention,Month 2,BJ,0.9,0.5,60,33
+prevention,Month 2,BK,8.0,5.2,91,58
+prevention,Month 2,BL,3.7,1.4,78,29
+prevention,Month 2,BM,1.5,0.3,100,24
+prevention,Month 2,BN,3.3,1.0,71,22
+prevention,Month 2,BO,2.8,1.1,67,27
+prevention,Month 2,BP,3.3,1.4,38,17
+prevention,Month 2,BQ,10.8,4.9,67,31
+prevention,Month 2,BR,2.8,0.4,83,12
+prevention,Month 2,BS,9.3,1.7,50,9
+prevention,Month 2,BT,1.2,0.6,100,50
+prevention,Month 2,BU,2.4,0.7,80,24
+prevention,Month 2,BV,1.4,0.7,50,25
+prevention,Month 2,BW,1.0,0.8,67,57
+prevention,Month 2,BX,0.9,0.8,38,33
+prevention,Month 2,BY,0.4,0.3,50,33
+prevention,Month 2,BZ,5.2,1.1,60,12
+prevention,Month 2,CA,4.3,1.2,65,18
+prevention,Month 2,CB,5.6,2.8,80,40
+prevention,Month 2,CC,2.9,0.8,44,12
+prevention,Month 2,CD,1.8,0.4,100,21
+prevention,Month 2,CE,0.8,0.3,67,29
+prevention,Month 2,CF,0.8,0.0,,0
+prevention,Month 2,CG,1.7,0.6,45,15
+prevention,Month 2,CH,3.1,1.7,36,20
+prevention,Month 2,CI,1.3,0.4,100,33
+prevention,Month 2,CJ,1.3,1.1,62,56
+prevention,Month 2,CK,1.6,0.7,75,33
+prevention,Month 2,CL,0.7,0.5,25,17
+prevention,Month 2,CM,4.2,2.0,100,48
+prevention,Month 2,CN,1.1,0.4,100,40
+prevention,Month 2,CO,1.1,0.8,67,50
+prevention,Month 2,CP,1.7,0.9,57,30
+prevention,Month 2,CQ,4.2,1.4,67,22
+prevention,Month 2,CR,0.8,0.4,50,22
+prevention,Month 2,CS,0.4,0.3,100,60
+prevention,Month 2,CT,3.0,1.0,73,25
+prevention,Month 2,CU,5.2,1.9,87,31
+prevention,Month 2,CV,2.5,3.7,42,62
+prevention,Month 2,CW,1.7,0.4,33,8
+prevention,Month 2,CX,3.2,0.7,80,18
+prevention,Month 2,CY,0.8,0.3,100,33
+prevention,Month 2,CZ,3.6,1.2,71,24
+prevention,Month 2,DA,2.4,2.0,80,67
+prevention,Month 2,DB,2.7,1.0,100,36
+prevention,Month 2,DC,1.2,0.9,67,50
+prevention,Month 2,DD,3.4,1.8,55,30
+prevention,Month 2,DE,9.0,6.1,52,35
+prevention,Month 2,DF,1.5,0.9,58,35
+prevention,Month 2,DG,8.3,7.8,39,36
+prevention,Month 2,DH,3.7,1.4,44,16
+prevention,Month 2,DI,2.5,1.3,52,28
+prevention,Month 2,DJ,1.8,0.4,80,20
+prevention,Month 2,DK,2.6,1.1,60,25
+prevention,Month 2,DL,1.6,1.6,50,50
+prevention,Month 2,DM,9.3,2.6,67,19
+prevention,Month 2,DN,0.9,0.1,100,14
+prevention,Month 2,DO,2.7,0.9,44,15
+prevention,Month 2,DP,2.8,0.9,77,26
+prevention,Month 2,DQ,4.7,1.3,93,25
+prevention,Month 2,DR,3.2,1.2,53,20
+prevention,Month 2,DS,0.3,0.0,,0
+prevention,Month 2,DT,1.4,0.9,25,15
+prevention,Month 2,DU,2.5,1.3,59,31
+prevention,Month 2,DV,3.7,1.9,70,37
+prevention,Month 2,DW,0.8,0.6,25,20
+prevention,Month 2,DX,3.8,1.3,82,27
+prevention,Month 2,DY,1.0,0.3,100,27
+prevention,Month 2,DZ,3.3,1.1,57,18
+prevention,Month 2,EA,7.4,1.0,87,12
+prevention,Month 2,EB,1.6,0.7,83,36
+prevention,Month 2,EC,8.1,5.4,52,35
+prevention,Month 2,ED,3.3,1.5,73,33
+prevention,Month 2,EE,2.6,0.8,80,26
+prevention,Month 2,EF,0.6,0.0,,0
+prevention,Month 2,EG,3.3,1.6,62,30
+prevention,Month 2,EH,2.2,2.2,50,50
+prevention,Month 2,EI,5.6,3.2,52,29
+prevention,Month 2,EJ,0.5,0.0,,0
+prevention,Month 2,EK,0.4,0.4,0,0
+prevention,Month 2,EL,1.7,0.8,50,25
+prevention,Month 2,EM,0.7,0.7,100,100
+prevention,Month 2,EN,7.8,8.7,36,40
+prevention,Month 2,EO,0.2,0.0,,0
+prevention,Month 2,EP,0.0,0.0,,
+prevention,Month 2,EQ,7.8,4.5,68,39
+prevention,Month 2,ER,1.8,0.5,100,28
+prevention,Month 2,ES,6.0,1.5,56,14
+prevention,Month 2,ET,7.3,3.6,48,24
+prevention,Month 2,EU,7.5,3.5,48,23
+prevention,Month 2,EV,3.2,2.6,45,38
+prevention,Month 2,EW,3.8,1.0,67,17
+prevention,Month 3,All branches,2.8,1.4,61,31
+prevention,Month 3,A,1.0,0.6,50,33
+prevention,Month 3,B,6.4,3.0,54,25
+prevention,Month 3,C,5.9,0.0,,0
+prevention,Month 3,D,1.5,1.0,67,42
+prevention,Month 3,E,1.8,1.0,64,35
+prevention,Month 3,F,2.2,0.8,100,38
+prevention,Month 3,G,1.6,0.8,100,50
+prevention,Month 3,H,1.3,0.9,86,55
+prevention,Month 3,I,0.5,0.4,25,20
+prevention,Month 3,J,2.6,1.6,65,41
+prevention,Month 3,K,15.9,7.8,74,36
+prevention,Month 3,L,3.3,0.5,100,14
+prevention,Month 3,M,7.7,4.8,50,32
+prevention,Month 3,N,2.9,0.7,80,20
+prevention,Month 3,O,5.2,2.0,71,27
+prevention,Month 3,P,2.6,1.2,65,31
+prevention,Month 3,Q,3.4,0.5,67,10
+prevention,Month 3,R,5.0,1.6,80,25
+prevention,Month 3,S,1.8,0.8,80,36
+prevention,Month 3,T,1.5,0.7,67,31
+prevention,Month 3,U,1.0,0.6,57,33
+prevention,Month 3,V,1.1,0.7,0,0
+prevention,Month 3,W,5.0,7.7,26,40
+prevention,Month 3,X,1.2,0.9,62,45
+prevention,Month 3,Y,1.6,0.9,67,40
+prevention,Month 3,Z,1.4,1.0,12,9
+prevention,Month 3,AA,1.8,1.3,60,43
+prevention,Month 3,AB,2.2,3.1,40,57
+prevention,Month 3,AC,0.6,0.6,100,100
+prevention,Month 3,AD,0.8,0.5,83,56
+prevention,Month 3,AE,0.6,0.1,100,20
+prevention,Month 3,AF,7.3,2.6,68,24
+prevention,Month 3,AG,1.4,0.4,100,29
+prevention,Month 3,AH,9.3,6.1,59,39
+prevention,Month 3,AI,0.0,0.0,,
+prevention,Month 3,AJ,2.8,1.3,50,22
+prevention,Month 3,AK,0.7,0.4,67,40
+prevention,Month 3,AL,2.0,1.3,42,28
+prevention,Month 3,AM,3.6,1.2,71,23
+prevention,Month 3,AN,0.3,0.1,0,0
+prevention,Month 3,AO,3.4,1.6,82,39
+prevention,Month 3,AP,1.9,0.9,100,45
+prevention,Month 3,AQ,0.5,0.2,50,17
+prevention,Month 3,AR,1.3,1.2,46,43
+prevention,Month 3,AS,4.0,2.5,56,35
+prevention,Month 3,AT,0.0,0.0,,
+prevention,Month 3,AU,1.1,0.8,33,25
+prevention,Month 3,AV,1.3,0.6,100,43
+prevention,Month 3,AW,3.8,1.4,73,27
+prevention,Month 3,AX,2.5,1.1,80,36
+prevention,Month 3,AY,3.3,2.4,60,43
+prevention,Month 3,AZ,1.2,0.8,86,55
+prevention,Month 3,BA,1.5,0.8,62,36
+prevention,Month 3,BB,1.0,0.6,71,45
+prevention,Month 3,BC,0.4,0.0,,0
+prevention,Month 3,BD,1.2,0.7,60,33
+prevention,Month 3,BE,0.9,0.3,100,38
+prevention,Month 3,BF,4.3,5.0,50,57
+prevention,Month 3,BG,4.7,0.9,50,10
+prevention,Month 3,BH,2.6,2.0,50,38
+prevention,Month 3,BI,8.5,1.6,81,15
+prevention,Month 3,BJ,0.7,0.6,33,29
+prevention,Month 3,BK,4.2,3.9,74,68
+prevention,Month 3,BL,1.3,1.5,56,62
+prevention,Month 3,BM,1.0,1.0,55,50
+prevention,Month 3,BN,2.8,0.8,67,20
+prevention,Month 3,BO,1.9,0.9,70,35
+prevention,Month 3,BP,1.7,0.7,67,27
+prevention,Month 3,BQ,7.5,5.0,43,29
+prevention,Month 3,BR,2.5,1.1,75,32
+prevention,Month 3,BS,15.8,6.6,59,25
+prevention,Month 3,BT,0.5,0.8,67,100
+prevention,Month 3,BU,2.4,1.3,71,38
+prevention,Month 3,BV,1.6,0.9,70,39
+prevention,Month 3,BW,0.8,0.4,100,50
+prevention,Month 3,BX,1.3,0.2,100,15
+prevention,Month 3,BY,0.6,0.4,100,75
+prevention,Month 3,BZ,10.7,4.4,57,24
+prevention,Month 3,CA,0.7,1.3,24,40
+prevention,Month 3,CB,6.7,2.6,64,25
+prevention,Month 3,CC,1.9,1.3,50,35
+prevention,Month 3,CD,1.0,0.5,75,38
+prevention,Month 3,CE,1.7,0.6,80,27
+prevention,Month 3,CF,0.0,0.0,,
+prevention,Month 3,CG,1.5,0.8,75,41
+prevention,Month 3,CH,2.7,0.5,33,6
+prevention,Month 3,CI,1.8,0.4,100,23
+prevention,Month 3,CJ,1.0,0.6,50,29
+prevention,Month 3,CK,2.1,1.3,71,45
+prevention,Month 3,CL,0.6,0.5,75,60
+prevention,Month 3,CM,2.5,1.6,88,58
+prevention,Month 3,CN,0.9,0.9,25,25
+prevention,Month 3,CO,1.9,0.7,88,32
+prevention,Month 3,CP,1.5,0.8,46,24
+prevention,Month 3,CQ,2.5,0.5,67,12
+prevention,Month 3,CR,0.8,0.5,40,22
+prevention,Month 3,CS,0.3,0.3,67,67
+prevention,Month 3,CT,1.7,1.4,71,59
+prevention,Month 3,CU,4.2,3.7,62,55
+prevention,Month 3,CV,2.1,0.5,75,19
+prevention,Month 3,CW,2.9,0.8,67,18
+prevention,Month 3,CX,3.0,2.2,60,43
+prevention,Month 3,CY,1.0,0.3,100,29
+prevention,Month 3,CZ,2.0,1.1,71,38
+prevention,Month 3,DA,1.2,0.4,0,0
+prevention,Month 3,DB,1.7,1.0,54,33
+prevention,Month 3,DC,0.3,0.0,,0
+prevention,Month 3,DD,1.6,1.5,33,32
+prevention,Month 3,DE,7.6,1.8,62,15
+prevention,Month 3,DF,2.4,1.0,69,28
+prevention,Month 3,DG,1.5,1.0,42,29
+prevention,Month 3,DH,4.8,1.2,62,16
+prevention,Month 3,DI,2.6,1.2,50,22
+prevention,Month 3,DJ,2.1,1.2,50,29
+prevention,Month 3,DK,0.9,0.9,25,25
+prevention,Month 3,DL,2.1,0.7,0,0
+prevention,Month 3,DM,16.2,6.5,71,29
+prevention,Month 3,DN,2.1,0.8,100,38
+prevention,Month 3,DO,2.9,1.4,65,31
+prevention,Month 3,DP,1.9,1.4,79,58
+prevention,Month 3,DQ,3.2,2.0,73,46
+prevention,Month 3,DR,3.0,1.7,55,31
+prevention,Month 3,DS,0.3,0.0,,0
+prevention,Month 3,DT,2.7,0.8,75,23
+prevention,Month 3,DU,2.5,1.2,56,28
+prevention,Month 3,DV,2.8,1.2,56,25
+prevention,Month 3,DW,1.4,0.5,67,22
+prevention,Month 3,DX,3.1,2.3,75,56
+prevention,Month 3,DY,1.1,0.4,83,29
+prevention,Month 3,DZ,2.3,2.3,44,44
+prevention,Month 3,EA,7.4,4.2,52,30
+prevention,Month 3,EB,1.2,0.8,71,45
+prevention,Month 3,EC,8.1,3.9,70,34
+prevention,Month 3,ED,2.1,1.1,50,27
+prevention,Month 3,EE,2.1,1.9,68,62
+prevention,Month 3,EF,1.4,1.1,75,60
+prevention,Month 3,EG,3.0,1.2,81,32
+prevention,Month 3,EH,4.1,1.4,100,33
+prevention,Month 3,EI,9.4,3.0,64,21
+prevention,Month 3,EJ,0.6,0.3,60,30
+prevention,Month 3,EK,0.4,0.4,100,100
+prevention,Month 3,EL,0.4,0.7,60,100
+prevention,Month 3,EM,0.5,0.0,,0
+prevention,Month 3,EN,8.5,4.3,72,37
+prevention,Month 3,EO,0.7,0.2,100,25
+prevention,Month 3,EP,0.0,0.0,,
+prevention,Month 3,EQ,7.5,4.7,52,33
+prevention,Month 3,ER,1.6,1.0,62,40
+prevention,Month 3,ES,10.6,3.9,73,27
+prevention,Month 3,ET,3.9,2.3,50,30
+prevention,Month 3,EU,7.7,1.9,40,10
+prevention,Month 3,EV,2.9,0.8,83,23
+prevention,Month 3,EW,3.1,2.0,75,47
+prevention,Month 4,All branches,3.0,1.4,60,29
+prevention,Month 4,A,0.8,0.6,50,33
+prevention,Month 4,B,7.2,3.9,48,26
+prevention,Month 4,C,4.7,4.7,71,71
+prevention,Month 4,D,0.7,0.6,43,33
+prevention,Month 4,E,2.0,0.7,62,22
+prevention,Month 4,F,2.5,1.5,45,28
+prevention,Month 4,G,3.6,0.8,100,22
+prevention,Month 4,H,1.0,0.5,50,25
+prevention,Month 4,I,0.6,0.2,0,0
+prevention,Month 4,J,2.3,1.3,77,43
+prevention,Month 4,K,6.8,9.3,46,63
+prevention,Month 4,L,0.4,0.9,0,0
+prevention,Month 4,M,7.6,4.3,63,36
+prevention,Month 4,N,3.0,1.6,68,35
+prevention,Month 4,O,6.0,2.4,65,26
+prevention,Month 4,P,8.4,1.1,89,12
+prevention,Month 4,Q,1.5,1.5,41,39
+prevention,Month 4,R,4.7,3.1,55,35
+prevention,Month 4,S,3.0,0.9,83,25
+prevention,Month 4,T,2.1,0.9,94,39
+prevention,Month 4,U,1.5,0.5,100,33
+prevention,Month 4,V,2.4,0.7,67,19
+prevention,Month 4,W,5.0,2.9,50,29
+prevention,Month 4,X,2.8,0.5,60,12
+prevention,Month 4,Y,0.7,0.7,100,100
+prevention,Month 4,Z,1.2,0.5,50,20
+prevention,Month 4,AA,1.4,0.9,100,67
+prevention,Month 4,AB,2.5,1.0,100,41
+prevention,Month 4,AC,0.3,0.0,,0
+prevention,Month 4,AD,1.0,0.5,100,50
+prevention,Month 4,AE,1.3,0.4,100,33
+prevention,Month 4,AF,5.3,3.6,51,35
+prevention,Month 4,AG,1.3,0.9,33,23
+prevention,Month 4,AH,14.8,5.4,86,31
+prevention,Month 4,AI,0.0,0.0,,
+prevention,Month 4,AJ,1.8,1.7,52,48
+prevention,Month 4,AK,2.1,0.4,67,14
+prevention,Month 4,AL,2.3,1.0,56,24
+prevention,Month 4,AM,2.1,1.8,64,54
+prevention,Month 4,AN,0.5,0.3,50,25
+prevention,Month 4,AO,3.6,1.9,85,44
+prevention,Month 4,AP,2.4,1.0,67,29
+prevention,Month 4,AQ,0.7,0.4,50,28
+prevention,Month 4,AR,1.8,0.9,70,35
+prevention,Month 4,AS,2.4,2.5,65,67
+prevention,Month 4,AT,0.0,0.0,,
+prevention,Month 4,AU,2.7,0.2,0,0
+prevention,Month 4,AV,1.5,0.9,80,50
+prevention,Month 4,AW,3.3,0.9,78,21
+prevention,Month 4,AX,2.9,1.4,56,26
+prevention,Month 4,AY,1.6,1.2,67,50
+prevention,Month 4,AZ,1.2,0.6,83,45
+prevention,Month 4,BA,1.3,0.6,50,23
+prevention,Month 4,BB,0.9,0.5,67,40
+prevention,Month 4,BC,0.6,0.4,100,67
+prevention,Month 4,BD,1.6,0.4,100,25
+prevention,Month 4,BE,1.1,0.5,88,44
+prevention,Month 4,BF,3.2,1.7,50,26
+prevention,Month 4,BG,4.1,2.6,33,21
+prevention,Month 4,BH,1.7,0.8,62,31
+prevention,Month 4,BI,13.1,5.6,82,35
+prevention,Month 4,BJ,0.6,0.4,50,33
+prevention,Month 4,BK,4.3,2.0,94,44
+prevention,Month 4,BL,0.6,0.5,67,50
+prevention,Month 4,BM,0.5,0.3,50,33
+prevention,Month 4,BN,3.9,1.5,73,29
+prevention,Month 4,BO,2.3,0.9,67,25
+prevention,Month 4,BP,0.9,0.3,67,25
+prevention,Month 4,BQ,5.5,3.7,42,28
+prevention,Month 4,BR,1.7,1.3,32,24
+prevention,Month 4,BS,14.3,5.7,56,22
+prevention,Month 4,BT,0.5,0.3,100,50
+prevention,Month 4,BU,2.1,0.7,80,29
+prevention,Month 4,BV,1.6,0.9,80,42
+prevention,Month 4,BW,1.5,0.4,100,27
+prevention,Month 4,BX,1.0,0.9,33,30
+prevention,Month 4,BY,1.7,0.1,100,8
+prevention,Month 4,BZ,11.1,6.9,58,36
+prevention,Month 4,CA,1.8,0.4,33,8
+prevention,Month 4,CB,5.5,3.9,76,53
+prevention,Month 4,CC,1.8,0.4,50,11
+prevention,Month 4,CD,0.5,0.7,20,25
+prevention,Month 4,CE,1.9,1.0,67,35
+prevention,Month 4,CF,0.8,0.0,,0
+prevention,Month 4,CG,1.4,0.9,53,35
+prevention,Month 4,CH,3.2,1.1,36,12
+prevention,Month 4,CI,2.7,1.0,43,15
+prevention,Month 4,CJ,2.0,0.5,100,27
+prevention,Month 4,CK,4.3,0.8,100,17
+prevention,Month 4,CL,0.4,0.3,100,67
+prevention,Month 4,CM,1.3,0.6,67,33
+prevention,Month 4,CN,1.3,0.4,100,33
+prevention,Month 4,CO,1.7,1.2,60,45
+prevention,Month 4,CP,1.4,1.2,25,23
+prevention,Month 4,CQ,4.6,0.6,100,13
+prevention,Month 4,CR,0.7,0.6,50,43
+prevention,Month 4,CS,0.5,0.1,100,17
+prevention,Month 4,CT,1.3,0.9,44,31
+prevention,Month 4,CU,4.0,2.0,56,29
+prevention,Month 4,CV,1.2,0.9,57,44
+prevention,Month 4,CW,4.2,1.1,56,15
+prevention,Month 4,CX,4.4,1.3,67,20
+prevention,Month 4,CY,0.7,0.7,100,100
+prevention,Month 4,CZ,5.3,0.8,73,11
+prevention,Month 4,DA,1.6,1.2,100,75
+prevention,Month 4,DB,1.8,1.0,100,52
+prevention,Month 4,DC,3.7,0.0,,0
+prevention,Month 4,DD,2.6,0.9,45,16
+prevention,Month 4,DE,13.6,3.6,73,19
+prevention,Month 4,DF,2.8,0.7,60,16
+prevention,Month 4,DG,2.4,1.0,42,18
+prevention,Month 4,DH,3.8,2.4,55,35
+prevention,Month 4,DI,2.0,1.2,56,34
+prevention,Month 4,DJ,1.6,1.5,22,21
+prevention,Month 4,DK,1.0,0.8,100,75
+prevention,Month 4,DL,1.8,0.9,100,50
+prevention,Month 4,DM,14.1,10.0,79,56
+prevention,Month 4,DN,0.8,0.4,33,17
+prevention,Month 4,DO,2.3,0.9,60,24
+prevention,Month 4,DP,1.6,0.8,45,23
+prevention,Month 4,DQ,3.1,1.5,88,44
+prevention,Month 4,DR,5.1,1.1,54,11
+prevention,Month 4,DS,0.2,0.2,100,100
+prevention,Month 4,DT,1.3,0.9,22,15
+prevention,Month 4,DU,1.4,1.3,41,39
+prevention,Month 4,DV,1.8,1.2,72,50
+prevention,Month 4,DW,2.2,0.7,100,33
+prevention,Month 4,DX,3.4,1.4,42,17
+prevention,Month 4,DY,1.7,0.8,58,27
+prevention,Month 4,DZ,2.2,1.5,50,33
+prevention,Month 4,EA,11.4,3.0,55,15
+prevention,Month 4,EB,1.4,0.8,75,46
+prevention,Month 4,EC,20.2,4.5,75,17
+prevention,Month 4,ED,3.7,0.4,100,12
+prevention,Month 4,EE,1.4,1.0,45,33
+prevention,Month 4,EF,0.8,0.5,100,67
+prevention,Month 4,EG,2.9,1.8,54,33
+prevention,Month 4,EH,5.4,1.4,100,25
+prevention,Month 4,EI,6.1,6.5,39,42
+prevention,Month 4,EJ,0.6,0.4,83,50
+prevention,Month 4,EK,0.3,0.0,,0
+prevention,Month 4,EL,0.7,0.1,100,20
+prevention,Month 4,EM,1.3,0.5,67,25
+prevention,Month 4,EN,11.7,2.4,69,14
+prevention,Month 4,EO,0.3,0.5,33,67
+prevention,Month 4,EP,0.3,0.0,,0
+prevention,Month 4,EQ,7.1,4.9,44,31
+prevention,Month 4,ER,1.4,1.1,65,50
+prevention,Month 4,ES,4.7,5.3,50,57
+prevention,Month 4,ET,4.7,1.5,60,19
+prevention,Month 4,EU,4.5,4.2,28,26
+prevention,Month 4,EV,2.5,1.6,69,45
+prevention,Month 4,EW,2.1,1.6,60,46
+prevention,Month 5,All branches,3.6,1.5,67,28
+prevention,Month 5,A,0.6,0.6,50,50
+prevention,Month 5,B,8.4,2.1,62,15
+prevention,Month 5,C,6.5,2.0,100,31
+prevention,Month 5,D,0.6,0.6,57,50
+prevention,Month 5,E,2.1,1.1,83,42
+prevention,Month 5,F,2.7,1.2,50,21
+prevention,Month 5,G,4.4,2.4,83,45
+prevention,Month 5,H,1.9,0.5,75,20
+prevention,Month 5,I,0.4,0.0,,0
+prevention,Month 5,J,1.5,0.9,33,21
+prevention,Month 5,K,12.9,3.2,96,24
+prevention,Month 5,L,1.2,0.4,100,33
+prevention,Month 5,M,8.4,3.3,57,22
+prevention,Month 5,N,2.8,1.7,58,36
+prevention,Month 5,O,5.4,3.5,75,49
+prevention,Month 5,P,6.9,7.1,49,50
+prevention,Month 5,Q,3.5,0.5,100,14
+prevention,Month 5,R,4.9,2.7,59,32
+prevention,Month 5,S,5.9,1.5,100,25
+prevention,Month 5,T,1.4,1.0,71,50
+prevention,Month 5,U,1.6,0.9,80,47
+prevention,Month 5,V,2.7,0.4,33,5
+prevention,Month 5,W,5.0,3.1,54,33
+prevention,Month 5,X,2.5,0.5,40,9
+prevention,Month 5,Y,1.2,0.0,,0
+prevention,Month 5,Z,3.0,1.0,75,25
+prevention,Month 5,AA,0.7,0.7,100,100
+prevention,Month 5,AB,2.5,1.0,86,35
+prevention,Month 5,AC,0.7,0.4,100,50
+prevention,Month 5,AD,1.3,0.6,88,44
+prevention,Month 5,AE,0.7,0.6,100,83
+prevention,Month 5,AF,3.1,2.4,75,58
+prevention,Month 5,AG,0.9,0.8,57,50
+prevention,Month 5,AH,11.1,11.3,49,50
+prevention,Month 5,AI,0.0,0.0,,
+prevention,Month 5,AJ,1.6,0.8,80,40
+prevention,Month 5,AK,2.8,1.0,54,19
+prevention,Month 5,AL,3.7,1.2,64,21
+prevention,Month 5,AM,0.2,0.2,0,0
+prevention,Month 5,AN,0.7,0.4,67,33
+prevention,Month 5,AO,2.7,2.4,53,47
+prevention,Month 5,AP,5.3,1.1,100,20
+prevention,Month 5,AQ,1.1,0.4,60,21
+prevention,Month 5,AR,2.3,1.2,77,40
+prevention,Month 5,AS,3.9,1.0,83,21
+prevention,Month 5,AT,0.0,0.0,,
+prevention,Month 5,AU,1.9,0.3,0,0
+prevention,Month 5,AV,1.4,0.6,100,43
+prevention,Month 5,AW,12.9,0.9,56,4
+prevention,Month 5,AX,3.4,1.9,79,44
+prevention,Month 5,AY,6.4,1.7,100,27
+prevention,Month 5,AZ,1.1,0.6,83,45
+prevention,Month 5,BA,0.9,0.6,50,33
+prevention,Month 5,BB,0.9,0.5,80,40
+prevention,Month 5,BC,0.4,0.0,,0
+prevention,Month 5,BD,0.5,0.5,75,75
+prevention,Month 5,BE,1.1,0.4,83,29
+prevention,Month 5,BF,4.1,1.6,78,30
+prevention,Month 5,BG,6.4,0.5,100,7
+prevention,Month 5,BH,2.7,0.7,83,21
+prevention,Month 5,BI,10.3,8.2,65,52
+prevention,Month 5,BJ,0.7,0.4,75,43
+prevention,Month 5,BK,4.5,2.7,76,46
+prevention,Month 5,BL,1.4,0.3,100,25
+prevention,Month 5,BM,0.5,0.3,100,60
+prevention,Month 5,BN,3.0,1.9,46,29
+prevention,Month 5,BO,5.0,1.1,73,16
+prevention,Month 5,BP,0.7,0.2,100,33
+prevention,Month 5,BQ,7.4,1.1,60,9
+prevention,Month 5,BR,3.7,0.8,92,20
+prevention,Month 5,BS,26.5,12.3,86,40
+prevention,Month 5,BT,0.9,0.5,100,50
+prevention,Month 5,BU,2.6,1.2,73,33
+prevention,Month 5,BV,1.4,0.6,86,35
+prevention,Month 5,BW,1.9,0.8,67,29
+prevention,Month 5,BX,1.7,0.4,75,18
+prevention,Month 5,BY,3.2,0.2,100,5
+prevention,Month 5,BZ,10.1,1.5,57,8
+prevention,Month 5,CA,1.4,0.6,25,11
+prevention,Month 5,CB,5.9,1.9,79,25
+prevention,Month 5,CC,1.4,0.7,14,7
+prevention,Month 5,CD,1.1,0.3,100,25
+prevention,Month 5,CE,1.0,1.0,44,44
+prevention,Month 5,CF,4.4,0.7,100,17
+prevention,Month 5,CG,1.5,1.0,63,44
+prevention,Month 5,CH,4.1,0.2,33,2
+prevention,Month 5,CI,2.5,1.9,86,67
+prevention,Month 5,CJ,1.6,0.8,83,42
+prevention,Month 5,CK,5.3,3.2,73,44
+prevention,Month 5,CL,0.6,0.1,100,25
+prevention,Month 5,CM,3.3,0.7,67,13
+prevention,Month 5,CN,1.7,0.6,100,38
+prevention,Month 5,CO,1.2,0.7,33,21
+prevention,Month 5,CP,1.3,0.7,45,25
+prevention,Month 5,CQ,5.3,2.0,77,29
+prevention,Month 5,CR,0.4,0.2,50,25
+prevention,Month 5,CS,0.7,0.3,67,29
+prevention,Month 5,CT,1.3,0.5,80,31
+prevention,Month 5,CU,3.9,3.0,91,70
+prevention,Month 5,CV,1.1,0.3,0,0
+prevention,Month 5,CW,3.8,0.5,25,4
+prevention,Month 5,CX,5.9,2.9,90,45
+prevention,Month 5,CY,0.6,0.1,100,25
+prevention,Month 5,CZ,7.7,2.2,59,16
+prevention,Month 5,DA,2.1,0.8,100,40
+prevention,Month 5,DB,1.8,0.9,73,36
+prevention,Month 5,DC,6.5,0.3,100,5
+prevention,Month 5,DD,2.4,1.5,72,45
+prevention,Month 5,DE,19.8,3.7,93,17
+prevention,Month 5,DF,3.0,2.2,86,62
+prevention,Month 5,DG,2.3,0.4,75,12
+prevention,Month 5,DH,5.2,1.3,50,12
+prevention,Month 5,DI,2.0,0.4,67,14
+prevention,Month 5,DJ,1.6,1.0,42,26
+prevention,Month 5,DK,0.6,0.6,100,100
+prevention,Month 5,DL,3.6,0.6,0,0
+prevention,Month 5,DM,17.3,6.7,60,23
+prevention,Month 5,DN,0.7,0.4,67,40
+prevention,Month 5,DO,1.7,0.7,67,30
+prevention,Month 5,DP,2.1,0.8,55,21
+prevention,Month 5,DQ,2.3,1.6,69,48
+prevention,Month 5,DR,6.7,2.5,48,18
+prevention,Month 5,DS,1.1,0.2,100,20
+prevention,Month 5,DT,1.8,0.5,80,24
+prevention,Month 5,DU,2.9,0.8,70,18
+prevention,Month 5,DV,2.0,0.9,54,24
+prevention,Month 5,DW,2.1,1.0,43,21
+prevention,Month 5,DX,3.9,1.3,64,21
+prevention,Month 5,DY,1.8,0.9,100,50
+prevention,Month 5,DZ,1.3,1.2,12,11
+prevention,Month 5,EA,15.5,7.7,65,33
+prevention,Month 5,EB,1.4,0.6,100,46
+prevention,Month 5,EC,26.2,16.5,81,51
+prevention,Month 5,ED,2.0,1.3,33,21
+prevention,Month 5,EE,1.4,1.0,60,43
+prevention,Month 5,EF,2.2,0.2,100,11
+prevention,Month 5,EG,2.9,1.5,45,23
+prevention,Month 5,EH,13.4,3.7,100,27
+prevention,Month 5,EI,5.8,2.2,67,26
+prevention,Month 5,EJ,0.7,0.2,100,27
+prevention,Month 5,EK,0.6,0.3,100,50
+prevention,Month 5,EL,1.0,0.4,67,29
+prevention,Month 5,EM,11.1,0.5,33,1
+prevention,Month 5,EN,9.6,4.6,52,25
+prevention,Month 5,EO,0.5,0.1,0,0
+prevention,Month 5,EP,0.3,0.3,100,100
+prevention,Month 5,EQ,7.6,3.6,50,24
+prevention,Month 5,ER,1.5,0.6,100,41
+prevention,Month 5,ES,4.3,1.2,38,11
+prevention,Month 5,ET,8.2,2.6,59,19
+prevention,Month 5,EU,9.6,1.4,50,7
+prevention,Month 5,EV,10.5,0.9,100,8
+prevention,Month 5,EW,1.5,0.8,100,56
+prevention,Month 6,All branches,3.5,1.6,68,30
+prevention,Month 6,A,0.0,0.3,0,
+prevention,Month 6,B,5.9,3.7,66,41
+prevention,Month 6,C,2.5,5.0,33,67
+prevention,Month 6,D,1.2,0.4,80,27
+prevention,Month 6,E,3.3,0.8,67,17
+prevention,Month 6,F,1.8,1.5,50,42
+prevention,Month 6,G,4.1,2.8,57,40
+prevention,Month 6,H,2.0,0.7,100,33
+prevention,Month 6,I,0.4,0.0,,0
+prevention,Month 6,J,1.6,1.0,67,40
+prevention,Month 6,K,16.5,8.4,59,30
+prevention,Month 6,L,4.0,1.8,100,44
+prevention,Month 6,M,7.0,3.5,54,27
+prevention,Month 6,N,2.3,1.3,72,42
+prevention,Month 6,O,9.6,2.1,71,16
+prevention,Month 6,P,4.9,3.5,81,58
+prevention,Month 6,Q,3.7,1.3,73,26
+prevention,Month 6,R,6.7,2.4,67,24
+prevention,Month 6,S,4.8,3.7,68,53
+prevention,Month 6,T,1.6,0.9,81,46
+prevention,Month 6,U,0.8,0.5,60,38
+prevention,Month 6,V,5.3,0.3,50,3
+prevention,Month 6,W,3.3,2.1,33,21
+prevention,Month 6,X,3.2,0.5,75,11
+prevention,Month 6,Y,1.4,0.9,100,67
+prevention,Month 6,Z,1.7,1.4,36,31
+prevention,Month 6,AA,1.7,1.2,100,71
+prevention,Month 6,AB,2.8,1.0,86,32
+prevention,Month 6,AC,0.9,0.4,100,50
+prevention,Month 6,AD,0.9,0.6,100,64
+prevention,Month 6,AE,0.3,0.2,50,33
+prevention,Month 6,AF,4.4,0.9,100,20
+prevention,Month 6,AG,0.8,0.4,100,43
+prevention,Month 6,AH,4.9,6.6,40,54
+prevention,Month 6,AI,0.0,0.0,,
+prevention,Month 6,AJ,1.6,0.3,75,15
+prevention,Month 6,AK,5.8,2.3,68,27
+prevention,Month 6,AL,2.7,1.7,73,46
+prevention,Month 6,AM,1.1,0.4,100,33
+prevention,Month 6,AN,0.5,0.2,100,50
+prevention,Month 6,AO,1.4,1.4,62,62
+prevention,Month 6,AP,11.5,2.8,93,23
+prevention,Month 6,AQ,1.5,0.5,77,27
+prevention,Month 6,AR,2.3,1.1,83,40
+prevention,Month 6,AS,3.3,2.1,100,65
+prevention,Month 6,AT,0.0,0.0,,
+prevention,Month 6,AU,2.8,0.0,,0
+prevention,Month 6,AV,2.0,0.7,67,22
+prevention,Month 6,AW,5.2,7.1,37,49
+prevention,Month 6,AX,2.3,1.2,64,32
+prevention,Month 6,AY,9.3,3.5,62,24
+prevention,Month 6,AZ,0.8,0.4,75,38
+prevention,Month 6,BA,1.4,0.2,100,15
+prevention,Month 6,BB,0.9,0.3,67,22
+prevention,Month 6,BC,0.9,0.4,100,40
+prevention,Month 6,BD,0.9,0.0,,0
+prevention,Month 6,BE,1.1,0.5,100,47
+prevention,Month 6,BF,2.6,0.8,75,23
+prevention,Month 6,BG,7.0,1.5,67,14
+prevention,Month 6,BH,2.4,1.4,55,32
+prevention,Month 6,BI,10.8,4.7,80,35
+prevention,Month 6,BJ,0.7,0.3,67,33
+prevention,Month 6,BK,1.5,1.3,67,55
+prevention,Month 6,BL,1.1,0.5,100,50
+prevention,Month 6,BM,0.6,0.2,100,33
+prevention,Month 6,BN,1.9,1.2,75,46
+prevention,Month 6,BO,7.0,3.7,65,34
+prevention,Month 6,BP,0.7,0.4,67,33
+prevention,Month 6,BQ,7.7,1.2,71,11
+prevention,Month 6,BR,10.2,0.8,100,8
+prevention,Month 6,BS,22.0,17.9,65,53
+prevention,Month 6,BT,0.7,0.7,67,67
+prevention,Month 6,BU,1.4,1.0,50,38
+prevention,Month 6,BV,4.5,0.8,67,12
+prevention,Month 6,BW,1.5,0.4,67,20
+prevention,Month 6,BX,1.6,0.5,100,31
+prevention,Month 6,BY,4.7,1.1,86,21
+prevention,Month 6,BZ,4.0,3.1,21,17
+prevention,Month 6,CA,1.6,0.6,57,20
+prevention,Month 6,CB,5.1,3.1,73,45
+prevention,Month 6,CC,2.2,1.0,78,37
+prevention,Month 6,CD,0.7,0.4,67,40
+prevention,Month 6,CE,1.4,0.4,50,15
+prevention,Month 6,CF,7.0,2.3,100,33
+prevention,Month 6,CG,1.7,0.7,77,34
+prevention,Month 6,CH,6.0,0.8,90,12
+prevention,Month 6,CI,0.7,0.8,33,40
+prevention,Month 6,CJ,1.1,0.4,100,38
+prevention,Month 6,CK,5.9,2.4,60,24
+prevention,Month 6,CL,0.7,0.3,100,50
+prevention,Month 6,CM,2.9,2.2,100,77
+prevention,Month 6,CN,1.5,1.3,67,57
+prevention,Month 6,CO,2.2,0.4,80,15
+prevention,Month 6,CP,1.4,0.8,67,40
+prevention,Month 6,CQ,8.4,2.3,71,20
+prevention,Month 6,CR,0.4,0.2,100,50
+prevention,Month 6,CS,0.6,0.4,50,33
+prevention,Month 6,CT,1.0,0.9,62,56
+prevention,Month 6,CU,1.4,0.7,100,50
+prevention,Month 6,CV,2.2,0.4,100,20
+prevention,Month 6,CW,2.9,0.3,100,10
+prevention,Month 6,CX,4.3,1.2,50,14
+prevention,Month 6,CY,0.3,0.0,,0
+prevention,Month 6,CZ,6.4,2.0,77,24
+prevention,Month 6,DA,1.3,0.9,100,67
+prevention,Month 6,DB,1.1,0.7,62,38
+prevention,Month 6,DC,4.4,0.7,100,15
+prevention,Month 6,DD,1.6,0.7,38,16
+prevention,Month 6,DE,12.4,9.1,70,51
+prevention,Month 6,DF,2.7,1.0,92,33
+prevention,Month 6,DG,6.5,0.1,100,1
+prevention,Month 6,DH,6.1,2.1,68,24
+prevention,Month 6,DI,1.9,0.9,50,23
+prevention,Month 6,DJ,2.9,1.3,73,33
+prevention,Month 6,DK,1.0,0.3,100,33
+prevention,Month 6,DL,7.4,3.6,92,44
+prevention,Month 6,DM,20.6,10.7,71,37
+prevention,Month 6,DN,0.3,0.3,0,0
+prevention,Month 6,DO,2.3,0.5,29,6
+prevention,Month 6,DP,2.5,1.1,67,29
+prevention,Month 6,DQ,2.3,1.6,80,57
+prevention,Month 6,DR,6.3,2.4,69,26
+prevention,Month 6,DS,1.1,0.4,100,40
+prevention,Month 6,DT,3.0,1.1,90,33
+prevention,Month 6,DU,3.8,0.9,82,18
+prevention,Month 6,DV,2.2,0.8,91,32
+prevention,Month 6,DW,1.8,1.6,50,45
+prevention,Month 6,DX,2.8,1.4,45,23
+prevention,Month 6,DY,1.5,1.1,80,60
+prevention,Month 6,DZ,3.4,0.8,80,19
+prevention,Month 6,EA,20.0,7.2,62,22
+prevention,Month 6,EB,1.3,0.8,75,50
+prevention,Month 6,EC,14.5,14.4,88,87
+prevention,Month 6,ED,1.1,0.6,100,57
+prevention,Month 6,EE,1.8,0.7,86,35
+prevention,Month 6,EF,0.8,0.3,0,0
+prevention,Month 6,EG,3.6,1.0,69,19
+prevention,Month 6,EH,11.7,1.3,0,0
+prevention,Month 6,EI,3.1,2.6,56,47
+prevention,Month 6,EJ,0.7,0.4,100,64
+prevention,Month 6,EK,0.0,0.0,,
+prevention,Month 6,EL,2.9,1.3,78,35
+prevention,Month 6,EM,4.8,4.2,42,37
+prevention,Month 6,EN,1.8,2.9,36,56
+prevention,Month 6,EO,0.8,0.4,80,44
+prevention,Month 6,EP,0.3,0.0,,0
+prevention,Month 6,EQ,5.6,3.8,44,29
+prevention,Month 6,ER,1.8,0.6,50,17
+prevention,Month 6,ES,4.4,1.9,35,15
+prevention,Month 6,ET,12.6,2.8,59,13
+prevention,Month 6,EU,13.3,2.9,68,15
+prevention,Month 6,EV,9.5,8.6,69,62
+prevention,Month 6,EW,1.2,0.4,0,0
+prevention,Month 7,All branches,4.3,1.6,65,25
+prevention,Month 7,A,0.5,0.0,,0
+prevention,Month 7,B,8.0,1.4,85,15
+prevention,Month 7,C,2.8,0.0,,0
+prevention,Month 7,D,2.1,0.9,55,24
+prevention,Month 7,E,3.1,2.6,69,58
+prevention,Month 7,F,1.6,0.8,60,30
+prevention,Month 7,G,2.5,2.5,100,100
+prevention,Month 7,H,2.9,1.0,71,24
+prevention,Month 7,I,0.9,0.3,50,14
+prevention,Month 7,J,2.1,0.7,67,21
+prevention,Month 7,K,12.6,12.7,57,58
+prevention,Month 7,L,7.4,0.9,100,12
+prevention,Month 7,M,11.2,1.9,83,14
+prevention,Month 7,N,4.0,1.3,82,26
+prevention,Month 7,O,6.0,6.2,45,46
+prevention,Month 7,P,2.2,1.3,53,31
+prevention,Month 7,Q,5.0,0.7,71,9
+prevention,Month 7,R,10.0,5.3,58,31
+prevention,Month 7,S,5.9,2.0,54,18
+prevention,Month 7,T,2.1,1.1,78,41
+prevention,Month 7,U,1.5,0.6,100,38
+prevention,Month 7,V,14.2,1.6,90,10
+prevention,Month 7,W,11.7,0.9,100,8
+prevention,Month 7,X,5.4,1.5,46,13
+prevention,Month 7,Y,0.5,0.5,100,100
+prevention,Month 7,Z,2.8,0.7,40,10
+prevention,Month 7,AA,0.7,0.5,100,67
+prevention,Month 7,AB,3.4,1.1,62,21
+prevention,Month 7,AC,1.5,0.5,100,33
+prevention,Month 7,AD,1.0,0.4,80,31
+prevention,Month 7,AE,0.3,0.1,100,33
+prevention,Month 7,AF,8.7,2.4,86,23
+prevention,Month 7,AG,0.9,0.5,75,43
+prevention,Month 7,AH,11.7,2.4,17,3
+prevention,Month 7,AI,0.0,0.0,,
+prevention,Month 7,AJ,3.5,1.2,62,21
+prevention,Month 7,AK,3.5,3.2,65,59
+prevention,Month 7,AL,4.2,1.2,80,24
+prevention,Month 7,AM,2.0,0.6,67,18
+prevention,Month 7,AN,0.2,0.1,100,50
+prevention,Month 7,AO,2.8,0.6,100,20
+prevention,Month 7,AP,25.2,7.2,68,19
+prevention,Month 7,AQ,0.9,0.8,53,45
+prevention,Month 7,AR,4.0,1.1,91,24
+prevention,Month 7,AS,3.3,0.9,70,18
+prevention,Month 7,AT,0.3,0.0,,0
+prevention,Month 7,AU,4.8,0.8,100,18
+prevention,Month 7,AV,2.6,1.2,100,45
+prevention,Month 7,AW,5.6,1.2,100,21
+prevention,Month 7,AX,4.3,1.8,67,27
+prevention,Month 7,AY,21.5,4.3,90,18
+prevention,Month 7,AZ,1.3,0.4,75,23
+prevention,Month 7,BA,2.3,0.8,43,15
+prevention,Month 7,BB,1.1,0.5,60,27
+prevention,Month 7,BC,1.4,0.5,100,38
+prevention,Month 7,BD,0.6,0.3,100,50
+prevention,Month 7,BE,1.9,0.5,100,28
+prevention,Month 7,BF,8.6,1.2,83,12
+prevention,Month 7,BG,10.6,4.9,79,37
+prevention,Month 7,BH,2.1,1.3,80,50
+prevention,Month 7,BI,9.5,6.5,69,47
+prevention,Month 7,BJ,1.0,0.3,100,33
+prevention,Month 7,BK,3.9,1.0,57,15
+prevention,Month 7,BL,1.8,0.5,100,30
+prevention,Month 7,BM,0.9,0.5,100,56
+prevention,Month 7,BN,1.9,1.2,50,33
+prevention,Month 7,BO,8.0,3.1,81,31
+prevention,Month 7,BP,1.7,0.4,67,14
+prevention,Month 7,BQ,12.7,1.6,74,9
+prevention,Month 7,BR,10.8,8.4,45,35
+prevention,Month 7,BS,18.5,15.7,50,42
+prevention,Month 7,BT,0.9,0.5,50,25
+prevention,Month 7,BU,1.7,0.4,75,16
+prevention,Month 7,BV,4.6,2.5,79,42
+prevention,Month 7,BW,2.8,0.9,67,22
+prevention,Month 7,BX,2.0,0.8,75,32
+prevention,Month 7,BY,5.4,1.5,78,22
+prevention,Month 7,BZ,8.5,1.2,40,6
+prevention,Month 7,CA,4.0,0.4,80,9
+prevention,Month 7,CB,6.5,2.5,91,34
+prevention,Month 7,CC,1.0,0.4,67,25
+prevention,Month 7,CD,1.7,0.3,100,17
+prevention,Month 7,CE,1.9,1.0,78,41
+prevention,Month 7,CF,0.8,0.8,0,0
+prevention,Month 7,CG,1.8,0.9,93,47
+prevention,Month 7,CH,9.8,3.2,49,16
+prevention,Month 7,CI,3.0,0.4,100,14
+prevention,Month 7,CJ,3.4,0.7,80,17
+prevention,Month 7,CK,8.7,4.5,53,27
+prevention,Month 7,CL,0.4,0.2,100,50
+prevention,Month 7,CM,2.1,0.7,67,22
+prevention,Month 7,CN,1.3,0.4,50,17
+prevention,Month 7,CO,3.0,1.3,69,31
+prevention,Month 7,CP,1.4,1.0,57,40
+prevention,Month 7,CQ,12.6,4.3,84,29
+prevention,Month 7,CR,0.6,0.1,100,17
+prevention,Month 7,CS,0.4,0.2,50,25
+prevention,Month 7,CT,1.4,0.5,75,25
+prevention,Month 7,CU,3.2,0.8,100,24
+prevention,Month 7,CV,2.9,0.6,25,5
+prevention,Month 7,CW,4.4,0.9,83,17
+prevention,Month 7,CX,2.8,3.3,48,56
+prevention,Month 7,CY,0.2,0.2,100,100
+prevention,Month 7,CZ,7.5,3.2,75,32
+prevention,Month 7,DA,0.5,0.5,100,100
+prevention,Month 7,DB,2.5,0.6,100,25
+prevention,Month 7,DC,9.0,1.4,100,16
+prevention,Month 7,DD,1.9,0.7,62,23
+prevention,Month 7,DE,24.0,2.4,100,10
+prevention,Month 7,DF,3.6,1.7,85,40
+prevention,Month 7,DG,4.2,2.1,81,41
+prevention,Month 7,DH,6.7,2.8,61,26
+prevention,Month 7,DI,3.5,0.6,71,11
+prevention,Month 7,DJ,3.1,1.3,80,34
+prevention,Month 7,DK,1.3,1.0,100,75
+prevention,Month 7,DL,7.3,3.6,50,25
+prevention,Month 7,DM,11.6,13.1,47,53
+prevention,Month 7,DN,0.4,0.3,100,67
+prevention,Month 7,DO,5.4,0.8,67,10
+prevention,Month 7,DP,3.3,1.6,62,30
+prevention,Month 7,DQ,2.8,1.1,80,32
+prevention,Month 7,DR,3.5,1.5,53,23
+prevention,Month 7,DS,0.9,0.9,100,100
+prevention,Month 7,DT,3.2,0.6,80,14
+prevention,Month 7,DU,6.6,2.3,66,23
+prevention,Month 7,DV,7.0,1.1,88,14
+prevention,Month 7,DW,2.0,0.5,67,17
+prevention,Month 7,DX,8.3,1.4,70,11
+prevention,Month 7,DY,0.9,0.5,50,25
+prevention,Month 7,DZ,5.7,1.2,57,12
+prevention,Month 7,EA,12.9,14.6,39,44
+prevention,Month 7,EB,1.3,0.6,83,42
+prevention,Month 7,EC,5.4,1.9,73,26
+prevention,Month 7,ED,1.6,0.5,100,30
+prevention,Month 7,EE,1.7,0.9,75,40
+prevention,Month 7,EF,3.1,0.8,100,25
+prevention,Month 7,EG,3.9,1.9,56,28
+prevention,Month 7,EH,23.8,8.8,43,16
+prevention,Month 7,EI,7.2,1.2,83,14
+prevention,Month 7,EJ,0.4,0.1,100,33
+prevention,Month 7,EK,0.3,0.0,,0
+prevention,Month 7,EL,2.1,1.4,89,57
+prevention,Month 7,EM,5.1,0.4,50,3
+prevention,Month 7,EN,7.9,0.0,,0
+prevention,Month 7,EO,1.2,0.3,100,21
+prevention,Month 7,EP,0.5,0.2,100,50
+prevention,Month 7,EQ,7.2,1.7,100,23
+prevention,Month 7,ER,2.8,0.8,100,30
+prevention,Month 7,ES,9.0,3.3,59,22
+prevention,Month 7,ET,8.0,4.9,66,40
+prevention,Month 7,EU,14.9,2.0,42,6
+prevention,Month 7,EV,9.0,3.0,73,25
+prevention,Month 7,EW,2.1,0.8,75,27
+prevention,all,All branches,3.3,1.5,62,28
+prevention,all,A,0.9,0.6,46,29
+prevention,all,B,8.0,3.3,51,21
+prevention,all,C,3.8,2.0,59,32
+prevention,all,D,1.6,0.9,67,36
+prevention,all,E,2.0,1.1,62,33
+prevention,all,F,2.4,1.2,59,30
+prevention,all,G,2.4,1.3,83,45
+prevention,all,H,1.8,0.8,82,37
+prevention,all,I,0.7,0.5,21,14
+prevention,all,J,1.9,1.0,62,31
+prevention,all,K,11.8,6.7,60,34
+prevention,all,L,2.6,0.8,75,24
+prevention,all,M,8.4,3.9,58,27
+prevention,all,N,2.7,1.2,70,30
+prevention,all,O,5.9,2.5,62,27
+prevention,all,P,4.2,2.3,61,34
+prevention,all,Q,3.5,1.0,53,16
+prevention,all,R,5.4,2.6,57,28
+prevention,all,S,3.7,1.6,69,30
+prevention,all,T,1.7,1.0,73,40
+prevention,all,U,1.6,1.1,65,44
+prevention,all,V,3.6,0.7,48,9
+prevention,all,W,6.1,2.7,44,20
+prevention,all,X,2.8,0.7,51,14
+prevention,all,Y,1.1,0.6,83,43
+prevention,all,Z,2.1,0.8,41,17
+prevention,all,AA,2.2,1.8,55,44
+prevention,all,AB,2.9,1.4,66,31
+prevention,all,AC,0.7,0.3,86,43
+prevention,all,AD,0.9,0.5,87,44
+prevention,all,AE,0.5,0.2,93,39
+prevention,all,AF,5.4,2.4,64,29
+prevention,all,AG,1.0,0.6,64,39
+prevention,all,AH,12.2,6.7,60,33
+prevention,all,AI,0.3,0.2,38,30
+prevention,all,AJ,2.6,1.1,60,25
+prevention,all,AK,2.3,1.2,61,32
+prevention,all,AL,2.6,1.1,60,26
+prevention,all,AM,1.9,1.0,59,33
+prevention,all,AN,0.5,0.2,70,29
+prevention,all,AO,2.8,1.4,74,38
+prevention,all,AP,7.1,2.2,72,22
+prevention,all,AQ,0.8,0.4,57,28
+prevention,all,AR,2.4,1.1,71,33
+prevention,all,AS,3.4,1.7,70,35
+prevention,all,AT,0.1,0.0,,0
+prevention,all,AU,2.3,1.1,23,11
+prevention,all,AV,1.5,0.7,87,39
+prevention,all,AW,6.1,2.5,53,22
+prevention,all,AX,2.6,1.3,65,32
+prevention,all,AY,7.8,2.7,69,24
+prevention,all,AZ,1.0,0.5,81,39
+prevention,all,BA,1.4,0.6,54,24
+prevention,all,BB,1.0,0.6,68,37
+prevention,all,BC,0.6,0.2,100,35
+prevention,all,BD,1.0,0.4,65,25
+prevention,all,BE,1.2,0.5,94,39
+prevention,all,BF,6.0,1.8,61,18
+prevention,all,BG,5.9,2.1,52,18
+prevention,all,BH,3.2,1.4,64,29
+prevention,all,BI,8.7,4.1,73,34
+prevention,all,BJ,0.8,0.5,51,36
+prevention,all,BK,4.9,2.8,77,45
+prevention,all,BL,1.8,0.8,71,32
+prevention,all,BM,0.8,0.4,70,36
+prevention,all,BN,2.7,1.3,60,30
+prevention,all,BO,4.0,1.6,70,28
+prevention,all,BP,1.8,0.6,54,18
+prevention,all,BQ,8.8,3.1,55,19
+prevention,all,BR,4.6,1.9,52,22
+prevention,all,BS,15.2,8.2,63,34
+prevention,all,BT,0.9,0.6,82,61
+prevention,all,BU,2.0,0.9,68,29
+prevention,all,BV,2.5,1.0,73,31
+prevention,all,BW,1.5,0.7,73,32
+prevention,all,BX,1.4,0.6,64,26
+prevention,all,BY,2.2,0.5,83,19
+prevention,all,BZ,7.6,2.9,49,19
+prevention,all,CA,2.3,0.8,47,16
+prevention,all,CB,5.8,2.7,77,36
+prevention,all,CC,1.9,0.9,50,23
+prevention,all,CD,1.1,0.5,69,31
+prevention,all,CE,1.3,0.7,64,33
+prevention,all,CF,2.0,0.7,67,22
+prevention,all,CG,1.5,0.9,63,36
+prevention,all,CH,4.5,1.2,46,12
+prevention,all,CI,1.9,0.9,65,32
+prevention,all,CJ,1.7,0.8,72,32
+prevention,all,CK,4.1,1.9,69,33
+prevention,all,CL,0.7,0.5,62,43
+prevention,all,CM,2.6,1.2,83,39
+prevention,all,CN,1.2,0.6,65,34
+prevention,all,CO,1.8,0.8,67,29
+prevention,all,CP,1.4,0.9,48,31
+prevention,all,CQ,5.8,1.7,76,22
+prevention,all,CR,0.7,0.3,54,25
+prevention,all,CS,0.5,0.2,69,31
+prevention,all,CT,1.8,0.9,71,37
+prevention,all,CU,3.7,2.0,75,40
+prevention,all,CV,3.0,2.7,42,39
+prevention,all,CW,2.9,0.6,58,12
+prevention,all,CX,3.6,1.8,67,34
+prevention,all,CY,0.7,0.3,93,39
+prevention,all,CZ,4.9,1.6,64,21
+prevention,all,DA,1.8,1.1,78,47
+prevention,all,DB,1.9,0.9,78,39
+prevention,all,DC,3.8,0.7,73,13
+prevention,all,DD,2.3,1.2,52,27
+prevention,all,DE,13.7,4.4,71,23
+prevention,all,DF,2.6,1.3,76,37
+prevention,all,DG,5.3,2.0,49,18
+prevention,all,DH,4.6,1.7,57,22
+prevention,all,DI,2.4,1.2,48,24
+prevention,all,DJ,2.1,1.1,56,29
+prevention,all,DK,1.4,0.7,75,39
+prevention,all,DL,4.0,2.0,57,29
+prevention,all,DM,13.8,8.5,60,37
+prevention,all,DN,0.8,0.4,65,32
+prevention,all,DO,2.7,1.0,56,21
+prevention,all,DP,2.2,1.1,63,31
+prevention,all,DQ,3.1,1.4,77,36
+prevention,all,DR,4.4,1.8,56,23
+prevention,all,DS,0.6,0.3,100,47
+prevention,all,DT,2.3,1.0,54,24
+prevention,all,DU,3.1,1.2,62,25
+prevention,all,DV,3.2,1.2,73,26
+prevention,all,DW,1.6,0.8,57,28
+prevention,all,DX,3.9,1.5,66,25
+prevention,all,DY,1.3,0.6,75,37
+prevention,all,DZ,2.9,1.5,48,25
+prevention,all,EA,10.9,5.4,54,27
+prevention,all,EB,1.4,0.7,83,44
+prevention,all,EC,13.2,6.7,77,39
+prevention,all,ED,2.3,1.2,54,27
+prevention,all,EE,1.7,1.1,64,39
+prevention,all,EF,1.4,0.4,82,26
+prevention,all,EG,3.3,1.5,64,28
+prevention,all,EH,9.6,4.3,58,26
+prevention,all,EI,6.0,3.1,51,27
+prevention,all,EJ,0.5,0.2,87,34
+prevention,all,EK,0.3,0.1,67,29
+prevention,all,EL,1.5,0.7,73,37
+prevention,all,EM,3.7,1.1,46,14
+prevention,all,EN,8.9,4.0,53,24
+prevention,all,EO,0.6,0.2,61,25
+prevention,all,EP,0.2,0.1,100,40
+prevention,all,EQ,7.0,3.8,52,28
+prevention,all,ER,1.7,0.7,77,32
+prevention,all,ES,6.0,2.7,53,24
+prevention,all,ET,7.2,3.1,55,24
+prevention,all,EU,9.1,2.9,44,14
+prevention,all,EV,5.9,2.6,68,29
+prevention,all,EW,2.5,1.2,71,34
+recovery,Month 1,All branches,0.4,2.3,6,30
+recovery,Month 1,A,1.2,0.7,0,0
+recovery,Month 1,B,1.1,5.3,7,35
+recovery,Month 1,C,0.1,0.1,0,0
+recovery,Month 1,D,1.0,3.4,21,75
+recovery,Month 1,E,0.0,3.0,0,
+recovery,Month 1,F,0.2,0.7,0,0
+recovery,Month 1,G,0.0,7.0,,
+recovery,Month 1,H,0.0,3.7,0,
+recovery,Month 1,I,0.0,0.9,0,
+recovery,Month 1,J,0.8,1.1,0,0
+recovery,Month 1,K,0.2,2.0,6,56
+recovery,Month 1,L,0.2,0.0,,0
+recovery,Month 1,M,0.4,2.4,4,26
+recovery,Month 1,N,0.4,2.7,3,25
+recovery,Month 1,O,3.8,20.4,19,100
+recovery,Month 1,P,3.6,3.5,3,3
+recovery,Month 1,Q,0.4,1.9,9,41
+recovery,Month 1,R,0.0,7.1,0,
+recovery,Month 1,S,0.4,1.1,12,39
+recovery,Month 1,T,0.4,2.1,0,0
+recovery,Month 1,U,0.5,2.4,10,47
+recovery,Month 1,V,0.2,4.9,0,0
+recovery,Month 1,W,0.0,15.6,0,
+recovery,Month 1,X,0.0,7.5,0,
+recovery,Month 1,Y,0.0,0.0,,
+recovery,Month 1,Z,0.0,6.6,0,
+recovery,Month 1,AA,0.4,1.5,5,15
+recovery,Month 1,AB,0.0,4.5,0,
+recovery,Month 1,AC,0.0,0.1,,
+recovery,Month 1,AD,0.0,0.0,,
+recovery,Month 1,AE,0.0,0.0,,
+recovery,Month 1,AF,0.4,2.6,2,10
+recovery,Month 1,AG,0.2,2.4,10,100
+recovery,Month 1,AH,0.4,3.7,1,12
+recovery,Month 1,AI,1.9,2.9,15,23
+recovery,Month 1,AJ,0.6,14.0,4,100
+recovery,Month 1,AK,0.0,4.3,0,
+recovery,Month 1,AL,0.0,9.4,0,
+recovery,Month 1,AM,0.0,0.3,0,
+recovery,Month 1,AN,0.0,0.0,,
+recovery,Month 1,AO,0.0,1.8,0,
+recovery,Month 1,AP,0.4,3.2,2,18
+recovery,Month 1,AQ,2.5,10.1,17,68
+recovery,Month 1,AR,0.9,3.2,4,15
+recovery,Month 1,AS,2.0,2.3,0,0
+recovery,Month 1,AU,1.0,1.9,22,41
+recovery,Month 1,AV,0.0,1.7,,
+recovery,Month 1,AW,0.9,3.0,8,26
+recovery,Month 1,AX,0.3,1.3,0,0
+recovery,Month 1,AY,0.2,0.6,0,0
+recovery,Month 1,AZ,9.1,0.0,,0
+recovery,Month 1,BA,1.4,3.2,17,40
+recovery,Month 1,BB,0.0,2.3,0,
+recovery,Month 1,BD,1.1,1.9,26,42
+recovery,Month 1,BE,0.0,1.6,,
+recovery,Month 1,BF,0.6,3.2,11,62
+recovery,Month 1,BG,0.4,0.8,14,31
+recovery,Month 1,BH,0.6,3.3,7,41
+recovery,Month 1,BI,0.4,1.7,5,25
+recovery,Month 1,BJ,1.0,2.2,16,36
+recovery,Month 1,BK,0.0,3.0,0,
+recovery,Month 1,BL,0.0,0.1,,
+recovery,Month 1,BM,0.0,1.1,0,
+recovery,Month 1,BN,0.0,1.9,0,
+recovery,Month 1,BO,0.7,3.0,4,20
+recovery,Month 1,BP,0.3,1.6,8,43
+recovery,Month 1,BQ,0.5,1.8,10,35
+recovery,Month 1,BR,4.7,12.7,37,100
+recovery,Month 1,BS,0.0,2.0,0,
+recovery,Month 1,BT,0.0,0.0,,
+recovery,Month 1,BU,0.4,5.1,5,61
+recovery,Month 1,BV,2.8,8.1,0,0
+recovery,Month 1,BW,3.4,15.0,13,55
+recovery,Month 1,BX,0.0,2.0,,
+recovery,Month 1,BY,0.7,3.5,9,48
+recovery,Month 1,BZ,0.0,9.5,0,
+recovery,Month 1,CA,0.3,5.1,2,40
+recovery,Month 1,CB,0.1,0.9,7,50
+recovery,Month 1,CC,1.7,6.3,11,38
+recovery,Month 1,CD,0.0,1.0,0,
+recovery,Month 1,CE,9.1,18.8,48,100
+recovery,Month 1,CF,0.0,0.2,0,
+recovery,Month 1,CG,1.0,0.5,30,15
+recovery,Month 1,CH,0.2,5.2,1,40
+recovery,Month 1,CI,1.0,0.8,50,40
+recovery,Month 1,CJ,0.0,0.8,0,
+recovery,Month 1,CK,0.2,0.3,15,28
+recovery,Month 1,CL,0.9,3.4,13,50
+recovery,Month 1,CM,0.0,7.1,0,
+recovery,Month 1,CN,0.0,1.2,0,
+recovery,Month 1,CO,3.1,11.1,13,45
+recovery,Month 1,CP,0.5,2.6,5,22
+recovery,Month 1,CQ,0.3,1.0,7,20
+recovery,Month 1,CR,0.0,1.1,0,
+recovery,Month 1,CS,0.0,3.6,0,
+recovery,Month 1,CT,0.6,5.1,7,53
+recovery,Month 1,CU,0.0,0.8,0,
+recovery,Month 1,CV,0.5,2.9,10,57
+recovery,Month 1,CW,1.3,8.1,6,39
+recovery,Month 1,CX,0.0,5.6,0,
+recovery,Month 1,CY,0.3,0.6,17,35
+recovery,Month 1,CZ,0.5,9.0,4,68
+recovery,Month 1,DA,0.0,0.0,,
+recovery,Month 1,DB,0.0,2.4,0,
+recovery,Month 1,DC,0.0,3.6,0,
+recovery,Month 1,DD,0.6,3.4,0,0
+recovery,Month 1,DE,0.2,1.4,0,0
+recovery,Month 1,DF,0.1,3.7,2,50
+recovery,Month 1,DG,0.3,3.1,0,5
+recovery,Month 1,DH,0.6,3.0,8,40
+recovery,Month 1,DI,0.9,2.1,7,17
+recovery,Month 1,DJ,1.0,0.8,15,12
+recovery,Month 1,DK,0.0,0.5,0,
+recovery,Month 1,DL,0.1,0.3,0,0
+recovery,Month 1,DM,0.1,1.3,0,0
+recovery,Month 1,DN,0.3,1.3,8,28
+recovery,Month 1,DO,0.3,2.7,7,55
+recovery,Month 1,DP,1.9,12.5,15,100
+recovery,Month 1,DQ,0.3,1.1,0,0
+recovery,Month 1,DR,0.5,6.8,4,49
+recovery,Month 1,DT,0.5,0.9,10,17
+recovery,Month 1,DU,0.0,13.6,0,
+recovery,Month 1,DV,4.4,16.0,28,100
+recovery,Month 1,DW,0.2,4.4,0,0
+recovery,Month 1,DX,0.0,11.5,0,
+recovery,Month 1,DY,0.5,0.7,0,0
+recovery,Month 1,DZ,0.0,4.5,0,
+recovery,Month 1,EA,0.5,3.2,7,43
+recovery,Month 1,EB,0.0,6.2,0,
+recovery,Month 1,EC,0.0,12.1,0,
+recovery,Month 1,ED,0.3,2.4,6,48
+recovery,Month 1,EE,0.3,1.0,0,0
+recovery,Month 1,EF,0.0,0.2,10,45
+recovery,Month 1,EG,0.0,7.3,0,
+recovery,Month 1,EH,0.0,0.1,0,
+recovery,Month 1,EI,0.5,1.9,0,0
+recovery,Month 1,EJ,0.0,0.8,0,
+recovery,Month 1,EK,0.0,2.7,,
+recovery,Month 1,EL,0.4,1.7,8,37
+recovery,Month 1,EM,0.0,0.1,0,
+recovery,Month 1,EN,1.0,4.9,9,42
+recovery,Month 1,EO,0.0,5.6,0,
+recovery,Month 1,EQ,0.5,1.7,7,25
+recovery,Month 1,ER,0.0,0.2,0,
+recovery,Month 1,ES,0.0,6.0,0,
+recovery,Month 1,ET,0.2,1.6,6,50
+recovery,Month 1,EU,0.5,2.6,5,28
+recovery,Month 1,EV,0.3,2.8,4,36
+recovery,Month 1,EW,1.0,4.2,10,40
+recovery,Month 2,All branches,0.4,2.2,5,30
+recovery,Month 2,A,1.2,0.6,6,3
+recovery,Month 2,B,1.3,6.6,6,28
+recovery,Month 2,C,0.0,0.1,0,
+recovery,Month 2,D,0.0,2.9,0,
+recovery,Month 2,E,0.0,2.9,0,
+recovery,Month 2,F,0.2,1.1,0,0
+recovery,Month 2,G,0.0,0.0,,
+recovery,Month 2,H,0.0,5.7,0,
+recovery,Month 2,I,0.2,1.8,11,80
+recovery,Month 2,J,0.3,0.7,0,0
+recovery,Month 2,K,0.3,1.4,6,28
+recovery,Month 2,L,0.1,0.0,,0
+recovery,Month 2,M,0.3,1.9,4,24
+recovery,Month 2,N,0.4,3.0,7,60
+recovery,Month 2,O,0.0,16.2,0,
+recovery,Month 2,P,0.4,3.1,2,18
+recovery,Month 2,Q,0.6,2.1,9,34
+recovery,Month 2,R,0.0,4.4,0,
+recovery,Month 2,S,0.3,1.2,9,37
+recovery,Month 2,T,0.2,2.3,0,0
+recovery,Month 2,U,0.5,2.4,15,69
+recovery,Month 2,V,0.4,4.3,3,28
+recovery,Month 2,W,0.0,12.5,0,
+recovery,Month 2,X,0.0,7.1,0,
+recovery,Month 2,Y,0.0,0.0,,
+recovery,Month 2,Z,0.0,4.5,0,
+recovery,Month 2,AA,0.3,1.5,7,31
+recovery,Month 2,AB,4.2,8.3,50,100
+recovery,Month 2,AC,0.0,0.2,0,
+recovery,Month 2,AD,0.0,1.3,,
+recovery,Month 2,AE,0.0,0.0,,
+recovery,Month 2,AF,0.5,3.0,2,13
+recovery,Month 2,AG,0.5,2.4,16,82
+recovery,Month 2,AH,0.1,2.0,0,0
+recovery,Month 2,AI,0.8,4.3,10,50
+recovery,Month 2,AJ,0.6,7.7,4,55
+recovery,Month 2,AK,0.3,3.5,0,0
+recovery,Month 2,AL,0.0,9.5,0,
+recovery,Month 2,AM,0.2,0.8,0,0
+recovery,Month 2,AN,0.0,1.9,,
+recovery,Month 2,AO,0.0,1.8,0,
+recovery,Month 2,AP,0.1,3.3,0,0
+recovery,Month 2,AQ,3.9,8.4,25,55
+recovery,Month 2,AR,0.0,2.6,0,
+recovery,Month 2,AS,0.9,3.4,18,65
+recovery,Month 2,AU,1.5,3.2,21,45
+recovery,Month 2,AV,0.0,0.0,,
+recovery,Month 2,AW,0.7,3.3,9,46
+recovery,Month 2,AX,0.3,1.2,0,0
+recovery,Month 2,AY,0.2,0.9,0,0
+recovery,Month 2,AZ,7.7,0.0,,0
+recovery,Month 2,BA,1.4,4.4,10,32
+recovery,Month 2,BB,0.7,0.4,0,0
+recovery,Month 2,BD,0.3,3.7,5,65
+recovery,Month 2,BE,0.0,12.8,0,
+recovery,Month 2,BF,0.6,2.6,8,34
+recovery,Month 2,BG,0.2,0.5,0,0
+recovery,Month 2,BH,0.2,3.2,2,20
+recovery,Month 2,BI,0.3,1.2,4,17
+recovery,Month 2,BJ,0.8,3.8,19,84
+recovery,Month 2,BK,0.8,3.4,13,55
+recovery,Month 2,BL,0.0,0.0,,
+recovery,Month 2,BM,1.3,0.6,0,0
+recovery,Month 2,BN,0.0,1.8,0,
+recovery,Month 2,BO,0.3,4.3,4,58
+recovery,Month 2,BP,0.2,1.6,3,20
+recovery,Month 2,BQ,0.4,1.8,7,35
+recovery,Month 2,BR,2.2,2.7,0,0
+recovery,Month 2,BS,0.0,0.7,0,
+recovery,Month 2,BT,0.0,0.0,,
+recovery,Month 2,BU,0.3,3.0,4,33
+recovery,Month 2,BV,2.1,9.9,0,0
+recovery,Month 2,BW,0.0,16.5,0,
+recovery,Month 2,BX,0.0,2.2,0,
+recovery,Month 2,BY,0.0,3.4,0,
+recovery,Month 2,BZ,0.0,7.1,0,
+recovery,Month 2,CA,0.3,5.8,2,48
+recovery,Month 2,CB,0.0,0.6,0,
+recovery,Month 2,CC,1.5,4.9,14,44
+recovery,Month 2,CD,0.0,0.0,,
+recovery,Month 2,CE,8.9,3.4,32,12
+recovery,Month 2,CF,0.0,0.1,0,
+recovery,Month 2,CG,1.0,0.7,0,0
+recovery,Month 2,CH,0.3,5.2,1,25
+recovery,Month 2,CI,0.5,1.1,29,70
+recovery,Month 2,CJ,0.0,2.0,0,
+recovery,Month 2,CK,0.2,0.7,0,0
+recovery,Month 2,CL,0.8,2.1,19,47
+recovery,Month 2,CM,0.0,9.8,0,
+recovery,Month 2,CN,0.0,0.9,0,
+recovery,Month 2,CO,2.9,7.7,0,0
+recovery,Month 2,CP,0.3,1.7,0,0
+recovery,Month 2,CQ,0.2,1.0,2,12
+recovery,Month 2,CR,0.0,2.0,0,
+recovery,Month 2,CS,0.0,5.2,0,
+recovery,Month 2,CT,0.2,4.5,3,60
+recovery,Month 2,CU,0.0,2.2,0,
+recovery,Month 2,CV,0.6,5.3,7,64
+recovery,Month 2,CW,0.9,7.8,4,35
+recovery,Month 2,CX,0.0,2.1,0,
+recovery,Month 2,CY,0.0,0.5,0,
+recovery,Month 2,CZ,0.1,6.4,1,45
+recovery,Month 2,DA,0.0,5.7,0,
+recovery,Month 2,DB,0.0,1.4,0,
+recovery,Month 2,DC,0.3,3.1,10,100
+recovery,Month 2,DD,0.0,3.9,0,
+recovery,Month 2,DE,0.2,2.2,4,45
+recovery,Month 2,DF,0.1,3.9,0,0
+recovery,Month 2,DG,0.2,3.1,1,17
+recovery,Month 2,DH,0.4,3.2,6,53
+recovery,Month 2,DI,1.0,4.1,8,32
+recovery,Month 2,DJ,0.6,0.7,0,0
+recovery,Month 2,DK,0.0,0.7,0,
+recovery,Month 2,DL,0.1,0.2,0,0
+recovery,Month 2,DM,0.2,1.6,5,41
+recovery,Month 2,DN,0.1,1.5,4,55
+recovery,Month 2,DO,0.5,3.1,9,58
+recovery,Month 2,DP,0.0,17.3,0,
+recovery,Month 2,DQ,0.0,1.2,0,
+recovery,Month 2,DR,0.7,7.1,7,68
+recovery,Month 2,DT,0.5,0.8,0,0
+recovery,Month 2,DU,0.0,7.5,0,
+recovery,Month 2,DV,0.0,8.3,0,
+recovery,Month 2,DW,0.3,4.2,0,0
+recovery,Month 2,DX,0.0,9.3,0,
+recovery,Month 2,DY,0.5,0.9,0,0
+recovery,Month 2,DZ,1.1,1.2,0,0
+recovery,Month 2,EA,0.7,2.7,7,27
+recovery,Month 2,EB,0.0,4.6,0,
+recovery,Month 2,EC,0.0,10.9,0,
+recovery,Month 2,ED,0.1,1.8,4,45
+recovery,Month 2,EE,0.3,0.8,0,0
+recovery,Month 2,EF,0.0,0.0,42,40
+recovery,Month 2,EG,0.0,7.9,0,
+recovery,Month 2,EH,0.1,0.0,,0
+recovery,Month 2,EI,0.5,2.3,0,0
+recovery,Month 2,EJ,0.0,3.3,0,
+recovery,Month 2,EK,0.0,0.0,,
+recovery,Month 2,EL,0.1,1.2,0,0
+recovery,Month 2,EM,0.0,0.4,0,
+recovery,Month 2,EN,0.3,7.4,3,70
+recovery,Month 2,EO,0.0,0.0,,
+recovery,Month 2,EQ,1.2,1.3,22,25
+recovery,Month 2,ER,0.0,0.2,0,
+recovery,Month 2,ES,1.5,8.9,3,20
+recovery,Month 2,ET,0.7,2.1,14,41
+recovery,Month 2,EU,0.4,3.7,4,44
+recovery,Month 2,EV,0.2,1.8,1,13
+recovery,Month 2,EW,0.3,4.1,8,100
+recovery,Month 3,All branches,0.3,2.2,4,30
+recovery,Month 3,A,0.8,1.1,0,0
+recovery,Month 3,B,1.3,4.5,8,26
+recovery,Month 3,C,0.2,0.0,0,0
+recovery,Month 3,D,0.8,2.2,21,60
+recovery,Month 3,E,0.3,2.8,9,75
+recovery,Month 3,F,0.2,0.3,0,0
+recovery,Month 3,G,0.0,0.0,,
+recovery,Month 3,H,0.0,3.7,0,
+recovery,Month 3,I,0.2,1.3,14,80
+recovery,Month 3,J,0.0,1.2,0,
+recovery,Month 3,K,0.2,0.8,0,0
+recovery,Month 3,L,0.1,0.0,,0
+recovery,Month 3,M,0.4,2.3,4,29
+recovery,Month 3,N,0.0,3.0,0,
+recovery,Month 3,O,2.9,2.1,100,70
+recovery,Month 3,P,0.5,3.4,5,35
+recovery,Month 3,Q,0.5,2.7,4,22
+recovery,Month 3,R,1.0,7.9,10,80
+recovery,Month 3,S,0.1,0.7,0,0
+recovery,Month 3,T,0.2,2.1,6,60
+recovery,Month 3,U,0.4,2.7,12,79
+recovery,Month 3,V,0.4,4.7,5,50
+recovery,Month 3,W,0.0,8.9,0,
+recovery,Month 3,X,0.0,7.5,0,
+recovery,Month 3,Y,0.0,0.0,,
+recovery,Month 3,Z,1.4,8.1,12,65
+recovery,Month 3,AA,0.3,1.1,4,13
+recovery,Month 3,AB,0.0,3.5,0,
+recovery,Month 3,AC,0.0,0.2,0,
+recovery,Month 3,AD,2.7,4.6,59,100
+recovery,Month 3,AE,0.0,0.0,,
+recovery,Month 3,AF,0.3,3.4,4,52
+recovery,Month 3,AG,0.0,1.7,0,
+recovery,Month 3,AH,0.4,1.8,0,0
+recovery,Month 3,AI,0.6,3.9,7,50
+recovery,Month 3,AJ,0.5,4.3,0,0
+recovery,Month 3,AK,0.3,3.8,3,35
+recovery,Month 3,AL,0.0,6.1,0,
+recovery,Month 3,AM,0.4,0.2,0,0
+recovery,Month 3,AN,0.0,0.0,,
+recovery,Month 3,AO,0.0,1.4,0,
+recovery,Month 3,AP,0.1,3.6,0,0
+recovery,Month 3,AQ,2.5,2.6,34,35
+recovery,Month 3,AR,0.3,0.5,0,0
+recovery,Month 3,AS,0.0,8.1,0,
+recovery,Month 3,AU,0.3,4.0,0,0
+recovery,Month 3,AV,0.0,0.0,,
+recovery,Month 3,AW,0.3,2.9,10,92
+recovery,Month 3,AX,0.0,1.1,0,
+recovery,Month 3,AY,0.2,1.0,0,0
+recovery,Month 3,AZ,0.0,6.5,0,
+recovery,Month 3,BA,0.3,3.4,0,0
+recovery,Month 3,BB,0.0,2.1,0,
+recovery,Month 3,BD,0.0,2.8,0,
+recovery,Month 3,BE,0.0,14.1,0,
+recovery,Month 3,BF,0.7,1.0,22,30
+recovery,Month 3,BG,0.1,0.6,0,0
+recovery,Month 3,BH,0.1,2.7,2,80
+recovery,Month 3,BI,0.1,1.5,0,0
+recovery,Month 3,BJ,0.9,3.0,14,48
+recovery,Month 3,BK,0.0,3.4,0,
+recovery,Month 3,BL,0.8,0.4,100,50
+recovery,Month 3,BM,1.3,0.0,,0
+recovery,Month 3,BN,0.0,2.3,0,
+recovery,Month 3,BO,0.3,4.8,4,58
+recovery,Month 3,BP,0.2,1.6,5,40
+recovery,Month 3,BQ,0.3,0.3,5,7
+recovery,Month 3,BR,0.0,6.4,0,
+recovery,Month 3,BS,0.0,7.5,0,
+recovery,Month 3,BT,0.0,0.0,,
+recovery,Month 3,BU,0.3,3.3,5,55
+recovery,Month 3,BV,3.9,14.9,7,28
+recovery,Month 3,BW,0.0,9.1,0,
+recovery,Month 3,BX,0.0,0.0,,
+recovery,Month 3,BY,0.4,2.0,0,0
+recovery,Month 3,BZ,0.0,1.7,0,
+recovery,Month 3,CA,0.4,6.5,5,78
+recovery,Month 3,CB,0.0,0.4,0,
+recovery,Month 3,CC,0.3,5.2,2,35
+recovery,Month 3,CD,0.0,0.0,,
+recovery,Month 3,CE,2.2,7.8,23,80
+recovery,Month 3,CF,0.0,0.1,0,
+recovery,Month 3,CG,1.0,0.4,0,0
+recovery,Month 3,CH,0.4,5.7,7,90
+recovery,Month 3,CI,0.5,1.3,25,70
+recovery,Month 3,CJ,0.0,2.7,0,
+recovery,Month 3,CK,0.2,0.4,0,0
+recovery,Month 3,CL,0.0,2.2,0,
+recovery,Month 3,CM,0.0,7.9,0,
+recovery,Month 3,CN,0.0,0.0,,
+recovery,Month 3,CO,0.0,8.6,0,
+recovery,Month 3,CP,0.3,4.2,5,75
+recovery,Month 3,CQ,0.1,1.0,4,38
+recovery,Month 3,CR,0.0,0.7,0,
+recovery,Month 3,CS,0.0,7.1,0,
+recovery,Month 3,CT,0.0,3.1,0,
+recovery,Month 3,CU,0.9,3.2,19,70
+recovery,Month 3,CV,0.3,6.4,1,23
+recovery,Month 3,CW,0.6,8.4,3,43
+recovery,Month 3,CX,0.0,4.2,0,
+recovery,Month 3,CY,0.0,0.9,0,
+recovery,Month 3,CZ,0.0,6.0,0,
+recovery,Month 3,DA,0.0,2.7,0,
+recovery,Month 3,DB,1.2,3.8,24,75
+recovery,Month 3,DC,0.6,2.1,8,28
+recovery,Month 3,DD,1.5,8.2,5,25
+recovery,Month 3,DE,0.2,1.8,0,0
+recovery,Month 3,DF,0.2,4.4,2,40
+recovery,Month 3,DG,0.1,4.2,1,35
+recovery,Month 3,DH,0.1,2.4,1,30
+recovery,Month 3,DI,0.3,5.4,4,70
+recovery,Month 3,DJ,0.6,0.4,0,0
+recovery,Month 3,DK,0.6,1.4,40,100
+recovery,Month 3,DL,0.2,0.2,0,0
+recovery,Month 3,DM,0.1,1.8,0,0
+recovery,Month 3,DN,0.0,1.7,0,
+recovery,Month 3,DO,0.0,4.0,0,
+recovery,Month 3,DP,0.0,14.4,0,
+recovery,Month 3,DQ,0.2,1.4,0,0
+recovery,Month 3,DR,0.4,7.1,2,43
+recovery,Month 3,DT,0.5,0.7,0,0
+recovery,Month 3,DU,3.9,14.5,20,75
+recovery,Month 3,DV,0.0,5.9,0,
+recovery,Month 3,DW,0.2,4.2,0,0
+recovery,Month 3,DX,0.0,7.0,0,
+recovery,Month 3,DY,0.0,0.6,0,
+recovery,Month 3,DZ,0.0,1.7,0,
+recovery,Month 3,EA,0.4,3.1,2,13
+recovery,Month 3,EB,2.3,1.8,0,0
+recovery,Month 3,EC,1.4,2.2,0,0
+recovery,Month 3,ED,0.1,2.5,0,0
+recovery,Month 3,EE,0.0,1.1,0,
+recovery,Month 3,EF,0.0,0.0,0,
+recovery,Month 3,EG,0.0,11.6,0,
+recovery,Month 3,EH,0.0,0.0,,
+recovery,Month 3,EI,0.9,3.8,0,0
+recovery,Month 3,EJ,0.0,1.0,0,
+recovery,Month 3,EK,0.0,8.3,0,
+recovery,Month 3,EL,0.1,0.9,0,0
+recovery,Month 3,EM,0.1,0.3,0,0
+recovery,Month 3,EN,1.7,12.7,10,78
+recovery,Month 3,EO,0.0,7.4,0,
+recovery,Month 3,EQ,0.7,3.0,19,83
+recovery,Month 3,ER,0.7,0.2,0,0
+recovery,Month 3,ES,0.0,6.1,0,
+recovery,Month 3,ET,0.3,2.1,0,0
+recovery,Month 3,EU,0.5,4.2,8,72
+recovery,Month 3,EV,0.4,3.2,7,55
+recovery,Month 3,EW,0.0,3.1,0,
+recovery,all,All branches,0.4,2.2,5,30
+recovery,all,A,1.1,0.8,1,1
+recovery,all,B,1.3,5.5,7,29
+recovery,all,C,0.1,0.1,0,0
+recovery,all,D,0.6,2.8,14,68
+recovery,all,E,0.1,2.9,3,75
+recovery,all,F,0.2,0.7,0,0
+recovery,all,G,0.0,2.3,,
+recovery,all,H,0.0,4.4,0,
+recovery,all,I,0.2,1.3,10,80
+recovery,all,J,0.3,1.0,0,0
+recovery,all,K,0.2,1.4,5,30
+recovery,all,L,0.1,0.0,,0
+recovery,all,M,0.4,2.2,4,26
+recovery,all,N,0.2,2.9,3,42
+recovery,all,O,2.3,12.0,16,85
+recovery,all,P,1.5,3.3,3,8
+recovery,all,Q,0.5,2.2,7,32
+recovery,all,R,0.3,6.5,4,80
+recovery,all,S,0.2,1.0,8,35
+recovery,all,T,0.3,2.2,2,15
+recovery,all,U,0.5,2.5,13,64
+recovery,all,V,0.4,4.6,2,31
+recovery,all,W,0.0,12.2,0,
+recovery,all,X,0.0,7.4,0,
+recovery,all,Y,0.0,0.0,,
+recovery,all,Z,0.5,6.4,5,65
+recovery,all,AA,0.4,1.4,5,19
+recovery,all,AB,1.5,5.5,27,100
+recovery,all,AC,0.0,0.1,0,
+recovery,all,AD,0.9,2.0,47,100
+recovery,all,AE,0.0,0.0,,
+recovery,all,AF,0.4,3.0,3,22
+recovery,all,AG,0.2,2.2,9,88
+recovery,all,AH,0.3,2.5,1,5
+recovery,all,AI,1.1,3.7,10,34
+recovery,all,AJ,0.6,8.5,4,52
+recovery,all,AK,0.2,3.9,1,18
+recovery,all,AL,0.0,8.3,0,
+recovery,all,AM,0.2,0.5,0,0
+recovery,all,AN,0.0,0.6,,
+recovery,all,AO,0.0,1.7,0,
+recovery,all,AP,0.2,3.4,1,11
+recovery,all,AQ,3.0,7.0,22,53
+recovery,all,AR,0.4,2.1,2,11
+recovery,all,AS,0.9,4.8,4,22
+recovery,all,AU,0.9,3.0,12,40
+recovery,all,AV,0.0,0.5,,
+recovery,all,AW,0.6,3.1,9,45
+recovery,all,AX,0.2,1.2,0,0
+recovery,all,AY,0.2,0.8,0,0
+recovery,all,AZ,5.4,2.3,0,0
+recovery,all,BA,1.0,3.7,9,32
+recovery,all,BB,0.2,1.6,0,0
+recovery,all,BD,0.5,2.8,8,47
+recovery,all,BE,0.0,10.4,0,
+recovery,all,BF,0.6,2.3,11,41
+recovery,all,BG,0.2,0.6,6,17
+recovery,all,BH,0.3,3.1,4,39
+recovery,all,BI,0.2,1.4,3,19
+recovery,all,BJ,0.9,3.0,16,55
+recovery,all,BK,0.3,3.3,5,55
+recovery,all,BL,0.3,0.2,74,50
+recovery,all,BM,0.8,0.6,0,0
+recovery,all,BN,0.0,2.0,0,
+recovery,all,BO,0.4,4.1,4,38
+recovery,all,BP,0.2,1.6,6,36
+recovery,all,BQ,0.4,1.3,8,28
+recovery,all,BR,2.2,7.1,21,67
+recovery,all,BS,0.0,3.5,0,
+recovery,all,BT,0.0,0.0,,
+recovery,all,BU,0.4,3.8,5,51
+recovery,all,BV,3.0,11.3,4,14
+recovery,all,BW,1.0,13.3,4,55
+recovery,all,BX,0.0,1.4,0,
+recovery,all,BY,0.4,3.0,4,32
+recovery,all,BZ,0.0,5.9,0,
+recovery,all,CA,0.4,5.8,4,59
+recovery,all,CB,0.0,0.6,3,50
+recovery,all,CC,1.2,5.5,9,41
+recovery,all,CD,0.0,0.3,0,
+recovery,all,CE,6.7,9.9,40,59
+recovery,all,CF,0.0,0.1,0,
+recovery,all,CG,1.0,0.5,9,5
+recovery,all,CH,0.3,5.4,3,60
+recovery,all,CI,0.6,1.1,33,55
+recovery,all,CJ,0.0,1.9,0,
+recovery,all,CK,0.2,0.5,3,9
+recovery,all,CL,0.6,2.5,11,48
+recovery,all,CM,0.0,8.2,0,
+recovery,all,CN,0.0,0.7,0,
+recovery,all,CO,1.9,9.1,5,22
+recovery,all,CP,0.3,2.8,4,30
+recovery,all,CQ,0.2,1.0,4,20
+recovery,all,CR,0.0,1.3,0,
+recovery,all,CS,0.0,5.4,0,
+recovery,all,CT,0.3,4.2,4,55
+recovery,all,CU,0.3,2.1,10,70
+recovery,all,CV,0.5,5.0,5,52
+recovery,all,CW,0.9,8.1,4,39
+recovery,all,CX,0.0,4.0,0,
+recovery,all,CY,0.1,0.7,5,35
+recovery,all,CZ,0.2,7.1,2,64
+recovery,all,DA,0.0,3.0,0,
+recovery,all,DB,0.5,2.6,13,75
+recovery,all,DC,0.3,2.9,5,52
+recovery,all,DD,0.7,5.3,3,19
+recovery,all,DE,0.2,1.8,2,15
+recovery,all,DF,0.2,4.0,1,32
+recovery,all,DG,0.2,3.5,1,16
+recovery,all,DH,0.4,2.9,6,43
+recovery,all,DI,0.7,3.9,6,32
+recovery,all,DJ,0.7,0.6,6,5
+recovery,all,DK,0.2,0.9,22,100
+recovery,all,DL,0.1,0.2,0,0
+recovery,all,DM,0.1,1.6,2,24
+recovery,all,DN,0.2,1.5,4,35
+recovery,all,DO,0.3,3.3,4,57
+recovery,all,DP,0.5,14.8,4,100
+recovery,all,DQ,0.2,1.2,0,0
+recovery,all,DR,0.5,7.0,4,56
+recovery,all,DT,0.5,0.8,4,6
+recovery,all,DU,1.4,11.8,9,75
+recovery,all,DV,1.3,9.6,14,100
+recovery,all,DW,0.2,4.3,0,0
+recovery,all,DX,0.0,9.1,0,
+recovery,all,DY,0.3,0.7,0,0
+recovery,all,DZ,0.4,2.3,0,0
+recovery,all,EA,0.5,3.0,5,29
+recovery,all,EB,0.8,4.1,0,0
+recovery,all,EC,0.7,6.9,0,0
+recovery,all,ED,0.2,2.3,3,35
+recovery,all,EE,0.2,1.0,0,0
+recovery,all,EF,0.0,0.1,14,43
+recovery,all,EG,0.0,9.2,0,
+recovery,all,EH,0.0,0.0,0,0
+recovery,all,EI,0.6,2.7,0,0
+recovery,all,EJ,0.0,1.7,0,
+recovery,all,EK,0.0,3.8,0,
+recovery,all,EL,0.2,1.3,3,21
+recovery,all,EM,0.0,0.3,0,0
+recovery,all,EN,1.0,8.6,8,66
+recovery,all,EO,0.0,4.4,0,
+recovery,all,EQ,0.8,2.0,17,42
+recovery,all,ER,0.2,0.2,0,0
+recovery,all,ES,0.5,7.0,1,20
+recovery,all,ET,0.4,1.9,7,33
+recovery,all,EU,0.4,3.5,6,48
+recovery,all,EV,0.3,2.6,5,39
+recovery,all,EW,0.4,3.8,6,55
