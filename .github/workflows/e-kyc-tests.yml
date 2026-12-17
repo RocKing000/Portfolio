@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           python -m pytest -q -rf --tb=line 2>&1 | tee out.txt; rc=${PIPESTATUS[0]}
-          grep -E "^(FAILED|ERROR)|passed|failed" out.txt | head -25 | while read -r l; do echo "::error::${l:0:400}"; done
+          tail -n 12 out.txt | grep -v "^$" | cut -c1-300 | while read -r l; do echo "::error::${l:0:400}"; done
           exit $rc
 
   backend:
@@ -54,5 +54,5 @@ jobs:
         shell: bash
         run: |
           dotnet test Kyc.slnx -c Release --no-build 2>&1 | tee out.txt; rc=${PIPESTATUS[0]}
-          grep -E "^\s*(Failed |Passed!|Failed!)|error|Cannot open|LocalDB" out.txt | head -25 | while read -r l; do echo "::error::${l:0:400}"; done
+          { grep -E "^\s*Failed |Failed!|Passed!" out.txt | head -12; tail -n 8 out.txt; } | cut -c1-300 | while read -r l; do echo "::error::${l:0:400}"; done
           exit $rc
