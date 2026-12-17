@@ -478,6 +478,13 @@ public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<Shad
             Assert.Equal(HttpStatusCode.OK, summaryResponse.StatusCode);
             var body = await summaryResponse.Content.ReadAsStringAsync();
             var summary = System.Text.Json.JsonSerializer.Deserialize<ShadowQualitySummaryDto>(body, ApiHelpers.Json);
+            // The task row is closed just after the comparison it produced, so a slow machine can read the summary in between.
+            for (var i = 0; i < 50 && summary!.TasksByStatus.GetValueOrDefault("COMPLETED") < 1; i++)
+            {
+                await Task.Delay(100);
+                body = await (await staff.GetAsync("/api/admin/shadow-quality/summary")).Content.ReadAsStringAsync();
+                summary = System.Text.Json.JsonSerializer.Deserialize<ShadowQualitySummaryDto>(body, ApiHelpers.Json);
+            }
             Assert.True(summary!.Enabled);
             Assert.True(summary.ComparisonsByStatus.GetValueOrDefault("MATCH") >= 1);
             Assert.True(summary.TasksByStatus.GetValueOrDefault("COMPLETED") >= 1);
