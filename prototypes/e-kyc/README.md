@@ -31,7 +31,7 @@ OCR figures are synthetic-data results, not real-world accuracy.
 | OCR and field extraction, document detection, face detection, MRZ parsing, workflow, review, encryption, retention | Implemented |
 | Face matching, presentation-attack detection, issuer verification, authenticity checks, speech check | Not implemented; reported as unavailable, never as passed |
 
-Tests (2026-12-17): backend 1134, frontend 284 and AI service 1098 passed, 0 failed. CI runs them on every change to this folder.
+Tests (2026-12-17): backend 1134, frontend 284 and AI service 1098 passed, 0 failed. CI runs them on every change to this folder, except two backend suites that need files kept out of this repository and one passport OCR test that currently fails on the Linux runner.
 
 ## Reviews and approval
 
