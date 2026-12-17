@@ -1,6 +1,6 @@
 {
   "note": "One synthetic example per contract record, with optional members both present and absent. Parsed by the contract tests in every language.",
-  "contractVersion": "1.0.0-provisional",
+  "contractVersion": "1.4.0-provisional",
   "records": {
     "ProviderRef": { "provider": "synthetic-fixture", "simulated": true },
     "WorkflowRequirementContract": { "requirementKey": "identity-1", "documentKind": "AADHAAR", "mandatory": true, "pages": ["FRONT", "BACK"] },
@@ -16,7 +16,9 @@
     "InjectionAssessment": { "outcome": "UNAVAILABLE", "signals": [], "explanation": "No approved injection detector.", "providerRef": { "provider": "none", "simulated": false } },
     "FaceMatchAssessment": { "requirementKey": "identity-1", "outcome": "UNAVAILABLE", "explanation": "No approved model or threshold.", "providerRef": { "provider": "none", "simulated": false } },
     "UnifiedCheckResult": { "caseId": "case-1", "checkType": "FACE_MATCH", "requirementKey": "identity-1", "outcome": "UNAVAILABLE", "reasonCategory": "PROVIDER_UNAVAILABLE", "explanation": "No approved model.", "evidenceRefs": [], "policyVersion": "1", "checkedAt": "2026-12-13T10:00:02Z" },
-    "DecisionEvent": { "eventId": "evt-1", "caseId": "case-1", "eventType": "DECISION", "explanation": "Synthetic example of a rejection with a stated reason.", "reasonCategory": "DOCUMENT_MISMATCH", "evidenceRefs": ["ev-1"], "actorType": "REVIEWER", "actorId": "user-1", "occurredAt": "2026-12-13T10:05:00Z", "policyVersion": "1", "workflowVersion": "1", "previousState": "AWAITING_REVIEW", "resultingState": "REJECTED" },
+    "PortraitInputs": { "portraitRef": "pt-1", "sourceEvidenceRef": "ev-1", "sourcePageKey": "FRONT", "selfieEvidenceRef": "ev-2", "extractionConfigurationVersion": "portrait-profiles/1+synthetic" },
+    "AssessmentResult": { "contractVersion": "1.4.0-provisional", "assessmentId": "as-1", "caseId": "case-1", "assessmentType": "PRESENTATION_ATTACK", "mandatory": true, "outcome": "UNAVAILABLE", "reasonCategory": "PROVIDER_UNAVAILABLE", "reasonCode": "NO_APPROVED_PAD_PROVIDER", "explanation": "No approved PAD provider.", "evidenceRefs": ["ev-2"], "source": "NONE", "ruleVersion": "assessment-rules/1", "policyVersion": "review-policy/2", "assessedAt": "2026-12-14T10:00:00Z", "idempotencyKey": "synthetic-key-1", "revision": 1 },
+    "DecisionEvent": { "eventId": "evt-1", "caseId": "case-1", "eventType": "DECISION", "explanation": "Synthetic example of a rejection with a stated reason.", "reasonCategory": "DOCUMENT_MISMATCH", "evidenceRefs": ["ev-1"], "actorType": "REVIEWER", "actorId": "user-1", "occurredAt": "2026-12-13T10:05:00Z", "policyVersion": "1", "workflowVersion": "1", "previousState": "AWAITING_REVIEW", "resultingState": "REJECTED", "exceptionId": "evt-0" },
     "RetentionRecord": { "caseId": "case-1", "reason": "PENDING_RETENTION_LIMIT", "artifactClasses": ["RAW_DOCUMENT_IMAGE", "SELFIE"], "lastMeaningfulActivityAt": "2026-11-13T10:00:00Z", "expiresAt": "2026-12-13T10:00:00Z", "actorType": "SYSTEM" },
     "ServiceError": { "code": "UNAUTHENTICATED", "message": "Service key missing.", "retryable": false }
   }

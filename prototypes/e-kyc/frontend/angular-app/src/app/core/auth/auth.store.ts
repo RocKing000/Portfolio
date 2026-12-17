@@ -13,6 +13,8 @@ interface StoredAuth {
 }
 
 export const ROLE_ADMINISTRATOR = 'Administrator';
+/** Authority to answer another person's exception request. The server checks it again; the UI only narrows what it shows. */
+export const ROLE_APPROVER = 'IndependentApprover';
 export const ROLE_OPERATOR = 'KycOperator';
 
 /**
@@ -29,6 +31,10 @@ export class AuthStore {
   readonly token = computed(() => this.state()?.token ?? null);
   readonly isAuthenticated = computed(() => this.state() !== null);
   readonly isAdministrator = computed(() => this.hasRole(ROLE_ADMINISTRATOR));
+  /** A second approver with no other staff role: sees only the review queue and the cases in it. */
+  readonly isApproverOnly = computed(
+    () => this.hasRole(ROLE_APPROVER) && !this.hasRole(ROLE_ADMINISTRATOR) && !this.hasRole(ROLE_OPERATOR),
+  );
 
   hasRole(role: string): boolean {
     return this.state()?.user.roles.includes(role) ?? false;

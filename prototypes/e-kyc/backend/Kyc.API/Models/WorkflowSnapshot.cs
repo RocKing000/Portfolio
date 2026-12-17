@@ -8,8 +8,14 @@ public sealed record WorkflowSnapshot(
     string WorkflowName,
     IReadOnlyList<StationSnapshot> Stations,
     int SchemaVersion = 1,
-    IReadOnlyList<RequirementSnapshot>? Requirements = null)
+    IReadOnlyList<RequirementSnapshot>? Requirements = null,
+    // Schema 3. Null on every snapshot taken before routing existed: those are never reinterpreted as routed.
+    string? RoutingMode = null,
+    string? CompatibilityContract = null)
 {
+    /// <summary>True only when the published version said so (schema 3). Never inferred from the requirements.</summary>
+    public bool IsRouted => RoutingMode == Kyc.API.Models.RoutingModes.IdentifyAndRoute;
+
     /// <summary>Snapshots taken before Phase 5 carry no requirements and run the legacy single-document capture.</summary>
     public bool UsesRequirements => Requirements is { Count: > 0 };
 

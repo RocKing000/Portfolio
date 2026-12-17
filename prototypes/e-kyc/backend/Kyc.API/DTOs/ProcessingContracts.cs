@@ -136,6 +136,29 @@ public sealed record LivenessAssessResponse : ProcessingResponse
     public List<LivenessFrameObservation> Frames { get; init; } = [];
     public List<LivenessChallengeStep> ChallengeSteps { get; init; } = [];
     public Dictionary<string, int> Timings { get; init; } = [];
+    /// <summary>The attack-detection and replay answers about these frames, in the shared contract shapes.</summary>
+    public Kyc.API.Contracts.V1.PadAssessment? PadAssessment { get; init; }
+    public Kyc.API.Contracts.V1.InjectionAssessment? InjectionAssessment { get; init; }
+}
+
+// POST /api/v1/document/cross-check. Holds names and dates of birth: never serialised into audit, events or logs.
+public sealed record CrossCheckField(string Name, string? Value, string Status);
+
+public sealed record CrossCheckDocument(string DocumentRef, string DocumentType, bool IsMock, List<CrossCheckField> Fields);
+
+public sealed record CrossCheckRequest(string? RequestId, List<CrossCheckDocument> Documents);
+
+public sealed record CrossCheckFieldResult(string CanonicalKey, string Outcome, List<string> Reasons,
+    List<string> ComparedDocumentRefs, List<string> UncomparedDocumentRefs, string Explanation);
+
+public sealed record CrossCheckResponse : ProcessingResponse
+{
+    public string Outcome { get; init; } = "";
+    public string Explanation { get; init; } = "";
+    public string Layer { get; init; } = "";
+    public string RouteId { get; init; } = "";
+    public string RouteVersion { get; init; } = "";
+    public List<CrossCheckFieldResult> Fields { get; init; } = [];
 }
 
 public sealed record ProcessingHealth(string Status, string Service, string Version, string Mode, OcrReadinessInfo? Ocr = null, QualityVersionInfo? Quality = null);
@@ -238,14 +261,16 @@ public sealed record CatalogueDocumentInfo(string Id, string DisplayName, string
 public sealed record DocumentCatalogueInfo(string Version, Dictionary<string, double> Thresholds, List<CatalogueDocumentInfo> Documents);
 
 // Phase 4: passport portrait + selfie observations
-// POST /api/v1/facematch/assess returns MEASUREMENTS only (face-match-observation/1.0): no decision, embedding, landmark or crop.
+// POST /api/v1/facematch/assess returns MEASUREMENTS only (face-match-observation/1.1): no decision, embedding, landmark or crop.
 
 public sealed record FaceMatchAssessRequest(string? RequestId, string DocumentType, List<ImagePayload> DocumentPages, ImagePayload? Selfie);
 
 public sealed record PortraitObservation(
     int PageIndex, bool Decoded, bool PageRectified, int RotationDeg, int? PageWidth, int? PageHeight, int FacesTotal, int FacesInPhotoRegion,
     bool PortraitFound, double? DetectorScore, int? FaceWidthPx, double? FaceHeightRatio, double? Sharpness, double? Brightness,
-    double? GlareRatio, double? RollDeg, List<string> Issues);
+    double? GlareRatio, double? RollDeg, List<string> Issues,
+    // The type rule used, its version, and where the photograph is on the rectified upright page (x, y, width, height).
+    string? Profile = null, string? ProfileVersion = null, List<double>? Region = null);
 
 public sealed record FaceMatchEmbedderInfo(bool Available, string? Reason, string? ModelId, string? ModelVersion);
 

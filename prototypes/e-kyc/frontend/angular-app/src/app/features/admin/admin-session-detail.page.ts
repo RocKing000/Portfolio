@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AdminApiService, ReviewApiService } from '../../core/api/api.services';
 import { AuthStore } from '../../core/auth/auth.store';
-import { AdminSessionDetail, ApiError, Evidence, ReviewContext, SessionEvent } from '../../core/models/api.models';
+import { AdminSessionDetail, ApiError, CaseAssessments, Evidence, ReviewContext, SessionEvent } from '../../core/models/api.models';
 import { IconComponent } from '../../shared/components/icon.component';
 import { MetroNavigatorComponent } from '../../shared/components/metro-navigator.component';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
@@ -13,13 +13,14 @@ import { ResultPanelComponent } from '../kyc/result-panel.component';
 import { OcrDocumentsComponent } from './ocr-documents.component';
 import { ReviewPanelComponent } from './review-panel.component';
 import { BiometricReviewComponent } from './biometric-review.component';
+import { AssessmentPanelComponent } from './assessment-panel.component';
 
 @Component({
   selector: 'app-admin-session-detail-page',
-  imports: [RouterLink, FormsModule, DatePipe, DecimalPipe, JsonPipe, MetroNavigatorComponent, StatusBadgeComponent, ResultPanelComponent, ReviewPanelComponent, OcrDocumentsComponent, IconComponent, BiometricReviewComponent],
+  imports: [RouterLink, FormsModule, DatePipe, DecimalPipe, JsonPipe, MetroNavigatorComponent, StatusBadgeComponent, ResultPanelComponent, ReviewPanelComponent, OcrDocumentsComponent, IconComponent, BiometricReviewComponent, AssessmentPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a routerLink="/admin/sessions" class="crumb">← Sessions</a>
+    <a [routerLink]="auth.isApproverOnly() ? '/admin/reviews' : '/admin/sessions'" class="crumb">← {{ auth.isApproverOnly() ? 'Review queue' : 'Sessions' }}</a>
     @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
     @if (detail(); as d) {
       <header class="page-head">
@@ -44,6 +45,11 @@ import { BiometricReviewComponent } from './biometric-review.component';
             <app-review-panel [sessionId]="d.state.id" [sessionStatus]="d.state.status" [reviewStatus]="d.state.reviewStatus"
                               [history]="d.reviewHistory" [ocr]="d.result.ocr ?? null" [context]="review()" [evidence]="d.evidence"
                               (changed)="load()" />
+          }
+
+          @if (assessments(); as a) {
+            <app-assessment-panel [assessments]="a" [canRefresh]="auth.isAdministrator() && d.state.reviewStatus === 'PENDING'"
+                                  (refresh)="refreshAssessments()" />
           }
 
           <app-ocr-documents [sessionId]="d.state.id" [version]="d" />
@@ -231,6 +237,7 @@ export class AdminSessionDetailPage implements OnInit, OnDestroy {
   private readonly api = inject(AdminApiService);
   private readonly reviewApi = inject(ReviewApiService);
   readonly review = signal<ReviewContext | null>(null);
+  readonly assessments = signal<CaseAssessments | null>(null);
   readonly id = input.required<string>();
   readonly detail = signal<AdminSessionDetail | null>(null);
   readonly error = signal<string | null>(null);
@@ -248,10 +255,21 @@ export class AdminSessionDetailPage implements OnInit, OnDestroy {
       const detail = await firstValueFrom(this.api.session(this.id()));
       // A stale context must never offer a decision on a case that has since changed.
       this.review.set(null);
+      this.assessments.set(null);
       this.detail.set(detail);
       if (detail.state.reviewStatus !== 'NOT_REQUIRED' || detail.reviewHistory.length) {
         this.review.set(await firstValueFrom(this.reviewApi.context(this.id())));
       }
+      this.assessments.set(await firstValueFrom(this.reviewApi.assessments(this.id())));
+    } catch (e) {
+      this.error.set((e as ApiError).message);
+    }
+  }
+
+  async refreshAssessments(): Promise<void> {
+    try {
+      await firstValueFrom(this.reviewApi.refreshAssessments(this.id()));
+      await this.load();
     } catch (e) {
       this.error.set((e as ApiError).message);
     }

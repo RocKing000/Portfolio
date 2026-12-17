@@ -92,10 +92,14 @@ public sealed record KycResultDto(
     DateTimeOffset? CompletedAt,
     ReviewStatus ReviewStatus,
     // Phase 2 OCR result (primary identifier masked); null when OCR did not run.
-    OcrResultDto? Ocr = null);
+    OcrResultDto? Ocr = null,
+    // A second person approved over checks that did not pass. They stay not passed.
+    bool ApprovedByException = false);
 
 public sealed record EvidenceDto(Guid Id, EvidenceType EvidenceType, string ContentType, long SizeBytes, int Attempt, bool IsCurrent, DateTimeOffset CapturedAt,
-    DateTimeOffset? DeletedAt, string? DeletedBy, string? DeletionReason);
+    DateTimeOffset? DeletedAt, string? DeletedBy, string? DeletionReason,
+    // Identified routes only: CURRENT_ROUTE, REPLACED_PAGE, SUPERSEDED_ROUTE or INTAKE_ONLY. Null otherwise.
+    string? RouteStatus = null);
 
 /// <summary>Automatic capture: codes only, no text or image data.</summary>
 public sealed record CaptureCheckDto(bool Ready, IReadOnlyList<string> Issues, string? DetectedType);

@@ -43,6 +43,8 @@ public sealed class StorageFaults
 
 public sealed class PurgeApiFactory : KycApiFactory
 {
+    protected override bool ExceptionsUnrestricted => true;
+
     public StorageFaults Faults { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -91,6 +93,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
     private async Task<(Guid Id, HttpClient Applicant)> DocumentsCapturedAsync(string action)
     {
         factory.Processing.AnalyzeAction = action;
+        ApiHelpers.Use("PASSPORT_ID"); // two pages and an encrypted identifier; an Aadhaar number is never kept (decision D3)
         var (state, client) = await factory.NewSessionAsync();
         (await client.PostAsJsonAsync($"/api/kyc/sessions/{state.Id}/start", new { })).EnsureSuccessStatusCode();
         (await client.CaptureAsync(state.Id, EvidenceType.DOCUMENT_FRONT)).EnsureSuccessStatusCode();
@@ -151,7 +154,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
     {
         var (id, _) = await PendingReviewAsync();
         Assert.Null(await PurgeAsync(id)); // manual review: nothing required, nothing deleted
-        Assert.True(await LeftAsync(id) is { Records: 3, Files: 3, UnmaskedText: 1, Identifiers: 1 });
+        Assert.Equal((3, 3, 1, 1, 1), await LeftAsync(id));
 
         var admin = await Admin();
         (await DecideAsync(admin, id, action)).EnsureSuccessStatusCode();
@@ -193,7 +196,7 @@ public class PurgeLifecycleTests : IClassFixture<PurgeApiFactory>
         var (id, _) = await DocumentsCapturedAsync("PROCEED"); // document stations passed; the selfie is still outstanding
         Assert.Null(await PurgeAsync(id));
         await RunWorkerAsync();
-        Assert.True(await LeftAsync(id) is { Records: 2, Files: 2, UnmaskedText: 1, Identifiers: 1 });
+        Assert.Equal((2, 2, 1, 1, 1), await LeftAsync(id));
     }
 
     [Fact]

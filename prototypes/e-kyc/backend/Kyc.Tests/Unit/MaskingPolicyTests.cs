@@ -89,7 +89,8 @@ public class MaskingPolicyTests
         Assert.Equal("OCR: text extracted, not verified", dto.VerificationLabel);
         // The DTO type itself cannot carry anything else: its only string-valued properties are listed here.
         var stringProps = typeof(OcrFieldDto).GetProperties().Where(p => p.PropertyType == typeof(string)).Select(p => p.Name).OrderBy(n => n);
-        Assert.Equal(["Band", "CanonicalKey", "Label", "MaskedValue", "Name", "Reconciliation", "Sensitivity", "Side", "Source", "Status",
+        // The Detail* properties hold an outcome, a reason code and fixed wording: never a value.
+        Assert.Equal(["Band", "CanonicalKey", "DetailExplanation", "DetailOutcome", "DetailReason", "Label", "MaskedValue", "Name", "Reconciliation", "Sensitivity", "Side", "Source", "Status",
             "ValidationCode", "ValidationStatus", "Value"], stringProps);
     }
 

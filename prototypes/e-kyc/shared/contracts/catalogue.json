@@ -1,5 +1,5 @@
 {
-  "contractVersion": "1.0.0-provisional",
+  "contractVersion": "1.4.0-provisional",
   "note": "Single source of the cross-service contracts. Edit this file, then run: python tools/contracts/generate.py. Owned by the integration lead. Types: string, int, double, bool, datetime, enum:Name, record:Name, list:<type>. A trailing ? means optional.",
   "enums": {
     "CheckOutcome": ["PASSED", "FAILED", "INCONCLUSIVE", "UNAVAILABLE", "UNSUPPORTED", "NOT_APPLICABLE", "SIMULATED"],
@@ -8,10 +8,12 @@
     "AssuranceLayer": ["CAPTURE_QUALITY", "OCR_EXTRACTION", "STRUCTURE_SECURITY_FEATURES", "CRYPTOGRAPHIC", "ISSUER_OFFLINE", "CROSS_DOCUMENT", "HUMAN_EXAMINATION"],
     "CaseState": ["DRAFT", "IN_PROGRESS", "AWAITING_REVIEW", "AWAITING_SECOND_APPROVAL", "PENDING_EXCEPTION", "INCOMPLETE", "EXPIRED", "APPROVED", "REJECTED"],
     "ActorType": ["APPLICANT", "OPERATOR", "REVIEWER", "SECOND_APPROVER", "ADMIN", "SYSTEM"],
-    "EventType": ["CHECK_RECORDED", "CHECK_CORRECTED", "STATE_CHANGED", "RECOMMENDATION", "DECISION", "EXCEPTION_REQUESTED", "EXCEPTION_APPROVED", "EXCEPTION_REFUSED", "RETENTION_EXTENDED", "EVIDENCE_DELETED"],
+    "EventType": ["CHECK_RECORDED", "CHECK_CORRECTED", "STATE_CHANGED", "RECOMMENDATION", "DECISION", "EXCEPTION_REQUESTED", "EXCEPTION_APPROVED", "EXCEPTION_REFUSED", "EXCEPTION_CANCELLED", "RETENTION_EXTENDED", "EVIDENCE_DELETED"],
     "ReasonCategory": ["CAPTURE_QUALITY", "DOCUMENT_MISMATCH", "DATA_CONFLICT", "EXPIRED_DOCUMENT", "SECURITY_FEATURE", "CRYPTOGRAPHIC", "BIOMETRIC", "SUSPECTED_ATTACK", "PROVIDER_UNAVAILABLE", "UNSUPPORTED_CASE", "SERVICE_FAILURE", "APPLICANT_INACTIVITY", "POLICY_EXCEPTION"],
     "ArtifactClass": ["RAW_DOCUMENT_IMAGE", "SELFIE", "BIOMETRIC_FRAME", "BIOMETRIC_TEMPLATE", "OCR_TEXT_UNMASKED", "OCR_TEXT_MASKED", "EXTRACTED_IDENTIFIER", "PERSONAL_FIELD", "IMAGE_HASH", "BIOMETRIC_HASH"],
     "DeletionReason": ["FINAL_DECISION", "PENDING_RETENTION_LIMIT"],
+    "AssessmentType": ["CAPTURE_QUALITY", "DOCUMENT_CLASSIFICATION", "OCR_EXTRACTION", "DOCUMENT_STRUCTURE", "DOCUMENT_CRYPTOGRAPHIC", "DOCUMENT_ISSUER", "HUMAN_EXAMINATION", "CROSS_DOCUMENT", "ACTIVE_LIVENESS", "PRESENTATION_ATTACK", "INJECTION_REPLAY", "FACE_MATCH", "SPOKEN_RESPONSE", "AUDIO_VIDEO_SYNC", "PORTRAIT_EXTRACTION"],
+    "AssessmentSource": ["BACKEND_RULES", "PROCESSING_SERVICE", "NONE"],
     "CaptureChannel": ["CAMERA_UI", "FILE_UPLOAD", "UNKNOWN"],
     "ServiceErrorCode": ["UNAUTHENTICATED", "FORBIDDEN", "INVALID_REQUEST", "PAYLOAD_TOO_LARGE", "UNSUPPORTED_MEDIA", "UNSUPPORTED", "UNAVAILABLE", "TIMEOUT", "CONFLICT", "INTERNAL"]
   },
@@ -66,13 +68,26 @@
       "reasonCategory": "enum:ReasonCategory?", "explanation": "string", "evidenceRefs": "list:string", "providerRef": "record:ProviderRef?",
       "policyVersion": "string", "checkedAt": "datetime"
     },
+    "PortraitInputs": {
+      "portraitRef": "string?", "sourceEvidenceRef": "string?", "sourcePageKey": "enum:PageKey?", "selfieEvidenceRef": "string?",
+      "livenessAttemptId": "string?", "extractionConfigurationVersion": "string?"
+    },
+    "AssessmentResult": {
+      "contractVersion": "string", "assessmentId": "string", "caseId": "string", "assessmentType": "enum:AssessmentType",
+      "requirementKey": "string?", "documentKind": "enum:DocumentKind?", "pageKey": "enum:PageKey?", "attemptId": "string?",
+      "fieldKey": "string?", "mandatory": "bool", "outcome": "enum:CheckOutcome", "reasonCategory": "enum:ReasonCategory?",
+      "reasonCode": "string", "explanation": "string", "evidenceRefs": "list:string", "source": "enum:AssessmentSource",
+      "providerRef": "record:ProviderRef?", "methodId": "string?", "ruleVersion": "string", "policyVersion": "string",
+      "configurationVersion": "string?", "processedAt": "datetime?", "assessedAt": "datetime", "correlationId": "string?",
+      "idempotencyKey": "string", "revision": "int", "portraitInputs": "record:PortraitInputs?"
+    },
     "DecisionEvent": {
       "eventId": "string", "caseId": "string", "eventType": "enum:EventType", "checkType": "string?", "requirementKey": "string?",
       "pageKey": "enum:PageKey?", "outcome": "enum:CheckOutcome?", "reasonCategory": "enum:ReasonCategory?", "explanation": "string",
       "evidenceRefs": "list:string", "actorType": "enum:ActorType", "actorId": "string?", "occurredAt": "datetime",
       "policyVersion": "string", "workflowVersion": "string", "providerRef": "record:ProviderRef?",
       "previousState": "enum:CaseState?", "resultingState": "enum:CaseState?", "reviewerComment": "string?",
-      "secondApproverId": "string?", "correctsEventId": "string?"
+      "secondApproverId": "string?", "exceptionId": "string?", "correctsEventId": "string?"
     },
     "RetentionRecord": {
       "caseId": "string", "reason": "enum:DeletionReason", "artifactClasses": "list:enum:ArtifactClass", "lastMeaningfulActivityAt": "datetime",

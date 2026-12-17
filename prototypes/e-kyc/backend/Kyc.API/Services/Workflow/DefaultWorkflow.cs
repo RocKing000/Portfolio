@@ -31,6 +31,25 @@ public static class DefaultWorkflow
             true, CaptureType.NONE, false, false, false, false, false, 0.75m, 0.75m, 0, 120, FailureAction.FAIL_SESSION, false),
     ];
 
+    /// <summary>
+    /// Owner decision D21: the applicant chooses and submits one of Aadhaar, PAN or passport. Seeded as a published workflow that
+    /// is NOT the default; switching the default waits for the transition gates.
+    /// </summary>
+    public const string OneDocumentCode = "ONE_IDENTITY_DOCUMENT";
+    public const string OneDocumentName = "One identity document (Aadhaar, PAN or passport)";
+    public const string OneDocumentGroup = "IDENTITY";
+
+    public static IReadOnlyList<RequirementSnapshot> OneDocumentRequirements { get; } =
+    [
+        Choice("AADHAAR_ID", "Aadhaar card", RequiredDocumentType.AADHAAR, 1, ("FRONT", "Front"), ("BACK", "Back")),
+        Choice("PAN_ID", "PAN card", RequiredDocumentType.PAN, 2, ("FRONT", "Front")),
+        Choice("PASSPORT_ID", "Indian passport", RequiredDocumentType.PASSPORT, 3, ("INFO_PAGE", "Photo page"), ("ADDRESS_PAGE", "Address page")),
+    ];
+
+    private static RequirementSnapshot Choice(string key, string name, RequiredDocumentType type, int order, params (string Key, string Label)[] sides) =>
+        new(key, name, type, true, order, null, OneDocumentGroup, null, null, true, 3, type.ToString(), [], "STANDARD",
+            sides.Select((s, i) => new RequirementSideSnapshot(s.Key, s.Label, null, i + 1, true)).ToList());
+
     public static WorkflowStation ToEntity(StationSnapshot s) => new()
     {
         Id = Guid.NewGuid(),
@@ -71,8 +90,19 @@ public static class DefaultWorkflow
         v.Id, v.VersionNumber, v.WorkflowDefinition.Code, v.WorkflowDefinition.Name,
         v.Stations.OrderBy(s => s.Sequence).Select(ToSnapshot)
             .Select(s => s.Key == StationKey.DOCUMENT_CAPTURE ? s with { PanFrontOnly = true } : s).ToList(),
-        2,
-        v.UsesRequirements ? v.Requirements.OrderBy(r => r.DisplayOrder).Select(ToSnapshot).ToList() : null);
+        v.RoutingMode == RoutingModes.IdentifyAndRoute ? 3 : 2,
+        v.UsesRequirements ? v.Requirements.OrderBy(r => r.DisplayOrder).Select(ToSnapshot).ToList() : null,
+        v.RoutingMode, v.CompatibilityContract);
+
+    /// <summary>
+    /// ONE_IDENTITY_DOCUMENT v2: one requirement, no chooser. The applicant submits a page; the server identifies it and the
+    /// route (Aadhaar front and back, PAN, passport info and address pages) is taken from <c>RouteCatalogue</c>. Published only
+    /// through the audited admin path; never seeded over an existing install.
+    /// </summary>
+    public const string IdentityRequirementKey = "IDENTITY_DOCUMENT";
+    public static RequirementSnapshot IdentityRequirement { get; } = new(IdentityRequirementKey, "Identity document", RequiredDocumentType.ANY_SUPPORTED,
+        true, 1, null, null, null, null, true, 3, RequiredDocumentType.ANY_SUPPORTED.ToString(), [], "STANDARD",
+        [new RequirementSideSnapshot(RoutingModes.AnyPage, "Identity document", null, 1, true)]);
 
     public static RequirementSnapshot ToSnapshot(WorkflowDocumentRequirement r) => new(
         r.Key, r.Name, r.DocumentType, r.IsRequired, r.DisplayOrder, r.Instructions, r.AlternativeGroup, r.MinOcrConfidence,

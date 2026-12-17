@@ -7,12 +7,14 @@ using Kyc.API.DTOs.Processing;
 using Kyc.API.Entities;
 using Kyc.API.Interfaces;
 using Kyc.API.Models;
+using Kyc.API.Services.Assessments;
 using Kyc.API.Services.Liveness;
 using Kyc.API.Services.FaceMatch;
 using Kyc.API.Services.Ocr;
 using Kyc.API.Services.Shadow;
 using Kyc.API.Services.Workflow;
 using Kyc.API.Validators;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 namespace Kyc.API.Services;
@@ -45,6 +47,10 @@ public interface IKycSessionService
     /// <summary>Skips an optional requirement (server-authoritative, persisted, audited).</summary>
     Task<RequirementCaptureResultDto> SkipRequirementAsync(Guid id, string requirementKey, CancellationToken ct);
     Task<RequirementCaptureResultDto> CaptureRequirementAsync(Guid id, string requirementKey, string sideKey, int? expectedAttempt, IFormFile? file, CancellationToken ct, string? captureMethod = null);
+    /// <summary>Identified journey: the first (primary) page of the identity document, or a replacement of it.</summary>
+    Task<IdentityPageResultDto> SubmitPrimaryPageAsync(Guid id, string? idempotencyKey, IFormFile? file, CancellationToken ct);
+    /// <summary>Identified journey: the next required page of the established route.</summary>
+    Task<IdentityPageResultDto> SubmitAdditionalPageAsync(Guid id, string? idempotencyKey, IFormFile? file, CancellationToken ct);
     /// <summary>Expires an abandoned session. Returns false if it was already terminal.</summary>
     Task<bool> ExpireAsync(Guid id, string reason, CancellationToken ct);
 }
@@ -68,6 +74,10 @@ public sealed partial class KycSessionService(
     CasePurgeService casePurge,
     IOptions<RetentionOptions> retentionOptions,
     IAutomatedApprovalGate approvalGate,
+    AssessmentOrchestrator assessments,
+    Data.KycDbContext db,
+    Identification.RouteLifecycleService lifecycle,
+    Identification.IRoutingFuse routingFuse,
     ILogger<KycSessionService> logger) : IKycSessionService
 {
     public const string Disclaimer =
@@ -85,6 +95,7 @@ public sealed partial class KycSessionService(
         var version = await workflows.GetDefaultPublishedAsync(ct)
             ?? throw new WorkflowViolationException("NO_PUBLISHED_WORKFLOW", "No published workflow is available.");
         var snapshot = DefaultWorkflow.ToSnapshot(version);
+        EnsureRoutingOpen(snapshot);
         var runtime = WorkflowRuntime.Create(snapshot, clock);
 
         var token = Base64Url(RandomNumberGenerator.GetBytes(32));
@@ -113,6 +124,14 @@ public sealed partial class KycSessionService(
         await sessions.SaveChangesAsync(ct);
         logger.LogInformation("KYC session {Reference} created with workflow v{Version}", session.Reference, version.VersionNumber);
         return new CreateSessionResponse(State(session, runtime), token);
+    }
+
+    /// <summary>A routed version takes no session and identifies no page while the fuse is closed, whenever the session was opened.</summary>
+    private void EnsureRoutingOpen(WorkflowSnapshot snapshot)
+    {
+        var closed = routingFuse.ClosedReasons(snapshot);
+        if (closed.Count > 0)
+            throw new WorkflowViolationException("ROUTING_CLOSED", "Identified-route sessions are not open here: " + string.Join("; ", closed));
     }
 
     public async Task<SessionStateDto> GetStateAsync(Guid id, CancellationToken ct)
@@ -205,6 +224,7 @@ public sealed partial class KycSessionService(
         var challenge = await liveness.IssueAsync(session.Id, ct);
         runtime.RecordActivity(KycEventType.LIVENESS_CHALLENGE_ISSUED, "Liveness challenge issued",
             new { attempt = challenge.AttemptNumber, steps = challenge.Steps.Select(s => s.Step) });
+        sessions.TouchSession(session);
         await SaveAsync(session, runtime, ct);
         return challenge;
     }
@@ -266,14 +286,12 @@ public sealed partial class KycSessionService(
         liveRun.Attempt = attempt;
         liveRun.Decision = decision;
         var chosen = images[assessed.best];
-        var evidenceId = await StoreAndProcessAsync(session, runtime, EvidenceType.SELFIE, chosen, ct, () => liveness.Finalise(attempt, decision, null));
-        attempt.EvidenceId = evidenceId;
-        await sessions.SaveChangesAsync(ct);
+        await StoreAndProcessAsync(session, runtime, EvidenceType.SELFIE, chosen, ct, id => liveness.Finalise(attempt, decision, id));
         return new LivenessSubmissionResult(await liveness.StatusAsync(session.Id, ct), State(session, runtime));
     }
 
     private async Task<Guid> StoreAndProcessAsync(KycSession session, WorkflowRuntime runtime, EvidenceType type, ValidatedImage image,
-        CancellationToken ct, Action? beforeSave = null)
+        CancellationToken ct, Action<Guid>? onStored = null)
     {
         await sessions.SupersedeEvidenceAsync(session.Id, type, ct);
         var key = await storage.SaveAsync(session.Id, type, image.Content, image.Extension, ct);
@@ -294,8 +312,10 @@ public sealed partial class KycSessionService(
             });
             runtime.RecordCapture(type);
 
+            // Before the stations run: the assessments and the gate must read the attempt this image belongs to, not an earlier one.
+            // Nothing is saved until the end, so a failure leaves the attempt open as before.
+            onStored?.Invoke(evidenceId);
             await RunAutomaticStationsAsync(session, runtime, ct);
-            beforeSave?.Invoke();
             await SaveAsync(session, runtime, ct);
             return evidenceId;
         }
@@ -354,7 +374,9 @@ public sealed partial class KycSessionService(
     {
         var session = await sessions.GetAsync(id, ct) ?? throw new KeyNotFoundException("Session not found.");
         var results = await sessions.GetResultsAsync(id, currentOnly: true, ct);
-        return BuildResult(session, results, await ocr.GetCurrentAsync(id, isAdministrator: false, ct));
+        var byException = session.ReviewStatus == ReviewStatus.APPROVED && await db.DecisionEvents.AsNoTracking().AnyAsync(
+            e => e.KycSessionId == id && e.EventType == Contracts.V1.EventType.EXCEPTION_APPROVED, ct);
+        return BuildResult(session, results, await ocr.GetCurrentAsync(id, isAdministrator: false, ct)) with { ApprovedByException = byException };
     }
 
     public async Task<OcrResultDto?> GetOcrAsync(Guid id, CancellationToken ct)
@@ -449,6 +471,8 @@ public sealed partial class KycSessionService(
         {
             if (runtime.CurrentStation == StationKey.VERIFICATION_RESULT)
             {
+                // Every assessment is recorded before the gate reads them.
+                await assessments.RefreshAsync(session.Id, $"{session.Reference}-ASSESS", ct);
                 runtime.FinalizeResult(await approvalGate.BlockersAsync(session.Id, ct));
                 break;
             }
@@ -501,13 +525,15 @@ public sealed partial class KycSessionService(
     private async Task<(KycSession, WorkflowRuntime)> LoadAsync(Guid id, CancellationToken ct)
     {
         var session = await sessions.GetAsync(id, ct) ?? throw new KeyNotFoundException("Session not found.");
-        return (session, LoadRuntime(session, clock));
+        return (session, await LoadRuntimeAsync(db, session, clock, ct));
     }
 
     /// <summary>Rebuilds the workflow engine for a session from its snapshot and progress JSON.</summary>
-    public static WorkflowRuntime LoadRuntime(KycSession session, TimeProvider clock)
+    public static WorkflowRuntime LoadRuntime(KycSession session, TimeProvider clock, string? routeDocumentType = null)
     {
         var snapshot = JsonSerializer.Deserialize<WorkflowSnapshot>(session.ConfigurationSnapshotJson, Json)!;
+        // A routed snapshot is read through the server-established route (the stored snapshot itself is never changed).
+        snapshot = Identification.EffectiveRouteSnapshot.Resolve(snapshot, routeDocumentType);
         var progress = JsonSerializer.Deserialize<List<StationProgress>>(session.StationProgressJson, Json)!;
         var runtime = WorkflowRuntime.Load(snapshot, progress, session.Status, session.CurrentStation, session.Outcome,
             session.ManualReviewRequired, session.StatusMessage, session.StartedAt, session.CompletedAt, clock);
@@ -517,6 +543,8 @@ public sealed partial class KycSessionService(
     private async Task SaveAsync(KycSession session, WorkflowRuntime runtime, CancellationToken ct)
     {
         Apply(session, runtime);
+        // Routed: every save checks the row version, so work done on pages that have since been replaced is never committed.
+        if (runtime.Snapshot.IsRouted) sessions.TouchSession(session);
         PersistEvents(session, runtime);
         await sessions.SaveChangesAsync(ct);
         await FlushShadowAsync();
@@ -552,6 +580,9 @@ public sealed partial class KycSessionService(
         session.ProgressPercent = runtime.ProgressPercent;
         session.StartedAt = runtime.StartedAt;
         session.CompletedAt = runtime.CompletedAt;
+        // Routed: the type shown for the case is the route's, never a reading left over from a replaced document.
+        if (runtime.Snapshot.IsRouted)
+            session.DocumentType = runtime.Snapshot.Requirements is [{ DocumentType: not RequiredDocumentType.ANY_SUPPORTED } route] ? route.DocumentType.ToString() : null;
         // Entering MANUAL_REVIEW (first time or after an information request) puts the session in the review queue.
         if (runtime.Status == SessionStatus.MANUAL_REVIEW) session.ReviewStatus = ReviewStatus.PENDING;
     }

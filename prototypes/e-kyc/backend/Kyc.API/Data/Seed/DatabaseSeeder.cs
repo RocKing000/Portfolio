@@ -31,7 +31,14 @@ public sealed class DatabaseSeeder(
         var adminRole = await EnsureRoleAsync(Roles.Administrator, "Full access: workflow configuration, publishing, sessions and audit.", ct);
         var operatorRole = await EnsureRoleAsync(Roles.KycOperator, "Read access to sessions and the dashboard.", ct);
 
+        // The role exists so that it can be granted; no account is given it here (see StaffCommand).
+        await EnsureRoleAsync(Roles.IndependentApprover, "Approves or refuses another person's exceptional approval request.", ct);
+
         var created = new List<string>();
+        var seededDefault = opts.DefaultWorkflow;
+        if (seededDefault is not (DefaultWorkflow.Code or DefaultWorkflow.OneDocumentCode))
+            throw new InvalidOperationException($"Seed:DefaultWorkflow must be {DefaultWorkflow.Code} or {DefaultWorkflow.OneDocumentCode}.");
+        var anyDefault = await db.WorkflowDefinitions.AnyAsync(d => d.IsDefault, ct);
         if (await EnsureUserAsync(opts.AdminUserName, "Development Administrator", opts.AdminPassword, adminRole, ct) is { } adminPwd)
             created.Add($"{opts.AdminUserName} / {adminPwd}   (role: {Roles.Administrator})");
         if (await EnsureUserAsync(opts.OperatorUserName, "Development KYC Operator", opts.OperatorPassword, operatorRole, ct) is { } opPwd)
@@ -45,7 +52,7 @@ public sealed class DatabaseSeeder(
                 Code = DefaultWorkflow.Code,
                 Name = DefaultWorkflow.Name,
                 Description = "Camera-first KYC journey with six fixed stations.",
-                IsDefault = true,
+                IsDefault = !anyDefault && seededDefault == DefaultWorkflow.Code,
             };
             definition.Versions.Add(new WorkflowVersion
             {
@@ -58,6 +65,24 @@ public sealed class DatabaseSeeder(
             });
             db.WorkflowDefinitions.Add(definition);
             logger.LogInformation("Seeded default workflow {Code} v1", DefaultWorkflow.Code);
+        }
+
+        if (!await db.WorkflowDefinitions.AnyAsync(d => d.Code == DefaultWorkflow.OneDocumentCode, ct))
+        {
+            var choice = new WorkflowDefinition
+            {
+                Id = Guid.NewGuid(), Code = DefaultWorkflow.OneDocumentCode, Name = DefaultWorkflow.OneDocumentName,
+                Description = "The applicant chooses one of Aadhaar, PAN or passport.", IsDefault = !anyDefault && seededDefault == DefaultWorkflow.OneDocumentCode,
+            };
+            choice.Versions.Add(new WorkflowVersion
+            {
+                Id = Guid.NewGuid(), VersionNumber = 1, Status = WorkflowVersionStatus.PUBLISHED, UsesRequirements = true,
+                Notes = "Seeded: one identity document (owner decision D21)", PublishedAt = DateTimeOffset.UtcNow,
+                Stations = DefaultWorkflow.Stations.Select(DefaultWorkflow.ToEntity).ToList(),
+                Requirements = DefaultWorkflow.OneDocumentRequirements.Select(DefaultWorkflow.ToEntity).ToList(),
+            });
+            db.WorkflowDefinitions.Add(choice);
+            logger.LogInformation("Seeded workflow {Code} v1 (default: {Default})", DefaultWorkflow.OneDocumentCode, !anyDefault && seededDefault == DefaultWorkflow.OneDocumentCode);
         }
 
         await db.SaveChangesAsync(ct);

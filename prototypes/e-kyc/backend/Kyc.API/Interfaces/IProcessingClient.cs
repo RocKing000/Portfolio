@@ -24,6 +24,8 @@ public interface IProcessingClient
     /// <see cref="ProcessingRejectedException"/> for unusable images (422) and <see cref="ProcessingUnavailableException"/> otherwise.</summary>
     Task<FaceMatchAssessResponse> AssessFaceMatchAsync(FaceMatchAssessRequest request, CancellationToken ct = default);
     /// <summary>Automatic capture: is this one frame good enough to upload? Nothing is stored or verified by this call.</summary>
+    /// <summary>Whether the documents of one case agree. Consistency only, never authenticity.</summary>
+    Task<CrossCheckResponse> CrossCheckDocumentsAsync(CrossCheckRequest request, CancellationToken ct = default);
     Task<CaptureCheckResponse> CheckCaptureAsync(CaptureCheckRequest request, CancellationToken ct = default);
     Task<ProcessingHealth?> GetHealthAsync(CancellationToken ct = default);
 

@@ -58,5 +58,7 @@ public class SessionRequirementProgress : AuditableEntity
     public RequirementSideStatus Status { get; set; } = RequirementSideStatus.PENDING;
     public int AttemptsUsed { get; set; }
     public Guid? CurrentEvidenceId { get; set; }
+    /// <summary>Null on a legacy requirement. On an identified route: the selection this row belongs to (a replacement resets it).</summary>
+    public Guid? RouteSelectionId { get; set; }
     [MaxLength(64)] public string? LastReasonCode { get; set; }
 }

@@ -14,7 +14,7 @@ This is a demonstration build. It does not verify anyone's identity.
 
 ## Reviews and approval
 
-Operators can comment and recommend. Only an administrator can decide. Approving a case that has a check which did not pass, which today means every case, needs a second administrator. Only one administrator account is created on first start, so no case can be approved until a second one is added. Rejection needs one administrator, a reason category and an explanation.
+Operators can comment and recommend. Only an administrator can decide. Approving a case that has a check which did not pass, which today means every case, needs a second and independent person who holds separate approval authority. No such account is created on first start: record the administrator's staff reference and create an approver with `launcher\ekyc.ps1 staff` (run `staff list` to see the accounts, then `staff set-person admin <reference>` and `staff create-approver <user> <reference> "<name>"`). Rejection needs one administrator, a reason category and an explanation.
 
 ## Parts
 

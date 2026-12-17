@@ -92,7 +92,9 @@ public enum KycEventType
 public enum CaptureType { NONE, DOCUMENT, SELFIE }
 
 [JsonConverter(typeof(JsonStringEnumConverter<EvidenceType>))]
-public enum EvidenceType { DOCUMENT_FRONT, DOCUMENT_BACK, SELFIE }
+/// <summary>DOCUMENT_INTAKE is neutral evidence for a page whose type and role are not yet established; it satisfies no route page
+/// until a completed identification promotes it to the route's primary page. Stored as text, so adding it needs no schema change.</summary>
+public enum EvidenceType { DOCUMENT_FRONT, DOCUMENT_BACK, SELFIE, DOCUMENT_INTAKE }
 
 [JsonConverter(typeof(JsonStringEnumConverter<WorkflowVersionStatus>))]
 public enum WorkflowVersionStatus { DRAFT, PUBLISHED, RETIRED }
@@ -132,6 +134,8 @@ public enum ReviewAction
     COMMENT, APPROVE, REJECT, REQUEST_INFO,
     // Decision D4: an operator only recommends; a departure from failed or unavailable checks needs two people.
     RECOMMEND_APPROVAL, RECOMMEND_REJECTION, REQUEST_EXCEPTION, APPROVE_EXCEPTION, REFUSE_EXCEPTION,
+    // The requester withdraws their own exception request.
+    CANCEL_EXCEPTION,
 }
 
 /// <summary>What the applicant must re-capture when a reviewer requests more information.</summary>
@@ -143,6 +147,12 @@ public static class Roles
     public const string Administrator = "Administrator";
     public const string KycOperator = "KycOperator";
     public const string AdminOrOperator = Administrator + "," + KycOperator;
+    /// <summary>
+    /// Authority to approve or refuse another person's exceptional approval request, and nothing else. No other role implies
+    /// it. It is granted only by the host command (StaffCommand), never through the web application.
+    /// </summary>
+    public const string IndependentApprover = "IndependentApprover";
+    public const string AnyStaff = AdminOrOperator + "," + IndependentApprover;
 }
 
 /// <summary>Document types an administrator may require. ANY_SUPPORTED exists only for the legacy-compatible default workflow.</summary>

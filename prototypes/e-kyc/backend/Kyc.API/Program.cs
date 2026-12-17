@@ -9,6 +9,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 
+// The product is composed from the registrations in this assembly and nothing else. A hosting-startup assembly named by
+// ASPNETCORE_HOSTINGSTARTUPASSEMBLIES can replace any of them after they are made, the closed routing fuse included, so the
+// whole mechanism is refused. It is set here, over whatever the environment said, because the builder reads it as it is made.
+Environment.SetEnvironmentVariable("ASPNETCORE_PREVENTHOSTINGSTARTUP", "true");
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Logging.ClearProviders();
@@ -27,6 +32,13 @@ builder.Services
     .AddKycApi();
 
 var app = builder.Build();
+
+// Host command, not a server: staff references and second-approval authority. It returns before any migration or seeding.
+if (args is ["staff", ..])
+{
+    Environment.ExitCode = await Kyc.API.Services.Auth.StaffCommand.RunAsync(app.Services, args[1..], Console.Out);
+    return;
+}
 
 // Database: apply migrations + seed (configurable; on by default for the local MVP).
 using (var scope = app.Services.CreateScope())

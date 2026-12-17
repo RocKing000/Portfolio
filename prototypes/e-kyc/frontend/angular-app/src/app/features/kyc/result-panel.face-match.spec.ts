@@ -87,3 +87,12 @@ describe('ResultPanel: Phase 4 face match', () => {
     expect(el.querySelector('.bio')!.textContent).toContain('not performed');
   });
 });
+
+describe('ResultPanel: approval by exception', () => {
+  it('says so, and only then', () => {
+    const approved = { ...result(null, null), reviewStatus: 'APPROVED', approvedByException: true } as KycResult;
+    expect(render(approved).querySelector('[data-testid="approved-by-exception"]')?.textContent).toContain('verifies nothing');
+    TestBed.resetTestingModule();
+    expect(render({ ...approved, approvedByException: false }).querySelector('[data-testid="approved-by-exception"]')).toBeNull();
+  });
+});

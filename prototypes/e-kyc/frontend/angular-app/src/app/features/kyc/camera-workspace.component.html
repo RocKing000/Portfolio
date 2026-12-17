@@ -167,6 +167,10 @@
           }
         } @else {
           <span class="muted hint">Follow the instructions. Your selfie is taken automatically.</span>
+          @if (ctrl.livenessView()?.readAloud; as sentence) {
+            <span class="read-aloud" data-testid="liveness-read-aloud">Also say this sentence aloud: <strong>“{{ sentence }}”</strong>
+              <span class="muted">No sound is recorded or checked, and saying it does not prove who you are.</span></span>
+          }
           @if (ctrl.livenessView(); as view) {
             <progress [max]="view.totalActions + 1" [value]="view.completedActions" data-testid="liveness-progress"
                       aria-label="Liveness check progress"></progress>

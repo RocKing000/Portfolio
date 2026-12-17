@@ -107,6 +107,9 @@ public sealed class SeedOptions
     public string? AdminPassword { get; set; }
     public string? OperatorPassword { get; set; }
     public string CredentialsFile { get; set; } = "../../.local/dev-credentials.txt";
+    /// <summary>Which seeded workflow is the default when a database is first seeded: STANDARD_KYC or ONE_IDENTITY_DOCUMENT.
+    /// It never changes a database that already has a default; for that, publish the default through the workflow administration (audited).</summary>
+    public string DefaultWorkflow { get; set; } = "STANDARD_KYC";
 }
 
 public sealed class DatabaseOptions

@@ -13,7 +13,7 @@ using Microsoft.Extensions.Options;
 namespace Kyc.API.Services.Liveness;
 
 public sealed record LivenessChallengeDto(Guid ChallengeId, int AttemptNumber, int MaxAttempts, DateTimeOffset ExpiresAt,
-    IReadOnlyList<LivenessInstructionDto> Steps, int MinFrames, int MaxFrames, string ContractVersion);
+    IReadOnlyList<LivenessInstructionDto> Steps, int MinFrames, int MaxFrames, string ContractVersion, string? ReadAloud = null);
 
 public sealed record LivenessInstructionDto(string Step, string Instruction);
 
@@ -31,7 +31,7 @@ public sealed record LivenessSubmissionResult(LivenessStatusDto Liveness, Kyc.AP
 public sealed record LivenessStreamDto(
     Guid ChallengeId, int AttemptNumber, int MaxAttempts, string State, string Instruction, string? Hint, string? Action,
     int CompletedActions, int TotalActions, bool Captured, bool CanRetry, string? PadStatus, string? Outcome, string? Message,
-    int NextSequence, DateTimeOffset ExpiresAt, string ContractVersion);
+    int NextSequence, DateTimeOffset ExpiresAt, string ContractVersion, string? ReadAloud = null);
 
 /// <summary><see cref="Session"/> is present only when the session changed (selfie captured or attempt closed).</summary>
 public sealed record LivenessStreamResult(LivenessStreamDto Liveness, Kyc.API.DTOs.SessionStateDto? Session);
@@ -70,6 +70,10 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
             Frames = r.Frames.Select(f => f with { PadScore = null }).ToList(),
         };
 
+    /// <summary>
+    /// Issues a batch challenge, or returns the open one. Changes are saved by the caller, in one transaction with the check that
+    /// the session is still as it was read.
+    /// </summary>
     public async Task<LivenessChallengeDto> IssueAsync(Guid sessionId, CancellationToken ct)
     {
         EnsureEnabled();
@@ -79,18 +83,10 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
 
         // Expire stale unsubmitted challenges lazily; a still-open challenge is returned again (idempotent issue).
         foreach (var a in attempts.Where(a => a.State == LivenessAttemptState.ISSUED && a.ExpiresAt <= now)) Expire(a, now);
-        // An attempt claimed by a request that died (crash, restart) never finishes: release it as a retryable service error once
-        // it is older than the measurement budget plus a margin. No frames exist anywhere, so nothing needs cleaning up.
-        foreach (var a in attempts.Where(a => a.State == LivenessAttemptState.PROCESSING && a.SubmittedAt is { } at && at.AddSeconds(O.AssessmentTimeoutSeconds + 30) <= now))
-        {
-            a.State = LivenessAttemptState.FINAL;
-            a.Outcome = nameof(LivenessOutcome.INCONCLUSIVE);
-            a.ReasonCodesJson = JsonSerializer.Serialize(new[] { LivenessReasons.ServiceUnavailable });
-            a.CompletedAt = now;
-        }
+        ReleaseAbandoned(attempts, now);
         var open = attempts.FirstOrDefault(a => a.State is LivenessAttemptState.ISSUED or LivenessAttemptState.PROCESSING);
         if (open is { State: LivenessAttemptState.ISSUED, ProgressJson: not null }) { Expire(open, now); open = null; }
-        if (open is { State: LivenessAttemptState.ISSUED }) { await db.SaveChangesAsync(ct); return ToChallenge(open); }
+        if (open is { State: LivenessAttemptState.ISSUED }) return ToChallenge(open);
         if (open is { State: LivenessAttemptState.PROCESSING })
             throw new WorkflowViolationException("LIVENESS_IN_PROGRESS", "A liveness check is already being processed.");
 
@@ -102,10 +98,9 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         {
             Id = Guid.NewGuid(), KycSessionId = sessionId, AttemptNumber = attempts.Count + 1, ChallengeId = Guid.NewGuid(),
             ChallengeSequence = string.Join(',', steps), State = LivenessAttemptState.ISSUED, IssuedAt = now,
-            ExpiresAt = now.AddSeconds(O.ChallengeSeconds), PolicyVersion = O.PolicyVersion,
+            ExpiresAt = now.AddSeconds(O.ChallengeSeconds), PolicyVersion = O.PolicyVersion, SpokenSentence = SpokenSentence.Next(),
         };
         db.LivenessAttempts.Add(attempt);
-        await db.SaveChangesAsync(ct);
         return ToChallenge(attempt);
     }
 
@@ -166,10 +161,19 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         if (best < 0 || best >= frames.Count) best = 0;
         attempt.FrameCount = frames.Count;
         attempt.DetectorId = response?.Provider;
+        attempt.InjectionSignals = response?.InjectionAssessment is { } seen ? Signals(seen.Signals) : null;
+        attempt.PadSimulated = response?.PadAssessment?.Outcome == Contracts.V1.CheckOutcome.SIMULATED;
         attempt.PadModelId = response?.Pad.ModelId;
         attempt.PadModelVersion = response?.Pad.ModelVersion;
         attempt.DurationMs = (int)clock.GetElapsedTime(started).TotalMilliseconds;
         return (decision, best);
+    }
+
+    /// <summary>Codes only, bounded: a signal name is never free text.</summary>
+    private static string Signals(IReadOnlyList<string> signals)
+    {
+        var joined = string.Join(',', signals.Where(s => s.Length is > 0 and <= 40 && s.All(c => c is (>= 'A' and <= 'Z') or '_')).Distinct());
+        return joined.Length > 256 ? joined[..256] : joined;
     }
 
     /// <summary>Writes the final outcome. The attempt becomes FINAL; any later submission is rejected.</summary>
@@ -185,6 +189,8 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         attempt.ConfidenceJson = JsonSerializer.Serialize(decision.Confidence);
         attempt.CompletedAt = clock.GetUtcNow();
         attempt.EvidenceId = evidenceId;
+        // A streamed attempt is examined for repeated frames as they arrive; none noted means none was found.
+        if (attempt.ProgressJson is not null && attempt.FrameCount > 0) attempt.InjectionSignals ??= "";
         DropFrameHash(attempt);
     }
 
@@ -237,6 +243,10 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         var now = clock.GetUtcNow();
         var attempts = await db.LivenessAttempts.Where(a => a.KycSessionId == sessionId).OrderBy(a => a.AttemptNumber).ToListAsync(ct);
         foreach (var a in attempts.Where(a => a.State == LivenessAttemptState.ISSUED && (a.ExpiresAt <= now || a.ProgressJson is null))) Expire(a, now);
+        // No newer attempt is started over one that is still being measured: its answer would arrive already superseded.
+        ReleaseAbandoned(attempts, now);
+        if (attempts.Any(a => a.State == LivenessAttemptState.PROCESSING))
+            throw new WorkflowViolationException("LIVENESS_IN_PROGRESS", "A liveness check is already being processed.");
 
         if (attempts.FirstOrDefault(a => a.State == LivenessAttemptState.ISSUED) is { } open)
         {
@@ -260,6 +270,8 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         {
             Id = Guid.NewGuid(), KycSessionId = sessionId, AttemptNumber = number, ChallengeId = Guid.NewGuid(),
             ChallengeSequence = sequence, State = LivenessAttemptState.ISSUED, IssuedAt = now,
+            // A person who was asked nothing was given no sentence.
+            SpokenSentence = sequence == "ASSISTED" ? null : SpokenSentence.Next(),
             ExpiresAt = now.AddSeconds(O.StreamTotalSeconds), PolicyVersion = O.PolicyVersion, ProgressJson = WriteProgress(progress),
         };
         db.LivenessAttempts.Add(attempt);
@@ -335,7 +347,7 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
             p.Index, p.Actions.Count, captured, canRetry,
             pad, decision?.Outcome.ToString(),
             decision is null ? null : LivenessMessages.For(decision.Outcome, decision.PrimaryReason),
-            p.LastSequence + 1, a.ExpiresAt, "liveness-stream/1.0");
+            p.LastSequence + 1, a.ExpiresAt, "liveness-stream/1.0", decision is null ? a.SpokenSentence : null);
     }
 
     private void EnsureBatchAllowed()
@@ -349,6 +361,21 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
         if (!O.Enabled) throw new WorkflowViolationException("LIVENESS_DISABLED", "Liveness is not enabled.");
     }
 
+    /// <summary>
+    /// An attempt claimed by a request that died (crash, restart) never finishes: release it as a retryable service error once
+    /// it is older than the measurement budget plus a margin. No frames exist anywhere, so nothing needs cleaning up.
+    /// </summary>
+    private void ReleaseAbandoned(IEnumerable<LivenessAttempt> attempts, DateTimeOffset now)
+    {
+        foreach (var a in attempts.Where(a => a.State == LivenessAttemptState.PROCESSING && a.SubmittedAt is { } at && at.AddSeconds(O.AssessmentTimeoutSeconds + 30) <= now))
+        {
+            a.State = LivenessAttemptState.FINAL;
+            a.Outcome = nameof(LivenessOutcome.INCONCLUSIVE);
+            a.ReasonCodesJson = JsonSerializer.Serialize(new[] { LivenessReasons.ServiceUnavailable });
+            a.CompletedAt = now;
+        }
+    }
+
     private static void Expire(LivenessAttempt a, DateTimeOffset now)
     {
         a.State = LivenessAttemptState.EXPIRED;
@@ -360,5 +387,5 @@ public sealed class LivenessService(KycDbContext db, IProcessingClient processin
 
     private LivenessChallengeDto ToChallenge(LivenessAttempt a) => new(a.ChallengeId, a.AttemptNumber, O.MaxAttempts, a.ExpiresAt,
         a.ChallengeSequence.Split(',').Select(s => new LivenessInstructionDto(s, ChallengeSteps.Instruction(s))).ToList(),
-        O.MinFrames, O.MaxFrames, "liveness-challenge/1.0");
+        O.MinFrames, O.MaxFrames, "liveness-challenge/1.0", a.SpokenSentence);
 }

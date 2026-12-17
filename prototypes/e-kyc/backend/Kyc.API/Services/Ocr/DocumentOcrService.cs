@@ -8,6 +8,8 @@ using Kyc.API.DTOs.Processing;
 using Kyc.API.Entities;
 using Kyc.API.Interfaces;
 using Kyc.API.Models;
+using Kyc.API.Services.Assessments;
+using Kyc.API.Services.Validation;
 using Kyc.API.Services.Workflow;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -22,7 +24,7 @@ public interface IDocumentOcrService
     Task<DocumentOcrResult?> FindForAttemptAsync(Guid sessionId, int attempt, Guid frontEvidenceId, CancellationToken ct);
     /// <summary>Masks, encrypts and stages (does not save) a new analysis; earlier results stop being current.</summary>
     Task<DocumentOcrResult> RecordAsync(Guid sessionId, int attempt, Guid frontEvidenceId, Guid? backEvidenceId,
-        DocumentAnalyzeResponse response, CancellationToken ct, string? requirementKey = null);
+        DocumentAnalyzeResponse response, CancellationToken ct, string? requirementKey = null, Guid? routeSelectionId = null);
     /// <summary>Stage 5 idempotency: the current analysis of this requirement for exactly these evidence ids, if one exists.</summary>
     Task<DocumentOcrResult?> FindForRequirementEvidenceAsync(Guid sessionId, string requirementKey, Guid frontEvidenceId, Guid? backEvidenceId, CancellationToken ct);
     /// <summary>Stages "no longer current" for the requirements' analyses (skipped optional document, reviewer recapture). Nothing is deleted.</summary>
@@ -88,11 +90,21 @@ public sealed class DocumentOcrService(
         db.DocumentOcrResults.AsNoTracking().Where(r => r.KycSessionId == sessionId && r.IsCurrent && r.RequirementKey != null).ToListAsync(ct);
 
     public async Task<DocumentOcrResult> RecordAsync(Guid sessionId, int attempt, Guid frontEvidenceId, Guid? backEvidenceId,
-        DocumentAnalyzeResponse r, CancellationToken ct, string? requirementKey = null)
+        DocumentAnalyzeResponse r, CancellationToken ct, string? requirementKey = null, Guid? routeSelectionId = null)
     {
         // Only this requirement's earlier analysis stops being current (legacy sessions: requirementKey is null, so exactly as before).
-        foreach (var previous in await db.DocumentOcrResults.Where(x => x.KycSessionId == sessionId && x.IsCurrent && x.RequirementKey == requirementKey).ToListAsync(ct))
-            previous.IsCurrent = false;
+        // A reading bound to a route selection that is no longer the current one (the applicant replaced the document while this
+        // was being read) is kept for the record but never becomes current, and never displaces the reading of the live selection.
+        var stale = false;
+        if (routeSelectionId is { } bound)
+        {
+            var currentSelection = await db.RouteSelections.AsNoTracking().Where(s => s.KycSessionId == sessionId)
+                .OrderByDescending(s => s.Seq).Select(s => (Guid?)s.Id).FirstOrDefaultAsync(ct);
+            stale = currentSelection != bound;
+        }
+        if (!stale)
+            foreach (var previous in await db.DocumentOcrResults.Where(x => x.KycSessionId == sessionId && x.IsCurrent && x.RequirementKey == requirementKey).ToListAsync(ct))
+                previous.IsCurrent = false;
 
         var now = clock.GetUtcNow();
         var docType = r.DocumentType;
@@ -126,7 +138,8 @@ public sealed class DocumentOcrService(
             OcrMs = r.Timings.GetValueOrDefault("ocrMs"),
             ExtractionMs = r.Timings.GetValueOrDefault("extractionMs"),
             TotalMs = r.Timings.GetValueOrDefault("totalMs"),
-            IsCurrent = true,
+            IsCurrent = !stale,
+            RouteSelectionId = routeSelectionId,
             CreatedAt = now,
             RegistryVersion = r.RegistryVersion.Length == 0 ? null : Cut(r.RegistryVersion, 32),
             FieldNotesJson = r.FieldNotes.Count == 0 ? null : Cut(JsonSerializer.Serialize(r.FieldNotes.Take(30), Json), 2048),
@@ -443,7 +456,25 @@ public sealed class DocumentOcrService(
         if (current is null) return null;
         var stored = await StoredIdentifierResultIds(sessionId, ct);
         // The applicant-facing view: no source readings, no text indicators.
-        return ToDto(current, isAdministrator && stored.Contains(current.Id), staff: false);
+        return (await WithDetailsAsync(sessionId, [ToDto(current, isAdministrator && stored.Contains(current.Id), staff: false)], ct))[0];
+    }
+
+    /// <summary>Adds what the gate would decide about each detail, to the readings it is deciding on.</summary>
+    private async Task<List<OcrResultDto>> WithDetailsAsync(Guid sessionId, List<OcrResultDto> results, CancellationToken ct)
+    {
+        if (await CaseFacts.LoadAsync(db, sessionId, ct) is not { } facts) return results;
+        var details = DetailValidation.For(facts, Today()).Where(d => d.ReadingId != null).ToDictionary(d => d.ReadingId!.Value);
+        return results.Select(r => !details.TryGetValue(r.Id, out var d) ? r : r with
+        {
+            DetailRuleset = d.Ruleset,
+            DetailChecks = d.Checks.Select(c => new DetailCheckDto(c.Rule, c.Fields, c.Outcome.ToString(), c.Reason,
+                DetailValidation.Explain(c.Outcome, c.Reason))).ToList(),
+            Fields = r.Fields.Select(f => d.Fields.FirstOrDefault(v => v.Field == f.Name) is not { } v ? f : f with
+            {
+                Mandatory = v.Mandatory, DetailOutcome = v.Outcome.ToString(), DetailReason = v.Reason,
+                DetailExplanation = DetailValidation.Explain(v.Outcome, v.Reason),
+            }).ToList(),
+        }).ToList();
     }
 
     public async Task<List<OcrResultDto>> GetAllAsync(Guid sessionId, bool isAdministrator, CancellationToken ct)
@@ -454,11 +485,11 @@ public sealed class DocumentOcrService(
         var texts = await db.DocumentOcrTexts.AsNoTracking().Where(t => t.KycSessionId == sessionId)
             .Select(t => new { t.DocumentOcrResultId, Unmasked = t.UnmaskedCiphertext != null })
             .ToDictionaryAsync(t => t.DocumentOcrResultId, t => t.Unmasked, ct);
-        return all.Select(r => ToDto(r, isAdministrator && stored.Contains(r.Id)) with
+        return await WithDetailsAsync(sessionId, all.Select(r => ToDto(r, isAdministrator && stored.Contains(r.Id)) with
         {
             HasText = texts.ContainsKey(r.Id),
             CanUnmaskText = isAdministrator && texts.GetValueOrDefault(r.Id),
-        }).ToList();
+        }).ToList(), ct);
     }
 
     public async Task<UnmaskIdentifierResponse> UnmaskAsync(Guid sessionId, Guid resultId, UnmaskIdentifierRequest request,

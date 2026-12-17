@@ -8,6 +8,7 @@ import {
   ActiveWorkflow,
   ApiError,
   EvidenceType,
+  IdentityPageResponse,
   KycResult,
   LivenessStatus,
   LivenessStreamResult,
@@ -22,6 +23,13 @@ import {
   StationStatus,
 } from '../models/api.models';
 import { SessionTokenProvider } from './session-token.provider';
+import { describeIdentityResult } from './identity-document';
+
+/** The one requirement of an identified (routed) workflow. */
+const IDENTITY_REQUIREMENT_KEY = 'IDENTITY_DOCUMENT';
+
+/** 409 answers about the request itself: nothing was applied, and the applicant is told where they stand rather than retried. */
+const IDENTITY_CONFLICTS = ['CONCURRENT_UPDATE', 'ROUTE_CHANGED_DURING_IDENTIFICATION', 'IDEMPOTENCY_KEY_REUSED'];
 
 /** What the metro navigator renders for one station. */
 export interface JourneyStation {
@@ -58,10 +66,22 @@ export class KycSessionStore {
   readonly selected = signal<{ requirementKey: string; sideKey: string } | null>(null);
   readonly usesRequirements = computed(() => this.session()?.usesRequirements === true);
 
+  /**
+   * The documents to choose between, when the whole journey is "any one of these" and nothing has been captured yet; otherwise
+   * empty. While it is not empty no capture has a target, so the camera takes nothing before the applicant has chosen.
+   */
+  readonly documentChoices = computed<RequirementItem[]>(() => {
+    const o = this.requirements();
+    if (!o || !o.captureOpen || this.selected() || o.requirements.length < 2) return [];
+    const group = o.requirements[0].alternativeGroup;
+    const open = !!group && o.requirements.every((r) => r.alternativeGroup === group && r.isRequired && r.state === 'NOT_STARTED');
+    return open ? o.requirements : [];
+  });
+
   /** The side the next capture will go to: the applicant's choice if the server allows it, otherwise the server's next action. */
   readonly captureTarget = computed<{ item: RequirementItem; side: RequirementSide } | null>(() => {
     const o = this.requirements();
-    if (!o || !o.captureOpen) return null;
+    if (!o || !o.captureOpen || this.documentChoices().length) return null;
     const pick = this.selected();
     const key = pick?.requirementKey ?? o.next?.requirementKey;
     const sideKey = pick?.sideKey ?? o.next?.sideKey;
@@ -164,16 +184,62 @@ export class KycSessionStore {
     this.selected.set({ requirementKey, sideKey });
   }
 
+  /** Keys of page submissions whose answer never arrived: sending the same image again must not create a second page. */
+  private readonly unanswered = new WeakMap<Blob, string>();
+
   /** Uploads one side. The attempt counter comes from the server's last overview; a stale value is rejected by the server. */
   captureRequirement(target: { item: RequirementItem; side: RequirementSide }, image: Blob, captureMethod?: CaptureMethod): Promise<SessionState> {
     const id = this.session()?.id;
     if (!id) throw new ApiError(0, 'NO_SESSION', 'No active session.');
+    if (target.item.key === IDENTITY_REQUIREMENT_KEY) return this.submitIdentityPage(id, target, image);
     return this.run(async () => {
       const result = await firstValueFrom(
         this.api.captureRequirement(id, target.item.key, target.side.sideKey, target.side.attemptsUsed, image, captureMethod));
       this.selected.set(null);
       this.requirements.set(result.requirements);
       this.apply(result.session);
+      return result.session;
+    });
+  }
+
+  /**
+   * Identified journey. The server decides what the page is; nothing here picks or shows a document type to choose from.
+   * A refusal or a technical failure is raised as an error carrying the distinct wording, and the progress changes only
+   * from the server's answer. Each attempt gets its own idempotency key, so a transport retry of the SAME attempt is safe.
+   */
+  private submitIdentityPage(id: string, target: { item: RequirementItem; side: RequirementSide }, image: Blob): Promise<SessionState> {
+    // The first side is always the primary page, also when a reviewer asks for the whole document again.
+    const kind = target.side.sequence <= 1 ? 'primary' : 'additional';
+    const key = this.unanswered.get(image) ?? crypto.randomUUID().replace(/-/g, '');
+    return this.run(async () => {
+      let result: IdentityPageResponse;
+      try {
+        result = await firstValueFrom(this.api.identityPage(id, kind, image, key));
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 0) this.unanswered.set(image, key);
+        else this.unanswered.delete(image);
+        if (e instanceof ApiError && e.status === 409) {
+          await this.loadRequirements();
+          if (IDENTITY_CONFLICTS.includes(e.code)) {
+            throw new ApiError(409, e.code, 'This page was not used because the document changed at the same time. Check which page is needed and send it again.');
+          }
+        }
+        if (e instanceof ApiError && e.status === 503) {
+          const view = describeIdentityResult({ status: 'TECHNICAL_FAILURE', code: e.code, documentType: null, missingPages: [], retryable: true, replayed: false });
+          throw new ApiError(503, e.code, view.message);
+        }
+        throw e;
+      }
+      this.unanswered.delete(image);
+      this.selected.set(null);
+      await this.loadRequirements();
+      this.apply(result.session);
+      if (result.status === 'REFUSED') {
+        // Raised as a 409 so the camera shows the message and returns to capture, exactly as for any refused page.
+        // For a later page the server permits only the document already chosen, so "not accepted" there means "not this document".
+        const code = kind === 'additional' && result.code === 'NOT_ACCEPTED_BY_WORKFLOW' ? 'PAGE_TYPE_MISMATCH' : result.code;
+        throw new ApiError(409, result.code, describeIdentityResult({ ...result, code }).message);
+      }
       return result.session;
     });
   }

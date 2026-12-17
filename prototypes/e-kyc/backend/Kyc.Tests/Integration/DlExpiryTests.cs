@@ -15,8 +15,12 @@ namespace Kyc.Tests.Integration;
 /// database (LocalDB); the processing service is the in-process fake, which reports expiry like the real one.
 /// </summary>
 [Collection("ocr")]
-public class DlExpiryTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
+public class DlExpiryTests(KycApiFactory factory) : IClassFixture<KycApiFactory>, IAsyncLifetime
 {
+    // Legacy compatibility set: this class's subject is the single-document station path (decision D6 keeps it for stored cases).
+    public Task InitializeAsync() => factory.UseLegacyWorkflowAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
+
     private const string Licence = "DRIVING_LICENSE";
     private static DateOnly Today => FakeProcessingClient.TodayInIndia();
     private static string Iso(DateOnly d) => d.ToString("yyyy-MM-dd");

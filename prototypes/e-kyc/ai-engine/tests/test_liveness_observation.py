@@ -227,3 +227,24 @@ def test_the_route_returns_every_measurement_the_engine_makes():
     observed = {f.name for f in dataclasses.fields(FrameObservation)} - {"crop_bgr"}  # pixels never leave the service
     returned = {k.lower() for k in opened}
     assert not {n for n in observed if n.replace("_", "").lower() not in returned}
+
+
+def test_a_single_frame_says_attack_detection_is_unavailable_and_claims_no_replay_check(monkeypatch):
+    monkeypatch.setattr(padmod, "synthetic_test_mode", lambda: False)
+    body = _post([face_jpeg()]).json()
+    assert body["padAssessment"]["outcome"] == "UNAVAILABLE" and body["padAssessment"].get("score") is None
+    assert body.get("injectionAssessment") is None
+
+
+def test_a_sequence_is_examined_for_repeats_and_never_passes(monkeypatch):
+    monkeypatch.setattr(padmod, "synthetic_test_mode", lambda: False)
+    body = _post([face_jpeg(), face_jpeg()]).json()
+    answer = body["injectionAssessment"]
+    assert answer["outcome"] == "INCONCLUSIVE" and "DUPLICATE_FRAME" in answer["signals"]
+    assert body["padAssessment"]["outcome"] == "UNAVAILABLE"
+
+
+def test_synthetic_test_mode_marks_the_attack_answer_as_simulated(monkeypatch):
+    monkeypatch.setattr(padmod, "synthetic_test_mode", lambda: True)
+    answer = _post([face_jpeg()]).json()["padAssessment"]
+    assert answer["outcome"] == "SIMULATED" and answer["providerRef"]["simulated"] is True

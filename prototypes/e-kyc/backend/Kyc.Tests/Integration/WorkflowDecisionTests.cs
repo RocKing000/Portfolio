@@ -13,8 +13,12 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Kyc.Tests.Integration;
 
 /// <summary>The approved workflow decisions on the default (single-document) journey: PAN front only, time limit, ask a person, queue age.</summary>
-public class WorkflowDecisionTests : IClassFixture<KycApiFactory>
+public class WorkflowDecisionTests : IClassFixture<KycApiFactory>, IAsyncLifetime
 {
+    // Legacy compatibility set: this class's subject is the single-document station path (decision D6 keeps it for stored cases).
+    public Task InitializeAsync() => factory.UseLegacyWorkflowAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
+
     private readonly KycApiFactory factory;
 
     public WorkflowDecisionTests(KycApiFactory factory)

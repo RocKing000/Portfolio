@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using Kyc.API.Contracts.V1;
 using Kyc.API.Data;
 using Kyc.API.DTOs;
 using Kyc.API.DTOs.Processing;
@@ -71,6 +72,35 @@ public class Ws5LivenessApiTests(Ws5Factory factory) : IClassFixture<Ws5Factory>
         WithDb(db => db.LivenessAttempts.AsNoTracking().Where(a => a.KycSessionId == id).OrderBy(a => a.AttemptNumber).ToListAsync());
 
     private static LivenessFrameObservation Face(double yaw) => new(0, 1, 0.9, 0.2, 0, 0, yaw, 0, 120, 0, 100, [], null, 0.22);
+
+    [Fact]
+    public async Task The_assessments_of_a_finished_challenge_describe_that_attempt_and_not_an_earlier_state()
+    {
+        var (id, client) = await AtSelfieAsync();
+        var view = await StartAsync(client, id);
+        for (var sequence = 1; sequence <= 40 && view.Outcome is null; sequence++)
+        {
+            factory.Processing.LiveFrame = Face(view.Instruction.EndsWith("left.") ? 0.4 : view.Instruction.EndsWith("right.") ? -0.4 : 0);
+            view = (await (await FrameAsync(client, id, view.ChallengeId, sequence)).ReadAsync<LivenessStreamResult>()).Liveness;
+        }
+
+        var attempt = (await AttemptsAsync(id)).Last();
+        var records = await WithDb(db => db.AssessmentRecords.AsNoTracking().Where(r => r.KycSessionId == id).ToListAsync());
+        var challenge = Assert.Single(records, r => r.Type == AssessmentType.ACTIVE_LIVENESS);
+        Assert.Equal("CHALLENGE_COMPLETED", challenge.ReasonCode);
+        Assert.False(challenge.Provider()!.Simulated);
+        Assert.Equal(attempt.Id, challenge.AttemptId);
+        Assert.Equal([attempt.EvidenceId!.Value.ToString()], challenge.EvidenceRefs());
+        Assert.Equal("NO_APPROVED_INJECTION_DETECTOR", Assert.Single(records, r => r.Type == AssessmentType.INJECTION_REPLAY).ReasonCode);
+        // A sentence was issued for this attempt, shown to the applicant while it ran, and nothing claims to have checked it.
+        Assert.False(string.IsNullOrEmpty(attempt.SpokenSentence));
+        var spoken = Assert.Single(records, r => r.Type == AssessmentType.SPOKEN_RESPONSE);
+        Assert.Equal((CheckOutcome.UNAVAILABLE, true), (spoken.Outcome, spoken.Mandatory)); // AD-3: the gate requires it
+        Assert.Contains(attempt.SpokenSentence, spoken.Explanation);
+        Assert.Equal(CheckOutcome.UNAVAILABLE, Assert.Single(records, r => r.Type == AssessmentType.AUDIO_VIDEO_SYNC).Outcome);
+        // Completing the movements is still not a pass.
+        Assert.NotEqual(CheckOutcome.PASSED, challenge.Outcome);
+    }
 
     [Theory]
     [InlineData(0.99)]

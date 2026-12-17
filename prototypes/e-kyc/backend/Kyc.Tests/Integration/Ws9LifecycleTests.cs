@@ -37,6 +37,7 @@ public abstract class Ws9CaseTests
     protected async Task<(Guid Id, HttpClient Applicant)> PendingReviewAsync()
     {
         factory.Processing.AnalyzeAction = "MANUAL_REVIEW";
+        ApiHelpers.Use("PASSPORT_ID");
         var (state, client) = await factory.NewSessionAsync();
         (await client.PostAsJsonAsync($"/api/kyc/sessions/{state.Id}/start", new { })).EnsureSuccessStatusCode();
         (await client.CaptureAsync(state.Id, EvidenceType.DOCUMENT_FRONT)).EnsureSuccessStatusCode();
@@ -156,10 +157,11 @@ public sealed class Ws9MinimisationTests(PurgeApiFactory factory) : Ws9CaseTests
         var review = await WithDb(db => db.ReviewRecords.AsNoTracking().SingleAsync(r => r.KycSessionId == id));
         Assert.Equal(("Synthetic decision rationale recorded for this test case", "admin", VerificationOutcome.REVIEW_REJECTED), (review.Comment, review.ReviewerName, review.OutcomeAfter));
         var reading = await WithDb(db => db.DocumentOcrResults.AsNoTracking().Include(r => r.Fields).SingleAsync(r => r.KycSessionId == id));
-        Assert.Equal(("PAN", "MANUAL_REVIEW"), (reading.DocumentType, reading.RecommendedAction));
+        Assert.Equal(("PASSPORT", "MANUAL_REVIEW"), (reading.DocumentType, reading.RecommendedAction));
         Assert.NotEmpty(reading.EngineVersion);
         Assert.NotEmpty(reading.Fields);
-        Assert.All(reading.Fields, f => { Assert.Null(f.DisplayValue); Assert.NotEmpty(f.ValidationStatus); });
+        // Only the check-digit status of a passport is kept, as a bare code (CaseMinimisation.CodeFields); every other value is gone.
+        Assert.All(reading.Fields, f => { Assert.True(f.DisplayValue is null || (f.FieldName == "mrzStatus" && f.DisplayValue == "CHECK_DIGITS_VALID")); Assert.NotEmpty(f.ValidationStatus); });
         var comparison = await WithDb(db => db.FaceComparisons.AsNoTracking().SingleAsync(c => c.KycSessionId == id && c.ReasonCode == "WS9_REASON"));
         Assert.Equal(("INCONCLUSIVE", "p-1"), (comparison.Outcome, comparison.PolicyVersion));
         Assert.NotNull(comparison.SelfieEvidenceId);

@@ -63,7 +63,15 @@ const SIDE_LABEL: Record<RequirementSideStatus, string> = {
         @if (summary(); as s) {
           <p class="processing-summary" data-testid="processing-summary" aria-live="polite">{{ s }}</p>
         }
-        <ol class="items">
+        @if (choices().length) {
+          <div class="choice" role="group" aria-labelledby="choice-title" data-testid="document-choice">
+            <p id="choice-title"><strong>Which document will you use?</strong> Choose one. You do not need the others.</p>
+            @for (item of choices(); track item.key) {
+              <button type="button" class="btn" [attr.data-testid]="'choose-document-' + item.key" (click)="choose(item)">{{ item.name }}</button>
+            }
+          </div>
+        }
+        <ol class="items" [hidden]="choices().length > 0">
           @for (item of o.requirements; track item.key) {
             <li class="item" [attr.data-testid]="'req-' + item.key" [attr.data-state]="item.state" [class.current]="item.isCurrent" [class.muted-item]="item.state === 'NOT_NEEDED' || item.state === 'SKIPPED'">
               <div class="item-head">
@@ -120,7 +128,7 @@ const SIDE_LABEL: Record<RequirementSideStatus, string> = {
             </li>
           }
         </ol>
-        @if (o.next; as n) {
+        @if (nextUp(); as n) {
           <p class="next" data-testid="requirement-next" aria-live="polite">
             Next: <strong>{{ n.requirementName }}, {{ n.sideLabel }}</strong>@if (n.isRecapture) { (retake) }@if (n.isOptional) { (optional) }
           </p>
@@ -130,6 +138,9 @@ const SIDE_LABEL: Record<RequirementSideStatus, string> = {
   `,
   styles: `
     .checklist { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .choice { display: flex; flex-direction: column; gap: 8px; }
+    .choice p { margin: 0; font-size: 13.5px; }
+    .items[hidden] { display: none; }
     .head { display: flex; justify-content: space-between; align-items: center; }
     h3 { margin: 0; font-size: 16px; }
     .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -164,6 +175,24 @@ export class RequirementChecklistComponent {
 
   /** Key of the optional requirement whose skip is awaiting the applicant's confirmation (UI-only; the server decides the skip). */
   readonly confirming = signal<string | null>(null);
+
+  readonly choices = computed(() => (this.ctrl.store.usesRequirements() ? this.ctrl.store.documentChoices() : []));
+
+  /** Aims the camera at the first side of the chosen document. The server still decides what it accepts. */
+  choose(item: RequirementItem): void {
+    const side = item.sides.find((s) => s.canCapture);
+    if (side) this.ctrl.chooseTarget(item.key, side.sideKey);
+  }
+
+  /** What the camera will take next: the applicant's own choice where the server allows it, not the list order. */
+  readonly nextUp = computed(() => {
+    const o = this.overview();
+    if (!o?.next || this.choices().length) return null;
+    const t = this.ctrl.store.captureTarget();
+    return t
+      ? { requirementName: t.item.name, sideLabel: t.side.label, isRecapture: t.side.isRecapture, isOptional: !t.item.isRequired }
+      : o.next;
+  });
 
   async doSkip(key: string): Promise<void> {
     await this.ctrl.skipRequirement(key);

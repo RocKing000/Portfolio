@@ -25,7 +25,7 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
     IOptions<FaceMatchOptions> options, TimeProvider clock, ILogger<FaceMatchService> logger)
 {
     public const string ContractVersion = "face-match-outcome/2.0";
-    private const string ExtractorVersion = "face-match-observation/1.0";
+    private const string ExtractorVersion = "face-match-observation/1.1";
     private const string LegacyDocumentKey = "DOCUMENT";
     private static readonly HashSet<string> CardsWithEitherSide = new(StringComparer.Ordinal) { "AADHAAR", "PAN", "DRIVING_LICENSE", "VOTER_ID" };
     private FaceMatchOptions O => options.Value;
@@ -36,10 +36,12 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
     private sealed record Extraction(DocumentPortrait Portrait, FaceMatchAssessResponse? Response);
 
     /// <summary>
-    /// Measures each document's portrait ahead of the selfie. Safe to repeat; a document that fails is simply tried again at
-    /// comparison time. Saves what it measured, so partial completion survives a restart.
+    /// Measures each document's portrait ahead of the selfie. Safe to repeat; a document that fails is recorded as failed and
+    /// tried again next time. With <paramref name="save"/> it saves as it goes, so partial completion survives a restart;
+    /// inside a station the rows are committed with the station's result instead.
     /// </summary>
-    public async Task<int> PreparePortraitsAsync(KycSession session, Action<object> audit, CancellationToken ct)
+    public async Task<int> PreparePortraitsAsync(KycSession session, Action<object> audit, CancellationToken ct, bool save = true,
+        string? correlationId = null)
     {
         var documents = await DocumentsAsync(session.Id, ct);
         var ready = 0;
@@ -47,11 +49,10 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
         {
             var read = await ReadPagesAsync(session.Id, d, audit, ct);
             if (read is null) continue;
-            var (extraction, _) = await ExtractAsync(session, d, read, ct);
+            var (extraction, _) = await ExtractAsync(session, d, read, correlationId, ct);
             Clear(read);
-            if (extraction is null) continue;
-            await db.SaveChangesAsync(ct);
-            ready++;
+            if (save) await db.SaveChangesAsync(ct);
+            if (extraction is not null) ready++;
         }
         return ready;
     }
@@ -89,7 +90,7 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
                 continue;
             }
 
-            var (extraction, failure) = await ExtractAsync(session, d, pages, ct);
+            var (extraction, failure) = await ExtractAsync(session, d, pages, requestId, ct);
             if (extraction is null)
             {
                 Finish(row, ComparisonOutcome.UNAVAILABLE, failure!, retryable: failure != FaceMatchReasons.ImageUnreadable);
@@ -110,6 +111,8 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
                 if (status == PortraitStatus.NOT_FOUND)
                     Finish(row, O.NoPortraitDocumentTypes.Contains(d.Type, StringComparer.OrdinalIgnoreCase)
                         ? ComparisonOutcome.NOT_APPLICABLE : ComparisonOutcome.NO_PORTRAIT, FaceMatchReasons.PortraitNotFound);
+                else if (status is PortraitStatus.UNREADABLE or PortraitStatus.FAILED)
+                    Finish(row, ComparisonOutcome.UNAVAILABLE, portrait.ReasonCode!, retryable: status == PortraitStatus.FAILED);
                 else
                     Finish(row, ComparisonOutcome.INCONCLUSIVE, portrait.ReasonCode!);
                 rows.Add(Add(row));
@@ -118,7 +121,7 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
             }
 
             var page = pages.Single(p => p.Meta.Id == portrait.PortraitEvidenceId);
-            var key = Key(session.Id, d.Key, page.Meta.Sha256, selfieMeta.Sha256);
+            var key = Key(session.Id, d.Key, $"{page.Meta.Id:N}:{page.Meta.Sha256}", $"{selfieMeta.Id:N}:{selfieMeta.Sha256}");
             var earlier = existing.FirstOrDefault(c => c.IdempotencyKey == key);
             if (earlier is not null)
             {
@@ -169,13 +172,22 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
     /// <summary>Every identity document the applicant actually submitted: each completed requirement, or the single document.</summary>
     private async Task<List<Document>> DocumentsAsync(Guid sessionId, CancellationToken ct)
     {
-        var ocr = await db.DocumentOcrResults.AsNoTracking().Where(r => r.KycSessionId == sessionId && r.IsCurrent)
-            .OrderByDescending(r => r.CreatedAt).ToListAsync(ct);
-        var evidence = await db.CapturedEvidence.AsNoTracking()
-            .Where(e => e.KycSessionId == sessionId && e.IsCurrent
-                && (e.EvidenceType == EvidenceType.DOCUMENT_FRONT || e.EvidenceType == EvidenceType.DOCUMENT_BACK))
-            .ToListAsync(ct);
-        var progress = await db.SessionRequirementProgress.AsNoTracking().Where(p => p.KycSessionId == sessionId).ToListAsync(ct);
+        await db.DocumentOcrResults.Where(r => r.KycSessionId == sessionId).LoadAsync(ct);
+        await db.CapturedEvidence.Where(e => e.KycSessionId == sessionId).LoadAsync(ct);
+        await db.SessionRequirementProgress.Where(p => p.KycSessionId == sessionId).LoadAsync(ct);
+        var ocr = db.DocumentOcrResults.Local.Where(r => r.KycSessionId == sessionId && r.IsCurrent).OrderByDescending(r => r.CreatedAt).ToList();
+        var evidence = db.CapturedEvidence.Local.Where(e => e.KycSessionId == sessionId && e.IsCurrent
+            && e.EvidenceType is EvidenceType.DOCUMENT_FRONT or EvidenceType.DOCUMENT_BACK).ToList();
+        var progress = db.SessionRequirementProgress.Local.Where(p => p.KycSessionId == sessionId).ToList();
+        // Identified route: only the pages that count for the current selection may supply a portrait.
+        foreach (var requirementKey in await db.RouteSelections.Where(s => s.KycSessionId == sessionId).Select(s => s.RequirementKey).Distinct().ToListAsync(ct))
+        {
+            var selection = await Identification.EffectiveRoute.CurrentSelectionAsync(db, sessionId, requirementKey, ct);
+            var held = Identification.EffectiveRoute.Eligible(selection, evidence, progress).Select(e => e.Id).ToHashSet();
+            evidence = evidence.Where(e => e.RequirementKey != requirementKey || held.Contains(e.Id)).ToList();
+            progress = progress.Where(p => p.RequirementKey != requirementKey || p.CurrentEvidenceId is { } id && held.Contains(id)).ToList();
+            ocr = ocr.Where(r => r.RequirementKey != requirementKey || r.RouteSelectionId == selection?.Id).ToList();
+        }
 
         // The passport address page is never a portrait target: it is not read, sent or measured. A back page is used only for
         // card types known not to be a passport, so an unclassified document is searched on its first page alone.
@@ -198,7 +210,9 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
         {
             var ids = group.Select(p => p.CurrentEvidenceId!.Value).ToHashSet();
             var expected = group.First().ExpectedDocumentType;
-            var type = ocr.FirstOrDefault(r => r.RequirementKey == group.Key)?.DocumentType ?? expected;
+            // A reading counts only if it was made for the same route selection as the pages being compared (null: legacy session).
+            var selection = evidence.Where(e => ids.Contains(e.Id)).Select(e => e.RouteSelectionId).FirstOrDefault(s => s is not null);
+            var type = ocr.FirstOrDefault(r => r.RequirementKey == group.Key && (r.RouteSelectionId is null ? selection is null : r.RouteSelectionId == selection))?.DocumentType ?? expected;
             // What was asked for counts too: a passport requirement misread as a card is still a passport.
             var pages = PortraitPages(evidence.Where(e => ids.Contains(e.Id)),
                 expected == nameof(RequiredDocumentType.ANY_SUPPORTED) ? [type] : [type, expected]);
@@ -211,31 +225,61 @@ public sealed class FaceMatchService(KycDbContext db, IProcessingClient processi
     // portrait
 
     private async Task<(Extraction? Result, string? Failure)> ExtractAsync(KycSession session, Document d,
-        List<(CapturedEvidence Meta, byte[] Bytes)> pages, CancellationToken ct)
+        List<(CapturedEvidence Meta, byte[] Bytes)> pages, string? correlationId, CancellationToken ct)
     {
-        var sourceKey = Hash($"{ExtractorVersion}|{d.Type}|{string.Join(',', pages.Select(p => p.Meta.Sha256))}");
+        // Bound to these evidence records, not only to their bytes: the same picture submitted again is a new page with its own portrait row.
+        var sourceKey = Hash($"{ExtractorVersion}|{d.Type}|{string.Join(',', pages.Select(p => $"{p.Meta.Id:N}:{p.Meta.Sha256}"))}");
         var known = db.DocumentPortraits.Local.FirstOrDefault(p => p.KycSessionId == session.Id && p.SourceKey == sourceKey && p.DocumentKey == d.Key)
             ?? await db.DocumentPortraits.FirstOrDefaultAsync(p => p.KycSessionId == session.Id && p.SourceKey == sourceKey && p.DocumentKey == d.Key, ct);
-        if (known is not null) return (new(known, null), null);
+        if (known is not null && known.Status != nameof(PortraitStatus.FAILED)) return (new(known, null), null);
+
+        DocumentPortrait Row()
+        {
+            var row = known ?? new DocumentPortrait
+            {
+                Id = Guid.NewGuid(), KycSessionId = session.Id, DocumentKey = d.Key, DocumentType = d.Type, SourceKey = sourceKey,
+                Status = nameof(PortraitStatus.FAILED),
+            };
+            if (known is null) db.DocumentPortraits.Add(row);
+            row.PageEvidenceRefs = string.Join(',', pages.Select(p => p.Meta.Id));
+            row.CorrelationId = correlationId is { Length: > 96 } ? correlationId[..96] : correlationId;
+            row.CreatedAt = clock.GetUtcNow();
+            return row;
+        }
+
+        (Extraction?, string) Failed(string reason)
+        {
+            var row = Row();
+            row.Status = reason == FaceMatchReasons.ImageUnreadable ? nameof(PortraitStatus.UNREADABLE) : nameof(PortraitStatus.FAILED);
+            row.ReasonCode = reason;
+            return (null, reason);
+        }
 
         var (response, error) = await CallAsync(new FaceMatchAssessRequest($"{session.Reference}-PORTRAIT-{sourceKey[..8]}", d.Type,
             pages.Select(p => Payload(p.Bytes)).ToList(), null), ct);
-        if (response is null) return (null, error);
+        if (response is null) return Failed(error!);
         if (!Belongs(response, pages.Select(p => p.Meta.Sha256).ToList(), null))
         {
             logger.LogError("Portrait response for session {Session} did not match the images sent", session.Reference);
-            return (null, FaceMatchReasons.InvalidResponse);
+            return Failed(FaceMatchReasons.InvalidResponse);
         }
 
         var finding = FaceMatchPolicy.Portrait(response);
         var found = finding.PageIndex is { } i ? pages[i].Meta : null;
-        var portrait = new DocumentPortrait
-        {
-            Id = Guid.NewGuid(), KycSessionId = session.Id, DocumentKey = d.Key, DocumentType = d.Type, SourceKey = sourceKey,
-            PortraitEvidenceId = found?.Id, PortraitEvidenceSha256 = found?.Sha256, Status = finding.Status.ToString(),
-            ReasonCode = finding.Reason, DetectorId = response.Provider, ExtractorVersion = response.SchemaVersion, CreatedAt = clock.GetUtcNow(),
-        };
-        db.DocumentPortraits.Add(portrait);
+        var measured = finding.PageIndex is { } at ? response.Pages.FirstOrDefault(p => p.PageIndex == at) : response.Pages.FirstOrDefault();
+        var codes = string.Join(',', response.Pages.SelectMany(p => p.Issues).Distinct().Order(StringComparer.Ordinal));
+        var portrait = Row();
+        portrait.PortraitEvidenceId = found?.Id;
+        portrait.PortraitEvidenceSha256 = found?.Sha256;
+        portrait.Status = finding.Status.ToString();
+        portrait.ReasonCode = finding.Reason;
+        portrait.DetectorId = response.Provider;
+        portrait.ExtractorVersion = response.SchemaVersion;
+        portrait.ConfigurationVersion = measured?.ProfileVersion;
+        portrait.QualityCodes = codes.Length == 0 ? null : codes[..Math.Min(codes.Length, 200)];
+        portrait.Region = found is not null && measured?.Region is { Count: 4 } box
+            ? string.Join(',', box.Select(v => Math.Clamp(v, 0, 1).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)))
+            : null;
         return (new(portrait, response), null);
     }
 

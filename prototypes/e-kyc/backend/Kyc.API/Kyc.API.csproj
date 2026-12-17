@@ -7,6 +7,10 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);1591</NoWarn>
     <UserSecretsId>ekyc-api-local</UserSecretsId>
+    <!-- A .NET startup hook (DOTNET_STARTUP_HOOKS) runs before Program.cs and can replace any registration, the routing fuse
+         included, so only the runtime can refuse it: this is written into Kyc.API.runtimeconfig.json by build and publish, for
+         every configuration. It also turns off hot reload under dotnet watch and Visual Studio. -->
+    <StartupHookSupport>false</StartupHookSupport>
   </PropertyGroup>
 
   <ItemGroup>

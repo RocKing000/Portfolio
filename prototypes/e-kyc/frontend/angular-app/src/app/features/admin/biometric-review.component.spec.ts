@@ -44,4 +44,39 @@ describe('BiometricReview (reviewer view)', () => {
     expect(el.querySelector('input, select, textarea, button')).toBeNull();
     expect(el.querySelector('[data-testid="pad-score"]')).toBeNull();
   });
+
+  it('names the current attempt and offers no score from an earlier one in its place', () => {
+    const el = render({
+      pad: null,
+      faceComparisons: [{ ...doc('PAN_ID', 'PASSED', 'AT_OR_ABOVE_THRESHOLD'), current: false }],
+      currentAttempt: { number: 2, state: 'ISSUED' },
+      earlierAttempts: [{ number: 1, state: 'FINAL', pad: { achievedScore: 0.95, minimumScore: 0.8 } }],
+    });
+    const text = (id: string) => el.querySelector(`[data-testid="${id}"]`)!.textContent!.replace(/\s+/g, ' ').trim();
+
+    expect(text('current-attempt')).toContain('Current attempt: 2, started, not finished.');
+    expect(text('current-attempt')).toContain('No result of this attempt');
+    expect(el.querySelector('[data-testid="pad-score"]')).toBeNull();
+    expect(text('earlier-attempts')).toContain('history, not part of the current decision');
+    expect(text('earlier-attempts')).toContain('Attempt 1');
+    expect(text('comparison-result')).toContain('Earlier result, does not apply now.');
+    expect(text('comparison-result')).not.toContain('Met the minimum');
+  });
+
+  it('does not word a finished, expired or running attempt as a pass', () => {
+    const c = TestBed.createComponent(BiometricReviewComponent).componentInstance;
+    const of = (state: 'ISSUED' | 'PROCESSING' | 'FINAL' | 'EXPIRED') => c.attemptText({ number: 1, state });
+
+    expect(of('PROCESSING')).toBe('being measured.');
+    expect(of('EXPIRED')).toBe('ran out of time.');
+    expect(of('FINAL')).toBe('finished.');
+  });
+
+  it('shows what was found on each document apart from the comparison', () => {
+    const c = TestBed.createComponent(BiometricReviewComponent).componentInstance;
+    expect(c.portraitText('FOUND')).toBe('Located');
+    expect(c.portraitText('UNSUPPORTED_LAYOUT')).toBe('Page layout not supported');
+    expect(c.portraitText('MULTIPLE_FACES')).toContain('More than one face');
+    expect(c.portraitText(null)).toBe('Not looked for');
+  });
 });

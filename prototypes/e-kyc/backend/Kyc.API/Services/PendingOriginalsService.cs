@@ -242,6 +242,9 @@ public sealed class PendingOriginalsService(
         var session = await Pending(db).SingleOrDefaultAsync(s => s.Id == sessionId, ct)
             ?? throw new WorkflowViolationException("EXTENSION_NOT_APPLICABLE",
                 "Only a pending case that still holds its original images can be extended.");
+        if (Decisions.ReviewPolicy.ContainsIdentifier(justification)
+            || Decisions.ReviewPolicy.RepeatsCaseValue(justification, await CaseMinimisation.ReadValuesAsync(db, sessionId, ct)))
+            throw new RequestValidationException("justification", Decisions.ReviewPolicy.CaseValueError);
 
         var until = clock.GetUtcNow().AddDays(days);
         audit.Record(actor, ExtensionAction, "KycSession", sessionId.ToString(), null, new ExtensionRecord(until, days, justification));

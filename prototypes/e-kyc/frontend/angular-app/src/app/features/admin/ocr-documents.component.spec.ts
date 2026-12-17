@@ -102,4 +102,20 @@ describe('OcrDocumentsComponent', () => {
     expect(Object.keys(OCR_DOCUMENTS).sort()).toEqual(['AADHAAR', 'DRIVING_LICENSE', 'PAN', 'PASSPORT', 'VOTER_ID']);
     expect(OCR_DOCUMENTS['PASSPORT'].pages?.map((p) => p.mandatory)).toEqual([true, true]);
   });
+
+  it('shows each requirement outcome and relationship check, and says when a reading was not evaluated', async () => {
+    const { el } = await render({
+      detailRuleset: 'detail-rules/1+TEST',
+      detailChecks: [{ rule: 'MRZ_CHECK_DIGITS', fields: ['passportNumber'], outcome: 'INVALID', reason: 'CHECK_DIGIT_FAILED', explanation: 'A check digit failed.' }],
+      fields: [field({ mandatory: true, detailOutcome: 'UNCERTAIN', detailReason: 'LOW_CONFIDENCE', detailExplanation: 'Not certain.' }),
+        field({ name: 'surname', label: 'Surname' })],
+    });
+    const cell = (name: string) => el.querySelector(`[data-field="${name}"] [data-testid="ocr-detail"]`)!.textContent!;
+    expect(cell('passportNumber')).toContain('UNCERTAIN');
+    expect(cell('passportNumber')).toContain('mandatory');
+    expect(cell('passportNumber')).toContain('LOW_CONFIDENCE');
+    expect(cell('surname')).toContain('not evaluated');
+    expect(el.querySelector('[data-testid="ocr-detail-checks"]')!.textContent).toContain('CHECK_DIGIT_FAILED');
+    expect(el.textContent).toContain('does not establish that the document is genuine');
+  });
 });

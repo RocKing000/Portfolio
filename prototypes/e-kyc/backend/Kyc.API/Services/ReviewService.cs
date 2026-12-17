@@ -6,8 +6,11 @@ using Kyc.API.DTOs;
 using Kyc.API.Entities;
 using Kyc.API.Interfaces;
 using Kyc.API.Models;
+using Kyc.API.Services.Assessments;
+using Kyc.API.Services.Auth;
 using Kyc.API.Services.Decisions;
 using Kyc.API.Services.Ocr;
+using Kyc.API.Services.Validation;
 using Kyc.API.Services.Workflow;
 using Microsoft.EntityFrameworkCore;
 using Kyc.API.Validators;
@@ -17,11 +20,12 @@ namespace Kyc.API.Services;
 
 public interface IReviewService
 {
-    Task<PagedResult<ReviewQueueItemDto>> GetQueueAsync(ReviewStatus status, int page, int pageSize, CancellationToken ct);
+    Task<PagedResult<ReviewQueueItemDto>> GetQueueAsync(ReviewStatus status, int page, int pageSize, CancellationToken ct, Guid? approverOnly = null);
     Task<ReviewAgeingDto> GetAgeingAsync(CancellationToken ct);
     Task<List<ReviewRecordDto>> GetHistoryAsync(Guid sessionId, CancellationToken ct);
     Task<ReviewContextDto> GetContextAsync(Guid sessionId, AdminActor actor, bool isReviewer, CancellationToken ct);
-    Task<ReviewRecordDto> SubmitAsync(Guid sessionId, ReviewActionRequest request, AdminActor actor, bool isReviewer, CancellationToken ct);
+    Task<ReviewRecordDto> SubmitAsync(Guid sessionId, ReviewActionRequest request, AdminActor actor, bool isReviewer, bool isOperator,
+        CancellationToken ct);
 }
 
 /// <summary>
@@ -38,18 +42,33 @@ public sealed class ReviewService(
     IDocumentOcrService documentOcr,
     CasePurgeService casePurge,
     IAutomatedApprovalGate approvalGate,
+    AssessmentOrchestrator assessments,
+    Assurance.AssuranceMatrix matrix,
+    Assurance.IExceptionEligibility eligibility,
     KycDbContext db,
     IOptions<ReviewOptions> reviewOptions,
     TimeProvider clock,
+    DocumentCalendar calendar,
     ILogger<ReviewService> logger) : IReviewService
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
-    public async Task<PagedResult<ReviewQueueItemDto>> GetQueueAsync(ReviewStatus status, int page, int pageSize, CancellationToken ct)
+    /// <param name="approverOnly">Set for an approver-only account: only the cases it may see are listed.</param>
+    public async Task<PagedResult<ReviewQueueItemDto>> GetQueueAsync(ReviewStatus status, int page, int pageSize, CancellationToken ct,
+        Guid? approverOnly = null)
     {
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 100);
-        var (items, total) = await reviews.QueueAsync(status, page, pageSize, ct);
+        List<KycSession> items;
+        int total;
+        if (approverOnly is { } approverId)
+        {
+            var visible = await ApproverAuthority.VisibleCasesAsync(db, approverId, ct);
+            var mine = db.KycSessions.AsNoTracking().Where(s => s.ReviewStatus == status && visible.Contains(s.Id));
+            total = await mine.CountAsync(ct);
+            items = await mine.OrderBy(s => s.CompletedAt ?? s.UpdatedAt).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(ct);
+        }
+        else (items, total) = await reviews.QueueAsync(status, page, pageSize, ct);
         var result = new List<ReviewQueueItemDto>(items.Count);
         var now = clock.GetUtcNow();
         var ids = items.Select(s => s.Id).ToList();
@@ -108,36 +127,101 @@ public sealed class ReviewService(
         var log = await DecisionLog.LoadAsync(db, session, clock.GetUtcNow(), ct);
         IReadOnlyList<string> blockers = session.ReviewStatus == ReviewStatus.PENDING ? await approvalGate.BlockersAsync(sessionId, ct) : [];
         var unavailable = session.ReviewStatus == ReviewStatus.PENDING
-            && !await OriginalsAvailableAsync(session, KycSessionService.LoadRuntime(session, clock), ct);
+            && !await OriginalsAvailableAsync(session, await KycSessionService.LoadRuntimeAsync(db, session, clock, ct), ct);
         PendingExceptionDto? pending = null;
+        var canSecondApprove = false;
+        string? secondApprovalBlocked = null;
+        var approverExists = true;
         if (session.ReviewStatus == ReviewStatus.PENDING && log.PendingException is { } request)
         {
             var requester = (await reviews.GetForSessionAsync(sessionId, ct)).LastOrDefault(r => r.Action == ReviewAction.REQUEST_EXCEPTION);
             pending = new(requester?.ReviewerName ?? "", IsSame(request.ActorId, actor.UserId), request.ReasonCategory,
-                request.ReviewerComment ?? "", request.EvidenceRefs(), request.OccurredAt);
+                request.ReviewerComment ?? "", request.EvidenceRefs(), request.OccurredAt, request.EventId);
+            var requesterId = Guid.Parse(request.ActorId!);
+            var me = actor.UserId is { } id ? await ApproverAuthority.IdentityAsync(db, id, ct) : null;
+            var refusal = ApproverAuthority.Refusal(me, requesterId, await ApproverAuthority.RequesterAsync(db, requesterId, ct));
+            canSecondApprove = refusal is null;
+            secondApprovalBlocked = refusal?.Message;
+            approverExists = await ApproverAuthority.AnyEligibleAsync(db, requesterId, ct);
         }
-        return new(log.State, isReviewer, blockers.Count > 0,
-            blockers.Select(GateBlockers.Describe).Select(b => new ReviewBlockerDto(b.Code, b.Outcome, b.Explanation)).ToList(),
+        var listed = await NamedAsync(sessionId, blockers, ct);
+        return new(log.State, isReviewer, blockers.Count > 0, listed,
             pending, GateBlockers.Glossary, log.Events.Select(e => e.ToContract()).ToList(),
-            unavailable ? OriginalsUnavailable : null);
+            unavailable ? OriginalsUnavailable : null, canSecondApprove, secondApprovalBlocked, approverExists, listed.Where(b => !b.ExceptionPermitted).Select(b => b.Id).ToList(),
+            ExceptionOf(log));
     }
 
-    public async Task<ReviewRecordDto> SubmitAsync(Guid sessionId, ReviewActionRequest request, AdminActor actor, bool isReviewer, CancellationToken ct)
+    /// <summary>The gate's codes, with one entry per document field or rule where the code covers several.</summary>
+    private async Task<IReadOnlyList<ReviewBlockerDto>> NamedAsync(Guid sessionId, IReadOnlyList<string> codes, CancellationToken ct)
+    {
+        var findings = codes.Count > 0 && await CaseFacts.LoadAsync(db, sessionId, ct) is { } facts
+            ? DetailValidation.Findings(DetailValidation.For(facts, calendar.Today())) : [];
+        return codes.Select(GateBlockers.Describe).SelectMany(b =>
+        {
+            var own = findings.Where(f => f.Code == b.Code).Select(f => new ReviewBlockerDto(b.Code, b.Outcome, b.Explanation,
+                $"{b.Code}:{f.RequirementKey}:{f.Subject}",
+                $"{f.RequirementKey} / {f.Label}: {f.Reason}; rules {DetailValidation.Ruleset}",
+                eligibility.Permits(f) && !matrix.NonWaivableBlockers.Contains(b.Code))).ToList();
+            // A code with nothing specific behind it cannot be classified, so it takes no exception.
+            return own.Count > 0 ? own : [new ReviewBlockerDto(b.Code, b.Outcome, b.Explanation, b.Code,
+                ExceptionPermitted: eligibility.Permits(null) && !matrix.NonWaivableBlockers.Contains(b.Code))];
+        }).ToList();
+    }
+
+    private static ExceptionRecordDto? ExceptionOf(DecisionLog log)
+    {
+        if (log.Events.LastOrDefault(e => e.EventType == EventType.EXCEPTION_REQUESTED) is not { } request) return null;
+        var step = log.Events.LastOrDefault(e => e.ExceptionId == request.EventId
+            && e.EventType is EventType.EXCEPTION_APPROVED or EventType.EXCEPTION_REFUSED or EventType.EXCEPTION_CANCELLED);
+        return new(step?.EventType switch
+        {
+            EventType.EXCEPTION_APPROVED => "APPROVED",
+            EventType.EXCEPTION_REFUSED => "REFUSED",
+            EventType.EXCEPTION_CANCELLED => "CANCELLED",
+            _ => "REQUESTED",
+        }, ScopeOf(log, request.EventId).Select(e => new ReviewBlockerDto(e.CheckType!, e.Outcome ?? CheckOutcome.INCONCLUSIVE,
+            e.Explanation, e.EventId.ToString())).ToList());
+    }
+
+    private static IEnumerable<DecisionEventRecord> ScopeOf(DecisionLog log, Guid exceptionId) =>
+        log.Events.Where(e => e.ActorType == ActorType.SYSTEM && e.ExceptionId == exceptionId && e.CheckType != null);
+
+    public async Task<ReviewRecordDto> SubmitAsync(Guid sessionId, ReviewActionRequest request, AdminActor actor, bool isReviewer, bool isOperator,
+        CancellationToken ct)
     {
         Validate(request);
+        await EnsureNoCaseValuesAsync(sessionId, request, ct);
         var action = request.Action;
         // The session (and with it its row version) is read before the events: a request that loses a race fails on save.
         var session = await sessions.GetAsync(sessionId, ct) ?? throw new KeyNotFoundException("Session not found.");
-        var runtime = KycSessionService.LoadRuntime(session, clock);
+        var runtime = await KycSessionService.LoadRuntimeAsync(db, session, clock, ct);
         var history = await reviews.GetForSessionAsync(sessionId, ct);
         var now = clock.GetUtcNow();
         var log = await DecisionLog.LoadAsync(db, session, now, ct);
         var (statusBefore, outcomeBefore, stateBefore) = (session.Status, session.Outcome, log.State);
 
-        if (actor.UserId is not { } actorId || !isReviewer && !ReviewPolicy.IsOperatorAction(action))
+        // Deny by default: an account that cannot be established in the database does nothing.
+        var identity = actor.UserId is { } userId ? await ApproverAuthority.IdentityAsync(db, userId, ct) : null;
+        var secondApproval = action is ReviewAction.APPROVE_EXCEPTION or ReviewAction.REFUSE_EXCEPTION;
+        var permitted = identity is not null && action switch
         {
-            await RecordRefusalAsync(session, actor, action, "REVIEWER_REQUIRED", ct);
-            throw new UnauthorizedAccessException("Only a reviewer may decide. An operator may comment and recommend.");
+            // The second approval rests on its own authority; being an Administrator does not give it.
+            ReviewAction.APPROVE_EXCEPTION or ReviewAction.REFUSE_EXCEPTION => identity.IsApprover,
+            ReviewAction.COMMENT => true,
+            ReviewAction.RECOMMEND_APPROVAL or ReviewAction.RECOMMEND_REJECTION => isReviewer || isOperator,
+            _ => isReviewer,
+        };
+        if (!permitted)
+        {
+            var code = secondApproval ? ApproverAuthority.NotApprover : "REVIEWER_REQUIRED";
+            await RecordRefusalAsync(session, actor, action, code, ct);
+            throw new UnauthorizedAccessException("This account does not hold the authority for that action.");
+        }
+        var actorId = identity!.UserId;
+        if (!isReviewer && !isOperator && !(await ApproverAuthority.VisibleCasesAsync(db, actorId, ct)).Contains(sessionId))
+        {
+            await RecordRefusalAsync(session, actor, action, "CASE_NOT_AWAITING_SECOND_APPROVAL", ct);
+            throw new UnauthorizedAccessException("This account does not hold the authority for that case.");
         }
 
         if (action != ReviewAction.COMMENT && session.ReviewStatus != ReviewStatus.PENDING)
@@ -149,16 +233,23 @@ public sealed class ReviewService(
         var pending = log.PendingException;
         if (pending is not null && action is ReviewAction.APPROVE or ReviewAction.REQUEST_EXCEPTION or ReviewAction.REQUEST_INFO)
             throw new WorkflowViolationException("EXCEPTION_PENDING",
-                "An exceptional approval is awaiting a second approver: approve or refuse it, or reject the case.");
-        if (action is ReviewAction.APPROVE_EXCEPTION or ReviewAction.REFUSE_EXCEPTION)
+                "An exceptional approval is awaiting a second approver: withdraw it, have it refused, or reject the case.");
+        if ((secondApproval || action == ReviewAction.CANCEL_EXCEPTION) && pending is null)
+            throw new WorkflowViolationException("NO_EXCEPTION_PENDING", "No exceptional approval is awaiting a second approver.");
+        if (action == ReviewAction.CANCEL_EXCEPTION && !IsSame(pending!.ActorId, actorId))
         {
-            if (pending is null)
-                throw new WorkflowViolationException("NO_EXCEPTION_PENDING", "No exceptional approval is awaiting a second approver.");
-            if (IsSame(pending.ActorId, actorId))
+            await RecordRefusalAsync(session, actor, action, "NOT_THE_REQUESTER", ct);
+            throw new WorkflowViolationException("NOT_THE_REQUESTER", "Only the person who made the request can withdraw it.");
+        }
+        StaffIdentity? requester = null;
+        if (secondApproval)
+        {
+            var requesterId = Guid.Parse(pending!.ActorId!);
+            requester = await ApproverAuthority.RequesterAsync(db, requesterId, ct);
+            if (ApproverAuthority.Refusal(identity, requesterId, requester) is { } refusal)
             {
-                await RecordRefusalAsync(session, actor, action, "SECOND_APPROVER_MUST_DIFFER", ct);
-                throw new WorkflowViolationException("SECOND_APPROVER_MUST_DIFFER",
-                    "The second approver must be a different person from the one who requested the exception.");
+                await RecordRefusalAsync(session, actor, action, refusal.Code, ct);
+                throw new WorkflowViolationException(refusal.Code, refusal.Message);
             }
         }
 
@@ -193,7 +284,32 @@ public sealed class ReviewService(
 
         IReadOnlyList<string> blockers = [];
         if (approves || action is ReviewAction.REQUEST_EXCEPTION or ReviewAction.REJECT)
+        {
+            // A case that reached review without passing the result station has nothing recorded yet.
+            if (!await db.AssessmentRecords.AnyAsync(a => a.KycSessionId == sessionId, ct))
+                await assessments.RefreshAsync(sessionId, $"{session.Reference}-REVIEW", ct);
             blockers = await approvalGate.BlockersAsync(sessionId, ct);
+        }
+        // The second approver confirms the request as it was made: a check that has stopped passing since needs a new one.
+        var named = await NamedAsync(sessionId, blockers, ct);
+        if (action == ReviewAction.APPROVE_EXCEPTION)
+        {
+            var scope = ScopeOf(log, pending!.EventId).ToList();
+            // Images other than those the request was made on, cited or not, end it.
+            if (!(await HeldImagesAsync(sessionId, ct)).SetEquals(scope.SelectMany(e => e.EvidenceRefs()).Select(Guid.Parse)))
+            {
+                await RecordRefusalAsync(session, actor, action, "EXCEPTION_EVIDENCE_SUPERSEDED", ct);
+                throw new WorkflowViolationException("EXCEPTION_EVIDENCE_SUPERSEDED",
+                    "The case no longer holds the images the request was made on. Refuse the request and make a new one.");
+            }
+            var excepted = scope.Select(e => (e.CheckType, e.Explanation)).ToHashSet();
+            if (named.Any(b => !excepted.Contains((b.Code, DecisionLog.ExplanationOf(b)))))
+            {
+                await RecordRefusalAsync(session, actor, action, "EXCEPTION_CHECKS_CHANGED", ct);
+                throw new WorkflowViolationException("EXCEPTION_CHECKS_CHANGED",
+                    "A check the request does not cover is not passing. Refuse the request and make a new one.");
+            }
+        }
         if (action == ReviewAction.APPROVE && blockers.Count > 0)
         {
             await RecordRefusalAsync(session, actor, action, "EXCEPTION_REQUIRED", ct);
@@ -202,9 +318,34 @@ public sealed class ReviewService(
         }
         if (action == ReviewAction.REQUEST_EXCEPTION && blockers.Count == 0)
             throw new WorkflowViolationException("EXCEPTION_NOT_REQUIRED", "Nothing blocks this approval: approve it directly.");
+        // AD-11, judged on what blocks now, at the request and again at the second approval. One such blocker refuses the whole
+        // action: nothing is dropped from it and approved.
+        if (action is ReviewAction.REQUEST_EXCEPTION or ReviewAction.APPROVE_EXCEPTION && named.Any(b => !b.ExceptionPermitted))
+        {
+            await RecordRefusalAsync(session, actor, action, "NON_WAIVABLE_CONTROL", ct);
+            throw new WorkflowViolationException("NON_WAIVABLE_CONTROL", "Controls that take no exception have not passed: "
+                + $"{string.Join(", ", named.Where(b => !b.ExceptionPermitted).Select(b => b.Id))}. This case cannot be approved by exception.");
+        }
+
+        // Nothing is excepted by implication: each blocker is named, or the case stays blocked.
+        if (action == ReviewAction.REQUEST_EXCEPTION)
+        {
+            var asked = (request.ExceptedBlockers ?? []).ToHashSet(StringComparer.Ordinal);
+            var unnamed = named.Where(b => !asked.Contains(b.Id)).Select(b => b.Id).ToList();
+            var unknown = asked.Where(id => named.All(b => b.Id != id)).ToList();
+            if (unnamed.Count > 0 || unknown.Count > 0)
+            {
+                var code = unnamed.Count > 0 ? "EXCEPTION_SCOPE_INCOMPLETE" : "EXCEPTION_SCOPE_UNKNOWN";
+                await RecordRefusalAsync(session, actor, action, code, ct);
+                throw new WorkflowViolationException(code, unnamed.Count > 0
+                    ? $"The case would remain blocked by checks the request does not name: {string.Join(", ", unnamed)}."
+                    : "The request names a check that is not blocking this case. Reload the case.");
+            }
+        }
+        var heldAtRequest = action == ReviewAction.REQUEST_EXCEPTION ? await HeldImagesAsync(sessionId, ct) : null;
 
         var comment = request.Comment.Trim();
-        var actorType = isReviewer ? ActorType.REVIEWER : ActorType.OPERATOR;
+        var actorType = isReviewer ? ActorType.REVIEWER : isOperator ? ActorType.OPERATOR : ActorType.SECOND_APPROVER;
         switch (action)
         {
             case ReviewAction.APPROVE:
@@ -222,6 +363,10 @@ public sealed class ReviewService(
                     KycSessionService.ResetProgressForReviewerRecapture(await sessions.GetProgressAsync(session.Id, ct));
                     // The earlier analyses belong to evidence that is being replaced: they stop being current (nothing is deleted).
                     await documentOcr.SupersedeForRequirementsAsync(session.Id, null, ct);
+                    // Routed: the check results and comparisons made from those pages stop being current with them.
+                    if (runtime.Snapshot.IsRouted)
+                        foreach (var requirement in runtime.Snapshot.Requirements!)
+                            await Identification.RouteSupersession.SupersedeDerivedAsync(db, session.Id, requirement.Key, ct);
                 }
                 break;
             default:
@@ -231,8 +376,9 @@ public sealed class ReviewService(
                     ReviewAction.RECOMMEND_APPROVAL => $"{actor.UserName} recommended approval",
                     ReviewAction.RECOMMEND_REJECTION => $"{actor.UserName} recommended rejection",
                     ReviewAction.REQUEST_EXCEPTION => $"Reviewer {actor.UserName} requested an exceptional approval; a second approver is required",
-                    ReviewAction.REFUSE_EXCEPTION => $"Reviewer {actor.UserName} refused the exceptional approval",
-                    _ => $"Reviewer {actor.UserName} added a comment",
+                    ReviewAction.REFUSE_EXCEPTION => $"Second approver {actor.UserName} refused the exceptional approval",
+                    ReviewAction.CANCEL_EXCEPTION => $"Reviewer {actor.UserName} withdrew the exceptional approval request",
+                    _ => $"{actor.UserName} added a comment",
                 });
                 break;
         }
@@ -263,7 +409,7 @@ public sealed class ReviewService(
             OccurredAt = now,
         }));
 
-        AppendDecisionEvents(log, request, actorId, actorType, stateBefore, pending, refs, blockers);
+        AppendDecisionEvents(log, request, actorId, actorType, stateBefore, pending, refs, named, heldAtRequest);
 
         var record = new ReviewRecord
         {
@@ -285,8 +431,18 @@ public sealed class ReviewService(
         };
         reviews.Add(record);
         audit.Record(actor, $"REVIEW_{action}", "KycSession", session.Id.ToString(),
-            new { status = statusBefore, outcome = outcomeBefore },
-            new { status = session.Status, outcome = session.Outcome, reviewStatus = session.ReviewStatus, recordId = record.Id, request.RecaptureTarget, request.ReasonCategory, blockers });
+            new { status = statusBefore, outcome = outcomeBefore, caseState = stateBefore },
+            new
+            {
+                status = session.Status, outcome = session.Outcome, reviewStatus = session.ReviewStatus, caseState = log.State,
+                recordId = record.Id, request.RecaptureTarget, request.ReasonCategory, blockers, policyVersion = ReviewPolicy.Version,
+                // Both people of a second approval, by account and by staff reference.
+                exception = secondApproval ? new
+                {
+                    exceptionId = pending!.EventId, requesterUserId = requester!.UserId, requesterPersonReference = requester.PersonReference,
+                    approverUserId = actorId, approverPersonReference = identity.PersonReference,
+                } : null,
+            });
 
         var final = approves || action == ReviewAction.REJECT;
         // The biometric evidence the person decided on, as it stood (PAD score and minimum with their versions, comparison outcomes).
@@ -303,12 +459,20 @@ public sealed class ReviewService(
     }
 
     private static void AppendDecisionEvents(DecisionLog log, ReviewActionRequest request, Guid actorId, ActorType actorType,
-        CaseState before, DecisionEventRecord? pending, IReadOnlyList<Guid> refs, IReadOnlyList<string> blockers)
+        CaseState before, DecisionEventRecord? pending, IReadOnlyList<Guid> refs, IReadOnlyList<ReviewBlockerDto> named,
+        IReadOnlyCollection<Guid>? held)
     {
         var comment = request.Comment.Trim();
         var category = request.ReasonCategory;
-        log.AddBlockers(blockers);
+        Guid? opened = request.Action == ReviewAction.REQUEST_EXCEPTION ? Guid.NewGuid() : null;
+        log.AddBlockers(named, opened, held);
+        var blockers = named.Select(b => b.Code).Distinct().ToList();
         var failed = blockers.Count == 0 ? "" : $" Not passed: {string.Join(", ", blockers)}.";
+        var exceptionId = pending?.EventId;
+        // A rejection ends an open request; that is recorded, not left implied.
+        if (request.Action == ReviewAction.REJECT && pending is not null)
+            log.Add(EventType.EXCEPTION_CANCELLED, actorType, actorId, "The exceptional approval request ended because the case was rejected.",
+                before, CaseState.AWAITING_REVIEW, exceptionId: exceptionId);
         switch (request.Action)
         {
             case ReviewAction.COMMENT:
@@ -324,19 +488,24 @@ public sealed class ReviewService(
                 break;
             case ReviewAction.REQUEST_EXCEPTION:
                 log.Add(EventType.EXCEPTION_REQUESTED, actorType, actorId, "Exceptional approval requested; a second approver is required." + failed,
-                    before, CaseState.AWAITING_SECOND_APPROVAL, comment, category, refs);
+                    before, CaseState.AWAITING_SECOND_APPROVAL, comment, category, refs, opensException: true, eventId0: opened);
+                break;
+            case ReviewAction.CANCEL_EXCEPTION:
+                log.Add(EventType.EXCEPTION_CANCELLED, actorType, actorId, "The requester withdrew the exceptional approval request.",
+                    before, CaseState.AWAITING_REVIEW, comment, pending!.ReasonCategory, exceptionId: exceptionId);
                 break;
             case ReviewAction.REFUSE_EXCEPTION:
                 log.Add(EventType.EXCEPTION_REFUSED, ActorType.SECOND_APPROVER, actorId, "The second approver refused the exceptional approval.",
-                    before, CaseState.AWAITING_REVIEW, comment, pending!.ReasonCategory, refs, secondApproverId: actorId);
+                    before, CaseState.AWAITING_REVIEW, comment, pending!.ReasonCategory, refs, secondApproverId: actorId, exceptionId: exceptionId);
                 break;
             case ReviewAction.APPROVE_EXCEPTION:
-                log.Add(EventType.EXCEPTION_APPROVED, ActorType.SECOND_APPROVER, actorId, "The second approver approved the exception." + failed,
-                    before, before, comment, pending!.ReasonCategory, refs, secondApproverId: actorId);
+                log.Add(EventType.EXCEPTION_APPROVED, ActorType.SECOND_APPROVER, actorId, "The second approver approved the exception. It does not turn a check into a pass or show that a document is genuine." + failed,
+                    before, before, comment, pending!.ReasonCategory, refs, secondApproverId: actorId, exceptionId: exceptionId);
                 // The decision is the requester's, confirmed by the second approver.
                 log.Add(EventType.DECISION, ActorType.REVIEWER, Guid.Parse(pending.ActorId!), "Approved by exception." + failed,
                     before, CaseState.APPROVED, pending.ReviewerComment, pending.ReasonCategory,
-                    pending.EvidenceRefs().Select(Guid.Parse).Union(refs).ToList(), secondApproverId: actorId);
+                    pending.EvidenceRefs().Select(Guid.Parse).Union(refs).ToList(), secondApproverId: actorId,
+                    exceptionId: exceptionId);
                 break;
             case ReviewAction.APPROVE:
                 log.Add(EventType.DECISION, actorType, actorId, "Approved by a reviewer.", before, CaseState.APPROVED, comment, category, refs);
@@ -371,12 +540,22 @@ public sealed class ReviewService(
     }
 
     /// <summary>Images that still count: current, not deleted and, for a requirement page, the one its requirement holds now.</summary>
-    private async Task<HashSet<Guid>> HeldImagesAsync(Guid sessionId, CancellationToken ct) =>
-        (await db.CapturedEvidence.AsNoTracking()
+    private async Task<HashSet<Guid>> HeldImagesAsync(Guid sessionId, CancellationToken ct)
+    {
+        var images = await db.CapturedEvidence.AsNoTracking()
             .Where(e => e.KycSessionId == sessionId && e.IsCurrent && e.DeletedAt == null
                 && (e.RequirementKey == null
                     || db.SessionRequirementProgress.Any(p => p.KycSessionId == sessionId && p.CurrentEvidenceId == e.Id)))
-            .Select(e => e.Id).ToListAsync(ct)).ToHashSet();
+            .Select(e => new { e.Id, e.RequirementKey }).ToListAsync(ct);
+        var held = images.Select(e => e.Id).ToHashSet();
+        foreach (var key in await db.RouteSelections.Where(s => s.KycSessionId == sessionId).Select(s => s.RequirementKey).Distinct().ToListAsync(ct))
+        {
+            var route = await Identification.EffectiveRoute.LoadAsync(db, sessionId, key, ct);
+            var counts = route.HeldPages.Values.Select(e => e.Id).ToHashSet();
+            held.ExceptWith(images.Where(e => e.RequirementKey == key && !counts.Contains(e.Id)).Select(e => e.Id));
+        }
+        return held;
+    }
 
     private const string OriginalsUnavailable =
         "The original images this case needs no longer exist, so it cannot be approved. It can be rejected with a reason.";
@@ -395,8 +574,19 @@ public sealed class ReviewService(
             return !snapshot[StationKey.DOCUMENT_CAPTURE].IsEnabled || current.Any(e => e.EvidenceType == EvidenceType.DOCUMENT_FRONT);
         var rows = await sessions.GetProgressAsync(session.Id, ct);
         var ids = current.Select(e => e.Id).ToHashSet();
-        bool Held(RequirementSnapshot r) => r.Sides.Where(s => s.IsRequired).All(s => rows.Any(x =>
-            x.RequirementKey == r.Key && x.SideKey == s.SideKey && x.CurrentEvidenceId is { } id && ids.Contains(id)));
+        // F1: a requirement that was routed by identification is held by the pages of its effective route, never by the snapshot's
+        // own side list (an intake-only Aadhaar or passport would otherwise pass on its single generic page).
+        var routed = new Dictionary<string, Identification.EffectiveRouteState>();
+        foreach (var r in snapshot.Requirements!.Where(r => r.IsRequired))
+        {
+            var effective = await Identification.EffectiveRoute.LoadAsync(db, session.Id, r.Key, ct);
+            if (snapshot.IsRouted || effective.HasRoute || effective.HasNeutralIntakeOnly || await db.IdentificationAttempts.AnyAsync(a => a.KycSessionId == session.Id && a.RequirementKey == r.Key, ct))
+                routed[r.Key] = effective;
+        }
+        bool Held(RequirementSnapshot r) => routed.TryGetValue(r.Key, out var effective)
+            ? effective.Complete && effective.HeldPages.Values.All(e => ids.Contains(e.Id))
+            : r.Sides.Where(s => s.IsRequired).All(s => rows.Any(x =>
+                x.RequirementKey == r.Key && x.SideKey == s.SideKey && x.CurrentEvidenceId is { } id && ids.Contains(id)));
         return snapshot.Requirements!.Where(r => r.IsRequired).GroupBy(r => r.AlternativeGroup ?? "\n" + r.Key).All(g => g.Any(Held));
     }
 
@@ -433,6 +623,15 @@ public sealed class ReviewService(
             "The driving licence was not read, so its expiry date is not established. It cannot be approved.");
     }
 
+    private async Task EnsureNoCaseValuesAsync(Guid sessionId, ReviewActionRequest request, CancellationToken ct)
+    {
+        var values = await CaseMinimisation.ReadValuesAsync(db, sessionId, ct);
+        var errors = new Dictionary<string, string[]>();
+        if (ReviewPolicy.RepeatsCaseValue(request.Comment ?? "", values)) errors["comment"] = [ReviewPolicy.CaseValueError];
+        if (ReviewPolicy.RepeatsCaseValue(request.ApplicantMessage ?? "", values)) errors["applicantMessage"] = [ReviewPolicy.CaseValueError];
+        if (errors.Count > 0) throw new RequestValidationException("The review action is invalid.", errors);
+    }
+
     private static void Validate(ReviewActionRequest r)
     {
         var errors = new Dictionary<string, string[]>();
@@ -455,6 +654,10 @@ public sealed class ReviewService(
             if (string.IsNullOrWhiteSpace(r.ApplicantMessage) || r.ApplicantMessage.Trim().Length < 5)
                 errors["applicantMessage"] = ["A message for the applicant (at least 5 characters) is required."];
         }
+        if (r.ExceptedBlockers is not null && r.Action != ReviewAction.REQUEST_EXCEPTION)
+            errors["exceptedBlockers"] = ["Only an exception request names blockers."];
+        else if (r.ExceptedBlockers is { Count: > 200 })
+            errors["exceptedBlockers"] = ["Too many blockers."];
         if (errors.Count > 0) throw new RequestValidationException("The review action is invalid.", errors);
     }
 

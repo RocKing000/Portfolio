@@ -1,0 +1,11 @@
+{
+  "version": "portrait-profiles/1",
+  "note": "Where each document type is expected to carry its holder photograph, and the quality gates. Card layouts vary and none is validated here, so either side column is accepted on a card. Untuned engineering values, not validated on real documents. Fractions are of the rectified, upright page. Change the version when anything here changes.",
+  "quality": { "minFaceWidthPx": 48, "minSharpness": 12.0, "minBrightness": 50.0, "maxBrightness": 215.0, "maxGlareRatio": 0.08, "maxRollDeg": 25.0 },
+  "profiles": {
+    "PASSPORT": { "minPageAspect": 1.25, "minFaceHeight": 0.14, "maxFaceHeight": 0.65, "regions": [ { "x": [0.02, 0.46], "y": [0.18, 0.88] } ] },
+    "AADHAAR": { "minPageAspect": 1.2, "minFaceHeight": 0.14, "maxFaceHeight": 0.75, "anyRivalIsAmbiguous": true, "regions": [ { "x": [0.02, 0.42], "y": [0.12, 0.90] }, { "x": [0.58, 0.98], "y": [0.12, 0.90] } ] },
+    "PAN": { "minPageAspect": 1.2, "minFaceHeight": 0.12, "maxFaceHeight": 0.75, "anyRivalIsAmbiguous": true, "regions": [ { "x": [0.02, 0.42], "y": [0.18, 0.95] }, { "x": [0.58, 0.98], "y": [0.18, 0.95] } ] },
+    "DEFAULT": { "minPageAspect": 0.0, "minFaceHeight": 0.10, "maxFaceHeight": 1.0, "anyRivalIsAmbiguous": true, "regions": [ { "x": [0.0, 1.0], "y": [0.0, 1.0] } ] }
+  }
+}

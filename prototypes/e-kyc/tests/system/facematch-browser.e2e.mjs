@@ -149,16 +149,19 @@ try {
     await page.context().close();
   });
 
-  await step('Reviewer sees the document comparison status without a score, and must comment to approve', async () => {
+  await step('Reviewer sees the document comparison status without a score, and an ordinary approval is refused and a real rejection needs an explanation', async () => {
     const rows = await openAsReviewer(reference);
     assert.equal(await rows.count(), 1);
     assert.match(await rows.first().innerText(), /Not compared \(no approved matching model\)/);
     await admin.screenshot({ path: join(artifacts, '02-reviewer-biometrics.png'), fullPage: true });
+    // D4: nothing here has passed, so an ordinary approval is refused; the decision is a proper rejection.
     await admin.click('[data-testid="review-approve"]');
-    assert.equal(await admin.locator('[data-testid="review-history"] li[data-action="APPROVE"]').count(), 0, 'a comment is required');
-    await admin.fill('[data-testid="review-comment"]', 'Compared the photographs by eye (synthetic test).');
-    await admin.click('[data-testid="review-approve"]');
-    await admin.locator('[data-testid="review-history"] li[data-action="APPROVE"]').waitFor();
+    assert.equal(await admin.locator('[data-testid="review-history"] li[data-action]').count(), 0, 'a comment is required');
+    await admin.selectOption('[data-testid="review-reason"]', 'BIOMETRIC');
+    for (const box of await admin.locator('[data-testid="review-evidence"] input[type=checkbox]').all()) await box.check();
+    await admin.fill('[data-testid="review-comment"]', 'No approved matching model exists, so the photographs could not be compared (synthetic test).');
+    await admin.click('[data-testid="review-reject"]');
+    await admin.locator('[data-testid="review-history"] li[data-action="REJECT"]').waitFor();
   });
 
   await step('Passport without a portrait: manual review, and the reviewer is told no portrait was found', async () => {

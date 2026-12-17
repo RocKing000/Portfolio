@@ -7,7 +7,7 @@ from typing import Optional
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
-CONTRACT_VERSION = "1.0.0-provisional"
+CONTRACT_VERSION = "1.4.0-provisional"
 SERVICE_KEY_HEADER = "X-EKYC-Service-Key"
 SERVICE_KEY_ENVIRONMENT = "EKYC_SERVICE_KEY"
 SYNTHETIC_TEST_MODE_ENVIRONMENT = "EKYC_SYNTHETIC_TEST_MODE"
@@ -85,6 +85,7 @@ class EventType(str, Enum):
     EXCEPTION_REQUESTED = "EXCEPTION_REQUESTED"
     EXCEPTION_APPROVED = "EXCEPTION_APPROVED"
     EXCEPTION_REFUSED = "EXCEPTION_REFUSED"
+    EXCEPTION_CANCELLED = "EXCEPTION_CANCELLED"
     RETENTION_EXTENDED = "RETENTION_EXTENDED"
     EVIDENCE_DELETED = "EVIDENCE_DELETED"
 
@@ -121,6 +122,30 @@ class ArtifactClass(str, Enum):
 class DeletionReason(str, Enum):
     FINAL_DECISION = "FINAL_DECISION"
     PENDING_RETENTION_LIMIT = "PENDING_RETENTION_LIMIT"
+
+
+class AssessmentType(str, Enum):
+    CAPTURE_QUALITY = "CAPTURE_QUALITY"
+    DOCUMENT_CLASSIFICATION = "DOCUMENT_CLASSIFICATION"
+    OCR_EXTRACTION = "OCR_EXTRACTION"
+    DOCUMENT_STRUCTURE = "DOCUMENT_STRUCTURE"
+    DOCUMENT_CRYPTOGRAPHIC = "DOCUMENT_CRYPTOGRAPHIC"
+    DOCUMENT_ISSUER = "DOCUMENT_ISSUER"
+    HUMAN_EXAMINATION = "HUMAN_EXAMINATION"
+    CROSS_DOCUMENT = "CROSS_DOCUMENT"
+    ACTIVE_LIVENESS = "ACTIVE_LIVENESS"
+    PRESENTATION_ATTACK = "PRESENTATION_ATTACK"
+    INJECTION_REPLAY = "INJECTION_REPLAY"
+    FACE_MATCH = "FACE_MATCH"
+    SPOKEN_RESPONSE = "SPOKEN_RESPONSE"
+    AUDIO_VIDEO_SYNC = "AUDIO_VIDEO_SYNC"
+    PORTRAIT_EXTRACTION = "PORTRAIT_EXTRACTION"
+
+
+class AssessmentSource(str, Enum):
+    BACKEND_RULES = "BACKEND_RULES"
+    PROCESSING_SERVICE = "PROCESSING_SERVICE"
+    NONE = "NONE"
 
 
 class CaptureChannel(str, Enum):
@@ -277,6 +302,45 @@ class UnifiedCheckResult(ContractModel):
     checked_at: AwareDatetime
 
 
+class PortraitInputs(ContractModel):
+    portrait_ref: Optional[str] = None
+    source_evidence_ref: Optional[str] = None
+    source_page_key: Optional[PageKey] = None
+    selfie_evidence_ref: Optional[str] = None
+    liveness_attempt_id: Optional[str] = None
+    extraction_configuration_version: Optional[str] = None
+
+
+class AssessmentResult(ContractModel):
+    contract_version: str
+    assessment_id: str
+    case_id: str
+    assessment_type: AssessmentType
+    requirement_key: Optional[str] = None
+    document_kind: Optional[DocumentKind] = None
+    page_key: Optional[PageKey] = None
+    attempt_id: Optional[str] = None
+    field_key: Optional[str] = None
+    mandatory: bool
+    outcome: CheckOutcome
+    reason_category: Optional[ReasonCategory] = None
+    reason_code: str
+    explanation: str
+    evidence_refs: list[str]
+    source: AssessmentSource
+    provider_ref: Optional[ProviderRef] = None
+    method_id: Optional[str] = None
+    rule_version: str
+    policy_version: str
+    configuration_version: Optional[str] = None
+    processed_at: Optional[AwareDatetime] = None
+    assessed_at: AwareDatetime
+    correlation_id: Optional[str] = None
+    idempotency_key: str
+    revision: int
+    portrait_inputs: Optional[PortraitInputs] = None
+
+
 class DecisionEvent(ContractModel):
     event_id: str
     case_id: str
@@ -298,6 +362,7 @@ class DecisionEvent(ContractModel):
     resulting_state: Optional[CaseState] = None
     reviewer_comment: Optional[str] = None
     second_approver_id: Optional[str] = None
+    exception_id: Optional[str] = None
     corrects_event_id: Optional[str] = None
 
 

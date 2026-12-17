@@ -149,7 +149,15 @@ async function recoverCamera(page, label, attempt) {
 }
 
 /** Capture is automatic: wait until the camera screen is looking. */
-const waitForCamera = (page) => page.locator('[data-testid="auto-capture"]').waitFor({ state: 'visible', timeout: 30000 });
+async function waitForCamera(page) {
+  // The browser's fake camera sometimes refuses at start-up (environmental); "Try again" is what an applicant would press.
+  for (let attempt = 0; ; attempt++) {
+    if (await page.locator('[data-testid="auto-capture"]').waitFor({ state: 'visible', timeout: 20000 }).then(() => true, () => false)) return;
+    assert.ok(attempt < 3 && (await page.locator('.veil-error').count()), 'the camera screen did not open');
+    console.log('    ! the camera refused at start-up; "Try again"');
+    await page.locator('.veil-error button', { hasText: 'Try again' }).click();
+  }
+}
 
 const autoCapture = (page, label) => autoCaptured(page, label, { onCameraError: recoverCamera });
 

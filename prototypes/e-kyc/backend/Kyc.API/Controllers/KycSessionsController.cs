@@ -20,6 +20,12 @@ public sealed class CaptureCheckForm
     public string? SideKey { get; set; }
 }
 
+public sealed class IdentityPageForm
+{
+    /// <summary>JPEG or PNG image of one page of the identity document. The applicant does not say which document or page it is.</summary>
+    [Required] public IFormFile? File { get; set; }
+}
+
 public sealed class RequirementCaptureForm
 {
     /// <summary>JPEG or PNG camera frame.</summary>
@@ -119,6 +125,37 @@ public sealed class KycSessionsController(IKycSessionService sessions) : ApiCont
         Guid id, string requirementKey, string sideKey, [FromForm] RequirementCaptureForm form, CancellationToken ct) =>
         Ok(await sessions.CaptureRequirementAsync(id, requirementKey, sideKey, form.ExpectedAttempt, form.File, ct, form.CaptureMethod));
 
+    /// <summary>
+    /// Identified journey: submit the first page of the identity document, or replace it. The server identifies the document and the
+    /// page; nothing the client sends names a type, a role or a route. Requires an Idempotency-Key header. The body says whether the
+    /// route was established (ESTABLISHED / REPLACED), refused (REFUSED, with a code) or could not be decided (TECHNICAL_FAILURE).
+    /// </summary>
+    [HttpPost("{id:guid}/identity-document/primary")]
+    [SessionAccess]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(6 * 1024 * 1024)]
+    [ProducesResponseType(typeof(IdentityPageResultDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> SubmitPrimaryPage(Guid id, [FromForm] IdentityPageForm form,
+        [FromHeader(Name = "Idempotency-Key")] string? idempotencyKey, CancellationToken ct) =>
+        IdentityResult(await sessions.SubmitPrimaryPageAsync(id, idempotencyKey, form.File, ct));
+
+    /// <summary>Identified journey: the next required page of the established route (never creates or changes the route).</summary>
+    [HttpPost("{id:guid}/identity-document/additional")]
+    [SessionAccess]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(6 * 1024 * 1024)]
+    [ProducesResponseType(typeof(IdentityPageResultDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> SubmitAdditionalPage(Guid id, [FromForm] IdentityPageForm form,
+        [FromHeader(Name = "Idempotency-Key")] string? idempotencyKey, CancellationToken ct) =>
+        IdentityResult(await sessions.SubmitAdditionalPageAsync(id, idempotencyKey, form.File, ct));
+
+    private IActionResult IdentityResult(IdentityPageResultDto r) => r.Code switch
+    {
+        "IDEMPOTENCY_KEY_REUSED" or "CONCURRENT_UPDATE" or "SESSION_CLOSED" or "ROUTE_CHANGED_DURING_IDENTIFICATION" => StatusCode(StatusCodes.Status409Conflict, r),
+        _ when r.Status == nameof(Services.Identification.LifecycleStatus.TECHNICAL_FAILURE) => StatusCode(StatusCodes.Status503ServiceUnavailable, r),
+        _ => Ok(r),
+    };
+
     /// <summary>Skip an optional requirement (or optional alternative group). Mandatory requirements, completed and not-needed ones are refused with 409.</summary>
     [HttpPost("{id:guid}/requirements/{requirementKey}/skip")]
     [SessionAccess]
@@ -142,7 +179,7 @@ public sealed class KycSessionsController(IKycSessionService sessions) : ApiCont
     [Consumes("multipart/form-data")]
     [RequestSizeLimit(10 * 1024 * 1024)]
     [ProducesResponseType(typeof(LivenessSubmissionResult), StatusCodes.Status200OK)]
-    public async Task<ActionResult<LivenessSubmissionResult>> LivenessFrames(Guid id, Guid challengeId, [FromForm] List<IFormFile> frames, CancellationToken ct)
+    public async Task<ActionResult<LivenessSubmissionResult>> LivenessFrames(Guid id, Guid challengeId, List<IFormFile> frames, CancellationToken ct)
     {
         Response.Headers.CacheControl = "no-store, private";
         return Ok(await sessions.SubmitLivenessAsync(id, challengeId, frames, ct));
@@ -175,7 +212,7 @@ public sealed class KycSessionsController(IKycSessionService sessions) : ApiCont
     [Consumes("multipart/form-data")]
     [RequestSizeLimit(5 * 1024 * 1024)]
     [ProducesResponseType(typeof(LivenessStreamResult), StatusCodes.Status200OK)]
-    public async Task<ActionResult<LivenessStreamResult>> LivenessStreamFrame(Guid id, Guid challengeId, [FromForm] int sequence, [FromForm] IFormFile? frame, CancellationToken ct)
+    public async Task<ActionResult<LivenessStreamResult>> LivenessStreamFrame(Guid id, Guid challengeId, [FromForm] int sequence, IFormFile? frame, CancellationToken ct)
     {
         Response.Headers.CacheControl = "no-store, private";
         return Ok(await sessions.SubmitLivenessFrameAsync(id, challengeId, sequence, frame, ct));
@@ -187,7 +224,7 @@ public sealed class KycSessionsController(IKycSessionService sessions) : ApiCont
     [Consumes("multipart/form-data")]
     [RequestSizeLimit(5 * 1024 * 1024)]
     [ProducesResponseType(typeof(LivenessStreamResult), StatusCodes.Status200OK)]
-    public async Task<ActionResult<LivenessStreamResult>> LivenessAssist(Guid id, [FromForm] IFormFile? frame, CancellationToken ct)
+    public async Task<ActionResult<LivenessStreamResult>> LivenessAssist(Guid id, IFormFile? frame, CancellationToken ct)
     {
         Response.Headers.CacheControl = "no-store, private";
         return Ok(await sessions.RequestAssistedReviewAsync(id, frame, ct));

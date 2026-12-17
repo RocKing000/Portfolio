@@ -109,7 +109,7 @@ def test_assess_reports_measurements_only():
     r = _post([passport_jpeg()])
     assert r.status_code == 200
     b = r.json()
-    assert b["schemaVersion"] == "face-match-observation/1.0" and b["provider"] == "yunet" and b["isMock"] is False
+    assert b["schemaVersion"] == "face-match-observation/1.1" and b["provider"] == "yunet" and b["isMock"] is False
     assert b["pages"][0]["portraitFound"] is True and b["selfie"]["faceCount"] == 1
     forbidden = {"outcome", "decision", "match", "isMatch", "similarity", "score", "distance", "embedding", "landmarks", "crop", "portrait"}
     assert b.pop("similarity") is None  # no model: there is no number at all
@@ -274,5 +274,5 @@ def test_a_card_with_two_comparable_faces_is_ambiguous_but_a_small_ghost_is_igno
 
 def test_health_reports_face_match_readiness_without_a_model():
     h = client.get("/health").json()["faceMatch"]
-    assert h["schemaVersion"] == "face-match-observation/1.0" and h["detector"]["ready"] is True
+    assert h["schemaVersion"] == "face-match-observation/1.1" and h["detector"]["ready"] is True
     assert h["embedder"] == {"available": False, "reason": "MODEL_NOT_INSTALLED"}

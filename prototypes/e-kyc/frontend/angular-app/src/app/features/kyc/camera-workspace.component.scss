@@ -286,6 +286,7 @@ video.hidden { visibility: hidden; }
 
 .liveness-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; width: 100%; }
 .liveness-controls progress { width: 140px; }
+.liveness-controls .read-aloud { flex: 1 0 100%; text-align: center; font-size: 14px; }
 .liveness-hint {
   position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3;
   padding: 6px 14px; border-radius: 999px; background: rgba(8, 12, 24, 0.78); color: #fff; font-size: 14px; white-space: nowrap;

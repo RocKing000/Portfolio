@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output, si
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ReviewApiService } from '../../core/api/api.services';
+import { AuthStore } from '../../core/auth/auth.store';
 import { ApiError, Evidence, OcrResult, ReviewAction, ReviewActionRequest, ReviewContext, ReviewRecord, ReviewStatus, SessionStatus } from '../../core/models/api.models';
 import { REASON_CATEGORY_VALUES, ReasonCategory } from '../../core/models/programme-contracts';
 import { IconComponent } from '../../shared/components/icon.component';
@@ -18,13 +19,14 @@ const ACTION_LABEL: Record<ReviewAction, string> = {
   REQUEST_EXCEPTION: 'Requested exceptional approval',
   APPROVE_EXCEPTION: 'Approved by exception (second approval)',
   REFUSE_EXCEPTION: 'Refused exceptional approval',
+  CANCEL_EXCEPTION: 'Withdrew the exception request',
 };
 
 const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLowerCase().replaceAll('_', ' ');
 
 /**
  * Staff workspace on the session detail page. Operators comment and recommend; reviewers decide, and approving over checks
- * that did not pass needs a second reviewer. The server enforces every rule; without its context no decision is offered.
+ * that did not pass needs a second, independent approver. The server enforces every rule; without its context no decision is offered.
  * Extracted values cannot be edited.
  */
 @Component({
@@ -41,6 +43,8 @@ const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLow
       <div class="body">
         @if (canDecide()) {
           <p class="lead">Inspect the evidence, extracted data and checks, then decide.</p>
+        } @else if (secondApprover()) {
+          <p class="lead" data-testid="review-second-approver">You are asked for an independent second approval. Examine the images yourself, then approve or refuse the request.</p>
         } @else if (recommendOnly()) {
           <p class="lead" data-testid="review-recommend-only">You can examine, comment and recommend. A reviewer (administrator) decides.</p>
         } @else if (awaiting() && !context()) {
@@ -55,30 +59,51 @@ const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLow
           }
           @if (c.blockers.length) {
             <div class="blockers" data-testid="review-blockers">
-              <strong>Not passed. Approval is only possible as an exception with a second approver.</strong>
+              <strong>Not passed.</strong>
               <ul>
-                @for (b of c.blockers; track b.code) {
-                  <li><app-status-badge [status]="b.outcome" /> {{ b.explanation }} <code>{{ b.code }}</code></li>
+                @for (b of c.blockers; track b.id) {
+                  <li>
+                    @if (canDecide() && !c.pendingException && !exceptionBarred()) {
+                      <input type="checkbox" [checked]="excepted().has(b.id)" (change)="toggleException(b.id)" [attr.data-except]="b.id"
+                             [attr.aria-label]="'Ask an exception for ' + (b.detail ?? b.code)" />
+                    }
+                    <app-status-badge [status]="b.outcome" /> {{ b.explanation }} <code>{{ b.code }}</code>
+                    @if (b.detail) { <span class="small" data-testid="review-blocker-detail">{{ b.detail }}</span> }
+                    @if (b.exceptionPermitted !== true) { <strong data-testid="review-no-exception">Takes no exception.</strong> }</li>
                 }
               </ul>
+              @if (exceptionBarred()) {
+                <p class="small" role="alert" data-testid="review-exception-barred">An authenticity, biometric or unclassified check has not passed, so no exception can be asked for or approved. It remains unresolved.</p>
+              } @else if (canDecide() && !c.pendingException) {
+                <p class="small">Tick each check you ask an exception for. Any check left unticked keeps the case blocked.</p>
+              }
             </div>
           }
           @if (c.pendingException; as p) {
-            <div class="alert alert-warning" data-testid="review-pending-exception">
+            <div class="alert alert-warning pending" data-testid="review-pending-exception">
               <strong>Awaiting second approval.</strong> {{ p.requestedBy }} requested an exceptional approval
               on {{ p.requestedAt | date: 'medium' }}@if (p.reasonCategory) { ({{ reasonText(p.reasonCategory) }}) }.
               <p class="comment">{{ p.explanation }}</p>
               <p class="small">Images cited: {{ cited(p.evidenceRefs) }}</p>
-              @if (p.requestedByYou) { <p class="small" data-testid="review-own-request">You cannot approve or refuse your own request. Another reviewer must.</p> }
+              @if (p.requestedByYou) {
+                <p class="small" data-testid="review-own-request">You cannot approve or refuse your own request. An independent approver must.</p>
+              } @else if (!c.canSecondApprove && c.secondApprovalBlockedReason) {
+                <p class="small" data-testid="review-not-eligible">{{ c.secondApprovalBlockedReason }}</p>
+              }
+              @if (c.eligibleApproverExists === false) {
+                <p class="small" role="alert" data-testid="review-no-approver">No account can currently give this second approval. The case stays pending until one can.</p>
+              }
             </div>
           }
-          <label class="field">
-            <span>Reason category <em>(required to reject or to request an exception)</em></span>
-            <select class="input" [(ngModel)]="reasonCategory" name="reasonCategory" data-testid="review-reason">
-              <option value="">Choose…</option>
-              @for (r of reasons; track r) { <option [value]="r">{{ reasonText(r) }}</option> }
-            </select>
-          </label>
+          @if (canDecide()) {
+            <label class="field">
+              <span>Reason category <em>(required to reject or to request an exception)</em></span>
+              <select class="input" [(ngModel)]="reasonCategory" name="reasonCategory" data-testid="review-reason">
+                <option value="">Choose…</option>
+                @for (r of reasons; track r) { <option [value]="r">{{ reasonText(r) }}</option> }
+              </select>
+            </label>
+          }
           <fieldset class="field" data-testid="review-evidence">
             <legend>Images you examined <em>(required to approve)</em></legend>
             @for (e of citable(); track e.id) {
@@ -88,6 +113,18 @@ const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLow
               </label>
             } @empty { <span class="muted">No current image of this case exists, so it cannot be approved.</span> }
           </fieldset>
+        }
+
+        @if (context()?.exception; as x) {
+          <div class="exception" data-testid="review-exception" [attr.data-state]="x.state">
+            <strong>Exception {{ x.state.toLowerCase() }}.</strong>
+            An exception does not pass a check or verify anything with an issuer. It was asked for these, as they stood:
+            <ul>
+              @for (b of x.blockers; track b.id) {
+                <li><app-status-badge [status]="b.outcome" /> {{ b.explanation }} <code>{{ b.code }}</code></li>
+              }
+            </ul>
+          </div>
         }
 
         <label class="field">
@@ -112,13 +149,16 @@ const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLow
         @if (done()) { <div class="alert alert-success" role="status">{{ done() }}</div> }
 
         <div class="actions">
+          @if (secondApprover()) {
+            <button type="button" class="btn btn-success" (click)="submit('APPROVE_EXCEPTION')" [disabled]="busy() || approvalImpossible()" data-testid="review-approve-exception">
+              <app-icon name="check" [size]="16" /> Approve the exception
+            </button>
+            <button type="button" class="btn btn-ghost" (click)="submit('REFUSE_EXCEPTION')" [disabled]="busy()" data-testid="review-refuse-exception">Refuse the exception</button>
+          }
           @if (canDecide()) {
             @if (context()!.pendingException; as p) {
-              @if (!p.requestedByYou) {
-                <button type="button" class="btn btn-success" (click)="submit('APPROVE_EXCEPTION')" [disabled]="busy() || approvalImpossible()" data-testid="review-approve-exception">
-                  <app-icon name="check" [size]="16" /> Approve the exception
-                </button>
-                <button type="button" class="btn btn-ghost" (click)="submit('REFUSE_EXCEPTION')" [disabled]="busy()" data-testid="review-refuse-exception">Refuse the exception</button>
+              @if (p.requestedByYou) {
+                <button type="button" class="btn btn-ghost" (click)="submit('CANCEL_EXCEPTION')" [disabled]="busy()" data-testid="review-cancel-exception">Withdraw my request</button>
               }
             } @else {
               <button type="button" class="btn btn-success" (click)="submit(approveAction())" [disabled]="busy() || approvalImpossible()"
@@ -172,6 +212,7 @@ const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLow
     .grow { flex: 1; }
     .btn-danger { background: var(--c-danger); border-color: var(--c-danger); color: #fff; }
     .fine { margin: 0; font-size: 11.5px; color: var(--c-muted); }
+    .pending { display: block; }
     .history { border-top: 1px solid var(--c-border); padding: 10px 16px 14px; }
     .history h3 { font-size: 13px; margin: 0 0 8px; }
     ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -180,7 +221,8 @@ const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLow
     li[data-action='REJECT'] { border-left-color: var(--c-danger); }
     li[data-action='REQUEST_INFO'] { border-left-color: var(--c-warning); }
     .comment { margin: 4px 0 0; white-space: pre-wrap; }
-    .blockers { font-size: 12.5px; }
+    .blockers, .exception { font-size: 12.5px; }
+    .exception ul { list-style: none; margin: 6px 0 0; padding: 0; }
     .blockers ul { list-style: none; margin: 6px 0 0; padding: 0; }
     .blockers li { border-left-color: var(--c-warning); margin-bottom: 4px; }
     .blockers code { font-size: 11px; color: var(--c-muted); }
@@ -192,6 +234,7 @@ const reasonText = (c: ReasonCategory): string => c.charAt(0) + c.slice(1).toLow
 })
 export class ReviewPanelComponent {
   private readonly api = inject(ReviewApiService);
+  private readonly auth = inject(AuthStore);
 
   readonly sessionId = input.required<string>();
   readonly sessionStatus = input.required<SessionStatus>();
@@ -213,6 +256,7 @@ export class ReviewPanelComponent {
   readonly reasons = REASON_CATEGORY_VALUES;
   readonly reasonText = reasonText;
   readonly selected = signal<ReadonlySet<string>>(new Set<string>());
+  readonly excepted = signal<ReadonlySet<string>>(new Set<string>());
   readonly citable = computed(() => this.evidence().filter((e) => e.isCurrent && !e.deletedAt));
 
   readonly licenceExpired = computed(() => this.ocr()?.expiryStatus === 'EXPIRED');
@@ -223,10 +267,17 @@ export class ReviewPanelComponent {
 
   readonly awaiting = computed(() => this.reviewStatus() === 'PENDING' && this.sessionStatus() === 'MANUAL_REVIEW');
   readonly canDecide = computed(() => this.awaiting() && this.context()?.canDecide === true);
-  readonly recommendOnly = computed(() => this.awaiting() && this.context()?.canDecide === false);
+  readonly secondApprover = computed(
+    () => this.awaiting() && !!this.context()?.pendingException && this.context()?.canSecondApprove === true,
+  );
+  readonly recommendOnly = computed(
+    () => this.awaiting() && this.context()?.canDecide === false && !this.auth.isApproverOnly(),
+  );
   readonly approveAction = computed<ReviewAction>(() => (this.context()?.exceptionRequired === false ? 'APPROVE' : 'REQUEST_EXCEPTION'));
+  /** One blocker the server does not allow to be excepted bars the exception as a whole. */
+  readonly exceptionBarred = computed(() => (this.context()?.blockers ?? []).some((b) => b.exceptionPermitted !== true));
   readonly approvalImpossible = computed(
-    () => this.licenceExpired() || this.expiryUnresolved() || !!this.context()?.approvalUnavailable,
+    () => this.licenceExpired() || this.expiryUnresolved() || !!this.context()?.approvalUnavailable || this.exceptionBarred(),
   );
   readonly reviewLabel = computed(() => ({
     NOT_REQUIRED: 'NOT REQUIRED', PENDING: 'AWAITING DECISION', INFO_REQUESTED: 'INFO REQUESTED', APPROVED: 'APPROVED', REJECTED: 'REJECTED',
@@ -238,6 +289,14 @@ export class ReviewPanelComponent {
 
   toggle(id: string): void {
     this.selected.update((s) => {
+      const next = new Set(s);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }
+
+  toggleException(id: string): void {
+    this.excepted.update((s) => {
       const next = new Set(s);
       if (!next.delete(id)) next.add(id);
       return next;
@@ -278,7 +337,15 @@ export class ReviewPanelComponent {
       this.error.set('Select the images you examined.');
       return;
     }
+    // Only what is still listed counts; the server refuses a request that leaves a blocker out.
+    const blockers = this.context()?.blockers ?? [];
+    const exceptedBlockers = blockers.map((b) => b.id).filter((id) => this.excepted().has(id));
+    if (action === 'REQUEST_EXCEPTION' && exceptedBlockers.length < blockers.length) {
+      this.error.set('Tick every check the exception is for. Unticked checks would keep the case blocked.');
+      return;
+    }
     const request: ReviewActionRequest = { action, comment: this.comment.trim() };
+    if (action === 'REQUEST_EXCEPTION') request.exceptedBlockers = exceptedBlockers;
     if (this.reasonCategory && action !== 'COMMENT') request.reasonCategory = this.reasonCategory;
     if (evidenceRefs.length) request.evidenceRefs = evidenceRefs;
     this.busy.set(true);
@@ -287,6 +354,7 @@ export class ReviewPanelComponent {
       this.comment = '';
       this.reasonCategory = '';
       this.selected.set(new Set<string>());
+      this.excepted.set(new Set<string>());
       this.done.set(action === 'COMMENT' ? 'Comment recorded.' : `${ACTION_LABEL[action]}, recorded in the review history.`);
       this.changed.emit(record);
     } catch (e) {

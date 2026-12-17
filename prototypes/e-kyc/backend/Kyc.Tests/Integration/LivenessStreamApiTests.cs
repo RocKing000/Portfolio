@@ -18,6 +18,8 @@ namespace Kyc.Tests.Integration;
 
 public sealed class StreamLivenessFactory : KycApiFactory
 {
+    protected override bool ExceptionsUnrestricted => true;
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         base.ConfigureWebHost(builder);

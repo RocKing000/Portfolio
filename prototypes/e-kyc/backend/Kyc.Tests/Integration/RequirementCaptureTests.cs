@@ -12,7 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Kyc.Tests.Integration;
 
 /// <summary>Phase 5, stage 4: applicant requirement capture, progress, ordering, alternatives, attempts and concurrency over the real API.</summary>
-public partial class RequirementCaptureTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
+public partial class RequirementCaptureTests(ExceptionMechanicsFactory factory) : IClassFixture<ExceptionMechanicsFactory>
 {
     private static RequirementSideInput S(string key, int seq, bool req = true) => new(key, key, null, seq, req);
 
@@ -39,7 +39,7 @@ public partial class RequirementCaptureTests(KycApiFactory factory) : IClassFixt
     private static async Task ResetAsync(HttpClient admin)
     {
         var defs = await (await admin.GetAsync("/api/workflows/definitions")).ReadAsync<List<WorkflowDefinitionDto>>();
-        var seeded = defs.Single(d => d.Code == "STANDARD_KYC");
+        var seeded = defs.Single(d => d.Code == ApiHelpers.SeededDefault);
         if (!seeded.IsDefault) (await admin.PostAsync($"/api/workflows/definitions/{seeded.Id}/default", null)).EnsureSuccessStatusCode();
     }
 
@@ -197,6 +197,7 @@ public partial class RequirementCaptureTests(KycApiFactory factory) : IClassFixt
     {
         var admin = await AdminAsync();
         await ResetAsync(admin);
+        await using var _ = await factory.UseLegacyWorkflowAsync(); // a session started before the requirements workflows
         var (state, client) = await StartedAsync();
         Assert.False(state.UsesRequirements);
         Assert.Equal(EvidenceType.DOCUMENT_FRONT, state.ExpectedCapture);
@@ -353,7 +354,7 @@ public partial class RequirementCaptureTests(KycApiFactory factory) : IClassFixt
             var type = await WithDbAsync(db => db.CapturedEvidence.Where(e => e.KycSessionId == state.Id).Select(e => e.EvidenceType).SingleAsync());
             Assert.Equal(EvidenceType.DOCUMENT_FRONT, type);
 
-            var legacy = await client.CaptureAsync(state.Id, EvidenceType.DOCUMENT_BACK);
+            var legacy = await client.LegacyCaptureAsync(state.Id, EvidenceType.DOCUMENT_BACK); // the route itself, not the adapter
             Assert.Equal("REQUIREMENT_CAPTURE_REQUIRED", await ErrorCodeAsync(legacy, HttpStatusCode.Conflict));
             Assert.Equal(1, await WithDbAsync(db => db.CapturedEvidence.CountAsync(e => e.KycSessionId == state.Id)));
         }

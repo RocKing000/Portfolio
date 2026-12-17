@@ -1,4 +1,5 @@
 using Kyc.API.DTOs;
+using Kyc.API.Middleware;
 using Kyc.API.Models;
 using Kyc.API.Services;
 using Kyc.API.Services.Ocr;
@@ -10,7 +11,8 @@ namespace Kyc.API.Controllers;
 
 /// <summary>Monitoring and audit endpoints for administrators and KYC operators.</summary>
 [Route("api/admin")]
-[Authorize(Roles = Roles.AdminOrOperator)]
+[Authorize(Roles = Roles.AnyStaff)]
+[ApproverScoped]
 [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
 [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
 public sealed class AdminController(IAdminService admin, IDocumentOcrService ocr, ExpiredEvidenceService expiredEvidence,
@@ -54,11 +56,13 @@ public sealed class AdminController(IAdminService admin, IDocumentOcrService ocr
         Ok(await admin.GetSessionsAsync(status, search, page, pageSize, ct));
 
     [HttpGet("sessions/{id:guid}")]
+    [ApproverAccess]
     public async Task<ActionResult<AdminSessionDetailDto>> Session(Guid id, CancellationToken ct) =>
         Ok(await admin.GetSessionAsync(id, User.IsInRole(Roles.Administrator), ct));
 
     /// <summary>All OCR results of a session (every attempt), primary identifiers masked.</summary>
     [HttpGet("sessions/{id:guid}/ocr")]
+    [ApproverAccess]
     public async Task<ActionResult<List<OcrResultDto>>> Ocr(Guid id, CancellationToken ct)
     {
         _ = await admin.GetSessionAsync(id, false, ct); // 404 for unknown sessions
@@ -84,6 +88,7 @@ public sealed class AdminController(IAdminService admin, IDocumentOcrService ocr
 
     /// <summary>Recognised text of one analysis with identification numbers masked. Audited; never cached.</summary>
     [HttpGet("sessions/{id:guid}/ocr/{resultId:guid}/text")]
+    [ApproverAccess]
     public async Task<ActionResult<OcrTextDto>> Text(Guid id, Guid resultId, CancellationToken ct)
     {
         var text = await ocr.GetTextAsync(id, resultId, Actor, ct);
@@ -119,6 +124,7 @@ public sealed class AdminController(IAdminService admin, IDocumentOcrService ocr
     /// every access (and every refused access) is audited. Deleted images return 410.
     /// </summary>
     [HttpGet("sessions/{id:guid}/evidence/{evidenceId:guid}")]
+    [ApproverAccess]
     [Produces("image/jpeg", "image/png")]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status410Gone)]
     public async Task<IActionResult> Evidence(Guid id, Guid evidenceId, CancellationToken ct)

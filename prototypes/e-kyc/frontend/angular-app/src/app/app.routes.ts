@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
-import { ROLE_ADMINISTRATOR } from './core/auth/auth.store';
+import { ROLE_ADMINISTRATOR, ROLE_OPERATOR } from './core/auth/auth.store';
 import { authGuard } from './core/auth/auth.guard';
+
+/** Pages an approver-only account does not have; it is sent to the review queue. */
+const staffOnly = { canActivate: [authGuard], data: { roles: [ROLE_ADMINISTRATOR, ROLE_OPERATOR] } };
 
 export const routes: Routes = [
   {
@@ -18,11 +21,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/admin/admin-layout.component').then((m) => m.AdminLayoutComponent),
     children: [
-      { path: '', title: 'E-KYC · Dashboard', loadComponent: () => import('./features/admin/admin-dashboard.page').then((m) => m.AdminDashboardPage) },
-      { path: 'sessions', title: 'E-KYC · Sessions', loadComponent: () => import('./features/admin/admin-sessions.page').then((m) => m.AdminSessionsPage) },
+      { path: '', title: 'E-KYC · Dashboard', ...staffOnly, loadComponent: () => import('./features/admin/admin-dashboard.page').then((m) => m.AdminDashboardPage) },
+      { path: 'sessions', title: 'E-KYC · Sessions', ...staffOnly, loadComponent: () => import('./features/admin/admin-sessions.page').then((m) => m.AdminSessionsPage) },
       { path: 'reviews', title: 'E-KYC · Review queue', loadComponent: () => import('./features/admin/admin-review-queue.page').then((m) => m.AdminReviewQueuePage) },
       { path: 'sessions/:id', title: 'E-KYC · Session', loadComponent: () => import('./features/admin/admin-session-detail.page').then((m) => m.AdminSessionDetailPage) },
-      { path: 'workflows', title: 'E-KYC · Workflow', loadComponent: () => import('./features/admin/admin-workflow.page').then((m) => m.AdminWorkflowPage) },
+      { path: 'workflows', title: 'E-KYC · Workflow', ...staffOnly, loadComponent: () => import('./features/admin/admin-workflow.page').then((m) => m.AdminWorkflowPage) },
       {
         path: 'audit',
         title: 'E-KYC · Audit',

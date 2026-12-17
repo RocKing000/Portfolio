@@ -5,10 +5,11 @@ import { firstValueFrom } from 'rxjs';
 import { AdminApiService } from '../../core/api/api.services';
 import { ApiError, Dashboard } from '../../core/models/api.models';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
+import { PendingOriginalsComponent } from './pending-originals.component';
 
 @Component({
   selector: 'app-admin-dashboard-page',
-  imports: [RouterLink, DatePipe, StatusBadgeComponent],
+  imports: [RouterLink, DatePipe, StatusBadgeComponent, PendingOriginalsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="page-head">
@@ -33,6 +34,8 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
         </section>
       }
       @if (d.purgePending) { <p class="muted" data-testid="purge-pending">{{ d.purgePending }} case(s) waiting for deletion after a final decision.</p> }
+
+      <app-pending-originals />
 
       <div class="cols">
         <section class="card">

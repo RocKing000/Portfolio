@@ -96,6 +96,43 @@ def admin(client):
     return {"Authorization": f"Bearer {r.json()['accessToken']}"}
 
 
+EXCEPTION_RATIONALE = "No approved method can verify this case, so both images were examined side by side and they agree"
+
+
+@pytest.fixture(scope="module")
+def approver(client):
+    """The independent second approver (decision D14), created on the host (docs/programme/SECOND_APPROVAL.md)."""
+    user, pwd = os.environ.get("EKYC_APPROVER_USER"), os.environ.get("EKYC_APPROVER_PASSWORD")
+    if not (user and pwd):
+        pytest.skip("independent approver credentials are not set (EKYC_APPROVER_USER, EKYC_APPROVER_PASSWORD)")
+    r = client.post("/api/auth/login", json={"userName": user, "password": pwd})
+    assert r.status_code == 200, r.text
+    return {"Authorization": f"Bearer {r.json()['accessToken']}"}
+
+
+def _approve_by_exception(client, admin, approver, sid):
+    """Decision D4: nothing passes on its own, so an approval is an exception that a second, independent person grants."""
+    requested = _act(client, admin, sid, "REQUEST_EXCEPTION", EXCEPTION_RATIONALE)
+    assert requested.status_code == 200, requested.text
+    refs = [e["id"] for e in client.get(f"/api/admin/sessions/{sid}", headers=admin).json().get("evidence", []) if e["isCurrent"] and not e["deletedAt"]]
+    return client.post(f"/api/reviews/{sid}/actions", headers=approver,
+                       json={"action": "APPROVE_EXCEPTION", "comment": "Both images were examined and the request is justified", "evidenceRefs": refs})
+
+
+@pytest.fixture(scope="module", autouse=True)
+def single_document_default(client, admin):
+    """This script drives the single-document station path (legacy compatibility set, decision D6): it needs STANDARD_KYC as the
+    default for its length and puts the installation's own default back afterwards."""
+    definitions = client.get("/api/workflows/definitions", headers=admin).json()
+    previous = next((d for d in definitions if d["isDefault"]), None)
+    legacy = next(d for d in definitions if d["code"] == "STANDARD_KYC")
+    if previous is None or previous["id"] != legacy["id"]:
+        assert client.post(f"/api/workflows/definitions/{legacy['id']}/default", headers=admin).status_code == 200
+    yield
+    if previous is not None and previous["id"] != legacy["id"]:
+        client.post(f"/api/workflows/definitions/{previous['id']}/default", headers=admin)
+
+
 def _new_session(client):
     r = client.post("/api/kyc/sessions")
     assert r.status_code == 201, r.text
@@ -269,6 +306,11 @@ def _review_session(client):
 
 
 def _act(client, admin, sid, action, comment, **extra):
+    # Decision D4: a decision names the current images it rests on, and a rejection or exception states a reason category.
+    detail = client.get(f"/api/admin/sessions/{sid}", headers=admin).json()
+    extra.setdefault("evidenceRefs", [e["id"] for e in detail.get("evidence", []) if e["isCurrent"] and not e["deletedAt"]])
+    if action in ("REJECT", "REQUEST_EXCEPTION"):
+        extra.setdefault("reasonCategory", "DOCUMENT_MISMATCH" if action == "REJECT" else "POLICY_EXCEPTION")
     return client.post(f"/api/reviews/{sid}/actions", headers=admin, json={"action": action, "comment": comment, **extra})
 
 
@@ -283,7 +325,7 @@ def _clean_session(client):
     return state, h, front
 
 
-def test_review_queue_approve_only_with_a_comment(client, admin):
+def test_review_queue_approve_only_with_a_comment(client, admin, approver):
     state, h = _review_session(client)
     sid = state["id"]
 
@@ -303,19 +345,22 @@ def test_review_queue_approve_only_with_a_comment(client, admin):
              recaptureTarget="SELFIE", applicantMessage="Please retake your selfie facing a window")
     assert r.status_code == 409 and r.json()["code"] == "REQUEST_INFO_DISABLED", r.text
 
+    # An ordinary approval is refused on purpose (decision D4): nothing in this case has passed an approved check.
     r = _act(client, admin, sid, "APPROVE", "Reviewed the document images; approving the demo case")
+    assert r.status_code == 409 and r.json()["code"] == "EXCEPTION_REQUIRED", r.text
+    r = _approve_by_exception(client, admin, approver, sid)
     assert r.status_code == 200, r.text
     result = client.get(f"/api/kyc/sessions/{sid}/result", headers=h).json()
     assert result["outcome"] == "REVIEW_APPROVED" and result["reviewStatus"] == "APPROVED"
     assert result["isDemo"] and "NOT an identity verification" in result["disclaimer"]
 
     history = client.get(f"/api/reviews/{sid}", headers=admin).json()
-    assert [(x["action"], x["round"]) for x in history] == [("APPROVE", 1)]
+    assert [(x["action"], x["round"]) for x in history] == [("REQUEST_EXCEPTION", 1), ("APPROVE_EXCEPTION", 1)]
     events = [e["eventType"] for e in client.get(f"/api/kyc/sessions/{sid}/events", headers=h).json()]
     assert "REVIEW_APPROVED" in events
 
     # A decided review cannot be decided again.
-    r = _act(client, admin, sid, "REJECT", "too late")
+    r = _act(client, admin, sid, "REJECT", "This review was decided earlier, so a second decision must be refused")
     assert r.status_code == 409
 
 
@@ -323,7 +368,8 @@ def test_review_reject_and_audit(client, admin):
     state, _ = _review_session(client)
     sid = state["id"]
     assert _act(client, admin, sid, "COMMENT", "Looking at the document first").status_code == 200
-    assert _act(client, admin, sid, "REJECT", "Selfie never usable").status_code == 200
+    # A rejection states a real reason, not three words (decision D4).
+    assert _act(client, admin, sid, "REJECT", "The selfie was too dark to compare on every attempt, so no comparison was possible").status_code == 200
     detail = client.get(f"/api/admin/sessions/{sid}", headers=admin).json()
     assert detail["state"]["status"] == "FAILED" and detail["state"]["outcome"] == "REVIEW_REJECTED"
     assert [x["action"] for x in detail["reviewHistory"]] == ["COMMENT", "REJECT"]
@@ -573,7 +619,7 @@ def _case_in_review(client):
 
 
 @pytest.mark.parametrize("decision", ["APPROVE", "REJECT"])
-def test_full_text_is_kept_while_pending_and_purged_on_the_final_decision(client, admin, decision):
+def test_full_text_is_kept_while_pending_and_purged_on_the_final_decision(client, admin, decision, request):
     sid, h = _case_in_review(client)
     ocr = client.get(f"/api/admin/sessions/{sid}/ocr", headers=admin).json()[0]
     assert ocr["registryVersion"] and ocr["hasText"] is True and ocr["canUnmaskText"] is True
@@ -590,16 +636,22 @@ def test_full_text_is_kept_while_pending_and_purged_on_the_final_decision(client
     full = client.post(f"{url}/unmask", headers=admin, json={"reason": "Integration test: compare with the page image"})
     assert full.status_code == 200 and full.json()["unmasked"] is True and FULL_IDS["PASSPORT"] in _compact(full.text)
 
-    r = _act(client, admin, sid, decision, f"Integration test: {decision.lower()} with a comment")
+    if decision == "APPROVE":
+        r = _approve_by_exception(client, admin, request.getfixturevalue("approver"), sid)
+    else:
+        r = _act(client, admin, sid, decision, "Integration test: the selfie could not be used, so the case is rejected with a stated reason")
     assert r.status_code == 200, r.text
     # Raw images and unmasked text are gone; masked text, readings and history stay.
     detail = client.get(f"/api/admin/sessions/{sid}", headers=admin).json()
     assert detail["evidence"] and all(e["deletedAt"] for e in detail["evidence"])
     after = client.get(f"/api/admin/sessions/{sid}/ocr", headers=admin).json()[0]
-    assert after["canUnmaskText"] is False and after["hasText"] is True
-    assert [(f["name"], f["status"], f["value"], f["maskedValue"]) for f in after["fields"]] == \
-        [(f["name"], f["status"], f["value"], f["maskedValue"]) for f in ocr["fields"]]
-    assert client.post(f"{url}/unmask", headers=admin, json={"reason": "Integration test: must be gone"}).status_code == 410
-    assert client.get(url, headers=admin).json()["unmaskedPurgedAt"]
+    # Decision D1: the readings' values and the kept masked text go too; the structured outcome of each field stays.
+    assert after["canUnmaskText"] is False and after["hasText"] is False
+    assert [(f["name"], f["status"]) for f in after["fields"]] == [(f["name"], f["status"]) for f in ocr["fields"]]
+    assert all(f["value"] is None and f["maskedValue"] is None for f in after["fields"] if f["name"] != "mrzStatus")
+    # The text is gone altogether (decision D1): there is nothing left to unmask, and nothing to read.
+    assert client.post(f"{url}/unmask", headers=admin, json={"reason": "Integration test: must be gone"}).status_code in (404, 410)
+    again = client.get(url, headers=admin)
+    assert again.status_code == 404 or again.json()["unmaskedPurgedAt"]
     audit = client.get("/api/admin/audit-logs?pageSize=200", headers=admin).text
     assert "OCR_TEXT_PURGED" in audit and FULL_IDS["PASSPORT"] not in _compact(audit)

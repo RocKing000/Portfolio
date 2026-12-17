@@ -20,8 +20,12 @@ public static class FaceMatchPolicy
             return found.Issues.Count > 0
                 ? new(PortraitStatus.POOR_QUALITY, FaceMatchReasons.PortraitQualityLow, found.PageIndex)
                 : new(PortraitStatus.FOUND, FaceMatchReasons.PortraitFound, found.PageIndex);
-        return r.Pages.Any(p => p.Issues.Contains("MULTIPLE_FACES"))
-            ? new(PortraitStatus.MULTIPLE_FACES, FaceMatchReasons.MultiplePortraitFaces, null)
+        if (r.Pages.Any(p => p.Issues.Contains("MULTIPLE_FACES")))
+            return new(PortraitStatus.MULTIPLE_FACES, FaceMatchReasons.MultiplePortraitFaces, null);
+        // A face somewhere this document type does not carry one, or a page of the wrong shape: the layout is not one that is
+        // understood. It is never used in place of a portrait.
+        return r.Pages.Any(p => p.Issues.Contains("PORTRAIT_OUTSIDE_EXPECTED_REGION") || p.Issues.Contains("PAGE_NOT_LANDSCAPE"))
+            ? new(PortraitStatus.UNSUPPORTED_LAYOUT, FaceMatchReasons.PortraitLayoutUnsupported, null)
             : new(PortraitStatus.NOT_FOUND, FaceMatchReasons.PortraitNotFound, null);
     }
 

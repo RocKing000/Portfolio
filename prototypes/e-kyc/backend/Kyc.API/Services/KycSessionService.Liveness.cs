@@ -26,6 +26,8 @@ public sealed partial class KycSessionService
             // The order of actions is not written to the (applicant-visible) event log.
             runtime.RecordActivity(KycEventType.LIVENESS_CHALLENGE_ISSUED, "Liveness challenge issued",
                 new { attempt = attempt.AttemptNumber, actions = progress.Actions.Count });
+        // Starting is checked against the session as it was read: a request overtaken by completion or expiry adds nothing.
+        sessions.TouchSession(session);
         await SaveAsync(session, runtime, ct);
         return new(liveness.ToStream(attempt, progress, StreamStates.ChallengePending, null), null);
     }
@@ -67,6 +69,7 @@ public sealed partial class KycSessionService
         var hash = Convert.ToHexString(SHA256.HashData(image.Content));
         if (hash == progress.LastHash && (now - progress.StepStartedAt).TotalSeconds <= o.StreamStepSeconds)
         {
+            attempt.InjectionSignals = "DUPLICATE_FRAME";
             await liveness.SaveProgressAsync(attempt, progress, ct);
             return new(liveness.ToStream(attempt, progress, StreamStates.ChallengePending, null), null);
         }
@@ -172,9 +175,7 @@ public sealed partial class KycSessionService
         attempt.ProgressJson = JsonSerializer.Serialize(progress, Json);
         attempt.FrameCount = progress.Frames;
         // One unit of work: if the evidence cannot be stored the attempt stays open and the next good frame captures again.
-        var evidenceId = await StoreAndProcessAsync(session, runtime, EvidenceType.SELFIE, image, ct, () => liveness.Finalise(attempt, decision, null));
-        attempt.EvidenceId = evidenceId;
-        await sessions.SaveChangesAsync(ct);
+        await StoreAndProcessAsync(session, runtime, EvidenceType.SELFIE, image, ct, id => liveness.Finalise(attempt, decision, id));
 
         var state = decision.Outcome == LivenessOutcome.LIVE_CONFIRMED ? StreamStates.Captured : StreamStates.Inconclusive;
         return new(liveness.ToStream(attempt, progress, state, null, decision), State(session, runtime));

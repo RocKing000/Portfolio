@@ -73,4 +73,16 @@ describe('CameraWorkspaceComponent: liveness accessibility', () => {
     expect(document.activeElement).toBe(t.byId('liveness-assist'));
     (t.fixture.nativeElement as HTMLElement).remove();
   });
+
+  it('shows the sentence of this attempt and says that no sound is recorded', () => {
+    const t = setUp();
+    expect(t.byId('liveness-read-aloud')).toBeNull();
+
+    t.view.set({ instruction: 'Blink.', completedActions: 0, totalActions: 2, readAloud: 'Seven blue kites drift above the quiet market.' });
+    t.fixture.detectChanges();
+    const shown = t.byId('liveness-read-aloud')!.textContent!;
+    expect(shown).toContain('Seven blue kites drift above the quiet market.');
+    expect(shown).toContain('No sound is recorded or checked');
+    (t.fixture.nativeElement as HTMLElement).remove();
+  });
 });

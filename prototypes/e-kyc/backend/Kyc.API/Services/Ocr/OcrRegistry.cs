@@ -10,7 +10,8 @@ public static class OcrRegistry
 {
     private const string Resource = "ocr-field-registry.v1.json";
 
-    public sealed record Field(string Name, string Label, string Sensitivity, string CanonicalKey, string? Side);
+    public sealed record Field(string Name, string Label, string Sensitivity, string CanonicalKey, string? Side,
+        bool Required, string Validator, string? RequiredGroup, bool Derived);
 
     public sealed record Document(string Id, string DisplayName, string PrimaryIdentifier, string UncertaintyPolicy, bool FullText,
         IReadOnlyList<Field> Fields);
@@ -41,7 +42,10 @@ public static class OcrRegistry
                 v.GetProperty("fields").EnumerateArray().Select(f => new Field(f.GetProperty("name").GetString()!,
                     f.GetProperty("label").GetString()!, f.GetProperty("sensitivity").GetString()!,
                     f.GetProperty("canonicalKey").GetString()!,
-                    f.TryGetProperty("side", out var s) ? s.GetString() : null)).ToList());
+                    f.TryGetProperty("side", out var s) ? s.GetString() : null,
+                    f.TryGetProperty("required", out var r) && r.GetBoolean(), f.GetProperty("validator").GetString()!,
+                    f.TryGetProperty("requiredGroup", out var g) ? g.GetString() : null,
+                    f.TryGetProperty("derived", out var x) && x.GetBoolean())).ToList());
         });
         return (root.GetProperty("registryVersion").GetString()!, documents);
     }

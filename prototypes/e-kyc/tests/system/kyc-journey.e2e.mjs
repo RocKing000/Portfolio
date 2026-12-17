@@ -343,21 +343,18 @@ try {
     await page.screenshot({ path: join(artifacts, '11-review-text.png'), fullPage: true });
   });
 
-  await step('Reviewer approves with a comment; images and unmasked text are purged; applicant sees the outcome', async () => {
+  // Owner decision D4 / the approval gate: this case cannot be approved by an ordinary decision (its checks are simulated or
+  // unavailable), only as an exception with a second approver. The second-approval flow is covered by second-approval.e2e.mjs.
+  await step('Reviewer cannot approve this case by an ordinary decision; nothing is approved or purged; the applicant is not told it is approved', async () => {
     await page.click('[data-testid="review-approve"]');
-    assert.equal(await page.locator('[data-testid="review-history"] li[data-action="APPROVE"]').count(), 0, 'a comment is required');
+    assert.equal(await page.locator('[data-testid="review-history"] li[data-action="APPROVE"]').count(), 0, 'no approval without a comment');
     await page.fill('[data-testid="review-comment"]', 'Document read and reviewed; approving (demo).');
     await page.click('[data-testid="review-approve"]');
-    await page.locator('[data-testid="review-history"] li[data-action="APPROVE"]').waitFor();
-    assert.equal(await page.locator('[data-testid="review-approve"]').count(), 0, 'no second decision possible');
-    await page.locator('[data-testid="evidence-deleted"]').first().waitFor({ timeout: 15000 });
-    assert.equal(await page.locator('[data-testid="evidence-deleted"]').count(), await page.locator('figure').count(), 'every image purged');
-    await page.locator('[data-testid="ocr-text-unmask"]').waitFor({ state: 'detached', timeout: 10000 });
-    await page.locator('[data-testid="ocr-documents"] tr[data-status="USABLE"]').first().waitFor(); // readings kept
-    await page.screenshot({ path: join(artifacts, '13-review-approved.png'), fullPage: true });
-    await applicant.locator('[data-testid="result-panel"]', { hasText: 'Approved by a reviewer (demo)' }).waitFor({ timeout: 25000 });
-    assert.match(await applicant.locator('[data-testid="result-panel"]').innerText(), /DEMO/);
-    await applicant.screenshot({ path: join(artifacts, '14-applicant-approved.png'), fullPage: true });
+    await page.waitForTimeout(3000);
+    assert.equal(await page.locator('[data-testid="review-history"] li[data-action="APPROVE"]').count(), 0, 'an ordinary approval must be refused');
+    assert.equal(await page.locator('[data-testid="evidence-deleted"]').count(), 0, 'no image purged by a refused decision');
+    await page.screenshot({ path: join(artifacts, '13-review-approve-refused.png'), fullPage: true });
+    assert.equal(await applicant.locator('[data-testid="result-panel"]', { hasText: 'Approved by a reviewer' }).count(), 0);
     await applicant.context().close();
   });
 
@@ -494,11 +491,14 @@ try {
     await open(ocrRefs.AADHAAR);
     assert.equal(await page.locator('[data-testid="unmask-open"]').count(), 0, 'Aadhaar is never unmaskable');
 
-    // A person decides first: nothing is approved automatically.
+    // A person decides first: nothing is approved automatically, and an ordinary approval is not available for this demo case
+    // (D4), so the decision here is a proper rejection: a reason category, the images examined and an explanation.
     await open(ocrRefs.PAN);
-    await page.fill('[data-testid="review-comment"]', 'Document read and reviewed; approving (demo).');
-    await page.click('[data-testid="review-approve"]');
-    await page.locator('[data-testid="review-history"] li[data-action="APPROVE"]').waitFor();
+    await page.selectOption('[data-testid="review-reason"]', 'BIOMETRIC');
+    for (const box of await page.locator('[data-testid="review-evidence"] input[type=checkbox]').all()) await box.check();
+    await page.fill('[data-testid="review-comment"]', 'Face match and liveness were simulated in this demo build, so identity could not be established.');
+    await page.click('[data-testid="review-reject"]');
+    await page.locator('[data-testid="review-history"] li[data-action="REJECT"]').waitFor();
     await open(ocrRefs.PAN);
     assert.equal(await page.locator('[data-testid="unmask-open"]').count(), 0, 'a finally decided case has no full number left to reveal');
 

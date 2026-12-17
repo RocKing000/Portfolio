@@ -11,7 +11,7 @@ export const authGuard: CanActivateFn = (route, state) => {
   }
   const roles = route.data?.['roles'] as string[] | undefined;
   if (roles?.length && !roles.some((r) => auth.hasRole(r))) {
-    return router.createUrlTree(['/admin']);
+    return router.createUrlTree([auth.isApproverOnly() ? '/admin/reviews' : '/admin']);
   }
   return true;
 };

@@ -79,6 +79,199 @@ namespace Kyc.API.Data.Migrations
                     b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
                 });
 
+            modelBuilder.Entity("Kyc.API.Entities.AssessmentRecord", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTimeOffset>("AssessedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("AssessmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AttemptId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ConfigurationVersion")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("ContractVersion")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("CorrelationId")
+                        .HasMaxLength(96)
+                        .HasColumnType("nvarchar(96)");
+
+                    b.Property<string>("DocumentKind")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("EvidenceRefsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Explanation")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("FieldKey")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("InputsJson")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("KycSessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Mandatory")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MethodId")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("PageKey")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("PolicyVersion")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTimeOffset?>("ProcessedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ProviderRefJson")
+                        .HasMaxLength(512)
+                        .HasColumnType("nvarchar(512)");
+
+                    b.Property<string>("ReasonCategory")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("ReasonCode")
+                        .IsRequired()
+                        .HasMaxLength(96)
+                        .HasColumnType("nvarchar(96)");
+
+                    b.Property<string>("RequirementKey")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<int>("Revision")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RuleVersion")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("SubjectKey")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssessmentId")
+                        .IsUnique();
+
+                    b.HasIndex("KycSessionId", "SubjectKey", "Revision")
+                        .IsUnique();
+
+                    b.ToTable("AssessmentRecords", null, t =>
+                        {
+                            t.HasTrigger("TR_AssessmentRecords_AppendOnly");
+                        });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+                });
+
+            modelBuilder.Entity("Kyc.API.Entities.CaptureRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("EvidenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<Guid>("KycSessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Operation")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("RequestHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("ResponseJson")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<int>("ResponseStatus")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("RouteSelectionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KycSessionId", "IdempotencyKey")
+                        .IsUnique()
+                        .HasDatabaseName("IX_CaptureRequests_SessionKey");
+
+                    b.ToTable("CaptureRequests", null, t =>
+                        {
+                            t.HasTrigger("TR_CaptureRequests_AppendOnly");
+                        });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+                });
+
             modelBuilder.Entity("Kyc.API.Entities.CapturedEvidence", b =>
                 {
                     b.Property<Guid>("Id")
@@ -112,6 +305,9 @@ namespace Kyc.API.Data.Migrations
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)");
 
+                    b.Property<Guid?>("IdentificationAttemptId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<bool>("IsCurrent")
                         .HasColumnType("bit");
 
@@ -121,6 +317,9 @@ namespace Kyc.API.Data.Migrations
                     b.Property<string>("RequirementKey")
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
+
+                    b.Property<Guid?>("RouteSelectionId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Sha256")
                         .IsRequired()
@@ -142,6 +341,10 @@ namespace Kyc.API.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("DeletedAt");
+
+                    b.HasIndex("IdentificationAttemptId");
+
+                    b.HasIndex("RouteSelectionId");
 
                     b.HasIndex("KycSessionId", "EvidenceType", "IsCurrent");
 
@@ -247,6 +450,9 @@ namespace Kyc.API.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("ExceptionId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Explanation")
                         .IsRequired()
                         .HasMaxLength(2000)
@@ -314,6 +520,141 @@ namespace Kyc.API.Data.Migrations
                     b.ToTable("DecisionEvents", null, t =>
                         {
                             t.HasTrigger("TR_DecisionEvents_AppendOnly");
+                        });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+                });
+
+            modelBuilder.Entity("Kyc.API.Entities.DocumentIdentificationAttempt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AttemptSeq")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CatalogueVersion")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<decimal?>("Confidence")
+                        .HasPrecision(5, 4)
+                        .HasColumnType("decimal(5,4)");
+
+                    b.Property<Guid?>("ContextSelectionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DocumentType")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<Guid>("EvidenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EvidenceSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("KycSessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Operation")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("Outcome")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("PageRole")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<bool>("PolicyCalibrated")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PolicyVersion")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("Provider")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("RequestBodySha256")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("RequestNonce")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("RequirementKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("ResponseMac")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("RoleBasis")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("RouteCatalogueHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("RouteCatalogueVersion")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("RuleSetVersion")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("SnapshotHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("TechnicalFailure")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("TypeBasis")
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EvidenceId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_DocumentIdentificationAttempts_OneCompleted")
+                        .HasFilter("[IsCompleted] = 1");
+
+                    b.HasIndex("EvidenceId", "AttemptSeq")
+                        .IsUnique();
+
+                    b.HasIndex("KycSessionId", "RequirementKey", "CreatedAt");
+
+                    b.ToTable("DocumentIdentificationAttempts", null, t =>
+                        {
+                            t.HasTrigger("TR_DocumentIdentificationAttempts_AppendOnly");
+
+                            t.HasCheckConstraint("CK_DocumentIdentificationAttempts_Kind", "([IsCompleted] = 1 AND [Outcome] IS NOT NULL AND [TechnicalFailure] IS NULL) OR ([IsCompleted] = 0 AND [Outcome] IS NULL AND [TechnicalFailure] IS NOT NULL)");
                         });
 
                     b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
@@ -490,6 +831,9 @@ namespace Kyc.API.Data.Migrations
                     b.Property<Guid>("FrontEvidenceId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("IdentificationAttemptId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<bool>("IsCurrent")
                         .HasColumnType("bit");
 
@@ -547,6 +891,9 @@ namespace Kyc.API.Data.Migrations
                         .HasMaxLength(1024)
                         .HasColumnType("nvarchar(1024)");
 
+                    b.Property<Guid?>("RouteSelectionId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("SchemaVersion")
                         .IsRequired()
                         .HasMaxLength(32)
@@ -560,6 +907,10 @@ namespace Kyc.API.Data.Migrations
                         .HasColumnType("nvarchar(1024)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IdentificationAttemptId");
+
+                    b.HasIndex("RouteSelectionId");
 
                     b.HasIndex("KycSessionId", "IsCurrent");
 
@@ -638,6 +989,14 @@ namespace Kyc.API.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ConfigurationVersion")
+                        .HasMaxLength(48)
+                        .HasColumnType("nvarchar(48)");
+
+                    b.Property<string>("CorrelationId")
+                        .HasMaxLength(96)
+                        .HasColumnType("nvarchar(96)");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -662,6 +1021,11 @@ namespace Kyc.API.Data.Migrations
                     b.Property<Guid>("KycSessionId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("PageEvidenceRefs")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<Guid?>("PortraitEvidenceId")
                         .HasColumnType("uniqueidentifier");
 
@@ -669,9 +1033,17 @@ namespace Kyc.API.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
 
+                    b.Property<string>("QualityCodes")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<string>("ReasonCode")
                         .HasMaxLength(48)
                         .HasColumnType("nvarchar(48)");
+
+                    b.Property<string>("Region")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
 
                     b.Property<string>("SourceKey")
                         .IsRequired()
@@ -688,6 +1060,75 @@ namespace Kyc.API.Data.Migrations
                     b.HasIndex("KycSessionId", "SourceKey");
 
                     b.ToTable("DocumentPortraits");
+                });
+
+            modelBuilder.Entity("Kyc.API.Entities.DocumentRouteSelection", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<Guid>("IdentificationAttemptId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("KycSessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Operation")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<int?>("PrevSeq")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PrimaryEvidenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("RequirementKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<int>("Seq")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("SupersedesSelectionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("KycSessionId", "RequirementKey", "Seq");
+
+                    b.HasIndex("IdentificationAttemptId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_DocumentRouteSelections_OnePerAttempt");
+
+                    b.HasIndex("PrimaryEvidenceId");
+
+                    b.HasIndex("KycSessionId", "RequirementKey", "SupersedesSelectionId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_DocumentRouteSelections_OneSuccessor")
+                        .HasFilter("[SupersedesSelectionId] IS NOT NULL");
+
+                    b.HasIndex("KycSessionId", "RequirementKey", "SupersedesSelectionId", "PrevSeq");
+
+                    b.ToTable("DocumentRouteSelections", null, t =>
+                        {
+                            t.HasTrigger("TR_DocumentRouteSelections_AppendOnly");
+
+                            t.HasCheckConstraint("CK_DocumentRouteSelections_Chain", "([Seq] = 1 AND [PrevSeq] IS NULL AND [SupersedesSelectionId] IS NULL) OR ([Seq] > 1 AND [PrevSeq] = [Seq] - 1 AND [SupersedesSelectionId] IS NOT NULL)");
+                        });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
                 });
 
             modelBuilder.Entity("Kyc.API.Entities.ExpiredEvidencePurge", b =>
@@ -1236,6 +1677,10 @@ namespace Kyc.API.Data.Migrations
                     b.Property<int>("FrameCount")
                         .HasColumnType("int");
 
+                    b.Property<string>("InjectionSignals")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
                     b.Property<DateTimeOffset>("IssuedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -1260,6 +1705,9 @@ namespace Kyc.API.Data.Migrations
                     b.Property<double?>("PadScore")
                         .HasColumnType("float");
 
+                    b.Property<bool>("PadSimulated")
+                        .HasColumnType("bit");
+
                     b.Property<string>("PadThresholdVersion")
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
@@ -1282,6 +1730,10 @@ namespace Kyc.API.Data.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
+
+                    b.Property<string>("SpokenSentence")
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
 
                     b.Property<string>("State")
                         .IsRequired()
@@ -1495,6 +1947,9 @@ namespace Kyc.API.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
 
+                    b.Property<Guid?>("RouteSelectionId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("SideKey")
                         .IsRequired()
                         .HasMaxLength(32)
@@ -1511,6 +1966,8 @@ namespace Kyc.API.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CurrentEvidenceId");
+
+                    b.HasIndex("RouteSelectionId");
 
                     b.HasIndex("KycSessionId", "RequirementKey", "SideKey")
                         .IsUnique();
@@ -1756,6 +2213,10 @@ namespace Kyc.API.Data.Migrations
                         .HasMaxLength(512)
                         .HasColumnType("nvarchar(512)");
 
+                    b.Property<string>("PersonReference")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
                     b.Property<string>("SecurityStamp")
                         .IsRequired()
                         .HasMaxLength(64)
@@ -1773,6 +2234,8 @@ namespace Kyc.API.Data.Migrations
 
                     b.HasIndex("NormalizedUserName")
                         .IsUnique();
+
+                    b.HasIndex("PersonReference");
 
                     b.ToTable("Users");
                 });
@@ -2301,6 +2764,10 @@ namespace Kyc.API.Data.Migrations
                     b.Property<Guid?>("BasedOnVersionId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("CompatibilityContract")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -2316,6 +2783,10 @@ namespace Kyc.API.Data.Migrations
 
                     b.Property<Guid?>("PublishedByUserId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("RoutingMode")
+                        .HasMaxLength(24)
+                        .HasColumnType("nvarchar(24)");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -2344,13 +2815,43 @@ namespace Kyc.API.Data.Migrations
                     b.ToTable("WorkflowVersions");
                 });
 
+            modelBuilder.Entity("Kyc.API.Entities.AssessmentRecord", b =>
+                {
+                    b.HasOne("Kyc.API.Entities.KycSession", "KycSession")
+                        .WithMany()
+                        .HasForeignKey("KycSessionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("KycSession");
+                });
+
+            modelBuilder.Entity("Kyc.API.Entities.CaptureRequest", b =>
+                {
+                    b.HasOne("Kyc.API.Entities.KycSession", null)
+                        .WithMany()
+                        .HasForeignKey("KycSessionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Kyc.API.Entities.CapturedEvidence", b =>
                 {
+                    b.HasOne("Kyc.API.Entities.DocumentIdentificationAttempt", null)
+                        .WithMany()
+                        .HasForeignKey("IdentificationAttemptId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Kyc.API.Entities.KycSession", "KycSession")
                         .WithMany("Evidence")
                         .HasForeignKey("KycSessionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Kyc.API.Entities.DocumentRouteSelection", null)
+                        .WithMany()
+                        .HasForeignKey("RouteSelectionId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("KycSession");
                 });
@@ -2377,6 +2878,21 @@ namespace Kyc.API.Data.Migrations
                     b.Navigation("KycSession");
                 });
 
+            modelBuilder.Entity("Kyc.API.Entities.DocumentIdentificationAttempt", b =>
+                {
+                    b.HasOne("Kyc.API.Entities.CapturedEvidence", null)
+                        .WithMany()
+                        .HasForeignKey("EvidenceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Kyc.API.Entities.KycSession", null)
+                        .WithMany()
+                        .HasForeignKey("KycSessionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Kyc.API.Entities.DocumentOcrField", b =>
                 {
                     b.HasOne("Kyc.API.Entities.DocumentOcrResult", "DocumentOcrResult")
@@ -2390,11 +2906,21 @@ namespace Kyc.API.Data.Migrations
 
             modelBuilder.Entity("Kyc.API.Entities.DocumentOcrResult", b =>
                 {
+                    b.HasOne("Kyc.API.Entities.DocumentIdentificationAttempt", null)
+                        .WithMany()
+                        .HasForeignKey("IdentificationAttemptId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Kyc.API.Entities.KycSession", "KycSession")
                         .WithMany()
                         .HasForeignKey("KycSessionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Kyc.API.Entities.DocumentRouteSelection", null)
+                        .WithMany()
+                        .HasForeignKey("RouteSelectionId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("KycSession");
                 });
@@ -2408,6 +2934,33 @@ namespace Kyc.API.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("DocumentOcrResult");
+                });
+
+            modelBuilder.Entity("Kyc.API.Entities.DocumentRouteSelection", b =>
+                {
+                    b.HasOne("Kyc.API.Entities.DocumentIdentificationAttempt", null)
+                        .WithMany()
+                        .HasForeignKey("IdentificationAttemptId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Kyc.API.Entities.KycSession", null)
+                        .WithMany()
+                        .HasForeignKey("KycSessionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Kyc.API.Entities.CapturedEvidence", null)
+                        .WithMany()
+                        .HasForeignKey("PrimaryEvidenceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Kyc.API.Entities.DocumentRouteSelection", null)
+                        .WithMany()
+                        .HasForeignKey("KycSessionId", "RequirementKey", "SupersedesSelectionId", "PrevSeq")
+                        .HasPrincipalKey("KycSessionId", "RequirementKey", "Id", "Seq")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Kyc.API.Entities.ExpiredEvidencePurge", b =>
@@ -2504,6 +3057,11 @@ namespace Kyc.API.Data.Migrations
                         .HasForeignKey("KycSessionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Kyc.API.Entities.DocumentRouteSelection", null)
+                        .WithMany()
+                        .HasForeignKey("RouteSelectionId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("KycSession");
                 });

@@ -5,12 +5,15 @@
     ekyc.ps1 start    -> setup (only what is missing), start the 3 services, wait for health, open browser
     ekyc.ps1 stop     -> stop ONLY the processes this launcher started (tracked in .local\run\pids.json)
     ekyc.ps1 status   -> show tracked processes and health
+    ekyc.ps1 staff .. -> staff accounts and second-approval authority on the local database (start once first), e.g.
+                         staff list | staff set-person admin EMP-001 | staff create-approver priya EMP-002 "Priya S"
 
   Nothing here uses fixed sleeps to decide readiness: every service is polled over HTTP until healthy
   (or its process dies / the timeout elapses, in which case the tail of its log is printed).
 #>
 param(
-  [Parameter(Position = 0)][ValidateSet('start', 'stop', 'status', 'setup')][string]$Command = 'start',
+  [Parameter(Position = 0)][ValidateSet('start', 'stop', 'status', 'setup', 'staff')][string]$Command = 'start',
+  [Parameter(Position = 1, ValueFromRemainingArguments = $true)][string[]]$StaffArgs = @(),
   [switch]$NoBrowser,
   [ValidateRange(1024, 65535)][int]$WebPort = 4200,         # Angular frontend (the URL you open)
   [ValidateRange(1024, 65535)][int]$ApiPort = 5080,         # ASP.NET Core API
@@ -320,6 +323,30 @@ function Add-ToMemoryJob([int]$procId) {
   return $false
 }
 
+# Where the database, images and keys are, unless a connection string is already set.
+function Set-DataEnvironment {
+  if ($UseLocalData) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $DataDir 'db'), (Join-Path $DataDir 'storage') | Out-Null
+    $mdf = Join-Path $DataDir "db\$DbName.mdf"
+    $env:ConnectionStrings__KycDatabase = "Server=(localdb)\$DbInstance;Database=$DbName;AttachDbFilename=$mdf;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+    $env:Storage__RootPath = Join-Path $DataDir 'storage'
+    $env:Storage__EncryptionKeyFile = Join-Path $DataDir 'evidence-encryption.key'
+    $env:Seed__CredentialsFile = Join-Path $DataDir 'credentials.txt'
+  }
+}
+
+# Runs the API's host command: no web server, no migration. It prints a new account's password once.
+function Invoke-Staff {
+  if (-not (Test-Path $ApiDll)) { Fail 'The API is not built yet. Run: launcher\ekyc.ps1 setup' }
+  if ($UseLocalData -and -not (Test-Path (Join-Path $DataDir "db\$DbName.mdf"))) { Fail 'No local database yet. Start the application once first.' }
+  if ($UseLocalData) { Invoke-Native { & sqllocaldb start $DbInstance 2>&1 | Out-Null } }
+  $env:ASPNETCORE_ENVIRONMENT = 'Development'
+  Set-DataEnvironment
+  Push-Location $ApiDir
+  try { & dotnet $ApiDll staff @StaffArgs | Where-Object { $_ -notmatch '^\{' }; $script:StaffExit = $LASTEXITCODE }
+  finally { Pop-Location }
+}
+
 function Invoke-Start {
   Write-Host ''
   Write-Host '  E-KYC Platform (Phase 2 - local OCR; face match, liveness and fraud checks are mock) - starting' -ForegroundColor White
@@ -367,14 +394,7 @@ function Invoke-Start {
   }
   $env:EKYC_SERVICE_KEY = ([System.IO.File]::ReadAllText($serviceKeyFile)).Trim()
   $env:Cors__AllowedOrigins__0 = "http://localhost:$WebPort"
-  if ($UseLocalData) {
-    New-Item -ItemType Directory -Force -Path (Join-Path $DataDir 'db'), (Join-Path $DataDir 'storage') | Out-Null
-    $mdf = Join-Path $DataDir "db\$DbName.mdf"
-    $env:ConnectionStrings__KycDatabase = "Server=(localdb)\$DbInstance;Database=$DbName;AttachDbFilename=$mdf;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
-    $env:Storage__RootPath = Join-Path $DataDir 'storage'
-    $env:Storage__EncryptionKeyFile = Join-Path $DataDir 'evidence-encryption.key'
-    $env:Seed__CredentialsFile = Join-Path $DataDir 'credentials.txt'
-  }
+  Set-DataEnvironment
   # Dev-server proxy for /api, /health and /swagger -> the API port (the committed proxy.conf.json is left untouched).
   $proxy = [ordered]@{}
   foreach ($p in '/api', '/health', '/swagger') { $proxy[$p] = [ordered]@{ target = "http://localhost:$ApiPort"; secure = $false; changeOrigin = $false; logLevel = 'warn' } }
@@ -444,6 +464,7 @@ try {
     'stop'   { Invoke-Stop }
     'status' { Invoke-Status }
     'setup'  { Invoke-Setup -Force }
+    'staff'  { Invoke-Staff; if ($StaffExit) { exit $StaffExit } }
   }
 } catch {
   Write-Log $_.Exception.Message 'ERROR'

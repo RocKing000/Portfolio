@@ -6,7 +6,7 @@ namespace Kyc.API.Contracts.V1;
 
 public static class ContractInfo
 {
-    public const string Version = "1.0.0-provisional";
+    public const string Version = "1.4.0-provisional";
     public const string ServiceKeyHeader = "X-EKYC-Service-Key";
     public const string ServiceKeyEnvironment = "EKYC_SERVICE_KEY";
     public const string SyntheticTestModeEnvironment = "EKYC_SYNTHETIC_TEST_MODE";
@@ -33,7 +33,7 @@ public enum CaseState { DRAFT, IN_PROGRESS, AWAITING_REVIEW, AWAITING_SECOND_APP
 public enum ActorType { APPLICANT, OPERATOR, REVIEWER, SECOND_APPROVER, ADMIN, SYSTEM }
 
 [JsonConverter(typeof(JsonStringEnumConverter<EventType>))]
-public enum EventType { CHECK_RECORDED, CHECK_CORRECTED, STATE_CHANGED, RECOMMENDATION, DECISION, EXCEPTION_REQUESTED, EXCEPTION_APPROVED, EXCEPTION_REFUSED, RETENTION_EXTENDED, EVIDENCE_DELETED }
+public enum EventType { CHECK_RECORDED, CHECK_CORRECTED, STATE_CHANGED, RECOMMENDATION, DECISION, EXCEPTION_REQUESTED, EXCEPTION_APPROVED, EXCEPTION_REFUSED, EXCEPTION_CANCELLED, RETENTION_EXTENDED, EVIDENCE_DELETED }
 
 [JsonConverter(typeof(JsonStringEnumConverter<ReasonCategory>))]
 public enum ReasonCategory { CAPTURE_QUALITY, DOCUMENT_MISMATCH, DATA_CONFLICT, EXPIRED_DOCUMENT, SECURITY_FEATURE, CRYPTOGRAPHIC, BIOMETRIC, SUSPECTED_ATTACK, PROVIDER_UNAVAILABLE, UNSUPPORTED_CASE, SERVICE_FAILURE, APPLICANT_INACTIVITY, POLICY_EXCEPTION }
@@ -43,6 +43,12 @@ public enum ArtifactClass { RAW_DOCUMENT_IMAGE, SELFIE, BIOMETRIC_FRAME, BIOMETR
 
 [JsonConverter(typeof(JsonStringEnumConverter<DeletionReason>))]
 public enum DeletionReason { FINAL_DECISION, PENDING_RETENTION_LIMIT }
+
+[JsonConverter(typeof(JsonStringEnumConverter<AssessmentType>))]
+public enum AssessmentType { CAPTURE_QUALITY, DOCUMENT_CLASSIFICATION, OCR_EXTRACTION, DOCUMENT_STRUCTURE, DOCUMENT_CRYPTOGRAPHIC, DOCUMENT_ISSUER, HUMAN_EXAMINATION, CROSS_DOCUMENT, ACTIVE_LIVENESS, PRESENTATION_ATTACK, INJECTION_REPLAY, FACE_MATCH, SPOKEN_RESPONSE, AUDIO_VIDEO_SYNC, PORTRAIT_EXTRACTION }
+
+[JsonConverter(typeof(JsonStringEnumConverter<AssessmentSource>))]
+public enum AssessmentSource { BACKEND_RULES, PROCESSING_SERVICE, NONE }
 
 [JsonConverter(typeof(JsonStringEnumConverter<CaptureChannel>))]
 public enum CaptureChannel { CAMERA_UI, FILE_UPLOAD, UNKNOWN }
@@ -199,6 +205,47 @@ public sealed record UnifiedCheckResult
     [JsonPropertyName("checkedAt")] public required DateTimeOffset CheckedAt { get; init; }
 }
 
+public sealed record PortraitInputs
+{
+    [JsonPropertyName("portraitRef")] public string? PortraitRef { get; init; }
+    [JsonPropertyName("sourceEvidenceRef")] public string? SourceEvidenceRef { get; init; }
+    [JsonPropertyName("sourcePageKey")] public PageKey? SourcePageKey { get; init; }
+    [JsonPropertyName("selfieEvidenceRef")] public string? SelfieEvidenceRef { get; init; }
+    [JsonPropertyName("livenessAttemptId")] public string? LivenessAttemptId { get; init; }
+    [JsonPropertyName("extractionConfigurationVersion")] public string? ExtractionConfigurationVersion { get; init; }
+}
+
+public sealed record AssessmentResult
+{
+    [JsonPropertyName("contractVersion")] public required string ContractVersion { get; init; }
+    [JsonPropertyName("assessmentId")] public required string AssessmentId { get; init; }
+    [JsonPropertyName("caseId")] public required string CaseId { get; init; }
+    [JsonPropertyName("assessmentType")] public required AssessmentType AssessmentType { get; init; }
+    [JsonPropertyName("requirementKey")] public string? RequirementKey { get; init; }
+    [JsonPropertyName("documentKind")] public DocumentKind? DocumentKind { get; init; }
+    [JsonPropertyName("pageKey")] public PageKey? PageKey { get; init; }
+    [JsonPropertyName("attemptId")] public string? AttemptId { get; init; }
+    [JsonPropertyName("fieldKey")] public string? FieldKey { get; init; }
+    [JsonPropertyName("mandatory")] public required bool Mandatory { get; init; }
+    [JsonPropertyName("outcome")] public required CheckOutcome Outcome { get; init; }
+    [JsonPropertyName("reasonCategory")] public ReasonCategory? ReasonCategory { get; init; }
+    [JsonPropertyName("reasonCode")] public required string ReasonCode { get; init; }
+    [JsonPropertyName("explanation")] public required string Explanation { get; init; }
+    [JsonPropertyName("evidenceRefs")] public required IReadOnlyList<string> EvidenceRefs { get; init; }
+    [JsonPropertyName("source")] public required AssessmentSource Source { get; init; }
+    [JsonPropertyName("providerRef")] public ProviderRef? ProviderRef { get; init; }
+    [JsonPropertyName("methodId")] public string? MethodId { get; init; }
+    [JsonPropertyName("ruleVersion")] public required string RuleVersion { get; init; }
+    [JsonPropertyName("policyVersion")] public required string PolicyVersion { get; init; }
+    [JsonPropertyName("configurationVersion")] public string? ConfigurationVersion { get; init; }
+    [JsonPropertyName("processedAt")] public DateTimeOffset? ProcessedAt { get; init; }
+    [JsonPropertyName("assessedAt")] public required DateTimeOffset AssessedAt { get; init; }
+    [JsonPropertyName("correlationId")] public string? CorrelationId { get; init; }
+    [JsonPropertyName("idempotencyKey")] public required string IdempotencyKey { get; init; }
+    [JsonPropertyName("revision")] public required long Revision { get; init; }
+    [JsonPropertyName("portraitInputs")] public PortraitInputs? PortraitInputs { get; init; }
+}
+
 public sealed record DecisionEvent
 {
     [JsonPropertyName("eventId")] public required string EventId { get; init; }
@@ -221,6 +268,7 @@ public sealed record DecisionEvent
     [JsonPropertyName("resultingState")] public CaseState? ResultingState { get; init; }
     [JsonPropertyName("reviewerComment")] public string? ReviewerComment { get; init; }
     [JsonPropertyName("secondApproverId")] public string? SecondApproverId { get; init; }
+    [JsonPropertyName("exceptionId")] public string? ExceptionId { get; init; }
     [JsonPropertyName("correctsEventId")] public string? CorrectsEventId { get; init; }
 }
 

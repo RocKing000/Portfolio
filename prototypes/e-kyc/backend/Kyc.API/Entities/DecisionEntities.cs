@@ -37,6 +37,8 @@ public class DecisionEventRecord
     [MaxLength(2000)] public string? ReviewerComment { get; set; }
     [MaxLength(64)] public string? SecondApproverId { get; set; }
     public Guid? CorrectsEventId { get; set; }
+    /// <summary>The exception a step belongs to: the event id of the request. Null outside an exception.</summary>
+    public Guid? ExceptionId { get; set; }
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -50,6 +52,6 @@ public class DecisionEventRecord
         PolicyVersion = PolicyVersion, WorkflowVersion = WorkflowVersion,
         ProviderRef = ProviderRefJson is null ? null : JsonSerializer.Deserialize<ProviderRef>(ProviderRefJson, Json),
         PreviousState = PreviousState, ResultingState = ResultingState, ReviewerComment = ReviewerComment,
-        SecondApproverId = SecondApproverId, CorrectsEventId = CorrectsEventId?.ToString(),
+        SecondApproverId = SecondApproverId, CorrectsEventId = CorrectsEventId?.ToString(), ExceptionId = ExceptionId?.ToString(),
     };
 }

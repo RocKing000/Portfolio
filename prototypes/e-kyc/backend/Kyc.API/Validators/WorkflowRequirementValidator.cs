@@ -30,10 +30,12 @@ public static partial class WorkflowRequirementValidator
 
     /// <param name="allowAnySupported">True only for the seeded default definition (legacy-compatible configuration).</param>
     public static RequirementValidationResult Validate(IReadOnlyList<RequirementSnapshot> requirements, IReadOnlyList<StationSnapshot> stations,
-        bool allowAnySupported)
+        bool allowAnySupported, string? routingMode = null, string? compatibilityContract = null)
     {
         var errors = new List<ValidationIssue>();
         var warnings = new List<ValidationIssue>();
+        var routed = routingMode == RoutingModes.IdentifyAndRoute;
+        ValidateRouting(requirements, routingMode, compatibilityContract, errors);
 
         var docCapture = stations.FirstOrDefault(s => s.Key == StationKey.DOCUMENT_CAPTURE);
         var docVerify = stations.FirstOrDefault(s => s.Key == StationKey.DOCUMENT_VERIFICATION);
@@ -66,7 +68,7 @@ public static partial class WorkflowRequirementValidator
             if (r.Instructions is { Length: > 500 }) errors.Add(new($"{p}.instructions", "Instructions are limited to 500 characters."));
             if (!Enum.IsDefined(r.DocumentType)) errors.Add(new($"{p}.documentType", "Unsupported document type."));
             if (r.DocumentType == RequiredDocumentType.ANY_SUPPORTED &&
-                !(allowAnySupported && requirements.Count == 1 && r.AlternativeGroup is null))
+                !((allowAnySupported || routed) && requirements.Count == 1 && r.AlternativeGroup is null))
                 errors.Add(new($"{p}.documentType", "Choose an explicit document type. ANY_SUPPORTED exists only as the legacy-compatible default."));
             if (r.DisplayOrder is < 1 or > 100) errors.Add(new($"{p}.displayOrder", "Display order must be 1-100."));
             if (r.MaxAttempts is < 1 or > 5) errors.Add(new($"{p}.maxAttempts", "Maximum attempts must be 1-5."));
@@ -78,6 +80,7 @@ public static partial class WorkflowRequirementValidator
             if (r.RequiredFields.Count > MaxRequiredFields || r.RequiredFields.Any(f => !FieldPattern().IsMatch(f)) || r.RequiredFields.Distinct().Count() != r.RequiredFields.Count)
                 errors.Add(new($"{p}.requiredFields", "Required fields must be unique field names (letters, digits, underscore; at most 20)."));
 
+            if (routed) continue;   // a routed requirement's neutral side is checked by ValidateRouting
             ValidateSides(r, p, errors);
         }
 
@@ -90,6 +93,35 @@ public static partial class WorkflowRequirementValidator
             if (g.Select(r => r.DocumentType).Distinct().Count() != g.Count()) errors.Add(new("requirements.alternativeGroup", $"Group '{g.Key}' lists the same document type twice."));
         }
         return new(errors, warnings);
+    }
+
+    /// <summary>
+    /// Routing metadata must be one of the supported values and consistent with the requirements. A routed version has exactly one
+    /// mandatory ANY_SUPPORTED requirement with the single neutral ANY_PAGE side: the route's pages come from the server's route
+    /// catalogue, so a workflow cannot add, drop or reorder them, and cannot hide a chooser behind routing.
+    /// </summary>
+    private static void ValidateRouting(IReadOnlyList<RequirementSnapshot> requirements, string? routingMode, string? contract, List<ValidationIssue> errors)
+    {
+        if (routingMode is not null && !RoutingModes.Supported.Contains(routingMode))
+            errors.Add(new("routingMode", $"Unsupported routing mode '{routingMode}'."));
+        if (contract is not null && !RoutingModes.SupportedContracts.Contains(contract))
+            errors.Add(new("compatibilityContract", $"Unsupported compatibility contract '{contract}'."));
+        if (routingMode == RoutingModes.IdentifyAndRoute)
+        {
+            if (contract != RoutingModes.OneIdentityDocumentV2)
+                errors.Add(new("compatibilityContract", $"An identified route must declare the '{RoutingModes.OneIdentityDocumentV2}' contract."));
+            if (requirements.Count != 1) { errors.Add(new("requirements", "An identified route has exactly one requirement.")); return; }
+            var r = requirements[0];
+            var p = "requirements[0]";
+            if (r.DocumentType != RequiredDocumentType.ANY_SUPPORTED) errors.Add(new($"{p}.documentType", "An identified route's requirement must be ANY_SUPPORTED: the server, not the workflow, names the document."));
+            if (!r.IsRequired) errors.Add(new($"{p}.isRequired", "The identity document of an identified route is mandatory."));
+            if (r.AlternativeGroup is not null) errors.Add(new($"{p}.alternativeGroup", "An identified route has no alternative group (that would be a chooser)."));
+            if (r.Sides.Count != 1 || r.Sides[0].SideKey != RoutingModes.AnyPage || !r.Sides[0].IsRequired || r.Sides[0].Sequence != 1)
+                errors.Add(new($"{p}.sides", $"An identified route has one mandatory neutral side '{RoutingModes.AnyPage}'; its pages come from the route catalogue."));
+            if (r.OcrProfile != RequiredDocumentType.ANY_SUPPORTED.ToString()) errors.Add(new($"{p}.ocrProfile", "OCR profile must be ANY_SUPPORTED until a route is established."));
+        }
+        else if (requirements.Any(r => r.Sides.Any(s => s.SideKey == RoutingModes.AnyPage)))
+            errors.Add(new("sides", $"The neutral side '{RoutingModes.AnyPage}' exists only in a version with routing mode {RoutingModes.IdentifyAndRoute}."));
     }
 
     private static void ValidateSides(RequirementSnapshot r, string p, List<ValidationIssue> errors)

@@ -18,6 +18,8 @@ namespace Kyc.Tests.Integration;
 /// <summary>A host whose evidence folder holds the preservation file, with every deletion setting switched on.</summary>
 public sealed class PreservedFactory : KycApiFactory
 {
+    protected override bool ExceptionsUnrestricted => true;
+
     public PreservedFactory()
     {
         Directory.CreateDirectory(StoragePath);

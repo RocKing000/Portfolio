@@ -17,7 +17,9 @@ public sealed record RequirementOutcome(string Key, string Name, RequirementOutc
 public sealed record RequirementWorkSide(RequirementSideSnapshot Side, Guid EvidenceId);
 
 /// <summary>A completed requirement to verify: the immutable snapshot entry and its current evidence, in side order.</summary>
-public sealed record RequirementWork(RequirementSnapshot Requirement, IReadOnlyList<RequirementWorkSide> Sides);
+/// <param name="RouteSelectionId">For an identified route: the selection the evidence belongs to. A reading is recorded against it.</param>
+public sealed record RequirementWork(RequirementSnapshot Requirement, IReadOnlyList<RequirementWorkSide> Sides,
+    Guid? RouteSelectionId = null, Guid? IdentificationAttemptId = null);
 
 /// <summary>
 /// Phase 5 stage 5: verifies every completed requirement independently with its own expected document type and policy, all taken
@@ -133,7 +135,10 @@ public sealed class RequirementDocumentVerifier(IProcessingClient processing, ID
                 ctx.CouldNotCheck(CheckType.OCR, new OcrSummaryResponse { Status = response.Status, IsMock = response.IsMock, Provider = response.Provider }, "Document reading", tag);
                 return Done(ctx, req, RequirementOutcomeKind.REVIEW, [DocumentNotRead], "", null, false);
             }
-            result = await ocr.RecordAsync(ctx.Session.Id, ctx.Attempt, frontSide.EvidenceId, backSide?.EvidenceId, response, ct, req.Key);
+            result = await ocr.RecordAsync(ctx.Session.Id, ctx.Attempt, frontSide.EvidenceId, backSide?.EvidenceId, response, ct, req.Key, w.RouteSelectionId);
+            // Bound to the route it was read for: after a replacement this reading no longer speaks for the case.
+            result.RouteSelectionId = w.RouteSelectionId;
+            result.IdentificationAttemptId = w.IdentificationAttemptId;
         }
 
         AddOcrResults(ctx, tag, result);

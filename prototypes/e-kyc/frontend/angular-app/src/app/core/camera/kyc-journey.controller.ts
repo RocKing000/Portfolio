@@ -101,6 +101,9 @@ export class KycJourneyController implements OnDestroy {
     // With automatic capture nothing is reviewed by hand: the preview is only on screen while the frame is being saved.
     if (PREVIEW_STATES.has(this.state())) return { ...g, headline: 'Saving the capture…', tips: [] };
     const t = this.store.captureTarget();
+    if (this.store.documentChoices().length && this.state().startsWith('DOCUMENT_')) {
+      return { ...g, headline: 'Choose your identity document', tips: ['One document is enough: pick it from the list.'] };
+    }
     if (!this.store.usesRequirements() || !t) return g;
     // Requirement sessions name the document and side the server expects (the generic text always says front/back).
     const what = `${t.side.label.toUpperCase()} of ${t.item.name}`;

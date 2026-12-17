@@ -32,6 +32,7 @@ public class KycApiTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
     [Fact]
     public async Task Full_workflow_with_processing_reaches_demo_result_and_records_events()
     {
+        await using var _ = await factory.UseLegacyWorkflowAsync(); // the single-document station path
         factory.Processing.Outcome = "SUCCESS";
         var (state, client) = await factory.NewSessionAsync();
         var id = state.Id;
@@ -200,6 +201,7 @@ public class WorkflowVersioningTests(KycApiFactory factory) : IClassFixture<KycA
     [Fact]
     public async Task Published_version_applies_to_new_sessions_only()
     {
+        await using var legacyDefault = await factory.UseLegacyWorkflowAsync(); // versions of the single-document workflow
         var admin = await factory.LoginAsync("admin", KycApiFactory.AdminPassword);
         var (existing, existingClient) = await factory.NewSessionAsync();
         Assert.Equal(1, existing.WorkflowVersion);
@@ -236,7 +238,9 @@ public class WorkflowVersioningTests(KycApiFactory factory) : IClassFixture<KycA
         var afterFront = await (await existingClient.CaptureAsync(existing.Id, EvidenceType.DOCUMENT_FRONT)).ReadAsync<SessionStateDto>();
         Assert.Equal(EvidenceType.DOCUMENT_BACK, afterFront.ExpectedCapture);
 
-        var versions = await (await admin.GetAsync("/api/workflows/versions")).ReadAsync<List<WorkflowVersionSummaryDto>>();
+        // The seeded one-document workflow has a version 1 of its own, so only this workflow's versions are read.
+        var versions = (await (await admin.GetAsync("/api/workflows/versions")).ReadAsync<List<WorkflowVersionSummaryDto>>())
+            .Where(v => v.WorkflowCode == Kyc.API.Services.Workflow.DefaultWorkflow.Code).ToList();
         Assert.Equal(WorkflowVersionStatus.PUBLISHED, versions.Single(v => v.VersionNumber == 2).Status);
         Assert.Equal(WorkflowVersionStatus.RETIRED, versions.Single(v => v.VersionNumber == 1).Status);
 

@@ -72,7 +72,9 @@ public static class AssuranceRoutes
             Issuer(kind, primary),
             Unsupported(AssuranceLayer.CROSS_DOCUMENT, false, ReasonCategory.UNSUPPORTED_CASE,
                 "No approved cross-document comparison exists. Agreement would not show authenticity."),
-            Unavailable(AssuranceLayer.HUMAN_EXAMINATION, true,
+            // AD-1: a case whose every required check genuinely passes completes without human examination, so examination is
+            // not a mandatory layer. It stays available to a reviewer as an exception path; it is never a shortcut to approval.
+            Unavailable(AssuranceLayer.HUMAN_EXAMINATION, false,
                 "No approved examination procedure exists and no structured examination finding is recorded for this page."),
         ];
 
@@ -88,8 +90,10 @@ public static class AssuranceRoutes
         (DocumentKind.AADHAAR, _) => NotApplicable(AssuranceLayer.CRYPTOGRAPHIC, "The signed code is assessed on the back page."),
         (_, PageKey.BACK or PageKey.ADDRESS_PAGE) => NotApplicable(AssuranceLayer.CRYPTOGRAPHIC,
             "Signed data is assessed once, on the identity page."),
-        (DocumentKind.PASSPORT, _) => Unsupported(AssuranceLayer.CRYPTOGRAPHIC, false, ReasonCategory.CRYPTOGRAPHIC,
-            "A passport chip cannot be read or verified from a camera image."),
+        // AD-4/AD-9: chip cryptographic verification is required for a passport. A camera image cannot provide it, so until a
+        // suitable chip-reading path exists this layer is mandatory and unsupported, which blocks automated success.
+        (DocumentKind.PASSPORT, _) => Unsupported(AssuranceLayer.CRYPTOGRAPHIC, true, ReasonCategory.CRYPTOGRAPHIC,
+            "A passport chip cannot be read or verified from a camera image; no chip-reading path exists yet."),
         _ => Unsupported(AssuranceLayer.CRYPTOGRAPHIC, false, ReasonCategory.CRYPTOGRAPHIC,
             "No approved specification of signed data is held for this document."),
     };

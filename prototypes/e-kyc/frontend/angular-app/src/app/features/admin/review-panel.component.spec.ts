@@ -18,9 +18,11 @@ describe('ReviewPanelComponent', () => {
 
   const BLOCKED: ReviewContext = {
     caseState: 'AWAITING_REVIEW', canDecide: true, exceptionRequired: true, pendingException: null, glossary: {},
-    blockers: [{ code: 'SIMULATED_CHECK', outcome: 'SIMULATED', explanation: 'At least one check was SIMULATED.' }],
+    blockers: [{ code: 'SIMULATED_CHECK', outcome: 'SIMULATED', explanation: 'At least one check was SIMULATED.', id: 'SIMULATED_CHECK' }],
   };
   const CLEAR: ReviewContext = { ...BLOCKED, exceptionRequired: false, blockers: [] };
+  const ELIGIBLE: ReviewContext = { ...BLOCKED, blockers: [
+    { code: 'DETAILS_FIELD_UNCERTAIN', outcome: 'INCONCLUSIVE', explanation: 'A required detail.', id: 'f1', exceptionPermitted: true }] };
   const IMAGES = [
     { id: 'e1', evidenceType: 'DOCUMENT_FRONT', attempt: 1, isCurrent: true, deletedAt: null },
     { id: 'e0', evidenceType: 'SELFIE', attempt: 1, isCurrent: false, deletedAt: null },
@@ -151,10 +153,18 @@ describe('ReviewPanelComponent', () => {
     }
   });
 
+  it('offers no approval while a control that takes no exception has not passed', () => {
+    const { q } = render('PENDING', 'MANUAL_REVIEW', [], { ...BLOCKED, blockers: [...ELIGIBLE.blockers, ...BLOCKED.blockers] });
+    expect(q('review-no-exception')?.textContent).toContain('Takes no exception');
+    expect((q('review-approve') as HTMLButtonElement).disabled).toBe(true);
+    expect((q('review-reject') as HTMLButtonElement).disabled).toBe(false);
+    expect(q('review-exception-barred')).not.toBeNull();
+    expect(q('review-blockers')!.querySelector('input')).toBeNull(); // not even the eligible one can be ticked
+  });
+
   it('asks for a second approver when checks did not pass, with a category, images and the blockers in words', async () => {
-    const { cmp, q, el, fixture } = render('PENDING', 'MANUAL_REVIEW', [], BLOCKED);
-    expect(q('review-blockers')?.textContent).toContain('At least one check was SIMULATED.');
-    expect(q('review-blockers')?.textContent).toContain('SIMULATED');
+    const { cmp, q, el, fixture } = render('PENDING', 'MANUAL_REVIEW', [], ELIGIBLE);
+    expect(q('review-blockers')?.textContent).toContain('A required detail.');
     expect(q('review-approve')?.textContent).toContain('Request exceptional approval');
     expect(el.querySelectorAll('[data-testid="review-evidence"] input').length).toBe(1); // replaced images cannot be cited
 
@@ -167,12 +177,25 @@ describe('ReviewPanelComponent', () => {
     expect(cmp.error()).toContain('images');
 
     cmp.toggle('e1');
+    await cmp.submit('REQUEST_EXCEPTION'); // nothing is excepted unless ticked
+    expect(cmp.error()).toContain('Tick every check');
+    (el.querySelector('[data-except="f1"]') as HTMLInputElement).click();
     const p = cmp.submit('REQUEST_EXCEPTION');
     const req = http.expectOne(`/api/reviews/${ID}/actions`);
     expect(req.request.body).toEqual({ action: 'REQUEST_EXCEPTION', comment: 'Both images were examined side by side',
-      reasonCategory: 'POLICY_EXCEPTION', evidenceRefs: ['e1'] });
+      reasonCategory: 'POLICY_EXCEPTION', evidenceRefs: ['e1'], exceptedBlockers: ['f1'] });
     req.flush({ id: 'r', action: 'REQUEST_EXCEPTION' });
     await p;
+  });
+
+  it('keeps showing what an approved exception covered, apart from any check result', () => {
+    const { q } = render('APPROVED', 'COMPLETED', [], { ...CLEAR, caseState: 'APPROVED', exception: { state: 'APPROVED', blockers: [
+      { code: 'DETAILS_FIELD_UNCERTAIN', outcome: 'INCONCLUSIVE', explanation: 'A required detail. [passport / Address: NOT_EXTRACTED]', id: 'x1' }] } });
+    const text = q('review-exception')!.textContent!;
+    expect(text).toContain('Exception approved');
+    expect(text).toContain('passport / Address');
+    expect(text).toContain('does not pass a check');
+    expect(q('review-blockers')).toBeNull();
   });
 
   const PENDING_REQUEST = { requestedBy: 'admin', reasonCategory: 'BIOMETRIC' as const, explanation: 'Compared by eye', evidenceRefs: ['e1'],
@@ -185,12 +208,24 @@ describe('ReviewPanelComponent', () => {
     expect(q('review-own-request')).not.toBeNull();
     for (const id of ['review-approve', 'review-approve-exception', 'review-refuse-exception']) expect(q(id)).toBeNull();
     expect(q('review-reject')).not.toBeNull();
+    expect(q('review-cancel-exception')).not.toBeNull();
   });
 
-  it('lets a second reviewer approve or refuse the exception', async () => {
-    const { cmp, q } = render('PENDING', 'MANUAL_REVIEW', [], { ...BLOCKED, caseState: 'AWAITING_SECOND_APPROVAL',
+  it('offers no approval to a reviewer without the authority, and says when nobody can give it', () => {
+    const { q } = render('PENDING', 'MANUAL_REVIEW', [], { ...BLOCKED, caseState: 'AWAITING_SECOND_APPROVAL', canSecondApprove: false,
+      secondApprovalBlockedReason: 'Only a person holding independent second-approval authority may approve.', eligibleApproverExists: false,
       pendingException: { ...PENDING_REQUEST, requestedByYou: false } });
+    for (const id of ['review-approve-exception', 'review-refuse-exception', 'review-cancel-exception']) expect(q(id)).toBeNull();
+    expect(q('review-not-eligible')?.textContent).toContain('authority');
+    expect(q('review-no-approver')?.textContent).toContain('stays pending');
+    expect(q('review-reject')).not.toBeNull();
+  });
+
+  it('lets an eligible independent approver approve or refuse the exception', async () => {
+    const { cmp, q } = render('PENDING', 'MANUAL_REVIEW', [], { ...BLOCKED, canDecide: false, canSecondApprove: true,
+      caseState: 'AWAITING_SECOND_APPROVAL', pendingException: { ...PENDING_REQUEST, requestedByYou: false } });
     expect(q('review-approve-exception')).not.toBeNull();
+    expect(q('review-reject')).toBeNull();
     expect(q('review-approve')).toBeNull();
     cmp.comment = 'The explanation does not hold';
     const p = cmp.submit('REFUSE_EXCEPTION');

@@ -1,7 +1,8 @@
 """HTTP routes for the processing service.
 
-Phase 1 modules are mocks. Phase 2 adds real local OCR at POST /api/v1/document/analyze (engine selected with
-EKYC_OCR_ENGINE). The Phase 1 /api/v1/document/ocr endpoint remains a deprecated mock for compatibility.
+Text reading, image quality, face detection for the liveness challenge and cross-document comparison run locally.
+None of them is an approved verification method. The older module endpoints (including /api/v1/document/ocr) are
+simulated and exist for compatibility; GET /api/v1/capabilities says which answers are simulated.
 """
 from __future__ import annotations
 
@@ -13,8 +14,10 @@ import logging
 import time
 from typing import Callable, TypeVar
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import ValidationError
 
 from app.common.imaging import QUALITY_IMPLEMENTATION_VERSION, quality_config_version
 from app.core.config import settings
@@ -66,7 +69,8 @@ from modules.image_preprocessing.preprocess import ImageRejected, PreprocessOpti
 from modules.ocr.pipeline import AnalysisResult, SideInput, analyse
 from modules.ocr.service import OcrService, OcrUnavailable, get_ocr_service
 from modules.liveness.engine import DETECTOR_ID, SCHEMA as LIVENESS_SCHEMA, STEPS, DetectorUnavailable, decode_frame, evaluate_challenge, get_engine
-from modules.liveness.pad import get_pad
+from modules.injection.detector import CaptureFrame, assess_injection
+from modules.liveness.pad import assess_pad, get_pad
 from modules.face_match.embedder import cosine_similarity, get_embedder
 from modules.face_match.portrait import SCHEMA as FACE_MATCH_SCHEMA, locate_portrait
 from app.schemas.contracts import EmbedderObservation, FaceMatchAssessRequest, FaceMatchAssessResponse, PortraitObservationModel
@@ -114,7 +118,7 @@ def _face_match_readiness() -> dict:
 @router.get("/health", response_model=HealthResponse, tags=["service"])
 def health(ocr: OcrService = Depends(get_ocr_service)) -> HealthResponse:
     # The service is healthy while OCR initialises; readiness is reported separately in "ocr.state".
-    mode = "MOCK" if ocr.engine.is_mock else "MIXED (OCR real, other modules mock)"
+    mode = "MOCK" if ocr.engine.is_mock else "MIXED (no method is approved; /api/v1/capabilities lists what is simulated)"
     return HealthResponse(status="Healthy", service=settings.service_name, version=settings.version, mode=mode,
                           ocr=OcrReadiness(**ocr.readiness()),
                           quality=QualityVersionInfo(implementation=QUALITY_IMPLEMENTATION_VERSION, config_version=quality_config_version()),
@@ -260,6 +264,45 @@ async def classify_document(req: DocumentImageRequest, p: Providers = Depends(ge
     return await _run("document_classification", req.request_id, lambda: p.document_classification.classify(req))
 
 
+@v1.post("/document/identify", tags=["document"], include_in_schema=True)
+async def identify_document(request: Request, ocr: OcrService = Depends(get_ocr_service)):
+    """identify/1: which document, which page, and may it be used on this route. Additive; takes no applicant hint.
+
+    The body is read raw so that the signature covers exactly the bytes received. A refusal is a protocol error, not an
+    identification outcome. Not an approved verification method; the .NET service decides what the answer means.
+    """
+    from app.core import config as _config
+    from app.schemas.identification import IdentifyRequest, PageOrderPolicy
+    from modules.identification.security import IdentifyRefused, verify_request
+    from modules.identification.service import check_request, identify
+
+    current = _config.settings
+
+    def refused(status: int, code: str, message: str) -> JSONResponse:
+        return JSONResponse(status_code=status, content={"error": code, "message": message, "isMock": ocr.engine.is_mock})
+
+    raw_body = await request.body()
+    try:
+        nonce = verify_request(service_key=current.service_key, freshness_seconds=current.identify_freshness_seconds,
+                               cache_entries=current.identify_nonce_cache_entries, method=request.method,
+                               path=request.url.path, headers=request.headers, body=raw_body)
+        try:
+            req = IdentifyRequest.model_validate_json(raw_body)
+        except ValidationError as exc:
+            # Field names only: the body holds image data.
+            fields = sorted({".".join(str(p) for p in e.get("loc", [])) for e in exc.errors()})
+            return refused(422, "VALIDATION_ERROR", f"Invalid fields: {', '.join(fields)}")
+        if req.page_order_policy is not PageOrderPolicy.PRIMARY_FIRST:
+            raise IdentifyRefused(422, "PAGE_ORDER_POLICY_NOT_SUPPORTED", "Only PRIMARY_FIRST is supported")
+        image = check_request(req, current.max_image_bytes)
+    except IdentifyRefused as exc:
+        return refused(exc.status, exc.code, str(exc))
+    response = await ocr.run(lambda: identify(req, image, ocr, current, nonce))
+    log.info("identified", extra={"processing_module": "document_identification", "request_id": req.request_id,
+                                  "status": response.outcome.value})
+    return JSONResponse(content=response.model_dump(by_alias=True, mode="json"))
+
+
 @v1.post("/document/ocr", response_model=OcrResponse, tags=["document"])
 async def ocr(req: DocumentImageRequest, p: Providers = Depends(get_providers)):
     return await _run("ocr", req.request_id, lambda: p.ocr.extract(req))
@@ -393,7 +436,11 @@ async def liveness_assess(req: LivenessAssessRequest):
         status=ProcessingStatus.SUCCESS, is_mock=False, provider=DETECTOR_ID, processing_time_ms=total,
         schema_version=LIVENESS_SCHEMA, detector=get_engine().readiness(), pad=_pad_status(), frames=models,
         challenge_steps=[ChallengeStepModel(step=s.step, observed=s.observed, frames_matched=s.frames_matched) for s in steps],
-        timings={**meta, "totalMs": total})
+        timings={**meta, "totalMs": total},
+        # Contract-shaped answers. No PAD provider is approved, so this says unavailable (or simulated in synthetic test mode).
+        pad_assessment=assess_pad(None),
+        # Repeated frames can only be looked for across a sequence; the streamed challenge sends one frame at a time.
+        injection_assessment=assess_injection([CaptureFrame(f) for f in frames]) if len(frames) > 1 else None)
 
 
 # Phase 4 passport portrait + selfie measurements
@@ -456,7 +503,8 @@ async def facematch_assess(req: FaceMatchAssessRequest):
                                             faces_in_photo_region=o.faces_in_photo_region, portrait_found=o.portrait_found,
                                             detector_score=o.detector_score, face_width_px=o.face_width_px, face_height_ratio=o.face_height_ratio,
                                             sharpness=o.sharpness, brightness=o.brightness, glare_ratio=o.glare_ratio, roll_deg=o.roll_deg,
-                                            issues=o.issues) for i, o in enumerate(pages)]
+                                            issues=o.issues, profile=o.profile, profile_version=o.profile_version,
+                                            region=None if o.region is None else list(o.region)) for i, o in enumerate(pages)]
     s = selfie
     selfie_model = None if s is None else FrameObservationModel(
         index=0, face_count=s.face_count, detector_score=s.detector_score, face_area_ratio=s.face_area_ratio,

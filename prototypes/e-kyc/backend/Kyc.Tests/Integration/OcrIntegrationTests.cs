@@ -21,8 +21,12 @@ namespace Kyc.Tests.Integration;
 /// behaves like the real one at the contract level (full non-Aadhaar identifiers in, Aadhaar already masked).
 /// </summary>
 [Collection("ocr")]
-public class OcrIntegrationTests(RetainedEvidenceFactory factory) : IClassFixture<RetainedEvidenceFactory>
+public class OcrIntegrationTests(RetainedEvidenceFactory factory) : IClassFixture<RetainedEvidenceFactory>, IAsyncLifetime
 {
+    // Legacy compatibility set: this class's subject is the single-document station path (decision D6 keeps it for stored cases).
+    public Task InitializeAsync() => factory.UseLegacyWorkflowAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
+
     public static readonly TheoryData<string> DocumentTypes = new() { "AADHAAR", "PAN", "PASSPORT", "DRIVING_LICENSE", "VOTER_ID" };
 
     private static readonly Dictionary<string, string> ExpectedMask = new()

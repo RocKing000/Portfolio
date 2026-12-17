@@ -42,6 +42,9 @@ public sealed class HttpProcessingClient(HttpClient http, ILogger<HttpProcessing
     public Task<FaceMatchAssessResponse> AssessFaceMatchAsync(FaceMatchAssessRequest r, CancellationToken ct = default) =>
         PostAsync<FaceMatchAssessRequest, FaceMatchAssessResponse>("api/v1/facematch/assess", r, r.RequestId, ct, rejectOn422: true);
 
+    public Task<CrossCheckResponse> CrossCheckDocumentsAsync(CrossCheckRequest r, CancellationToken ct = default) =>
+        PostAsync<CrossCheckRequest, CrossCheckResponse>("api/v1/document/cross-check", r, r.RequestId, ct, rejectOn422: true);
+
     public Task<CaptureCheckResponse> CheckCaptureAsync(CaptureCheckRequest r, CancellationToken ct = default) =>
         PostAsync<CaptureCheckRequest, CaptureCheckResponse>("api/v1/capture/check", r, r.RequestId, ct, rejectOn422: true);
 

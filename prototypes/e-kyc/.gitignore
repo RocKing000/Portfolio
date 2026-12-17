@@ -18,6 +18,7 @@
 /Reference Code/
 /E-KYC.md
 /baselines/
+/release/
 /ai-engine/datasets/
 
 # One readme for the whole repository
@@ -25,6 +26,8 @@
 !/README.md
 # Approved decisions and contracts live with the source
 !/docs/programme/*.md
+!/docs/release/
+!/docs/release/*.md
 
 # .NET
 bin/

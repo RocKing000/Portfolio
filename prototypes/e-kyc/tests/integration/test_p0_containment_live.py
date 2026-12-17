@@ -90,6 +90,20 @@ def admin(client):
     return {"Authorization": f"Bearer {r.json()['accessToken']}"}
 
 
+@pytest.fixture(scope="module", autouse=True)
+def single_document_default(client, admin):
+    """The passport and station tests below use the single-document path (legacy compatibility set, decision D6): the old workflow
+    is the default for this module and the installation's own default is put back afterwards."""
+    definitions = client.get("/api/workflows/definitions", headers=admin).json()
+    previous = next((d for d in definitions if d["isDefault"]), None)
+    legacy = next(d for d in definitions if d["code"] == "STANDARD_KYC")
+    if previous is None or previous["id"] != legacy["id"]:
+        assert client.post(f"/api/workflows/definitions/{legacy['id']}/default", headers=admin).status_code == 200
+    yield
+    if previous is not None and previous["id"] != legacy["id"]:
+        client.post(f"/api/workflows/definitions/{previous['id']}/default", headers=admin)
+
+
 def new_session(client):
     r = client.post("/api/kyc/sessions")
     assert r.status_code == 201, r.text

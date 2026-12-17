@@ -182,4 +182,27 @@ describe('OcrResultComponent', () => {
     const { q } = render(ocr());
     expect(q('ocr-expiry')).toBeNull();
   });
+
+  it('flags only mandatory details the server did not accept, even when the reading itself looks fine', () => {
+    const { el } = render(ocr({ fields: [
+      field({ name: 'nationality', label: 'Nationality', mandatory: true, detailOutcome: 'UNCERTAIN', detailExplanation: 'No rule is configured.' }),
+      field({ name: 'name', mandatory: true, detailOutcome: 'INVALID' }),
+      field({ name: 'fatherName', required: false, mandatory: false, detailOutcome: 'UNCERTAIN' }),
+      field({ name: 'dateOfBirth', mandatory: true, detailOutcome: 'VALID' }),
+    ] }));
+    const flag = (name: string) => el.querySelector(`[data-field="${name}"] [data-testid="ocr-flag"]`);
+    expect(flag('nationality')?.textContent?.trim()).toBe('NEEDS CHECKING');
+    expect(flag('nationality')?.getAttribute('title')).toBe('No rule is configured.');
+    expect(flag('name')?.textContent?.trim()).toBe('NOT VALID');
+    expect(flag('fatherName')).toBeNull();
+    expect(flag('dateOfBirth')).toBeNull();
+  });
+
+  it('explains a check that did not pass, and says nothing about the ones that did', () => {
+    const check = (rule: string, outcome: 'VALID' | 'UNCERTAIN', explanation: string) => ({ rule, fields: ['dateOfExpiry'], outcome, reason: 'R', explanation });
+    const { q } = render(ocr({ detailChecks: [check('PASSPORT_NOT_EXPIRED', 'UNCERTAIN', 'The validity date has passed.'),
+      check('PASSPORT_BIRTH_BEFORE_EXPIRY', 'VALID', 'In order.')] }));
+    expect(q('ocr-open-checks')!.textContent).toContain('The validity date has passed.');
+    expect(q('ocr-open-checks')!.textContent).not.toContain('In order.');
+  });
 });

@@ -25,6 +25,7 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
     public DbSet<AdminAuditLog> AdminAuditLogs => Set<AdminAuditLog>();
     public DbSet<ReviewRecord> ReviewRecords => Set<ReviewRecord>();
     public DbSet<DecisionEventRecord> DecisionEvents => Set<DecisionEventRecord>();
+    public DbSet<AssessmentRecord> AssessmentRecords => Set<AssessmentRecord>();
     public DbSet<DocumentOcrResult> DocumentOcrResults => Set<DocumentOcrResult>();
     public DbSet<DocumentOcrField> DocumentOcrFields => Set<DocumentOcrField>();
     public DbSet<RestrictedIdentifier> RestrictedIdentifiers => Set<RestrictedIdentifier>();
@@ -43,11 +44,18 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
     public DbSet<TaskOperation> TaskOperations => Set<TaskOperation>();
     public DbSet<TaskOutboxMessage> TaskOutbox => Set<TaskOutboxMessage>();
     public DbSet<TaskWorkerRegistration> TaskWorkers => Set<TaskWorkerRegistration>();
+    public DbSet<DocumentRouteSelection> RouteSelections => Set<DocumentRouteSelection>();
+    public DbSet<DocumentIdentificationAttempt> IdentificationAttempts => Set<DocumentIdentificationAttempt>();
+    public DbSet<CaptureRequest> CaptureRequests => Set<CaptureRequest>();
 
     /// <summary>Database triggers that make the audit tables append-only (created by migration).</summary>
     public const string AuditTrigger = "TR_AdminAuditLogs_AppendOnly";
     public const string ReviewTrigger = "TR_ReviewRecords_AppendOnly";
     public const string DecisionEventTrigger = "TR_DecisionEvents_AppendOnly";
+    public const string AssessmentTrigger = "TR_AssessmentRecords_AppendOnly";
+    public const string RouteSelectionTrigger = "TR_DocumentRouteSelections_AppendOnly";
+    public const string IdentificationAttemptTrigger = "TR_DocumentIdentificationAttempts_AppendOnly";
+    public const string CaptureRequestTrigger = "TR_CaptureRequests_AppendOnly";
     /// <summary>Rule R1: an EXPIRED document status cannot be changed (created by migration DlExpiryValidation).</summary>
     public const string ExpiredIsFinalTrigger = "TR_DocumentOcrResults_ExpiredIsFinal";
 
@@ -90,6 +98,7 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
         b.Entity<User>(e =>
         {
             e.HasIndex(x => x.NormalizedUserName).IsUnique();
+            e.HasIndex(x => x.PersonReference);
         });
         b.Entity<Role>(e => e.HasIndex(x => x.Name).IsUnique());
         b.Entity<UserRole>(e =>
@@ -188,7 +197,83 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
             e.HasIndex(x => x.EventId).IsUnique();
             e.HasIndex(x => new { x.KycSessionId, x.Id });
         });
+        b.Entity<AssessmentRecord>(e =>
+        {
+            e.ToTable("AssessmentRecords", t => t.HasTrigger(AssessmentTrigger));
+            // Restrict, as for decision events: the assessments a decision rested on outlive anything else.
+            e.HasOne(x => x.KycSession).WithMany().HasForeignKey(x => x.KycSessionId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => x.AssessmentId).IsUnique();
+            e.HasIndex(x => new { x.KycSessionId, x.SubjectKey, x.Revision }).IsUnique();
+        });
         ConfigureOcr(b);
+        ConfigureRouting(b);
+    }
+
+    private static void ConfigureRouting(ModelBuilder b)
+    {
+        b.Entity<DocumentRouteSelection>(e =>
+        {
+            e.ToTable("DocumentRouteSelections", t =>
+            {
+                t.HasTrigger(RouteSelectionTrigger);
+                // The chain: a root has no predecessor; every later selection names the one immediately before it.
+                t.HasCheckConstraint("CK_DocumentRouteSelections_Chain",
+                    "([Seq] = 1 AND [PrevSeq] IS NULL AND [SupersedesSelectionId] IS NULL) OR " +
+                    "([Seq] > 1 AND [PrevSeq] = [Seq] - 1 AND [SupersedesSelectionId] IS NOT NULL)");
+            });
+            e.HasOne<KycSession>().WithMany().HasForeignKey(x => x.KycSessionId).OnDelete(DeleteBehavior.Restrict);
+            // One selection per sequence number: one root (Seq 1), no two selections competing for the same place.
+            e.HasAlternateKey(x => new { x.KycSessionId, x.RequirementKey, x.Seq });
+            e.HasAlternateKey(x => new { x.KycSessionId, x.RequirementKey, x.Id, x.Seq });
+            // Same session and requirement, and the predecessor's own Seq must be PrevSeq: this one composite key does both.
+            e.HasOne<DocumentRouteSelection>().WithMany()
+                .HasForeignKey(x => new { x.KycSessionId, x.RequirementKey, x.SupersedesSelectionId, x.PrevSeq })
+                .HasPrincipalKey(x => new { x.KycSessionId, x.RequirementKey, x.Id, x.Seq })
+                .OnDelete(DeleteBehavior.Restrict);
+            // One successor per selection: no fork.
+            e.HasIndex(x => new { x.KycSessionId, x.RequirementKey, x.SupersedesSelectionId }).IsUnique()
+                .HasFilter("[SupersedesSelectionId] IS NOT NULL").HasDatabaseName("IX_DocumentRouteSelections_OneSuccessor");
+            // One selection per completed identification: two outcomes cannot establish competing selections.
+            e.HasIndex(x => x.IdentificationAttemptId).IsUnique().HasDatabaseName("IX_DocumentRouteSelections_OnePerAttempt");
+            e.HasOne<DocumentIdentificationAttempt>().WithMany().HasForeignKey(x => x.IdentificationAttemptId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<CapturedEvidence>().WithMany().HasForeignKey(x => x.PrimaryEvidenceId).OnDelete(DeleteBehavior.Restrict);
+        });
+        b.Entity<DocumentIdentificationAttempt>(e =>
+        {
+            e.ToTable("DocumentIdentificationAttempts", t =>
+            {
+                t.HasTrigger(IdentificationAttemptTrigger);
+                t.HasCheckConstraint("CK_DocumentIdentificationAttempts_Kind",
+                    "([IsCompleted] = 1 AND [Outcome] IS NOT NULL AND [TechnicalFailure] IS NULL) OR " +
+                    "([IsCompleted] = 0 AND [Outcome] IS NULL AND [TechnicalFailure] IS NOT NULL)");
+            });
+            e.HasOne<KycSession>().WithMany().HasForeignKey(x => x.KycSessionId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<CapturedEvidence>().WithMany().HasForeignKey(x => x.EvidenceId).OnDelete(DeleteBehavior.Restrict);
+            // Retries are allowed: attempts are numbered per evidence. There is deliberately no unique EvidenceId.
+            e.HasIndex(x => new { x.EvidenceId, x.AttemptSeq }).IsUnique();
+            // ...but only one attempt per evidence may be a completed outcome.
+            e.HasIndex(x => x.EvidenceId).IsUnique().HasFilter("[IsCompleted] = 1").HasDatabaseName("IX_DocumentIdentificationAttempts_OneCompleted");
+            e.HasIndex(x => new { x.KycSessionId, x.RequirementKey, x.CreatedAt });
+        });
+        b.Entity<CaptureRequest>(e =>
+        {
+            e.ToTable("CaptureRequests", t => t.HasTrigger(CaptureRequestTrigger));
+            e.HasOne<KycSession>().WithMany().HasForeignKey(x => x.KycSessionId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => new { x.KycSessionId, x.IdempotencyKey }).IsUnique().HasDatabaseName("IX_CaptureRequests_SessionKey");
+        });
+        // The evidence, progress and OCR rows point at a selection; they are never deleted by deleting one (selections are append-only).
+        b.Entity<CapturedEvidence>(e =>
+        {
+            e.HasOne<DocumentRouteSelection>().WithMany().HasForeignKey(x => x.RouteSelectionId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<DocumentIdentificationAttempt>().WithMany().HasForeignKey(x => x.IdentificationAttemptId).OnDelete(DeleteBehavior.Restrict);
+        });
+        b.Entity<SessionRequirementProgress>(e =>
+            e.HasOne<DocumentRouteSelection>().WithMany().HasForeignKey(x => x.RouteSelectionId).OnDelete(DeleteBehavior.Restrict));
+        b.Entity<DocumentOcrResult>(e =>
+        {
+            e.HasOne<DocumentRouteSelection>().WithMany().HasForeignKey(x => x.RouteSelectionId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<DocumentIdentificationAttempt>().WithMany().HasForeignKey(x => x.IdentificationAttemptId).OnDelete(DeleteBehavior.Restrict);
+        });
     }
 
     private static void ConfigureOcr(ModelBuilder b)
@@ -291,10 +376,18 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
     {
         // Append-only tables: refuse modifications before they reach the database (the trigger is the backstop).
         var tampered = ChangeTracker.Entries()
-            .Where(e => e.Entity is ReviewRecord or AdminAuditLog or DecisionEventRecord && e.State is EntityState.Modified or EntityState.Deleted)
+            .Where(e => e.Entity is ReviewRecord or AdminAuditLog or DecisionEventRecord or AssessmentRecord or DocumentRouteSelection or DocumentIdentificationAttempt or CaptureRequest && e.State is EntityState.Modified or EntityState.Deleted)
             .Select(e => e.Entity.GetType().Name).Distinct().ToList();
         if (tampered.Count > 0)
             throw new InvalidOperationException($"{string.Join(", ", tampered)} records are append-only and cannot be changed or deleted.");
+
+        // Independence of a second approver rests on who an account belongs to, so that is never rewritten.
+        foreach (var user in ChangeTracker.Entries<User>().Where(e => e.State == EntityState.Modified))
+        {
+            var reference = user.Property(u => u.PersonReference);
+            if (reference.IsModified && reference.OriginalValue is not null && reference.CurrentValue != reference.OriginalValue)
+                throw new InvalidOperationException("The person reference of a staff account cannot be changed once recorded.");
+        }
 
         var now = clock.GetUtcNow();
         foreach (var entry in ChangeTracker.Entries<AuditableEntity>())
@@ -320,6 +413,26 @@ public class KycDbContext(DbContextOptions<KycDbContext> options, TimeProvider c
         {
             // Two requests deciding the same case at once: the purge record's unique index caught it before the row version did.
             throw new DbUpdateConcurrencyException("The case was decided by another request.", ex);
+        }
+        catch (DbUpdateException ex) when (ex is not DbUpdateConcurrencyException && ex.InnerException is SqlException { Number: 2601 or 2627 } sql
+                                           && (sql.Message.Contains("IX_DocumentRouteSelections_", StringComparison.Ordinal)
+                                               || sql.Message.Contains("AK_DocumentRouteSelections_", StringComparison.Ordinal)
+                                               || sql.Message.Contains("IX_DocumentIdentificationAttempts_", StringComparison.Ordinal)))
+        {
+            // Two requests changing the same requirement's route at once: one selection per place in the chain, one winner.
+            throw new DbUpdateConcurrencyException("The document route was changed by another request.", ex);
+        }
+        catch (DbUpdateException ex) when (ex is not DbUpdateConcurrencyException && ex.InnerException is SqlException { Number: 2601 or 2627 } sql
+                                           && sql.Message.Contains("IX_AssessmentRecords_", StringComparison.Ordinal))
+        {
+            // Two requests assessing the same subject at once: one revision number, one winner.
+            throw new DbUpdateConcurrencyException("The case was assessed by another request.", ex);
+        }
+        catch (DbUpdateException ex) when (ex is not DbUpdateConcurrencyException && ex.InnerException is SqlException { Number: 2601 or 2627 } sql
+                                           && sql.Message.Contains("IX_LivenessAttempts_", StringComparison.Ordinal))
+        {
+            // Two requests starting a liveness attempt at once: one attempt number, one winner.
+            throw new DbUpdateConcurrencyException("A liveness check was started by another request.", ex);
         }
     }
 

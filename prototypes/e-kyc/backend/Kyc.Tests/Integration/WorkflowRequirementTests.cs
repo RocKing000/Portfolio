@@ -44,7 +44,7 @@ public class WorkflowRequirementTests(KycApiFactory factory) : IClassFixture<Kyc
     private static async Task ResetDefaultAsync(HttpClient admin)
     {
         var defs = await (await admin.GetAsync("/api/workflows/definitions")).ReadAsync<List<WorkflowDefinitionDto>>();
-        var seeded = defs.Single(d => d.Code == "STANDARD_KYC");
+        var seeded = defs.Single(d => d.Code == ApiHelpers.SeededDefault);
         if (!seeded.IsDefault) (await admin.PostAsync($"/api/workflows/definitions/{seeded.Id}/default", null)).EnsureSuccessStatusCode();
     }
 
@@ -151,6 +151,7 @@ public class WorkflowRequirementTests(KycApiFactory factory) : IClassFixture<Kyc
     {
         var admin = await factory.LoginAsync("admin", KycApiFactory.AdminPassword);
         await ResetDefaultAsync(admin);
+        await using var legacyDefault = await factory.UseLegacyWorkflowAsync();
 
         // A session created before any requirement workflow exists keeps the legacy snapshot.
         var (legacy, _) = await factory.NewSessionAsync();
@@ -303,6 +304,7 @@ public class WorkflowRequirementTests(KycApiFactory factory) : IClassFixture<Kyc
     {
         var admin = await factory.LoginAsync("admin", KycApiFactory.AdminPassword);
         await ResetDefaultAsync(admin);
+        await using var legacyDefault = await factory.UseLegacyWorkflowAsync();
         var versions = await (await admin.GetAsync("/api/workflows/versions")).ReadAsync<List<WorkflowVersionSummaryDto>>();
         var seeded = versions.Single(v => v.WorkflowCode == "STANDARD_KYC" && v.Status == WorkflowVersionStatus.PUBLISHED);
         var detail = await (await admin.GetAsync($"/api/workflows/{seeded.Id}")).ReadAsync<WorkflowVersionDto>();

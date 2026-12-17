@@ -29,7 +29,7 @@ describe('session detail: raw-image retention', () => {
       providers: [
         provideRouter([]),
         { provide: AdminApiService, useValue: { session: () => of(detail) } },
-        { provide: AuthStore, useValue: { isAdministrator: () => false } },
+        { provide: AuthStore, useValue: { isAdministrator: () => false, isApproverOnly: () => false } },
       ],
     });
     // The page's real template; its child panels are left unrendered.

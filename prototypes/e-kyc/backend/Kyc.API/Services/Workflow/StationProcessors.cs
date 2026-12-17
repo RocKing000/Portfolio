@@ -123,12 +123,27 @@ public interface IStationProcessor
 /// new behaviour belongs to the requirements-driven workflow. See docs/programme/WORKFLOW_MIGRATION_PLAN.md.
 /// </remarks>
 public sealed class DocumentVerificationProcessor(IProcessingClient processing, IDocumentOcrService ocr, ShadowQualityCapture shadow, TimeProvider clock,
-    RequirementDocumentVerifier requirementVerifier) : IStationProcessor
+    RequirementDocumentVerifier requirementVerifier, FaceMatchService faceMatch) : IStationProcessor
 {
     public StationKey Station => StationKey.DOCUMENT_VERIFICATION;
 
     public async Task<StepOutcome> ExecuteAsync(StationExecutionContext ctx, CancellationToken ct)
     {
+        var outcome = await VerifyAsync(ctx, ct);
+        // The photograph on the document is located right after the document is read, before any selfie exists. It never changes
+        // the outcome of this station; a missing portrait is judged at the face comparison. A document to be retaken is skipped.
+        if (faceMatch.Enabled && outcome is not StepOutcome.Failed)
+            await faceMatch.PreparePortraitsAsync(ctx.Session,
+                data => ctx.Runtime.RecordActivity(KycEventType.FACE_MATCH_EVIDENCE_READ, "Evidence read for portrait extraction", data),
+                ct, save: false, correlationId: ctx.RequestId);
+        return outcome;
+    }
+
+    private async Task<StepOutcome> VerifyAsync(StationExecutionContext ctx, CancellationToken ct)
+    {
+        // An identified route is read only through the requirement verifier, from the pages of its current selection.
+        if (ctx.Runtime.Snapshot.IsRouted && !ctx.Config.OcrEnabled)
+            return new StepOutcome.NeedsReview("Document reading is switched off; the identified document was not read");
         // Stage 5: a requirements session verifies every completed requirement independently. Legacy sessions run the code below unchanged.
         if (ctx.Runtime.UsesRequirements && (ctx.Config.OcrEnabled || ctx.Runtime.ManualReviewRequired && (ctx.RequirementWorkLoader is null || (await ctx.RequirementWorkLoader(ct)).Count == 0)))
             return await requirementVerifier.ExecuteAsync(ctx, ct);

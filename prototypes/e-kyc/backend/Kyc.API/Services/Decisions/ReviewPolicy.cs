@@ -1,18 +1,22 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Kyc.API.Contracts.V1;
 using Kyc.API.Models;
+using Kyc.API.Services.Assessments;
+using Kyc.API.Services.Validation;
 using Kyc.API.Services.Workflow;
 
 namespace Kyc.API.Services.Decisions;
 
 /// <summary>
 /// The rules a staff decision must meet (decisions D4 and D7). Code, not configuration: there is no setting that relaxes them.
-/// Role mapping: there is no separate reviewer role, so an Administrator is the reviewer (and can be the second approver of
-/// another Administrator's request); a KycOperator may only comment and recommend.
+/// Role mapping: there is no separate reviewer role, so an Administrator is the reviewer; a KycOperator may only comment and
+/// recommend. The second approval of an exception needs the IndependentApprover role, which Administrator does not imply
+/// (<see cref="Auth.ApproverAuthority"/>).
 /// </summary>
 public static partial class ReviewPolicy
 {
-    public const string Version = "review-policy/1";
+    public const string Version = "review-policy/3";
     public const int MaxEvidenceRefs = 50;
 
     /// <summary>A rationale for a recommendation or a decision.</summary>
@@ -43,6 +47,48 @@ public static partial class ReviewPolicy
     /// <summary>Shapes of Indian identity numbers. A backstop for staff text; it cannot recognise names or addresses.</summary>
     public static bool ContainsIdentifier(string text) => Identifier().IsMatch(text);
 
+    public const string CaseValueError =
+        "Do not write the holder's name, date of birth or address here. This text is kept after the case values are deleted.";
+
+    /// <summary>
+    /// Whether staff text repeats a value read from this case (decision D19). The text is append-only, so it is refused when
+    /// it is written. A heuristic: it cannot recognise another spelling, a single lower-case name or a person it was not told of.
+    /// </summary>
+    public static bool RepeatsCaseValue(string text, IEnumerable<(string Field, string Value)> values)
+    {
+        var written = Tokens().Matches(text).Select(m => m.Value).ToList();
+        var folded = string.Join(' ', written).ToUpperInvariant();
+        foreach (var (field, value) in values)
+        {
+            var parts = Tokens().Matches(value).Select(m => m.Value).Where(w => w.Length >= 3).Select(w => w.ToUpperInvariant())
+                .Distinct().ToList();
+            if (field.Contains("name", StringComparison.OrdinalIgnoreCase))
+            {
+                var hits = written.Where(w => parts.Contains(w.ToUpperInvariant())).ToList();
+                if (hits.Any(w => char.IsUpper(w[0])) || hits.Select(w => w.ToUpperInvariant()).Distinct().Count() >= 2) return true;
+            }
+            else if (field.Contains("address", StringComparison.OrdinalIgnoreCase))
+            {
+                var words = Tokens().Matches(value).Select(m => m.Value.ToUpperInvariant()).ToList();
+                if (words.Zip(words.Skip(1), (a, b) => $" {a} {b} ").Any($" {folded} ".Contains)) return true;
+                if (words.Any(w => w.Length == 6 && w.All(char.IsDigit) && $" {folded} ".Contains($" {w} "))) return true;
+            }
+            else if (field.Contains("birth", StringComparison.OrdinalIgnoreCase))
+            {
+                if (value.Length >= 8 && text.Contains(value, StringComparison.OrdinalIgnoreCase)) return true;
+                if (DateOnly.TryParseExact(value, DateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+                    && DateFormats.Any(f => text.Contains(date.ToString(f, CultureInfo.InvariantCulture), StringComparison.OrdinalIgnoreCase)))
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    [GeneratedRegex(@"[\p{L}\p{Nd}]+")]
+    private static partial Regex Tokens();
+
+    private static readonly string[] DateFormats = ["yyyy-MM-dd", "dd/MM/yyyy", "dd-MM-yyyy", "dd.MM.yyyy", "d MMM yyyy", "d MMMM yyyy"];
+
     [GeneratedRegex(@"\b(\d{4}[ -]?\d{4}[ -]?\d{4}|[A-Z]{5}\d{4}[A-Z]|[A-Z]\d{7}|[A-Z]{3}\d{7}|[A-Z]{2}[ -]?\d{2}[ -]?\d{11})\b",
         RegexOptions.IgnoreCase)]
     private static partial Regex Identifier();
@@ -69,6 +115,13 @@ public static class GateBlockers
         new(DocumentAssurance.NoMandatoryDocuments, CheckOutcome.UNSUPPORTED, "This workflow defines no mandatory document, so nothing can be shown to have passed."),
         new(DocumentAssurance.AssessmentMissing, CheckOutcome.UNAVAILABLE, "A mandatory page has no authenticity assessment."),
         new(DocumentAssurance.RouteNotApproved, CheckOutcome.UNSUPPORTED, "A page was assessed by a method that is not approved."),
+        new(DetailValidation.FieldPrefix + DetailOutcome.INVALID, CheckOutcome.FAILED, "A required detail read from the document is not valid."),
+        new(DetailValidation.FieldPrefix + DetailOutcome.MISSING, CheckOutcome.INCONCLUSIVE, "A required detail was not read from the document."),
+        new(DetailValidation.FieldPrefix + DetailOutcome.UNCERTAIN, CheckOutcome.INCONCLUSIVE, "A required detail could not be established, or has no defined rule."),
+        new(DetailValidation.CheckPrefix + DetailOutcome.INVALID, CheckOutcome.FAILED, "Details of the document contradict each other or fail a check."),
+        new(DetailValidation.CheckPrefix + DetailOutcome.MISSING, CheckOutcome.INCONCLUSIVE, "A check between details could not be made because a value is missing."),
+        new(DetailValidation.CheckPrefix + DetailOutcome.UNCERTAIN, CheckOutcome.INCONCLUSIVE, "A check between details could not be established."),
+        new(DetailValidation.RulesetUnavailable, CheckOutcome.UNSUPPORTED, "No rules exist to validate the details of this document."),
     }.Concat(Enum.GetValues<AssessmentStatus>().Where(s => s != AssessmentStatus.PASS).Select(s => new GateBlocker(
         DocumentAssurance.AssessmentPrefix + s,
         s switch
@@ -80,6 +133,7 @@ public static class GateBlockers
             _ => CheckOutcome.INCONCLUSIVE,
         },
         $"A document authenticity assessment reported {s}.")))
+    .Concat(AssessmentGate.Glossary().Select(a => new GateBlocker(a.Code, a.Outcome, a.Explanation)))
     .ToDictionary(b => b.Code);
 
     /// <summary>A code added to the gate without a text here still blocks and is shown by its name.</summary>

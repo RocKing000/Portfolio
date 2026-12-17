@@ -35,7 +35,7 @@ public class RequirementOptionalApiTests(KycApiFactory factory) : IClassFixture<
     private static async Task ResetAsync(HttpClient admin)
     {
         var defs = await (await admin.GetAsync("/api/workflows/definitions")).ReadAsync<List<WorkflowDefinitionDto>>();
-        var seeded = defs.Single(d => d.Code == "STANDARD_KYC");
+        var seeded = defs.Single(d => d.Code == ApiHelpers.SeededDefault);
         if (!seeded.IsDefault) (await admin.PostAsync($"/api/workflows/definitions/{seeded.Id}/default", null)).EnsureSuccessStatusCode();
     }
 

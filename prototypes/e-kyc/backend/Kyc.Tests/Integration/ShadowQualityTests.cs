@@ -20,8 +20,13 @@ namespace Kyc.Tests.Integration;
 /// Phase 2.6 against a real host: SQL Server LocalDB, the real task coordinator, real encrypted evidence storage and the
 /// real session workflow. Only the Python service is faked (deterministic, with shadow-only failure switches).
 /// </summary>
-public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<ShadowCoordinatorFactory>
+public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<ShadowCoordinatorFactory>, IAsyncLifetime
 {
+    // Legacy compatibility set: the shadow comparison is hooked on the single-document front capture and is off by default.
+    // Whether it should also run for requirement pages is an open item (LEGACY_DEPENDENCIES, row 9).
+    public Task InitializeAsync() => f.UseLegacyWorkflowAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
+
     private static readonly TimeSpan Patience = TimeSpan.FromSeconds(60);
 
     private IServiceScope Scope() => f.Services.CreateScope();
@@ -238,18 +243,17 @@ public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<Shad
         f.Processing.ResetShadow();
         var (_, front, _) = await SessionWithoutShadowAsync();
         var id = await RecordBaselineAsync(front);
-        var taskId = await SubmitShadowTaskAsync(front, id, priority: 100);
 
-        // "crash": a worker claims the task and then never reports or heartbeats
-        var crashed = false;
-        using (var s = Scope())
+        // "crash": a worker claims the task and then never reports or heartbeats. The live coordinator is parked while the task
+        // is submitted and claimed, or it could take it first and there would be no crash to recover from.
+        Guid taskId;
+        using (await f.Claims.OnlyAsync("crashed-worker"))
         {
+            taskId = await SubmitShadowTaskAsync(front, id, priority: 100);
+            using var s = Scope();
             var store = s.ServiceProvider.GetRequiredService<ITaskStore>();
-            var sw = System.Diagnostics.Stopwatch.StartNew();
-            while (!crashed && sw.Elapsed < TimeSpan.FromSeconds(10))
-                crashed = (await store.ClaimAsync("crashed-worker", 1, [TaskTypes.DocumentImageQualityShadow], default)).Any(c => c.Id == taskId);
+            Assert.Equal(taskId, Assert.Single(await store.ClaimAsync("crashed-worker", 1, [TaskTypes.DocumentImageQualityShadow], default)).Id);
         }
-        Assert.True(crashed, "the simulated worker did not win the claim race against the live coordinator; rerun");
 
         var cmp = await Until(db => db.ImageQualityComparisons.AsNoTracking().FirstOrDefaultAsync(c => c.Id == id && c.Status != ComparisonStatus.PENDING), "recovery");
         Assert.Equal(ComparisonStatus.MATCH, cmp.Status);
@@ -257,6 +261,11 @@ public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<Shad
         var db2 = s2.ServiceProvider.GetRequiredService<KycDbContext>();
         Assert.Equal(2, (await db2.WorkTasks.AsNoTracking().SingleAsync(t => t.Id == taskId)).AttemptNumber);
         Assert.Equal(1, await db2.ImageQualityComparisons.CountAsync(c => c.EvidenceId == front.Id));
+        var workers = await db2.WorkTaskAttempts.AsNoTracking().Where(a => a.TaskId == taskId).OrderBy(a => a.AttemptNumber)
+            .Select(a => a.WorkerId).ToListAsync();
+        Assert.Equal(2, workers.Count);
+        Assert.Equal("crashed-worker", workers[0]);
+        Assert.NotEqual("crashed-worker", workers[1]);
     }
 
     // evidence identity
@@ -511,6 +520,7 @@ public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<Shad
     public async Task Sync_only_and_shadow_enabled_produce_identical_applicant_outcomes_even_when_the_shadow_fails()
     {
         using var control = new KycApiFactory(); // shadow disabled, coordinator off: the pre-Phase-2.6 behaviour
+        await control.UseLegacyWorkflowAsync(); // the control must take the same single-document path as the shadow run
         f.Processing.ResetShadow();
 
         var withoutShadow = Project((await control.CompletedSessionAsync()).State);
@@ -531,6 +541,7 @@ public class ShadowQualityTests(ShadowCoordinatorFactory f) : IClassFixture<Shad
     {
         // Neither run is purged: decision D1 minimises the stored results of a purged case, so only like may be compared with like.
         using var control = new UnpurgedFactory();
+        await control.UseLegacyWorkflowAsync();
         var a = await control.CompletedSessionAsync();
         var b = await f.CompletedSessionAsync();
         static async Task<List<string>> Results(KycApiFactory fac, Guid id)

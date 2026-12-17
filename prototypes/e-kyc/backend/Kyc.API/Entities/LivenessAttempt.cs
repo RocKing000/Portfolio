@@ -36,6 +36,12 @@ public class LivenessAttempt
     /// <summary>Summary numbers for operators. Kept apart from the decision and never shown to the applicant.</summary>
     [MaxLength(512)] public string? ConfidenceJson { get; set; }
     public bool ChallengeCompleted { get; set; }
+    /// <summary>Replay signals seen in the capture stream, as codes. Null: not examined. Empty: examined, none found.</summary>
+    [MaxLength(256)] public string? InjectionSignals { get; set; }
+    /// <summary>The random sentence this attempt asked the applicant to read aloud. No sound is recorded.</summary>
+    [MaxLength(160)] public string? SpokenSentence { get; set; }
+    /// <summary>The attack-detection answer was a synthetic test stand-in.</summary>
+    public bool PadSimulated { get; set; }
     public int? DurationMs { get; set; }
     /// <summary>The selfie evidence stored for this attempt (the only image kept).</summary>
     public Guid? EvidenceId { get; set; }

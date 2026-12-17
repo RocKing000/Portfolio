@@ -40,6 +40,9 @@ const OUTCOME_TEXT: Record<string, { title: string; tone: string }> = {
             <app-status-badge [status]="r.reviewStatus" [text]="'REVIEW ' + r.reviewStatus" />
           } @else if (r.manualReviewRequired) { <app-status-badge status="MANUAL_REVIEW" text="REVIEW REQUIRED" /> }
         </div>
+        @if (r.approvedByException) {
+          <p class="review-note" data-testid="approved-by-exception">Approved as an exception by two reviewers. Not every automated check passed, and those results are unchanged. An exception verifies nothing.</p>
+        }
         @if (r.reviewStatus === 'PENDING') {
           <p class="review-note" data-testid="awaiting-review">A reviewer will look at your session. Keep this tab open to see the decision.</p>
         }
@@ -129,9 +132,9 @@ const OUTCOME_TEXT: Record<string, { title: string; tone: string }> = {
     .fields td { font-weight: 600; }
     .conf { text-align: right; color: var(--c-muted); font-weight: 500 !important; font-size: 12px; }
     .table { margin: 0 2px; width: calc(100% - 4px); }
-    .bio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 18px 8px; }
+    .bio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 4px 18px 8px; }
     .metric { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--c-border); background: var(--c-surface-2); }
-    .metric strong { font-size: 20px; }
+    .metric strong { font-size: 20px; overflow-wrap: anywhere; }
     .metric[data-status='PASSED'] strong { color: var(--c-success); }
     .metric[data-status='FAILED'] strong { color: var(--c-danger); }
     .metric .muted { font-size: 11.5px; }

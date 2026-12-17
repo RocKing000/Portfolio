@@ -41,11 +41,11 @@ const MIN_REASON = 10;
             @if (r.fieldNotes?.length) { <p class="small muted" data-testid="ocr-field-notes">Optional fields noted, not blocking: {{ r.fieldNotes!.join(', ') }}</p> }
 
             <table class="table">
-              <thead><tr><th>Field</th><th>Value</th><th>Status</th><th>Source</th></tr></thead>
+              <thead><tr><th>Field</th><th>Value</th><th>Status</th><th>Requirement check</th><th>Source</th></tr></thead>
               <tbody>
                 @for (f of r.fields; track f.name) {
                   <tr [attr.data-field]="f.name" [attr.data-status]="f.status">
-                    <th scope="row">{{ f.label }}@if (f.required) { <span class="req">*</span> }</th>
+                    <th scope="row">{{ f.label }}@if (f.mandatory ?? f.required) { <span class="req" title="Mandatory">*</span> }</th>
                     <td>
                       {{ shown(f) }}
                       @if (f.candidates?.length && f.reconciliation) {
@@ -55,11 +55,29 @@ const MIN_REASON = 10;
                       }
                     </td>
                     <td><span class="status" [attr.data-status]="f.status">{{ f.status ?? f.validationStatus }}</span></td>
+                    <td class="small" data-testid="ocr-detail">
+                      @if (f.detailOutcome) {
+                        <span class="outcome" [attr.data-outcome]="f.detailOutcome">{{ f.detailOutcome }}</span>
+                        <span class="muted">· {{ f.mandatory ? 'mandatory' : 'optional' }}</span>
+                        <div>{{ f.detailExplanation }} <span class="muted">({{ f.detailReason }})</span></div>
+                      } @else {
+                        <span class="muted">not evaluated</span>
+                      }
+                    </td>
                     <td class="small muted">{{ provenance(f) }}</td>
                   </tr>
                 }
               </tbody>
             </table>
+
+            @if (r.detailChecks?.length) {
+              <ul class="checks small" data-testid="ocr-detail-checks">
+                @for (c of r.detailChecks; track c.rule) {
+                  <li><span class="outcome" [attr.data-outcome]="c.outcome">{{ c.outcome }}</span> {{ c.rule }} ({{ c.fields.join(', ') }}): {{ c.explanation }} <span class="muted">({{ c.reason }})</span></li>
+                }
+              </ul>
+            }
+            @if (r.detailRuleset) { <p class="small muted">Detail rules {{ r.detailRuleset }}. A detail check does not establish that the document is genuine.</p> }
 
             @if (r.hasText) {
               <div class="text">
@@ -105,6 +123,12 @@ const MIN_REASON = 10;
     .status[data-status='AMBIGUOUS'] { color: var(--c-warning); }
     .status[data-status='UNAVAILABLE'] { color: var(--c-muted); }
     .candidates { margin: 4px 0 0; padding-left: 14px; font-size: 12px; }
+    .checks { margin: 6px 0; padding-left: 16px; }
+    .outcome { font-size: 10.5px; font-weight: 800; }
+    .outcome[data-outcome='VALID'] { color: var(--c-success); }
+    .outcome[data-outcome='INVALID'], .outcome[data-outcome='MISSING'] { color: var(--c-danger); }
+    .outcome[data-outcome='UNCERTAIN'] { color: var(--c-warning); }
+    .outcome[data-outcome='NOT_APPLICABLE'] { color: var(--c-muted); }
     .text { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
     .text input { flex: 1; min-width: 240px; }
     .pages { margin-top: 6px; background: var(--c-surface-2); border-radius: 8px; padding: 6px 10px; }

@@ -11,10 +11,14 @@ import { IconComponent } from '../../shared/components/icon.component';
     <div class="shell">
       <nav class="side" aria-label="Administration">
         <span class="eyebrow">Administration</span>
-        <a routerLink="/admin" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="on"><app-icon name="grid" />Dashboard</a>
-        <a routerLink="/admin/sessions" routerLinkActive="on"><app-icon name="list" />Sessions</a>
+        @if (!auth.isApproverOnly()) {
+          <a routerLink="/admin" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="on"><app-icon name="grid" />Dashboard</a>
+          <a routerLink="/admin/sessions" routerLinkActive="on"><app-icon name="list" />Sessions</a>
+        }
         <a routerLink="/admin/reviews" routerLinkActive="on" data-testid="nav-reviews"><app-icon name="inbox" />Review queue</a>
-        <a routerLink="/admin/workflows" routerLinkActive="on"><app-icon name="flow" />Workflow</a>
+        @if (!auth.isApproverOnly()) {
+          <a routerLink="/admin/workflows" routerLinkActive="on"><app-icon name="flow" />Workflow</a>
+        }
         @if (auth.isAdministrator()) {
           <a routerLink="/admin/audit" routerLinkActive="on"><app-icon name="history" />Audit history</a>
         }

@@ -71,7 +71,7 @@ export const UNMASK_REASON_MIN = 10;
         <tbody>
           @for (f of o.fields; track f.name) {
             <tr [class.attention]="needsAttention(f)" [attr.data-field]="f.name">
-              <th scope="row">{{ f.label }}@if (f.required) { <span class="req" title="Required">*</span> }</th>
+              <th scope="row">{{ f.label }}@if (f.mandatory ?? f.required) { <span class="req" title="Required">*</span> }</th>
               <td class="val">
                 @if (f.isPrimaryIdentifier) {
                   @if (revealed(); as rv) {
@@ -86,7 +86,7 @@ export const UNMASK_REASON_MIN = 10;
                 } @else {
                   <span class="muted">not read</span>
                 }
-                @if (needsAttention(f)) { <span class="flag" data-testid="ocr-flag">{{ statusText(f.validationStatus) }}</span> }
+                @if (needsAttention(f)) { <span class="flag" data-testid="ocr-flag" [title]="f.detailExplanation ?? ''">{{ flagText(f) }}</span> }
               </td>
               <td class="conf">
                 @if (f.validationStatus !== 'MISSING' && f.validationStatus !== 'NOT_APPLICABLE') {
@@ -99,6 +99,12 @@ export const UNMASK_REASON_MIN = 10;
           } @empty { <tr><td class="muted">No fields could be read.</td></tr> }
         </tbody>
       </table>
+
+      @if (openChecks().length) {
+        <ul class="guidance" data-testid="ocr-open-checks">
+          @for (c of openChecks(); track c.rule) { <li><app-icon name="info" [size]="14" />{{ c.explanation }}</li> }
+        </ul>
+      }
 
       @if (o.guidance.length) {
         <ul class="guidance" data-testid="ocr-guidance">
@@ -195,6 +201,8 @@ export class OcrResultComponent implements OnDestroy {
   private timer: ReturnType<typeof setInterval> | null = null;
 
   readonly primary = computed(() => this.ocr().fields.find((f) => f.isPrimaryIdentifier) ?? null);
+  /** Checks over several details that the server did not pass. */
+  readonly openChecks = computed(() => (this.ocr().detailChecks ?? []).filter((c) => c.outcome !== 'VALID' && c.outcome !== 'NOT_APPLICABLE'));
   readonly docName = computed(() => documentName(this.ocr().documentType));
   /** A mock engine's recommendation is never presented as a result. */
   readonly action = computed(() => this.ocr().isMock
@@ -215,7 +223,20 @@ export class OcrResultComponent implements OnDestroy {
 
   needsAttention(f: OcrField): boolean {
     return ATTENTION.has(f.validationStatus) || (f.band === 'LOW' && f.validationStatus !== 'NOT_APPLICABLE') ||
-      (f.required && f.band === 'MEDIUM');
+      (f.required && f.band === 'MEDIUM') || this.blocksRequirement(f);
+  }
+
+  /** A mandatory detail the server did not accept. The server decides; this only shows it. */
+  private blocksRequirement(f: OcrField): boolean {
+    return !!f.mandatory && (f.detailOutcome === 'INVALID' || f.detailOutcome === 'MISSING' || f.detailOutcome === 'UNCERTAIN');
+  }
+
+  /** The reading's own problem is the more specific wording; otherwise the requirement outcome, never a softer one. */
+  flagText(f: OcrField): string {
+    if (this.blocksRequirement(f) && !ATTENTION.has(f.validationStatus)) {
+      return f.detailOutcome === 'INVALID' ? 'NOT VALID' : f.detailOutcome === 'MISSING' ? 'NOT READ' : 'NEEDS CHECKING';
+    }
+    return this.statusText(f.validationStatus);
   }
 
   statusText(status: string): string {

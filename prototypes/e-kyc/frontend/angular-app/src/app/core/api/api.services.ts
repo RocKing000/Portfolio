@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   CaptureCheck,
+  IdentityPageResponse,
   CaptureCheckTarget,
   CaptureMethod,
   ActiveWorkflow,
@@ -47,7 +48,7 @@ import {
   WorkflowVersionSummary,
   ExpiredPurge,
   ReviewAgeing,
-} from '../models/api.models';
+  CaseAssessments, PendingOriginal, PendingOriginalsList } from '../models/api.models';
 
 /** Applicant KYC session endpoints. The session token header is added by the session-token interceptor. */
 @Injectable({ providedIn: 'root' })
@@ -98,6 +99,13 @@ export class KycApiService {
     form.append('file', image, `${requirementKey.toLowerCase()}-${sideKey.toLowerCase()}.jpg`);
     return this.http.post<RequirementCaptureResult>(
       `${this.base}/${id}/requirements/${encodeURIComponent(requirementKey)}/sides/${encodeURIComponent(sideKey)}/capture`, form);
+  }
+
+  /** Identified journey: the applicant sends a page; the server decides the document type and role. The key makes a retry safe. */
+  identityPage(id: string, kind: 'primary' | 'additional', image: Blob, idempotencyKey: string): Observable<IdentityPageResponse> {
+    const form = new FormData();
+    form.append('file', image, 'page.jpg');
+    return this.http.post<IdentityPageResponse>(`${this.base}/${id}/identity-document/${kind}`, form, { headers: { 'Idempotency-Key': idempotencyKey } });
   }
 
   /** Explicit, server-validated skip of an optional requirement (or optional group). Never applied locally. */
@@ -227,6 +235,14 @@ export class AdminApiService {
     return this.http.get<Dashboard>('/api/admin/dashboard');
   }
 
+  pendingOriginals(): Observable<PendingOriginalsList> {
+    return this.http.get<PendingOriginalsList>('/api/admin/retention/pending-originals');
+  }
+
+  extendOriginals(sessionId: string, justification: string, days: number): Observable<PendingOriginal> {
+    return this.http.post<PendingOriginal>(`/api/admin/sessions/${sessionId}/originals-extension`, { justification, days });
+  }
+
   sessions(query: { status?: SessionStatus | ''; search?: string; page?: number; pageSize?: number }): Observable<PagedResult<AdminSessionSummary>> {
     let params = new HttpParams().set('page', query.page ?? 1).set('pageSize', query.pageSize ?? 20);
     if (query.status) params = params.set('status', query.status);
@@ -299,6 +315,14 @@ export class ReviewApiService {
 
   context(sessionId: string): Observable<ReviewContext> {
     return this.http.get<ReviewContext>(`/api/reviews/${sessionId}/decision`);
+  }
+
+  assessments(sessionId: string): Observable<CaseAssessments> {
+    return this.http.get<CaseAssessments>(`/api/reviews/${sessionId}/assessments`);
+  }
+
+  refreshAssessments(sessionId: string): Observable<CaseAssessments> {
+    return this.http.post<CaseAssessments>(`/api/reviews/${sessionId}/assessments/refresh`, null);
   }
 
   history(sessionId: string): Observable<ReviewRecord[]> {

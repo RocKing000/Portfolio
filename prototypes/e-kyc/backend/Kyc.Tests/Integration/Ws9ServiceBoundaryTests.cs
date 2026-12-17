@@ -66,7 +66,6 @@ public sealed class Ws9ServiceBoundaryTests
         Assert.Equal(passed ? sent : "request-7", recorder.Sent.Single().Correlation);
     }
 
-    // The UI page, not the JSON: generating the JSON fails today on a controller this workstream does not own.
     [Theory]
     [InlineData("Development", HttpStatusCode.OK)]
     [InlineData("Testing", HttpStatusCode.NotFound)]
@@ -75,8 +74,8 @@ public sealed class Ws9ServiceBoundaryTests
         using var f = new BoundaryFactory([], environment);
         var client = f.CreateClient();
         Assert.Equal(expected, (await client.GetAsync("/swagger/index.html")).StatusCode);
-        if (expected == HttpStatusCode.NotFound)
-            Assert.Equal(expected, (await client.GetAsync("/swagger/v1/swagger.json")).StatusCode);
+        var description = await client.GetAsync("/swagger/v1/swagger.json");
+        Assert.True(description.StatusCode == expected, $"{description.StatusCode}: {await description.Content.ReadAsStringAsync()}");
     }
 }
 

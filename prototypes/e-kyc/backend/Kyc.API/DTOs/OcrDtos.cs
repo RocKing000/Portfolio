@@ -28,7 +28,9 @@ public sealed record OcrFieldDto(
     string? Reconciliation = null,
     // Staff only; identification numbers masked.
     IReadOnlyList<OcrCandidateDto>? Candidates = null,
-    IReadOnlyList<string>? Notes = null);
+    IReadOnlyList<string>? Notes = null,
+    // Detail validation of the current reading only; null for a superseded one.
+    bool? Mandatory = null, string? DetailOutcome = null, string? DetailReason = null, string? DetailExplanation = null);
 
 public sealed record OcrCandidateDto(string Source, string? Value, string Status);
 
@@ -90,7 +92,8 @@ public sealed record OcrResultDto(
     IReadOnlyList<string>? FieldNotes = null,
     // Staff views only: recognised text exists for this analysis / its unmasked form still exists (pending case).
     bool HasText = false,
-    bool CanUnmaskText = false);
+    bool CanUnmaskText = false,
+    string? DetailRuleset = null, IReadOnlyList<DetailCheckDto>? DetailChecks = null);
 
 public sealed record UnmaskIdentifierRequest(
     [Required, StringLength(64, MinimumLength = 1)] string FieldName,
@@ -133,3 +136,6 @@ public sealed record OcrConfigurationDto(
     int? MaxConcurrency,
     double? TimeoutSeconds,
     bool ProcessingServiceReachable);
+
+/// <summary>A rule over several details of one document.</summary>
+public sealed record DetailCheckDto(string Rule, IReadOnlyList<string> Fields, string Outcome, string Reason, string Explanation);

@@ -105,6 +105,7 @@ public sealed class DocumentContainmentTests(KycApiFactory factory) : IClassFixt
     [InlineData("NOT_READ", SessionStatus.MANUAL_REVIEW)]
     public async Task A_passport_without_validated_check_digits_goes_to_a_person_whatever_was_recommended(string mrz, SessionStatus expected)
     {
+        ApiHelpers.Use("PASSPORT_ID");
         (factory.Processing.AnalyzeDocumentType, factory.Processing.AnalyzeMrzStatus) = ("PASSPORT", mrz);
         factory.AssumeModelsApproved = true; // the stand-in gate: only the document rule itself can hold the case
         try

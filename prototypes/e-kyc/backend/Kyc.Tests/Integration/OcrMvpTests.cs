@@ -21,8 +21,12 @@ namespace Kyc.Tests.Integration;
 /// full text encrypted, authorised views only, human review ends with Approve or Reject, and the final decision purges images,
 /// unmasked text and stored identifiers while masked text and results stay.
 /// </summary>
-public class OcrMvpTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
+public class OcrMvpTests(ExceptionMechanicsFactory factory) : IClassFixture<ExceptionMechanicsFactory>, IAsyncLifetime
 {
+    // Legacy compatibility set: this class's subject is the single-document station path (decision D6 keeps it for stored cases).
+    public Task InitializeAsync() => factory.UseLegacyWorkflowAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
+
     private const string Pan = "ABCPD1234E";
 
     private Task<HttpClient> Admin() => factory.LoginAsync("admin", KycApiFactory.AdminPassword);
@@ -197,6 +201,8 @@ public class OcrMvpTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
 
     private sealed class ApproveRejectOnlyFactory : KycApiFactory
     {
+        protected override bool ExceptionsUnrestricted => true;
+
         protected override IReadOnlyDictionary<string, string?> ExtraSettings =>
             new Dictionary<string, string?> { ["Review:AllowRequestInfo"] = "false" };
     }

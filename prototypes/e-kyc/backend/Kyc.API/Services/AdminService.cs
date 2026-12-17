@@ -55,12 +55,18 @@ public sealed class AdminService(
     public async Task<AdminSessionDetailDto> GetSessionAsync(Guid id, bool isAdministrator, CancellationToken ct)
     {
         var session = await sessions.GetAsync(id, ct) ?? throw new KeyNotFoundException("Session not found.");
-        var runtime = KycSessionService.LoadRuntime(session, clock);
+        var runtime = await KycSessionService.LoadRuntimeAsync(db, session, clock, ct);
 
         var current = await sessions.GetResultsAsync(id, currentOnly: true, ct);
         var all = await sessions.GetResultsAsync(id, currentOnly: false, ct);
         var events = await sessions.GetEventsAsync(id, ct);
         var evidence = await sessions.GetEvidenceAsync(id, ct);
+        // Lineage of an identified route: which selection each image belongs to, and whether that selection is still in force.
+        var selections = await db.RouteSelections.AsNoTracking().Where(s => s.KycSessionId == id).ToListAsync(ct);
+        var inForce = selections.GroupBy(s => s.RequirementKey).Select(g => g.MaxBy(s => s.Seq)!.Id).ToHashSet();
+        string? Lineage(CapturedEvidence e) => e.EvidenceType == EvidenceType.DOCUMENT_INTAKE ? "INTAKE_ONLY"
+            : e.RouteSelectionId is not { } selection ? null
+            : !inForce.Contains(selection) ? "SUPERSEDED_ROUTE" : e.IsCurrent ? "CURRENT_ROUTE" : "REPLACED_PAGE";
         var history = await reviews.GetForSessionAsync(id, ct);
         var access = await auditLogs.GetForEntitiesAsync("CapturedEvidence", evidence.Select(e => e.Id.ToString()).ToList(), ct);
         var hold = EvidenceRetentionPolicy.HoldReason(session);
@@ -75,7 +81,7 @@ public sealed class AdminService(
             // Liveness diagnostics stay in the stored audit trail; staff see only the PAD score and minimum.
             events.Select(KycSessionService.ToDto).Select(e => e.EventType == KycEventType.LIVENESS_OUTCOME ? e with { Data = null } : e).ToList(),
             evidence.Select(e => new EvidenceDto(e.Id, e.EvidenceType, e.ContentType, e.SizeBytes, e.Attempt, e.IsCurrent, e.CapturedAt,
-                e.DeletedAt, e.DeletedBy, e.DeletionReason)).ToList(),
+                e.DeletedAt, e.DeletedBy, e.DeletionReason, Lineage(e))).ToList(),
             all.Select(KycSessionService.ToDto).ToList(),
             history.Select(ReviewService.ToDto).ToList(),
             access.Select(ToDto).ToList(),

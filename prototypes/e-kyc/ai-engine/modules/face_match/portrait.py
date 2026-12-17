@@ -1,9 +1,10 @@
-"""Passport portrait localisation on a photographed data page (YuNet from Phase 3; OpenCV only).
+"""Document portrait localisation on a photographed Aadhaar card, PAN card or passport data page (YuNet; OpenCV only).
 
 What it does: rectifies the page, tries the four right-angle orientations, looks for exactly one face inside the region where
-a passport data page carries its photograph, and measures that face.
-What it does NOT do: read text, judge authenticity, or ever substitute the whole page for a portrait. When no face is found in the
-photo region the result is "portrait not found" - there is no fallback. Crops and landmarks stay inside this module.
+that document type carries its photograph (``portrait_profiles.json``), and measures that face.
+What it does NOT do: read text, judge authenticity, or ever substitute another face or the whole page for a portrait. No face:
+"portrait not found". A face only outside the expected region: an unsupported layout. Two comparable faces: ambiguous. There is
+no fallback in any of these. Crops and landmarks stay inside this module. The values are untuned and unvalidated.
 """
 from __future__ import annotations
 
@@ -13,18 +14,11 @@ from dataclasses import dataclass, field
 import cv2
 import numpy as np
 
+from modules.face_match.profiles import Profile, current
 from modules.image_preprocessing.preprocess import (PreprocessOptions, decode, find_document_quad, rotate, warp)
 from modules.liveness.engine import get_engine
 
-# Untuned geometry (see docs/biometrics/PASSPORT_PORTRAIT_EXTRACTION.md): the holder photograph sits in the left part of the
-# landscape data page; the smaller "ghost" image and the machine-readable zone lie outside this region and are not counted.
-MIN_PAGE_ASPECT = 1.25
-REGION_X = (0.02, 0.46)        # face centre, fraction of page width
-REGION_Y = (0.18, 0.88)        # face centre, fraction of page height
-FACE_H_RATIO = (0.14, 0.65)    # face box height / page height
-MIN_FACE_WIDTH_PX = 48
-MIN_SHARPNESS, MIN_BRIGHTNESS, MAX_BRIGHTNESS, MAX_GLARE, MAX_ROLL = 12.0, 50.0, 215.0, 0.08, 25.0
-SCHEMA = "face-match-observation/1.0"
+SCHEMA = "face-match-observation/1.1"
 
 
 @dataclass
@@ -44,36 +38,41 @@ class PortraitObservation:
     brightness: float | None = None
     glare_ratio: float | None = None
     roll_deg: float | None = None
+    profile: str = "DEFAULT"
+    profile_version: str = ""
+    region: tuple[float, float, float, float] | None = None  # x, y, width, height as fractions of the rectified, upright page
     issues: list[str] = field(default_factory=list)  # capture/quality codes; never identity or authenticity claims
     crop_bgr: np.ndarray | None = None  # in memory only, for a server-side comparison; never returned, logged or stored
 
 
-def _in_region(box, w: int, h: int) -> bool:
-    x, y, bw, bh, _, lm = box
-    cx, cy = (x + bw / 2) / w, (y + bh / 2) / h
-    if not (REGION_X[0] <= cx <= REGION_X[1] and REGION_Y[0] <= cy <= REGION_Y[1]):
-        return False
-    if not FACE_H_RATIO[0] <= bh / h <= FACE_H_RATIO[1]:
-        return False
-    eyes_y = float((lm[0][1] + lm[1][1]) / 2)
-    mouth_y = float((lm[3][1] + lm[4][1]) / 2)
-    return eyes_y < float(lm[2][1]) < mouth_y  # upright: eyes above nose above mouth
+def _upright(box) -> bool:
+    lm = box[5]
+    return float((lm[0][1] + lm[1][1]) / 2) < float(lm[2][1]) < float((lm[3][1] + lm[4][1]) / 2)  # eyes, nose, mouth
 
 
-# Cards other than the passport data page: the photograph can be on either side or half, so the whole card is searched.
 # A much smaller second face (a printed "ghost" image) is ignored; a second face of comparable size is ambiguous.
 CARD_MIN_FACE_H = 0.10
 GHOST_AREA_RATIO = 0.5
 
 
-def _upright(box) -> bool:
-    lm = box[5]
-    return float((lm[0][1] + lm[1][1]) / 2) < float(lm[2][1]) < float((lm[3][1] + lm[4][1]) / 2)
-
-
-def _card_faces(boxes: list, h: int) -> list:
-    faces = sorted((b for b in boxes if _upright(b) and b[3] / h >= CARD_MIN_FACE_H), key=lambda b: b[2] * b[3], reverse=True)
+def _comparable(faces: list) -> list:
+    faces = sorted(faces, key=lambda b: b[2] * b[3], reverse=True)
     return [b for b in faces if b[2] * b[3] >= GHOST_AREA_RATIO * faces[0][2] * faces[0][3]] if faces else []
+
+
+def _split(boxes: list, profile: Profile, w: int, h: int) -> tuple[list, list]:
+    """(faces where this document type carries its photograph, upright faces that are somewhere else)."""
+    inside, outside = [], []
+    for b in boxes:
+        x, y, bw, bh = b[:4]
+        if not _upright(b) or bh / h < CARD_MIN_FACE_H:
+            continue
+        (inside if profile.contains((x + bw / 2) / w, (y + bh / 2) / h, bh / h) else outside).append(b)
+    if inside and profile.any_rival_is_ambiguous:
+        rivals = _comparable(inside + outside)
+        if len(rivals) > 1:
+            return rivals, outside  # which of them is the holder cannot be told: ambiguous, never a choice
+    return _comparable(inside), outside
 
 
 def _measure(page: np.ndarray, box) -> dict:
@@ -94,36 +93,40 @@ def _measure(page: np.ndarray, box) -> dict:
 def locate_portrait(raw: bytes, document_type: str = "PASSPORT") -> PortraitObservation:
     """Raises ImageRejected for undecodable input and DetectorUnavailable when the detector model is missing."""
     bgr = decode(raw, PreprocessOptions(max_bytes=8 * 1024 * 1024))
-    obs = PortraitObservation()
+    profiles = current()
+    profile, q = profiles.for_type(document_type), profiles.quality
+    obs = PortraitObservation(profile=profile.name, profile_version=profiles.version)
     quad = find_document_quad(bgr)
     if quad is not None:
         warped = warp(bgr, quad)
         if min(warped.shape[:2]) >= 64:
             bgr, obs.page_rectified = warped, True
     engine = get_engine()
-    best: tuple | None = None  # (rotation, page, in-region boxes, all boxes)
+    best: tuple | None = None  # (rank, rotation, page, faces in region, faces elsewhere, all faces)
     for deg in (0, 90, 180, 270):
         page = rotate(bgr, deg)
         h, w = page.shape[:2]
-        data_page = document_type == "PASSPORT"
-        if data_page and w / h < MIN_PAGE_ASPECT:
-            continue  # a data page is landscape; this orientation cannot be it
+        if w / h < profile.min_page_aspect:
+            continue  # this document is landscape; this orientation cannot be it
         boxes = engine.detect_faces(page)
-        region = [b for b in boxes if _in_region(b, w, h)] if data_page else _card_faces(boxes, h)
-        if best is None or len(region) > len(best[2]) or (not best[2] and len(boxes) > len(best[3])):
-            best = (deg, page, region, boxes)
+        region, elsewhere = _split(boxes, profile, w, h)
+        rank = (len(region), len(elsewhere), len(boxes))
+        if best is None or rank > best[0]:
+            best = (rank, deg, page, region, elsewhere, boxes)
         if region:
             break
-    if best is None:  # no landscape orientation exists: not a data-page layout
+    if best is None:  # no orientation has the shape of this document
         obs.issues.append("PAGE_NOT_LANDSCAPE")
         obs.page_height, obs.page_width = bgr.shape[:2]
         return obs
-    deg, page, region, boxes = best
+    _, deg, page, region, elsewhere, boxes = best
     obs.rotation_deg = deg
     obs.page_height, obs.page_width = page.shape[:2]
     obs.faces_total, obs.faces_in_photo_region = len(boxes), len(region)
     if not region:
         obs.issues.append("PORTRAIT_NOT_FOUND")
+        if elsewhere:
+            obs.issues.append("PORTRAIT_OUTSIDE_EXPECTED_REGION")
         return obs
     if len(region) > 1:
         obs.issues.append("MULTIPLE_FACES")
@@ -131,18 +134,22 @@ def locate_portrait(raw: bytes, document_type: str = "PASSPORT") -> PortraitObse
     m = _measure(page, region[0])
     obs.portrait_found = True
     x, y, bw, bh = (int(v) for v in region[0][:4])
-    obs.crop_bgr = page[max(0, y):y + bh, max(0, x):x + bw].copy()
+    H, W = page.shape[:2]
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + bw), min(H, y + bh)
+    # Where on the rectified, upright page the photograph is. A location, not a measurement of the face.
+    obs.region = (round(x0 / W, 4), round(y0 / H, 4), round((x1 - x0) / W, 4), round((y1 - y0) / H, 4))
+    obs.crop_bgr = page[y0:y1, x0:x1].copy()
     obs.detector_score, obs.face_width_px, obs.face_height_ratio = m["score"], m["width"], m["ratio"]
     obs.sharpness, obs.brightness, obs.glare_ratio, obs.roll_deg = m["sharp"], m["bright"], m["glare"], m["roll"]
-    if m["width"] < MIN_FACE_WIDTH_PX:
+    if m["width"] < q.min_face_width_px:
         obs.issues.append("PORTRAIT_LOW_RESOLUTION")
-    if m["sharp"] < MIN_SHARPNESS:
+    if m["sharp"] < q.min_sharpness:
         obs.issues.append("BLURRY")
-    if not MIN_BRIGHTNESS <= m["bright"] <= MAX_BRIGHTNESS:
+    if not q.min_brightness <= m["bright"] <= q.max_brightness:
         obs.issues.append("POOR_LIGHT")
-    if m["glare"] > MAX_GLARE:
+    if m["glare"] > q.max_glare_ratio:
         obs.issues.append("GLARE")
-    if abs(m["roll"]) > MAX_ROLL:
+    if abs(m["roll"]) > q.max_roll_deg:
         obs.issues.append("HEAD_TILTED")
     return obs
 

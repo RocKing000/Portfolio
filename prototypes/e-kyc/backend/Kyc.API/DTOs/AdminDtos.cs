@@ -44,7 +44,8 @@ public sealed record WorkflowVersionDto(
     Guid Id, Guid WorkflowDefinitionId, string WorkflowCode, string WorkflowName, int VersionNumber, WorkflowVersionStatus Status,
     string? Notes, DateTimeOffset CreatedAt, DateTimeOffset? PublishedAt, Guid? BasedOnVersionId, bool IsEditable,
     IReadOnlyList<StationConfigurationDto> Stations,
-    bool UsesRequirements, bool IsDefault, IReadOnlyList<RequirementSnapshot> Requirements);
+    bool UsesRequirements, bool IsDefault, IReadOnlyList<RequirementSnapshot> Requirements,
+    string? RoutingMode = null, string? CompatibilityContract = null);
 
 /// <summary>Editable station parameters. The station key and sequence are fixed and are not part of this request.</summary>
 public sealed record UpdateStationRequest(
@@ -87,6 +88,9 @@ public sealed record RequirementInput(
     string? OcrProfile, IReadOnlyList<string>? RequiredFields, string? ValidationPolicy, IReadOnlyList<RequirementSideInput> Sides);
 
 public sealed record SetRequirementsRequest(IReadOnlyList<RequirementInput> Requirements);
+
+/// <summary>Routing metadata of a draft: <c>IDENTIFY_AND_ROUTE</c> with the <c>one-identity-document/2</c> contract, or none.</summary>
+public sealed record SetRoutingRequest(string? RoutingMode, string? CompatibilityContract);
 
 public sealed record WorkflowValidationReportDto(bool IsValid, IReadOnlyList<Kyc.API.Validators.ValidationIssue> Errors,
     IReadOnlyList<Kyc.API.Validators.ValidationIssue> Warnings);
@@ -142,9 +146,19 @@ public sealed record RawImageStatusDto(string State, bool Warning, int LiveImage
 public sealed record PadScoreDto(double? AchievedScore, double MinimumScore);
 
 /// <summary>One document's comparison with the selfie. Deliberately carries no score or threshold.</summary>
-public sealed record DocumentFaceDto(string DocumentKey, string DocumentType, string? PortraitStatus, string Outcome, string ReasonCode);
+public sealed record DocumentFaceDto(string DocumentKey, string DocumentType, string? PortraitStatus, string Outcome, string ReasonCode,
+    bool Current = true);
+// The portrait status is what was found on the document; it is shown apart from the comparison and says nothing about authenticity.
 
-public sealed record BiometricReviewDto(PadScoreDto? Pad, IReadOnlyList<DocumentFaceDto> FaceComparisons);
+/// <summary>One liveness attempt: its number, where it got to, and its PAD score. No verdict: the reviewer is shown none.</summary>
+public sealed record BiometricAttemptDto(int Number, string State, PadScoreDto? Pad);
+
+/// <summary>
+/// <see cref="Pad"/> is the current attempt's, or null: an earlier attempt's score is never offered in its place. Earlier
+/// attempts are listed apart, as history.
+/// </summary>
+public sealed record BiometricReviewDto(PadScoreDto? Pad, IReadOnlyList<DocumentFaceDto> FaceComparisons,
+    BiometricAttemptDto? CurrentAttempt, IReadOnlyList<BiometricAttemptDto> EarlierAttempts);
 
 /// <summary>Where the destruction of a finally decided case's raw material stands. Counts and codes only.</summary>
 public sealed record CasePurgeDto(string Status, string Trigger, DateTimeOffset RequiredAt, int Attempts, DateTimeOffset? LastAttemptAt,
@@ -195,12 +209,21 @@ public sealed record ReviewActionRequest(
     // Ids of this case's captured images that were examined; required for any approval.
     IReadOnlyList<Guid>? EvidenceRefs = null,
     // COMMENT only: the decision event this note corrects. The earlier event is never changed.
-    Guid? CorrectsEventId = null);
+    Guid? CorrectsEventId = null,
+    // REQUEST_EXCEPTION only: the ids of every blocker the exception is asked for. Nothing is excepted unless named.
+    IReadOnlyList<string>? ExceptedBlockers = null);
 
-public sealed record ReviewBlockerDto(string Code, Kyc.API.Contracts.V1.CheckOutcome Outcome, string Explanation);
+public sealed record ReviewBlockerDto(string Code, Kyc.API.Contracts.V1.CheckOutcome Outcome, string Explanation,
+    // Identifies this one blocker; Detail names the document field or rule behind it.
+    string Id, string? Detail = null,
+    // Whether an exception may be asked for this one (AD-11). False unless the server says otherwise.
+    bool ExceptionPermitted = false);
+
+/// <summary>The latest exception of a case and exactly what it was asked for. It changes no check result.</summary>
+public sealed record ExceptionRecordDto(string State, IReadOnlyList<ReviewBlockerDto> Blockers);
 
 public sealed record PendingExceptionDto(string RequestedBy, bool RequestedByYou, Kyc.API.Contracts.V1.ReasonCategory? ReasonCategory,
-    string Explanation, IReadOnlyList<string> EvidenceRefs, DateTimeOffset RequestedAt);
+    string Explanation, IReadOnlyList<string> EvidenceRefs, DateTimeOffset RequestedAt, Guid ExceptionId);
 
 /// <summary>
 /// What the caller may do with a case and what stands against approving it. <c>Blockers</c> is filled only while the case
@@ -209,7 +232,28 @@ public sealed record PendingExceptionDto(string RequestedBy, bool RequestedByYou
 public sealed record ReviewContextDto(
     Kyc.API.Contracts.V1.CaseState CaseState, bool CanDecide, bool ExceptionRequired, IReadOnlyList<ReviewBlockerDto> Blockers,
     PendingExceptionDto? PendingException, IReadOnlyDictionary<string, string> Glossary,
-    IReadOnlyList<Kyc.API.Contracts.V1.DecisionEvent> Events, string? ApprovalUnavailable = null);
+    IReadOnlyList<Kyc.API.Contracts.V1.DecisionEvent> Events, string? ApprovalUnavailable = null,
+    // Whether the caller may approve or refuse the pending request, why not, and whether any account could.
+    bool CanSecondApprove = false, string? SecondApprovalBlockedReason = null, bool EligibleApproverExists = true,
+    // Ids of the blockers that take no exception: while any stands, no exception can be asked for or approved.
+    IReadOnlyList<string>? NoException = null, ExceptionRecordDto? Exception = null);
+
+// assessments
+
+/// <summary>One recorded assessment. <c>Problem</c> is why it does not satisfy its check (null when it does).</summary>
+/// <summary><see cref="Historical"/>: about an attempt, image or reading the case has moved on from.</summary>
+public sealed record AssessmentItemDto(Kyc.API.Contracts.V1.AssessmentResult Assessment, string Label, string? Problem, bool Historical = false);
+
+/// <summary>A check the case must have for which nothing is recorded.</summary>
+public sealed record MissingAssessmentDto(Kyc.API.Contracts.V1.AssessmentType AssessmentType, string Label, string? RequirementKey,
+    Kyc.API.Contracts.V1.PageKey? PageKey);
+
+/// <summary>A compared value as the reading of one document holds it (masked rules apply; null once deleted).</summary>
+public sealed record SourceValueDto(string FieldKey, string Label, string RequirementKey, string DocumentType, string? Side, string? Value,
+    string? Status);
+
+public sealed record CaseAssessmentsDto(bool AllMandatorySatisfied, IReadOnlyList<AssessmentItemDto> Items,
+    IReadOnlyList<MissingAssessmentDto> Missing, IReadOnlyList<SourceValueDto> SourceValues);
 
 // evidence lifecycle
 

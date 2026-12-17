@@ -12,7 +12,8 @@ namespace Kyc.API.Services.FaceMatch;
 [JsonConverter(typeof(JsonStringEnumConverter<FaceMatchOutcome>))]
 public enum FaceMatchOutcome { MATCH, NO_MATCH, INCONCLUSIVE, PORTRAIT_NOT_FOUND, FACE_NOT_FOUND, MULTIPLE_FACES, PROCESSING_ERROR, UNAVAILABLE }
 
-public enum PortraitStatus { FOUND, NOT_FOUND, MULTIPLE_FACES, POOR_QUALITY, UNREADABLE, FAILED }
+/// <summary>Missing, ambiguous, poor quality, unsupported layout, unreadable input and processing failure are kept apart.</summary>
+public enum PortraitStatus { FOUND, NOT_FOUND, MULTIPLE_FACES, POOR_QUALITY, UNSUPPORTED_LAYOUT, UNREADABLE, FAILED }
 
 public enum ComparisonOutcome { PASSED, BELOW_THRESHOLD, INCONCLUSIVE, UNAVAILABLE, NO_PORTRAIT, NOT_APPLICABLE }
 
@@ -24,7 +25,8 @@ public static class FaceMatchReasons
         PortraitFound = "PORTRAIT_FOUND", PortraitNotFound = "PORTRAIT_NOT_FOUND", PortraitQualityLow = "PORTRAIT_QUALITY_LOW",
         MultiplePortraitFaces = "MULTIPLE_PORTRAIT_FACES", SelfieQualityLow = "SELFIE_QUALITY_LOW", FaceNotFound = "FACE_NOT_FOUND",
         MultipleSelfieFaces = "MULTIPLE_SELFIE_FACES", ImageUnreadable = "IMAGE_UNREADABLE", EvidenceUnavailable = "EVIDENCE_UNAVAILABLE",
-        ServiceUnavailable = "SERVICE_UNAVAILABLE", InvalidResponse = "INVALID_RESPONSE", NoDocument = "NO_DOCUMENT";
+        ServiceUnavailable = "SERVICE_UNAVAILABLE", InvalidResponse = "INVALID_RESPONSE", NoDocument = "NO_DOCUMENT",
+        PortraitLayoutUnsupported = "PORTRAIT_LAYOUT_UNSUPPORTED";
 }
 
 /// <summary>Fixed, safe applicant-facing text. Never includes a score, a percentage, a threshold or a model name.</summary>

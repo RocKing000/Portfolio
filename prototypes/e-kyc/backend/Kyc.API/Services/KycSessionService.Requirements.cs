@@ -22,7 +22,23 @@ public sealed partial class KycSessionService
         if (runtime.CheckTimeout()) await SaveAsync(session, runtime, ct);
         if (!runtime.UsesRequirements) return RequirementsOverviewDto.Legacy;
         var rows = await EnsureProgressAsync(session, runtime, ct);
-        return BuildOverview(runtime, rows, await ocr.GetCurrentForRequirementsAsync(session.Id, ct));
+        return await OverviewAsync(session, runtime, rows, ct);
+    }
+
+    /// <summary>
+    /// The applicant's overview. For an identified route only the current selection is shown: rows of another selection, or rows
+    /// pointing at a page that no longer counts (superseded, deleted), and readings of another selection, are left out.
+    /// </summary>
+    private async Task<RequirementsOverviewDto> OverviewAsync(KycSession session, WorkflowRuntime runtime, List<SessionRequirementProgress> rows, CancellationToken ct)
+    {
+        var analyses = await ocr.GetCurrentForRequirementsAsync(session.Id, ct);
+        if (!runtime.Snapshot.IsRouted || runtime.Snapshot.Requirements is not [var route]) return BuildOverview(runtime, rows, analyses);
+        var state = await Identification.EffectiveRoute.LoadAsync(db, session.Id, route.Key, ct);
+        var selection = state.Selection?.Id;
+        var held = state.HeldPages.Values.Select(e => e.Id).ToHashSet();
+        var shown = rows.Where(r => r.RequirementKey != route.Key
+            || (r.RouteSelectionId == selection || selection is null && r.RouteSelectionId is null) && (r.CurrentEvidenceId is not { } id || held.Contains(id))).ToList();
+        return BuildOverview(runtime, shown, analyses.Where(a => a.RequirementKey != route.Key || a.RouteSelectionId == selection).ToList());
     }
 
     public async Task<RequirementCaptureResultDto> CaptureRequirementAsync(
@@ -30,6 +46,9 @@ public sealed partial class KycSessionService
     {
         var (session, runtime) = await LoadAsync(id, ct);
         var method = ParseCaptureMethod(captureMethod);
+        // A routed session's pages are accepted only through the identity endpoints: this generic path would store an unidentified page.
+        if (runtime.Snapshot.IsRouted)
+            throw new WorkflowViolationException("USE_IDENTITY_DOCUMENT_ENDPOINT", "This session identifies its document; submit pages through the identity-document endpoints.");
         await ApplyTimeoutAsync(session, runtime, method, ct);
         if (!runtime.UsesRequirements)
             throw new WorkflowViolationException("REQUIREMENTS_NOT_ENABLED", "This session does not use document requirements.");
@@ -132,7 +151,7 @@ public sealed partial class KycSessionService
         }
 
         logger.LogInformation("KYC session {Reference} requirement side captured (attempt {Attempt})", session.Reference, row.AttemptsUsed);
-        return new RequirementCaptureResultDto(State(session, runtime), BuildOverview(runtime, rows, await ocr.GetCurrentForRequirementsAsync(session.Id, ct)));
+        return new RequirementCaptureResultDto(State(session, runtime), await OverviewAsync(session, runtime, rows, ct));
     }
 
     /// <summary>
@@ -182,7 +201,7 @@ public sealed partial class KycSessionService
         sessions.TouchSession(session);
         await SaveAsync(session, runtime, ct);
         logger.LogInformation("KYC session {Reference} optional requirement skipped", session.Reference);
-        return new RequirementCaptureResultDto(State(session, runtime), BuildOverview(runtime, rows, await ocr.GetCurrentForRequirementsAsync(session.Id, ct)));
+        return new RequirementCaptureResultDto(State(session, runtime), await OverviewAsync(session, runtime, rows, ct));
     }
 
     /// <summary>When every mandatory requirement is satisfied and no optional one is still open, completes the station and runs the existing verification.</summary>
@@ -223,6 +242,19 @@ public sealed partial class KycSessionService
     {
         var rows = await sessions.GetProgressAsync(session.Id, ct);
         var work = new List<RequirementWork>();
+        // Routed: exactly the pages that count for the current selection, and only when all of them are held.
+        if (runtime.Snapshot.IsRouted)
+        {
+            foreach (var requirement in runtime.Snapshot.Requirements!)
+            {
+                var route = await Identification.EffectiveRoute.LoadAsync(db, session.Id, requirement.Key, ct);
+                if (!route.Complete) continue;
+                var pages = requirement.Sides.OrderBy(s => s.Sequence).Where(s => route.HeldPages.ContainsKey(s.SideKey))
+                    .Select(s => new RequirementWorkSide(s, route.HeldPages[s.SideKey].Id)).ToList();
+                work.Add(new(requirement, pages, route.Selection!.Id, route.HeldPages[pages[0].Side.SideKey].IdentificationAttemptId));
+            }
+            return work;
+        }
         foreach (var item in RequirementEngine.Evaluate(runtime.Snapshot, ToSideProgress(rows)).Items.Where(i => i.State == RequirementState.COMPLETE))
         {
             var sides = new List<RequirementWorkSide>();
@@ -339,7 +371,10 @@ public sealed partial class KycSessionService
         var rows = await sessions.GetProgressAsync(session.Id, ct);
         var primary = PrimaryRequirement(runtime.Snapshot, rows);
         var side = primary?.Sides.OrderBy(s => s.Sequence).ElementAtOrDefault(type == EvidenceType.DOCUMENT_FRONT ? 0 : 1);
-        return primary is null || side is null ? null : await sessions.GetCurrentRequirementEvidenceAsync(session.Id, primary.Key, side.SideKey, ct);
+        if (primary is null || side is null) return null;
+        if (runtime.Snapshot.IsRouted)
+            return (await Identification.EffectiveRoute.LoadAsync(db, session.Id, primary.Key, ct)).HeldPages.GetValueOrDefault(side.SideKey);
+        return await sessions.GetCurrentRequirementEvidenceAsync(session.Id, primary.Key, side.SideKey, ct);
     }
 
     private static RequirementSnapshot? PrimaryRequirement(WorkflowSnapshot snapshot, IEnumerable<SessionRequirementProgress> rows) =>

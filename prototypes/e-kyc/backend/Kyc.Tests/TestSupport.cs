@@ -10,6 +10,7 @@ using Kyc.API.Models;
 using Kyc.API.Services.Workflow;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -140,8 +141,13 @@ public sealed class FakeProcessingClient : IProcessingClient
     public LivenessFrameObservation? LiveFrame { get; set; }
     public void ResetLiveness() { LiveFrame = null; LiveMode = "OK"; PadAvailable = false; PadScore = 0.95; Interlocked.Exchange(ref _livenessCalls, 0); LivenessFrameCounts.Clear(); }
 
+    /// <summary>Runs inside the next liveness measurement, so that a test can do something while it is still in flight.</summary>
+    public Func<Task>? WhileMeasuring { set => _whileMeasuring = value; }
+    private Func<Task>? _whileMeasuring;
+
     public async Task<LivenessAssessResponse> AssessLivenessAsync(LivenessAssessRequest r, CancellationToken ct = default)
     {
+        if (Interlocked.Exchange(ref _whileMeasuring, null) is { } meanwhile) await meanwhile();
         Interlocked.Increment(ref _livenessCalls);
         lock (LivenessFrameCounts) LivenessFrameCounts.Add(r.Frames.Count);
         if (LiveMode == "UNAVAILABLE" || Outcome == "UNAVAILABLE") throw new ProcessingUnavailableException("Processing service unavailable (fake, liveness).");
@@ -160,6 +166,30 @@ public sealed class FakeProcessingClient : IProcessingClient
             Frames = frames,
             ChallengeSteps = (r.ExpectedChallenge ?? []).Select(s => new LivenessChallengeStep(s, LiveMode != "CHALLENGE_NOT_DONE", LiveMode != "CHALLENGE_NOT_DONE" ? 2 : 0)).ToList(),
         };
+    }
+
+    // cross-document comparison
+    /// <summary>OK | UNAVAILABLE | INVALID. The outcome and per-field outcomes a test wants to see.</summary>
+    public string CrossMode { get; set; } = "OK";
+    public string CrossOutcome { get; set; } = "PASSED";
+    public CrossCheckRequest? LastCrossCheck { get; private set; }
+    public int CrossCalls { get; private set; }
+
+    public void ResetCross() { CrossMode = "OK"; CrossOutcome = "PASSED"; LastCrossCheck = null; CrossCalls = 0; }
+
+    public Task<CrossCheckResponse> CrossCheckDocumentsAsync(CrossCheckRequest r, CancellationToken ct = default)
+    {
+        CrossCalls++;
+        LastCrossCheck = r;
+        if (CrossMode == "UNAVAILABLE" || Outcome == "UNAVAILABLE")
+            throw new ProcessingUnavailableException("Processing service unavailable (fake, cross-check).");
+        var refs = r.Documents.Select(d => d.DocumentRef).ToList();
+        return Task.FromResult(new CrossCheckResponse
+        {
+            Status = "SUCCESS", IsMock = false, Provider = "fake-cross-check", Outcome = CrossMode == "INVALID" ? "GOOD" : CrossOutcome,
+            Layer = "CROSS_DOCUMENT", RouteId = "cross-document-field-consistency", RouteVersion = "1",
+            Fields = [new("person.full_name", CrossOutcome, [CrossOutcome == "FAILED" ? "VALUES_CONFLICT" : "VALUES_AGREE"], refs, [], "")],
+        });
     }
 
     // face-match observations
@@ -202,15 +232,17 @@ public sealed class FakeProcessingClient : IProcessingClient
         if (mode == "CRASH") throw new InvalidOperationException("inference exception (fake)");
         if (mode == "REJECT") throw new ProcessingRejectedException("IMAGE_UNREADABLE", "bad image");
 
-        var found = mode is not ("PORTRAIT_NOT_FOUND" or "MULTIPLE_PORTRAITS");
+        var found = mode is not ("PORTRAIT_NOT_FOUND" or "MULTIPLE_PORTRAITS" or "OUTSIDE_REGION");
         List<string> issues = mode switch
         {
-            "PORTRAIT_NOT_FOUND" => ["PORTRAIT_NOT_FOUND"], "MULTIPLE_PORTRAITS" => ["MULTIPLE_FACES"], "PORTRAIT_BLURRY" => ["BLURRY"], _ => [],
+            "PORTRAIT_NOT_FOUND" => ["PORTRAIT_NOT_FOUND"], "MULTIPLE_PORTRAITS" => ["MULTIPLE_FACES"], "PORTRAIT_BLURRY" => ["BLURRY"],
+            "OUTSIDE_REGION" => ["PORTRAIT_NOT_FOUND", "PORTRAIT_OUTSIDE_EXPECTED_REGION"], _ => [],
         };
         // The portrait is on the first page only, so a back or passport address page never counts as one.
         var pages = r.DocumentPages.Select((_, i) => new PortraitObservation(i, true, true, 0, 1250, 880, found && i == 0 ? 1 : 0, found && i == 0 ? 1 : 0,
             found && i == 0, found && i == 0 ? 0.9 : null, found && i == 0 ? 190 : null, found && i == 0 ? 0.28 : null, 100, 120, 0.0, 0,
-            i == 0 ? [.. issues] : ["PORTRAIT_NOT_FOUND"])).ToList();
+            i == 0 ? [.. issues] : ["PORTRAIT_NOT_FOUND"], r.DocumentType, "portrait-profiles/1+test",
+            found && i == 0 ? [0.1, 0.3, 0.2, 0.4] : null)).ToList();
         LivenessFrameObservation? selfie = null;
         if (r.Selfie is not null)
         {
@@ -222,7 +254,7 @@ public sealed class FakeProcessingClient : IProcessingClient
         if (mode == "WRONG_HASH") hashes[0] = new string('0', 64);
         return new FaceMatchAssessResponse
         {
-            Status = "SUCCESS", IsMock = false, Provider = "yunet", SchemaVersion = "face-match-observation/1.0",
+            Status = "SUCCESS", IsMock = false, Provider = "yunet", SchemaVersion = "face-match-observation/1.1",
             Embedder = FmEmbedderAvailable ? new(true, null, FmModelId, "0") : new(false, "MODEL_NOT_INSTALLED", null, null),
             Pages = pages, Selfie = selfie, DocumentSha256 = hashes, SelfieSha256 = r.Selfie is null ? null : Sha(r.Selfie),
             Similarity = FmEmbedderAvailable && r.Selfie is not null && found ? FmSimilarityByType.GetValueOrDefault(r.DocumentType, FmSimilarity) : null,
@@ -253,12 +285,12 @@ public sealed class FakeProcessingClient : IProcessingClient
     public static DateOnly TodayInIndia() =>
         DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("Asia/Kolkata")).DateTime);
     /// <summary>Stage 5: when true the fake "reads" the document type the request asks for (a document matching its requirement).</summary>
-    public bool AnalyzeFollowHint { get; set; }
+    public bool AnalyzeFollowHint { get; set; } = true; // read a document matching what each requirement asks for, unless a test says otherwise
     /// <summary>Stage 5: expected type (hint) to the type the fake actually "reads" (null = unsupported): a wrong document.</summary>
     public Dictionary<string, string?> AnalyzeActualByHint { get; } = new();
     /// <summary>Stage 5: expected type (hint) to the recommended action for that requirement.</summary>
     public Dictionary<string, string> AnalyzeActionByHint { get; } = new();
-    public void ResetAnalyze() { AnalyzeFollowHint = false; AnalyzeActualByHint.Clear(); AnalyzeActionByHint.Clear(); AnalyzeCalls = 0; AnalyzeRequests.Clear(); }
+    public void ResetAnalyze() { AnalyzeFollowHint = true; AnalyzeActualByHint.Clear(); AnalyzeActionByHint.Clear(); AnalyzeCalls = 0; AnalyzeRequests.Clear(); }
     public int AnalyzeCalls { get; private set; }
     public List<DocumentAnalyzeRequest> AnalyzeRequests { get; } = [];
 
@@ -275,10 +307,19 @@ public sealed class FakeProcessingClient : IProcessingClient
         ["DRIVING_LICENSE"] = "licenceNumber", ["VOTER_ID"] = "epicNumber",
     };
 
+    /// <summary>Runs once while a reading is being made (to change the case underneath it).</summary>
+    public Func<Task>? DuringAnalysis { get; set; }
+    private async Task<DocumentAnalyzeResponse> AnalyzeAfter(Func<Task> during, DocumentAnalyzeRequest r, CancellationToken ct)
+    {
+        await during();
+        return await AnalyzeDocumentAsync(r, ct);
+    }
+
     public Task<DocumentAnalyzeResponse> AnalyzeDocumentAsync(DocumentAnalyzeRequest r, CancellationToken ct = default)
     {
         AnalyzeCalls++;
         AnalyzeRequests.Add(r);
+        if (DuringAnalysis is { } during) { DuringAnalysis = null; return AnalyzeAfter(during, r, ct); }
         Guard(0);
         if (AnalyzeRejectReason is { } reason) throw new ProcessingRejectedException(reason, "The image could not be processed.");
         if (NoAnswer.TryGetValue(typeof(DocumentAnalyzeResponse), out var noAnswer))
@@ -408,20 +449,45 @@ public class KycApiFactory : WebApplicationFactory<Program>
     /// </summary>
     public bool AssumeModelsApproved { get; set; }
 
+    /// <summary>TEST ONLY. A check that starts failing after a request was made.</summary>
+    public string? ExtraBlocker { get; set; }
+
     private sealed class StandInApprovalGate(KycApiFactory factory, AutomatedApprovalGate real) : IAutomatedApprovalGate
     {
-        public Task<IReadOnlyList<string>> BlockersAsync(Guid sessionId, CancellationToken ct) =>
-            factory.AssumeModelsApproved ? Task.FromResult<IReadOnlyList<string>>([]) : real.BlockersAsync(sessionId, ct);
+        public async Task<IReadOnlyList<string>> BlockersAsync(Guid sessionId, CancellationToken ct)
+        {
+            if (factory.AssumeModelsApproved) return [];
+            var blockers = await real.BlockersAsync(sessionId, ct);
+            return factory.ExtraBlocker is { } extra ? [.. blockers, extra] : blockers;
+        }
     }
 
     public FakeProcessingClient Processing { get; } = new();
+    /// <summary>Scripted identification: the test decides what each synthetic image "is" (byte 3 of the image). Orchestration tests only.</summary>
+    public ScriptedIdentification Identification { get; } = new();
     /// <summary>Every log message written by the test host (for leakage checks).</summary>
     public LogSink Logs { get; } = new();
     /// <summary>Evidence storage root of this test host (a temp folder).</summary>
     public string StoragePath => _storage;
 
+    /// <summary>
+    /// Replaces the AD-11 eligibility policy with one that permits everything, so that what happens around a second approval can
+    /// still be tested. With the product's policy no such case can be approved. Never used by a test of the policy itself.
+    /// </summary>
+    protected virtual bool ExceptionsUnrestricted => false;
+
+    /// <summary>
+    /// Replaces the closed production routing fuse, so that the orchestration of a routed journey can be tested with synthetic
+    /// bytes. Off by default: every other host has the product's fuse. It exists only in this test assembly.
+    /// </summary>
+    protected virtual bool RoutingOpened => false;
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        if (RoutingOpened)
+            builder.ConfigureTestServices(s => s.Replace(ServiceDescriptor.Singleton<Kyc.API.Services.Identification.IRoutingFuse, OpenRoutingForTests>()));
+        if (ExceptionsUnrestricted)
+            builder.ConfigureTestServices(s => s.Replace(ServiceDescriptor.Singleton<Kyc.API.Services.Assurance.IExceptionEligibility, PermitEveryException>()));
         builder.UseEnvironment("Testing");
         builder.ConfigureAppConfiguration((_, cfg) => cfg.AddInMemoryCollection(new Dictionary<string, string?>
         {
@@ -430,6 +496,8 @@ public class KycApiFactory : WebApplicationFactory<Program>
             ["Seed:AdminPassword"] = AdminPassword,
             ["Seed:OperatorPassword"] = OperatorPassword,
             ["Seed:CredentialsFile"] = Path.Combine(_storage, "creds.txt"),
+            // Tests run on the workflow the product is meant to default to (owner decision D21); the legacy compatibility set pins the old one.
+            ["Seed:DefaultWorkflow"] = ApiHelpers.SeededDefault,
             ["Jwt:SigningKey"] = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(64)),
             // The product turns the automated liveness check on; tests of the other journeys use the plain selfie.
             ["Liveness:Enabled"] = "false",
@@ -462,6 +530,8 @@ public class KycApiFactory : WebApplicationFactory<Program>
         {
             services.RemoveAll<IProcessingClient>();
             services.AddSingleton<IProcessingClient>(Processing);
+            services.RemoveAll<Kyc.API.Services.Identification.IIdentificationClient>();
+            services.AddSingleton<Kyc.API.Services.Identification.IIdentificationClient>(Identification);
             services.AddScoped<AutomatedApprovalGate>();
             services.RemoveAll<IAutomatedApprovalGate>();
             services.AddScoped<IAutomatedApprovalGate>(sp => new StandInApprovalGate(this, sp.GetRequiredService<AutomatedApprovalGate>()));
@@ -488,6 +558,39 @@ public static class ApiHelpers
 {
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { Converters = { new JsonStringEnumConverter() } };
 
+    private static readonly AsyncLocal<string?> Chosen = new();
+
+    /// <summary>Which document the old capture call stands for on a requirement session (default: the Aadhaar card, front and back).</summary>
+    public static void Use(string requirement) => Chosen.Value = requirement;
+
+    /// <summary>The workflow a freshly seeded test database defaults to.</summary>
+    public const string SeededDefault = "ONE_IDENTITY_DOCUMENT";
+
+    /// <summary>
+    /// Makes the old single-document workflow the default for this factory's database, for the legacy compatibility set: tests
+    /// whose subject is the single-document station path (capture method, station timing, driving licence and voter documents)
+    /// that stored cases and sessions started before the change still use. Everything else runs on the seeded default.
+    /// </summary>
+    public static async Task<IAsyncDisposable> UseLegacyWorkflowAsync(this KycApiFactory f)
+    {
+        await SetSeededDefaultAsync(f, DefaultWorkflow.Code);
+        return new LegacyScope(f);
+    }
+
+    private static async Task SetSeededDefaultAsync(KycApiFactory f, string code)
+    {
+        var admin = await f.LoginAsync("admin", KycApiFactory.AdminPassword);
+        var all = await (await admin.GetAsync("/api/workflows/definitions")).ReadAsync<List<WorkflowDefinitionDto>>();
+        var wanted = all.Single(d => d.Code == code);
+        if (!wanted.IsDefault) (await admin.PostAsync($"/api/workflows/definitions/{wanted.Id}/default", null)).EnsureSuccessStatusCode();
+    }
+
+    /// <summary>Puts the seeded default back when a single test that needed the old workflow ends.</summary>
+    private sealed class LegacyScope(KycApiFactory f) : IAsyncDisposable
+    {
+        public async ValueTask DisposeAsync() => await SetSeededDefaultAsync(f, SeededDefault);
+    }
+
     public static byte[] Jpeg(int size = 4096)
     {
         var bytes = new byte[size];
@@ -507,7 +610,40 @@ public static class ApiHelpers
         return (created.Session, client);
     }
 
-    public static Task<HttpResponseMessage> CaptureAsync(this HttpClient c, Guid id, EvidenceType type, byte[]? content = null)
+    /// <summary>
+    /// The old single-document capture call. On a session that uses requirements (the one-identity-document workflow) the same
+    /// call is carried out as the requirement capture of the Aadhaar card, and the answer is the session state, as before. The
+    /// selfie goes through the unchanged route.
+    /// </summary>
+    public static async Task<HttpResponseMessage> CaptureAsync(this HttpClient c, Guid id, EvidenceType type, byte[]? content = null)
+    {
+        RequirementsOverviewDto? overview = type is EvidenceType.DOCUMENT_FRONT or EvidenceType.DOCUMENT_BACK
+            ? await (await c.GetAsync($"/api/kyc/sessions/{id}/requirements")).ReadAsync<RequirementsOverviewDto>() : null;
+        if (overview is { UsesRequirements: true })
+        {
+            var requirement = Chosen.Value ?? "AADHAAR_ID";
+            // "Front" is the document's first page and "back" its second: an Aadhaar card's two sides, or a passport's two pages.
+            var pages = overview.Requirements.Single(r => r.Key == requirement).Sides.OrderBy(s => s.Sequence).ToList();
+            var side = pages.ElementAtOrDefault(type == EvidenceType.DOCUMENT_FRONT ? 0 : 1);
+            if (side is null) return await c.GetAsync($"/api/kyc/sessions/{id}"); // this document has no such page
+            var sideKey = side.SideKey;
+            var attempt = side.AttemptsUsed;
+            var part = new MultipartFormDataContent();
+            part.Add(new StringContent(attempt.ToString()), "expectedAttempt");
+            var image = new ByteArrayContent(content ?? Jpeg());
+            image.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
+            part.Add(image, "file", "capture.jpg");
+            var done = await c.PostAsync($"/api/kyc/sessions/{id}/requirements/{requirement}/sides/{sideKey}/capture", part);
+            if (!done.IsSuccessStatusCode) return done;
+            var state = await c.GetAsync($"/api/kyc/sessions/{id}");
+            state.StatusCode = done.StatusCode;
+            return state;
+        }
+        return await LegacyCaptureAsync(c, id, type, content);
+    }
+
+    /// <summary>The single-document capture route itself, without the requirement adapter (for tests of that route).</summary>
+    public static Task<HttpResponseMessage> LegacyCaptureAsync(this HttpClient c, Guid id, EvidenceType type, byte[]? content = null)
     {
         var form = new MultipartFormDataContent();
         form.Add(new StringContent(type.ToString()), "captureType");
@@ -580,28 +716,41 @@ public static class ReviewSupport
     public const string Rationale = "Compared the selfie with the document images of this case by eye";
     public const string ExceptionRationale = "No approved method can verify this case, so both images were examined side by side and they agree";
 
-    /// <summary>A second Administrator. The seeder creates only one, and nobody approves their own exception request.</summary>
-    public static async Task<HttpClient> ApproverAsync(this KycApiFactory f, string userName = "approver")
+    /// <summary>
+    /// A separate person holding only second-approval authority. The seeded administrator also gets a staff reference, as
+    /// provisioning would give it: without one nobody can be shown to be independent of it.
+    /// </summary>
+    public static Task<HttpClient> ApproverAsync(this KycApiFactory f, string userName = "approver") =>
+        f.StaffAsync(userName, "TEST-" + userName, Roles.IndependentApprover);
+
+    /// <summary>An account with exactly these roles and this staff reference (null: not recorded), signed in.</summary>
+    public static async Task<HttpClient> StaffAsync(this KycApiFactory f, string userName, string? personReference, params string[] roles)
     {
         using (var scope = f.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<KycDbContext>();
+            var admin = await db.Users.SingleAsync(u => u.UserName == "admin");
+            admin.PersonReference ??= "TEST-ADMIN";
             var normalized = userName.ToUpperInvariant();
             if (!await db.Users.AnyAsync(u => u.NormalizedUserName == normalized))
             {
                 var user = new Kyc.API.Entities.User
                 {
                     Id = Guid.NewGuid(), UserName = userName, NormalizedUserName = normalized, DisplayName = userName, PasswordHash = "",
+                    PersonReference = personReference?.ToUpperInvariant(),
                     SecurityStamp = Kyc.API.Services.Auth.AuthService.NewStamp(),
                 };
                 user.PasswordHash = scope.ServiceProvider
                     .GetRequiredService<Microsoft.AspNetCore.Identity.IPasswordHasher<Kyc.API.Entities.User>>()
                     .HashPassword(user, KycApiFactory.AdminPassword);
-                var role = await db.Roles.SingleAsync(r => r.Name == Roles.Administrator);
-                user.UserRoles.Add(new Kyc.API.Entities.UserRole { User = user, Role = role, AssignedAt = DateTimeOffset.UtcNow });
+                foreach (var name in roles)
+                    user.UserRoles.Add(new Kyc.API.Entities.UserRole
+                    {
+                        User = user, Role = await db.Roles.SingleAsync(r => r.Name == name), AssignedAt = DateTimeOffset.UtcNow,
+                    });
                 db.Users.Add(user);
-                await db.SaveChangesAsync();
             }
+            await db.SaveChangesAsync();
         }
         return await f.LoginAsync(userName, KycApiFactory.AdminPassword);
     }
@@ -622,8 +771,20 @@ public static class ReviewSupport
         staff.ReviewAsync(sessionId, ReviewAction.REJECT, comment, category: "DOCUMENT_MISMATCH");
 
     public static async Task<HttpResponseMessage> RequestExceptionAsync(this KycApiFactory f, HttpClient reviewer, Guid sessionId,
-        string comment = ExceptionRationale) =>
-        await reviewer.ReviewAsync(sessionId, ReviewAction.REQUEST_EXCEPTION, comment, await f.CurrentEvidenceAsync(sessionId), "POLICY_EXCEPTION");
+        string comment = ExceptionRationale, IReadOnlyList<Guid>? evidence = null, IReadOnlyList<string>? excepted = null) =>
+        await reviewer.PostAsJsonAsync($"/api/reviews/{sessionId}/actions", new
+        {
+            action = nameof(ReviewAction.REQUEST_EXCEPTION), comment, reasonCategory = "POLICY_EXCEPTION",
+            evidenceRefs = evidence ?? await f.CurrentEvidenceAsync(sessionId),
+            // As a reviewer would: every blocker the case shows, named.
+            exceptedBlockers = excepted ?? await reviewer.BlockerIdsAsync(sessionId),
+        });
+
+    public static async Task<List<string>> BlockerIdsAsync(this HttpClient staff, Guid sessionId)
+    {
+        var context = await staff.GetFromJsonAsync<JsonElement>($"/api/reviews/{sessionId}/decision");
+        return context.GetProperty("blockers").EnumerateArray().Select(b => b.GetProperty("id").GetString()!).ToList();
+    }
 
     /// <summary>Request by <paramref name="reviewer"/>, approval by a second reviewer. Returns the first refusal, or the approval.</summary>
     public static async Task<HttpResponseMessage> ApproveByExceptionAsync(this KycApiFactory f, HttpClient reviewer, Guid sessionId,
@@ -634,6 +795,28 @@ public static class ReviewSupport
         return await (await f.ApproverAsync()).ReviewAsync(sessionId, ReviewAction.APPROVE_EXCEPTION,
             evidence: await f.CurrentEvidenceAsync(sessionId));
     }
+}
+
+public sealed class PermitEveryException : Kyc.API.Services.Assurance.IExceptionEligibility
+{
+    public bool Permits(Kyc.API.Services.Validation.DetailFinding? finding) => true;
+}
+
+public sealed class OpenRoutingForTests : Kyc.API.Services.Identification.IRoutingFuse
+{
+    public IReadOnlyList<string> ClosedReasons(Kyc.API.Models.WorkflowSnapshot snapshot) => [];
+}
+
+/// <summary>For tests of what a routed journey does once it is open. Not for tests of the fuse.</summary>
+public class RoutedFactory : KycApiFactory
+{
+    protected override bool RoutingOpened => true;
+}
+
+/// <summary>For tests of the mechanics around an exception, not of which blockers take one.</summary>
+public sealed class ExceptionMechanicsFactory : KycApiFactory
+{
+    protected override bool ExceptionsUnrestricted => true;
 }
 
 /// <summary>Captures formatted log messages (including exception text) from the test host.</summary>
@@ -664,6 +847,8 @@ public sealed class TaskCoordinatorFactory : KycApiFactory
 /// <summary>Keeps the evidence of finished sessions, for tests of encryption, access, deletion and masking that need it.</summary>
 public sealed class RetainedEvidenceFactory : KycApiFactory
 {
+    protected override bool ExceptionsUnrestricted => true;
+
     protected override bool PurgeOnDecision => false;
 }
 
@@ -672,6 +857,12 @@ public sealed class ShadowCoordinatorFactory : KycApiFactory
 {
     public ShadowCoordinatorFactory() : base(true) { }
     protected override bool PurgeOnDecision => false;
+    public Integration.ClaimGate Claims { get; } = new();
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        base.ConfigureWebHost(builder);
+        builder.ConfigureTestServices(s => s.ConfigureDbContext<KycDbContext>(o => o.AddInterceptors(Claims)));
+    }
     protected override IReadOnlyDictionary<string, string?> ExtraSettings => new Dictionary<string, string?>
     {
         ["ShadowImageQuality:Enabled"] = "true",

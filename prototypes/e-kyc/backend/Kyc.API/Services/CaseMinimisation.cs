@@ -87,6 +87,7 @@ public static class CaseMinimisation
         foreach (var p in await db.DocumentPortraits.Where(p => p.KycSessionId == sessionId).ToListAsync(ct))
         {
             if (p.SourceKey.Length > 0) { p.SourceKey = ""; hashes++; }
+            p.Region = null; // where the photograph sat is of no use once the image is gone
             if (p.PortraitEvidenceSha256 is not null) { p.PortraitEvidenceSha256 = null; hashes++; }
         }
         foreach (var c in await db.FaceComparisons.Where(c => c.KycSessionId == sessionId).ToListAsync(ct))
@@ -120,6 +121,13 @@ public static class CaseMinimisation
 
         return new(values, texts, details, hashes, biometric, address, deferred);
     }
+
+    /// <summary>The values read from a case that still exist: what staff text must not repeat (decision D19).</summary>
+    public static async Task<List<(string Field, string Value)>> ReadValuesAsync(KycDbContext db, Guid sessionId, CancellationToken ct) =>
+        (await db.DocumentOcrResults.AsNoTracking().Where(r => r.KycSessionId == sessionId)
+            .SelectMany(r => r.Fields).Where(f => f.DisplayValue != null)
+            .Select(f => new { Field = f.CanonicalKey ?? f.FieldName, f.DisplayValue }).ToListAsync(ct))
+        .Select(f => (f.Field, f.DisplayValue!)).ToList();
 
     private static bool IsCode(string value) => value.Length is > 0 and <= 40 && value.All(c => c is (>= 'A' and <= 'Z') or '_');
 

@@ -44,7 +44,10 @@ def rss_mb() -> float:
 
 
 def http(url: str, body: dict | None = None) -> dict:
-    req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    headers = {"Content-Type": "application/json"}
+    if key := os.environ.get("EKYC_SERVICE_KEY"):
+        headers["X-EKYC-Service-Key"] = key
+    req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read())
 

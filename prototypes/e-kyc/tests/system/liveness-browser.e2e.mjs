@@ -112,7 +112,12 @@ async function journeyToSelfie(page, mode) {
   await page.goto(BASE);
   await loadSubject(page);
   await page.click('[data-testid="start-capture"]');
-  await page.locator('[data-testid="auto-capture"]').waitFor({ state: 'visible', timeout: 25000 });
+  // The browser's fake camera sometimes refuses at start-up (environmental); "Try again" is what an applicant would press.
+  for (let attempt = 0; ; attempt++) {
+    if (await page.locator('[data-testid="auto-capture"]').waitFor({ state: 'visible', timeout: 20000 }).then(() => true, () => false)) break;
+    assert.ok(attempt < 3 && (await page.locator('.veil-error').count()), 'the camera screen did not open');
+    await page.locator('.veil-error button', { hasText: 'Try again' }).click();
+  }
   await showCard(page, 'card_front');
   await autoCaptured(page, 'front');
   await page.locator('.chip-tag', { hasText: 'BACK SIDE' }).waitFor({ timeout: 30000 });

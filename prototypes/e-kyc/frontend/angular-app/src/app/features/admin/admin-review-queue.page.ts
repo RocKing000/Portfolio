@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ReviewApiService } from '../../core/api/api.services';
+import { AuthStore } from '../../core/auth/auth.store';
 import { ApiError, PagedResult, ReviewAgeing, ReviewQueueItem, ReviewStatus } from '../../core/models/api.models';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
 
@@ -92,6 +93,7 @@ export class AdminReviewQueuePage implements OnInit {
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
   readonly ageing = signal<ReviewAgeing | null>(null);
+  private readonly auth = inject(AuthStore);
 
   ngOnInit(): Promise<void> {
     return this.load();
@@ -112,7 +114,8 @@ export class AdminReviewQueuePage implements OnInit {
     this.error.set(null);
     try {
       this.page.set(await firstValueFrom(this.api.queue(this.status(), 1, 50)));
-      this.ageing.set(await firstValueFrom(this.api.ageing()));
+      // An approver-only account sees only the requests waiting for it, not the queue's ageing figures.
+      if (!this.auth.isApproverOnly()) this.ageing.set(await firstValueFrom(this.api.ageing()));
     } catch (e) {
       this.error.set((e as ApiError).message);
     } finally {

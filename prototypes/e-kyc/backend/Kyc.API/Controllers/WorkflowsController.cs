@@ -88,6 +88,12 @@ public sealed class WorkflowsController(IWorkflowAdminService workflows) : ApiCo
     public async Task<ActionResult<WorkflowVersionDto>> SetRequirements(Guid id, [FromBody] SetRequirementsRequest request, CancellationToken ct) =>
         Ok(await workflows.SetRequirementsAsync(id, request, Actor, ct));
 
+    /// <summary>Set the routing metadata of a draft (audited). Published versions are immutable and cannot be changed.</summary>
+    [HttpPut("{id:guid}/routing")]
+    [Authorize(Roles = Roles.Administrator)]
+    public async Task<ActionResult<WorkflowVersionDto>> SetRouting(Guid id, [FromBody] SetRoutingRequest request, CancellationToken ct) =>
+        Ok(await workflows.SetRoutingAsync(id, request, Actor, ct));
+
     /// <summary>Check a version against every publish rule without publishing it.</summary>
     [HttpPost("{id:guid}/validate")]
     public async Task<ActionResult<WorkflowValidationReportDto>> Validate(Guid id, CancellationToken ct) => Ok(await workflows.ValidateAsync(id, ct));

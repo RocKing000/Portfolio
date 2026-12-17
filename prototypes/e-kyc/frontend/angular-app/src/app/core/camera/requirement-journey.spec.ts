@@ -355,6 +355,7 @@ describe('Requirement-driven applicant journey', () => {
       ],
     });
     await begin(session(), alt);
+    ctrl.chooseTarget('AADHAAR_ID', 'FRONT'); // nothing is captured until one of the alternatives is chosen
     await takePhoto();
     const p = ctrl.confirm();
     http.expectOne(CAP('AADHAAR_ID', 'FRONT')).flush({ code: 'BAD_IMAGE', title: 'Image rejected' }, { status: 400, statusText: 'Bad Request' });
@@ -427,6 +428,48 @@ describe('Requirement-driven applicant journey', () => {
       .flush(session({ usesRequirements: false, currentStation: 'SELFIE_CAPTURE', expectedCapture: 'SELFIE' }));
     await confirmed;
     expect(ctrl.state()).toBe('SELFIE_PREPARATION');
+  });
+
+  /** Any one of three documents (owner decision D21), as the server returns it before anything is captured. */
+  function oneOfThree(): RequirementsOverview {
+    const alt = { alternativeGroup: 'IDENTITY' };
+    return overview({
+      requirements: [
+        item('AADHAAR_ID', 1, [side('FRONT', 1), side('BACK', 2, { canCapture: false })], alt),
+        item('PAN_ID', 2, [side('FRONT', 1)], alt),
+        item('PASSPORT_ID', 3, [side('INFO_PAGE', 1), side('ADDRESS_PAGE', 2, { canCapture: false })], alt),
+      ],
+    });
+  }
+
+  it('takes no picture until the applicant has chosen one of the alternative documents', async () => {
+    await begin(session(), oneOfThree());
+    expect(ctrl.store.documentChoices().map((c) => c.key)).toEqual(['AADHAAR_ID', 'PAN_ID', 'PASSPORT_ID']);
+    expect(ctrl.store.captureTarget()).toBeNull();
+    expect(ctrl.guidance().headline).toBe('Choose your identity document');
+
+    const f = TestBed.createComponent(RequirementChecklistComponent);
+    f.detectChanges();
+    const root = f.nativeElement as HTMLElement;
+    expect(root.querySelectorAll('[data-testid^="choose-document-"]').length).toBe(3);
+    expect(root.querySelector('[data-testid="requirement-next"]')).toBeNull();
+    (root.querySelector('[data-testid="choose-document-PASSPORT_ID"]') as HTMLButtonElement).click();
+    f.detectChanges();
+    expect(root.querySelector('[data-testid="document-choice"]')).toBeNull();
+    expect(root.querySelector('[data-testid="requirement-next"]')!.textContent).toContain('Passport, Photo page'); // not the list order
+    expect(ctrl.store.documentChoices()).toEqual([]);
+    const target = ctrl.store.captureTarget()!;
+    expect([target.item.key, target.side.sideKey]).toEqual(['PASSPORT_ID', 'INFO_PAGE']);
+  });
+
+  it('offers no choice once a document is under way, or when both documents are required', async () => {
+    const started = oneOfThree();
+    started.requirements[1] = { ...started.requirements[1], state: 'IN_PROGRESS' };
+    await begin(session(), started);
+    expect(ctrl.store.documentChoices()).toEqual([]);
+    ctrl.store.requirements.set(overview()); // no alternative group: every document is asked for
+    expect(ctrl.store.documentChoices()).toEqual([]);
+    expect(ctrl.store.captureTarget()).not.toBeNull();
   });
 
   it('keeps the legacy front/back flow for sessions without requirements', async () => {

@@ -25,7 +25,7 @@ public sealed class DecisionLog(KycDbContext db, KycSession session, List<Decisi
 
     public static DecisionEventRecord? PendingIn(IEnumerable<DecisionEventRecord> ordered) =>
         ordered.LastOrDefault(e => e.EventType is EventType.EXCEPTION_REQUESTED or EventType.EXCEPTION_APPROVED
-            or EventType.EXCEPTION_REFUSED or EventType.DECISION) is { EventType: EventType.EXCEPTION_REQUESTED } open ? open : null;
+            or EventType.EXCEPTION_REFUSED or EventType.EXCEPTION_CANCELLED or EventType.DECISION) is { EventType: EventType.EXCEPTION_REQUESTED } open ? open : null;
 
     public CaseState State => session.ReviewStatus switch
     {
@@ -38,25 +38,36 @@ public sealed class DecisionLog(KycDbContext db, KycSession session, List<Decisi
     public void Add(EventType type, ActorType actorType, Guid? actorId, string explanation,
         CaseState? previous = null, CaseState? resulting = null, string? comment = null, ReasonCategory? category = null,
         IReadOnlyCollection<Guid>? evidence = null, Guid? secondApproverId = null, Guid? corrects = null,
-        string? checkType = null, CheckOutcome? outcome = null)
+        string? checkType = null, CheckOutcome? outcome = null, Guid? exceptionId = null, bool opensException = false,
+        string? requirementKey = null, PageKey? pageKey = null, ProviderRef? provider = null, Guid? eventId0 = null)
     {
+        var eventId = eventId0 ?? Guid.NewGuid();
         var record = new DecisionEventRecord
         {
-            EventId = Guid.NewGuid(), KycSessionId = session.Id, EventType = type, ActorType = actorType, ActorId = actorId?.ToString(),
+            ExceptionId = opensException ? eventId : exceptionId,
+            EventId = eventId, KycSessionId = session.Id, EventType = type, ActorType = actorType, ActorId = actorId?.ToString(),
             Explanation = explanation.Length > 2000 ? explanation[..2000] : explanation, ReviewerComment = comment,
             PreviousState = previous, ResultingState = resulting, ReasonCategory = category,
             EvidenceRefsJson = JsonSerializer.Serialize((evidence ?? []).Select(x => x.ToString()), Json),
             SecondApproverId = secondApproverId?.ToString(), CorrectsEventId = corrects, CheckType = checkType, Outcome = outcome,
+            RequirementKey = requirementKey, PageKey = pageKey,
+            ProviderRefJson = provider is null ? null : JsonSerializer.Serialize(provider, Json),
             OccurredAt = now, PolicyVersion = ReviewPolicy.Version, WorkflowVersion = session.WorkflowVersionNumber.ToString(),
         };
         db.DecisionEvents.Add(record);
         events.Add(record);
     }
 
-    /// <summary>The approval-gate blockers as they stood when a person acted on them.</summary>
-    public void AddBlockers(IEnumerable<string> codes)
+    /// <summary>
+    /// The approval-gate blockers as they stood when a person acted on them. For an exception request they carry its id and the
+    /// images held then: that is the scope of the exception.
+    /// </summary>
+    public void AddBlockers(IEnumerable<DTOs.ReviewBlockerDto> blockers, Guid? exceptionId = null, IReadOnlyCollection<Guid>? held = null)
     {
-        foreach (var blocker in codes.Select(GateBlockers.Describe))
-            Add(EventType.CHECK_RECORDED, ActorType.SYSTEM, null, blocker.Explanation, checkType: blocker.Code, outcome: blocker.Outcome);
+        foreach (var b in blockers)
+            Add(EventType.CHECK_RECORDED, ActorType.SYSTEM, null, ExplanationOf(b), checkType: b.Code, outcome: b.Outcome,
+                exceptionId: exceptionId, evidence: held);
     }
+
+    public static string ExplanationOf(DTOs.ReviewBlockerDto b) => b.Detail is null ? b.Explanation : $"{b.Explanation} [{b.Detail}]";
 }

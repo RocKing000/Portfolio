@@ -11,7 +11,8 @@ from typing import Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pydantic.alias_generators import to_camel
 
-from app.schemas.programme_contracts import AssuranceLayer, CheckOutcome, ReasonCategory
+from app.schemas.programme_contracts import (AssuranceLayer, CheckOutcome, InjectionAssessment, PadAssessment,
+                                        ReasonCategory)
 
 
 class ApiModel(BaseModel):
@@ -402,6 +403,9 @@ class LivenessAssessResponse(BaseResponse):
     frames: list[FrameObservationModel]
     challenge_steps: list[ChallengeStepModel] = []
     timings: dict[str, int] = {}
+    # Contract-shaped answers about the same frames. Neither is a decision.
+    pad_assessment: Optional[PadAssessment] = None
+    injection_assessment: Optional[InjectionAssessment] = None
 
 
 LivenessReadiness.model_rebuild()
@@ -435,6 +439,10 @@ class PortraitObservationModel(ApiModel):
     glare_ratio: Optional[float] = None
     roll_deg: Optional[float] = None
     issues: list[str] = []
+    # The rule used, its version, and where on the rectified upright page the photograph is (fractions: x, y, width, height).
+    profile: str = "DEFAULT"
+    profile_version: str = ""
+    region: Optional[list[float]] = None
 
 
 class EmbedderObservation(ApiModel):

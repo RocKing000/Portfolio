@@ -4,7 +4,8 @@ namespace Kyc.API.Entities;
 
 /// <summary>
 /// Where the portrait of one submitted identity document was looked for and what was found. A reference only: the document
-/// evidence id and hash identify the image; no crop, landmark or embedding is ever stored.
+/// evidence id, hash and location identify the photograph; no crop, landmark or embedding is ever stored. A portrait found here
+/// says nothing about whether the document is genuine.
 /// </summary>
 public class DocumentPortrait
 {
@@ -22,7 +23,17 @@ public class DocumentPortrait
     [MaxLength(48)] public string? ReasonCode { get; set; }
     [MaxLength(32)] public string? DetectorId { get; set; }
     [MaxLength(48)] public string? ExtractorVersion { get; set; }
+    /// <summary>Evidence ids of every page that was examined, comma separated, so a "not found" still says where it looked.</summary>
+    [MaxLength(200)] public string PageEvidenceRefs { get; set; } = "";
+    /// <summary>x, y, width, height of the photograph as fractions of the rectified upright page; null when none was found.</summary>
+    [MaxLength(64)] public string? Region { get; set; }
+    /// <summary>Version of the type-specific rules and thresholds the page was measured with.</summary>
+    [MaxLength(48)] public string? ConfigurationVersion { get; set; }
+    [MaxLength(200)] public string? QualityCodes { get; set; }
+    [MaxLength(96)] public string? CorrelationId { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
+
+    public IReadOnlyList<Guid> Pages() => PageEvidenceRefs.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(Guid.Parse).ToList();
 }
 
 /// <summary>

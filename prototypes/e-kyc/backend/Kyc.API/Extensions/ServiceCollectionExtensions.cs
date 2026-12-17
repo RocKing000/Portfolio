@@ -49,10 +49,19 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IPostConfigureOptions<RetentionOptions>, EvidencePreservation.RetentionOverride>();
         services.AddSingleton(ApprovedVerificationModels.None);
         services.AddSingleton(ApprovedDocumentRoutes.None);
+        services.AddSingleton<Services.Identification.IRoutingFuse, Services.Identification.RoutingFuse>();
         services.AddScoped<IAutomatedApprovalGate, AutomatedApprovalGate>();
+        services.AddScoped<Services.Assessments.IAssessmentProducer, Services.Assessments.DocumentAssessmentProducer>();
+        services.AddScoped<Services.Assessments.IAssessmentProducer, Services.Assessments.CrossDocumentAssessmentProducer>();
+        services.AddScoped<Services.Assessments.IAssessmentProducer, Services.Assessments.BiometricAssessmentProducer>();
+        services.AddScoped<Services.Assessments.AssessmentOrchestrator>();
+        services.AddScoped<Services.Assessments.AssessmentViewService>();
+        services.AddSingleton(Services.Assurance.AssuranceMatrix.Current);
+        services.AddSingleton<Services.Assurance.IExceptionEligibility, Services.Assurance.ExceptionEligibility>();
         services.Configure<SessionExpiryOptions>(config.GetSection(SessionExpiryOptions.Section));
 
         services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<Services.Validation.DocumentCalendar>();
 
         services.AddDbContext<KycDbContext>(o => o.UseSqlServer(
             config.GetConnectionString("KycDatabase") ?? throw new InvalidOperationException("Connection string 'KycDatabase' is missing."),
@@ -117,6 +126,27 @@ public static class ServiceCollectionExtensions
                     ? key : sp.GetRequiredService<IConfiguration>()[ContractInfo.ServiceKeyEnvironment],
                 sp.GetRequiredService<IHttpContextAccessor>()))
             .RedactLoggedHeaders([ContractInfo.ServiceKeyHeader]);
+
+        services.AddScoped<Kyc.API.Services.Identification.RouteLifecycleService>(sp => new Kyc.API.Services.Identification.RouteLifecycleService(
+            sp.GetRequiredService<KycDbContext>(), sp.GetRequiredService<Kyc.API.Services.Identification.IIdentificationClient>(),
+            sp.GetRequiredService<IEvidenceStorage>(), sp.GetRequiredService<TimeProvider>()));
+        // identify/1: signed, additive, not an approved verification method. Same service key and base address as above.
+        services.AddHttpClient<Kyc.API.Services.Identification.IIdentificationClient>((sp, http) =>
+        {
+            var o = sp.GetRequiredService<IOptions<ProcessingOptions>>().Value;
+            http.BaseAddress = new Uri(o.BaseUrl.EndsWith('/') ? o.BaseUrl : o.BaseUrl + "/");
+            http.Timeout = TimeSpan.FromSeconds(o.TimeoutSeconds);
+        })
+            .AddTypedClient<Kyc.API.Services.Identification.IIdentificationClient>((http, sp) =>
+                new Kyc.API.Services.Identification.IdentificationClient(http,
+                    sp.GetRequiredService<IOptions<ProcessingOptions>>().Value.ServiceKey is { Length: > 0 } key
+                        ? key : sp.GetRequiredService<IConfiguration>()[ContractInfo.ServiceKeyEnvironment],
+                    TimeProvider.System, sp.GetRequiredService<ILogger<Kyc.API.Services.Identification.IdentificationClient>>()))
+            .AddHttpMessageHandler(sp => new ProcessingServiceHandler(
+                sp.GetRequiredService<IOptions<ProcessingOptions>>().Value.ServiceKey is { Length: > 0 } key
+                    ? key : sp.GetRequiredService<IConfiguration>()[ContractInfo.ServiceKeyEnvironment],
+                sp.GetRequiredService<IHttpContextAccessor>()))
+            .RedactLoggedHeaders([ContractInfo.ServiceKeyHeader, Kyc.API.Services.Identification.IdentifyContract.SignatureHeader]);
 
         services.AddHealthChecks()
             .AddCheck<DatabaseHealthCheck>("database", tags: ["ready"])
@@ -253,7 +283,7 @@ public static class ServiceCollectionExtensions
             {
                 Title = "E-KYC Platform API",
                 Version = "v1",
-                Description = "Phase 1 API. All verification results are produced by MOCK processing services and are labelled DEMO.",
+                Description = "No verification method is approved. No result of this API is an identity verification.",
             });
             o.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {

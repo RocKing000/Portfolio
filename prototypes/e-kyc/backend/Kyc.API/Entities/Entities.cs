@@ -17,6 +17,12 @@ public class User : AuditableEntity
     [MaxLength(64)] public required string UserName { get; set; }
     [MaxLength(64)] public required string NormalizedUserName { get; set; }
     [MaxLength(128)] public required string DisplayName { get; set; }
+    /// <summary>
+    /// The person this account belongs to (for example an employee number), recorded by whoever provisions accounts. Two
+    /// accounts of one person carry the same value. Written once, never changed. Unknown (null) means independence from
+    /// another account cannot be established.
+    /// </summary>
+    [MaxLength(64)] public string? PersonReference { get; set; }
     [MaxLength(512)] public required string PasswordHash { get; set; }
     /// <summary>Rotated on logout / password change; tokens carrying an old stamp are rejected.</summary>
     [MaxLength(64)] public required string SecurityStamp { get; set; }
@@ -72,6 +78,11 @@ public class WorkflowVersion : AuditableEntity
     public Guid? BasedOnVersionId { get; set; }
     /// <summary>False = legacy single-document capture (no requirement rows). True = requirement-driven capture.</summary>
     public bool UsesRequirements { get; set; }
+    /// <summary>Null/NONE: capture is not identified by the server. IDENTIFY_AND_ROUTE: the applicant submits a page and the server
+    /// identifies the document. Separate from the requirement kind and from <see cref="CompatibilityContract"/>.</summary>
+    [MaxLength(24)] public string? RoutingMode { get; set; }
+    /// <summary>Names a behavioural contract (for example any-supported-default/2) so that code does not depend on version numbers.</summary>
+    [MaxLength(64)] public string? CompatibilityContract { get; set; }
     public ICollection<WorkflowStation> Stations { get; set; } = new List<WorkflowStation>();
     public ICollection<WorkflowDocumentRequirement> Requirements { get; set; } = new List<WorkflowDocumentRequirement>();
 }
@@ -172,6 +183,9 @@ public class CapturedEvidence
     /// <summary>Null for legacy captures.</summary>
     [MaxLength(64)] public string? RequirementKey { get; set; }
     [MaxLength(32)] public string? SideKey { get; set; }
+    /// <summary>Null for legacy captures. For an identified route: the selection this page belongs to.</summary>
+    public Guid? RouteSelectionId { get; set; }
+    public Guid? IdentificationAttemptId { get; set; }
     public int Attempt { get; set; }
     public bool IsCurrent { get; set; } = true;
     public DateTimeOffset CapturedAt { get; set; }
@@ -258,6 +272,10 @@ public class DocumentOcrResult
     public Guid? BackEvidenceId { get; set; }
     /// <summary>Requirement this analysis belongs to; null for legacy single-document sessions.</summary>
     [MaxLength(64)] public string? RequirementKey { get; set; }
+    /// <summary>Null for legacy results. Otherwise the route selection (and identification attempt) this analysis belongs to; a
+    /// result of a superseded selection never counts for the current one.</summary>
+    public Guid? RouteSelectionId { get; set; }
+    public Guid? IdentificationAttemptId { get; set; }
     /// <summary>Stage 5 requirement-level outcome: PASSED | RECAPTURE | REVIEW | FAILED. Null for legacy single-document results.</summary>
     [MaxLength(16)] public string? RequirementOutcome { get; set; }
     /// <summary>JSON array of machine codes explaining <see cref="RequirementOutcome"/> (no values).</summary>

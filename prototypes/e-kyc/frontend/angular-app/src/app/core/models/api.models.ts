@@ -1,4 +1,4 @@
-import type { CaseState, CheckOutcome, ReasonCategory } from './programme-contracts';
+import type { AssessmentResult, AssessmentType, CaseState, CheckOutcome, PageKey, ReasonCategory } from './programme-contracts';
 /** TypeScript mirror of the ASP.NET Core API contracts (backend/Kyc.API/DTOs). */
 
 export type StationKey =
@@ -32,7 +32,7 @@ export type VerificationOutcome =
 export type ReviewStatus = 'NOT_REQUIRED' | 'PENDING' | 'INFO_REQUESTED' | 'APPROVED' | 'REJECTED';
 export type ReviewAction =
   | 'COMMENT' | 'APPROVE' | 'REJECT' | 'REQUEST_INFO'
-  | 'RECOMMEND_APPROVAL' | 'RECOMMEND_REJECTION' | 'REQUEST_EXCEPTION' | 'APPROVE_EXCEPTION' | 'REFUSE_EXCEPTION';
+  | 'RECOMMEND_APPROVAL' | 'RECOMMEND_REJECTION' | 'REQUEST_EXCEPTION' | 'APPROVE_EXCEPTION' | 'REFUSE_EXCEPTION' | 'CANCEL_EXCEPTION';
 export type RecaptureTarget = 'DOCUMENT' | 'SELFIE';
 export type CaptureType = 'NONE' | 'DOCUMENT' | 'SELFIE';
 export type EvidenceType = 'DOCUMENT_FRONT' | 'DOCUMENT_BACK' | 'SELFIE';
@@ -93,6 +93,8 @@ export interface LivenessStream {
   completedActions: number; totalActions: number; captured: boolean; canRetry: boolean;
   padStatus: string | null; outcome: LivenessOutcome | null; message: string | null;
   nextSequence: number; expiresAt: string; contractVersion: string;
+  /** A new sentence for this attempt. Null once the attempt is decided. */
+  readAloud?: string | null;
 }
 /** `session` is present only when the selfie was captured or the attempt was closed. */
 export interface LivenessStreamResult { liveness: LivenessStream; session: SessionState | null; }
@@ -175,6 +177,8 @@ export interface CheckResult {
 export type FaceMatchOutcome = 'MATCH' | 'NO_MATCH' | 'INCONCLUSIVE' | 'PORTRAIT_NOT_FOUND' | 'FACE_NOT_FOUND' | 'MULTIPLE_FACES' | 'PROCESSING_ERROR' | 'UNAVAILABLE';
 
 export interface KycResult {
+  /** A second person approved over checks that did not pass. */
+  approvedByException?: boolean;
   sessionId: string;
   reference: string;
   status: SessionStatus;
@@ -229,6 +233,22 @@ export interface OcrField {
   /** Staff views only; identification numbers masked. */
   candidates?: { source: string; value: string | null; status: string }[] | null;
   notes?: string[] | null;
+  /** Whether the workflow requires this detail, and how it fared. Says nothing about genuineness. */
+  mandatory?: boolean | null;
+  detailOutcome?: DetailOutcome | null;
+  detailReason?: string | null;
+  detailExplanation?: string | null;
+}
+
+export type DetailOutcome = 'VALID' | 'INVALID' | 'MISSING' | 'UNCERTAIN' | 'NOT_APPLICABLE';
+
+/** A rule over several details of one document. */
+export interface DetailCheck {
+  rule: string;
+  fields: string[];
+  outcome: DetailOutcome;
+  reason: string;
+  explanation: string;
 }
 
 /** Recognised text of one analysis. Never persist it in the browser. */
@@ -245,6 +265,9 @@ export interface OcrText {
 }
 
 export interface OcrResult {
+  /** Present only for the reading the case currently holds, when its workflow has requirements. */
+  detailRuleset?: string | null;
+  detailChecks?: DetailCheck[] | null;
   id: string;
   attempt: number;
   isCurrent: boolean;
@@ -584,12 +607,25 @@ export interface ReviewActionRequest {
   applicantMessage?: string | null;
   reasonCategory?: ReasonCategory;
   evidenceRefs?: string[];
+  /** REQUEST_EXCEPTION only: every blocker the exception is asked for, by id. */
+  exceptedBlockers?: string[];
 }
 
 export interface ReviewBlocker {
   code: string;
   outcome: CheckOutcome;
   explanation: string;
+  id: string;
+  /** The document field or rule behind the blocker. */
+  detail?: string | null;
+  /** The server's verdict; anything but true takes no exception. */
+  exceptionPermitted?: boolean;
+}
+
+/** The latest exception of a case and what it covers. It changes no check result. */
+export interface ExceptionRecord {
+  state: 'REQUESTED' | 'APPROVED' | 'REFUSED' | 'CANCELLED';
+  blockers: ReviewBlocker[];
 }
 
 export interface PendingException {
@@ -599,6 +635,7 @@ export interface PendingException {
   explanation: string;
   evidenceRefs: string[];
   requestedAt: string;
+  exceptionId?: string;
 }
 
 /** What the signed-in person may do with a case and what stands against approving it (server's verdict). */
@@ -608,9 +645,17 @@ export interface ReviewContext {
   exceptionRequired: boolean;
   blockers: ReviewBlocker[];
   pendingException: PendingException | null;
+  exception?: ExceptionRecord | null;
   glossary: Record<string, string>;
   /** Why no approval is possible at all (the original images are gone); rejection stays possible. */
   approvalUnavailable?: string | null;
+  /** This person holds independent second-approval authority and is independent of the requester (server's verdict). */
+  canSecondApprove?: boolean;
+  secondApprovalBlockedReason?: string | null;
+  /** False when no account could give the second approval. */
+  eligibleApproverExists?: boolean;
+  /** Blockers that take no exception: while any stands, the case can only be rejected. */
+  noException?: string[] | null;
 }
 
 export interface DeleteEvidenceResponse {
@@ -650,7 +695,19 @@ export type ComparisonOutcome = 'PASSED' | 'BELOW_THRESHOLD' | 'INCONCLUSIVE' | 
 /** Staff view of the biometric checks. PAD is a score and a minimum only; face comparisons carry no score. */
 export interface BiometricReview {
   pad?: { achievedScore: number | null; minimumScore: number } | null;
-  faceComparisons: { documentKey: string; documentType: string; portraitStatus: string | null; outcome: ComparisonOutcome; reasonCode: string }[];
+  faceComparisons: {
+    documentKey: string; documentType: string; portraitStatus: string | null; outcome: ComparisonOutcome; reasonCode: string;
+    /** False: made from a selfie or page the case no longer stands on. */
+    current?: boolean;
+  }[];
+  currentAttempt?: BiometricAttempt | null;
+  earlierAttempts?: BiometricAttempt[];
+}
+
+export interface BiometricAttempt {
+  number: number;
+  state: 'ISSUED' | 'PROCESSING' | 'FINAL' | 'EXPIRED';
+  pad?: { achievedScore: number | null; minimumScore: number } | null;
 }
 
 export interface CasePurge {
@@ -793,4 +850,55 @@ export interface RequirementsOverview {
 export interface RequirementCaptureResult {
   session: SessionState;
   requirements: RequirementsOverview;
+}
+
+/** One recorded assessment; `problem` is why the backend does not accept it (null when it does). */
+export interface AssessmentItem {
+  assessment: AssessmentResult;
+  label: string;
+  problem: string | null;
+  /** About an attempt, image or reading the case has moved on from. */
+  historical?: boolean;
+}
+
+export interface MissingAssessment {
+  assessmentType: AssessmentType;
+  label: string;
+  requirementKey: string | null;
+  pageKey: PageKey | null;
+}
+
+export interface SourceValue {
+  fieldKey: string;
+  label: string;
+  requirementKey: string;
+  documentType: string;
+  side: string | null;
+  value: string | null;
+  status: string | null;
+}
+
+export interface CaseAssessments {
+  allMandatorySatisfied: boolean;
+  items: AssessmentItem[];
+  missing: MissingAssessment[];
+  sourceValues: SourceValue[];
+}
+
+/** An undecided case that still holds images, and when they are deleted. */
+export interface PendingOriginal {
+  sessionId: string; reference: string; status: string; reviewStatus: string; liveImages: number; lastActivityAt: string;
+  deleteAfter: string; extendedUntil: string | null; approachingExpiry: boolean; overdue: boolean;
+}
+export interface PendingOriginalsList { retentionDays: number; warningDays: number; deletionActive: boolean; cases: PendingOriginal[]; }
+
+/** Answer of the identified-journey page endpoints (no document-type choice exists in this journey). */
+export interface IdentityPageResponse {
+  status: 'ESTABLISHED' | 'REPLACED' | 'PAGE_ACCEPTED' | 'REFUSED' | 'TECHNICAL_FAILURE';
+  code: string;
+  documentType: string | null;
+  missingPages: string[];
+  retryable: boolean;
+  replayed: boolean;
+  session: SessionState;
 }

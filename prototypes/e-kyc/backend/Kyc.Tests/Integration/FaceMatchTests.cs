@@ -23,6 +23,7 @@ namespace Kyc.Tests.Integration;
 /// <summary>As shipped: face matching on, no model approved, no threshold, no document type excused from a portrait.</summary>
 public sealed class FaceMatchShippedFactory : KycApiFactory
 {
+    protected override bool RoutingOpened => true; // the route-replacement journeys run on a routed version
     protected override IReadOnlyDictionary<string, string?> ExtraSettings => new Dictionary<string, string?>
     {
         ["FaceMatch:Enabled"] = "true",
@@ -130,7 +131,7 @@ public abstract class FaceMatchJourney(KycApiFactory factory)
     protected static async Task RestoreDefaultAsync(HttpClient admin)
     {
         var definitions = await (await admin.GetAsync("/api/workflows/definitions")).ReadAsync<List<WorkflowDefinitionDto>>();
-        var seeded = definitions.Single(d => d.Code == "STANDARD_KYC");
+        var seeded = definitions.Single(d => d.Code == ApiHelpers.SeededDefault);
         if (!seeded.IsDefault) (await admin.PostAsync($"/api/workflows/definitions/{seeded.Id}/default", null)).EnsureSuccessStatusCode();
     }
 
@@ -349,9 +350,9 @@ public class FaceMatchGatedTests(FaceMatchGatedFactory factory) : FaceMatchJourn
         try
         {
             var (id, client) = await StartAsync();
+            Fake.FmModeByType["PASSPORT"] = "PORTRAIT_NOT_FOUND";
             await CaptureSideAsync(client, id, "PASSPORT_ID", "INFO_PAGE");
             await CaptureSideAsync(client, id, "PASSPORT_ID", "ADDRESS_PAGE");
-            Fake.FmModeByType["PASSPORT"] = "PORTRAIT_NOT_FOUND";
             Assert.Equal(SessionStatus.MANUAL_REVIEW, (await SelfieAsync(client, id)).Status);
             var row = Assert.Single(await Comparisons(id));
             Assert.Equal(("NO_PORTRAIT", "PORTRAIT_NOT_FOUND"), (row.Outcome, row.ReasonCode));
@@ -373,7 +374,8 @@ public class FaceMatchGatedTests(FaceMatchGatedFactory factory) : FaceMatchJourn
         var (id, client) = await SingleAtSelfieAsync();
         await Db(db => db.DocumentOcrResults.Where(r => r.KycSessionId == id).ExecuteUpdateAsync(u => u.SetProperty(r => r.DocumentType, type)));
         (await client.PostAsync($"/api/kyc/sessions/{id}/face-match/prepare", null)).EnsureSuccessStatusCode();
-        Assert.Equal(pages, Assert.Single(Fake.FaceMatchRequests).Pages);
+        // The pages already measured while the document was read are not sent again when the type has not changed.
+        Assert.Equal(pages, Fake.FaceMatchRequests[^1].Pages);
     }
 
     // nothing that went wrong can pass
@@ -392,8 +394,8 @@ public class FaceMatchGatedTests(FaceMatchGatedFactory factory) : FaceMatchJourn
     public async Task Every_failure_is_recorded_with_its_reason_and_goes_to_a_person(string mode, string outcome, string reason)
     {
         Reset();
-        var (id, client) = await SingleAtSelfieAsync();
         Fake.FmMode = mode;
+        var (id, client) = await SingleAtSelfieAsync();
         Assert.Equal(SessionStatus.MANUAL_REVIEW, (await SelfieAsync(client, id)).Status);
         var row = Assert.Single(await Comparisons(id));
         Assert.Equal((outcome, reason), (row.Outcome, row.ReasonCode));
@@ -455,10 +457,11 @@ public class FaceMatchGatedTests(FaceMatchGatedFactory factory) : FaceMatchJourn
     public async Task A_failed_preparation_loses_nothing_and_comparison_measures_again()
     {
         Reset();
-        var (id, client) = await SingleAtSelfieAsync();
         Fake.FmMode = "UNAVAILABLE";
+        var (id, client) = await SingleAtSelfieAsync();
         Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsync($"/api/kyc/sessions/{id}/face-match/prepare", null)).StatusCode);
-        Assert.Equal(0, await Db(db => db.DocumentPortraits.CountAsync(p => p.KycSessionId == id)));
+        // The failure is on record as a failure, and nothing is recorded as found or not found.
+        Assert.Equal("FAILED", await Db(db => db.DocumentPortraits.Where(p => p.KycSessionId == id).Select(p => p.Status).SingleAsync()));
         Fake.FmMode = "OK";
         Assert.Equal(SessionStatus.COMPLETED, (await SelfieAsync(client, id)).Status);
     }

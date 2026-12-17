@@ -41,7 +41,7 @@ public class RequirementProcessingTests(KycApiFactory factory) : IClassFixture<K
         Fake.AnalyzeDlValidTill = "2039-03-14";
         Fake.AnalyzeExpiryOverride = null;
         var defs = await (await admin.GetAsync("/api/workflows/definitions")).ReadAsync<List<WorkflowDefinitionDto>>();
-        var seeded = defs.Single(d => d.Code == "STANDARD_KYC");
+        var seeded = defs.Single(d => d.Code == ApiHelpers.SeededDefault);
         if (!seeded.IsDefault) (await admin.PostAsync($"/api/workflows/definitions/{seeded.Id}/default", null)).EnsureSuccessStatusCode();
     }
 

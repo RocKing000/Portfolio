@@ -14,7 +14,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Kyc.Tests.Integration;
 
 /// <summary>Decisions D4, D5 and D7: who may decide, the second approver, and the append-only decision events.</summary>
-public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycApiFactory>
+public sealed class Ws8DecisionTests(ExceptionMechanicsFactory factory) : IClassFixture<ExceptionMechanicsFactory>
 {
     private Task<HttpClient> Admin() => factory.LoginAsync("admin", KycApiFactory.AdminPassword);
     private Task<HttpClient> Operator() => factory.LoginAsync("operator", KycApiFactory.OperatorPassword);
@@ -28,7 +28,9 @@ public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycA
     }
 
     private Task<List<DecisionEventRecord>> Events(Guid id) =>
-        WithDb(db => db.DecisionEvents.AsNoTracking().Where(e => e.KycSessionId == id).OrderBy(e => e.Id).ToListAsync());
+        WithDb(async db => (await db.DecisionEvents.AsNoTracking().Where(e => e.KycSessionId == id).OrderBy(e => e.Id).ToListAsync())
+            // Recorded assessments are events too; AssessmentTests covers those. These tests are about what staff did.
+            .Where(e => e.ActorType != Kyc.API.Contracts.V1.ActorType.SYSTEM || !Enum.TryParse<Kyc.API.Contracts.V1.AssessmentType>(e.CheckType, out _)).ToList());
 
     private Task<KycSession> Session(Guid id) => WithDb(db => db.KycSessions.AsNoTracking().SingleAsync(s => s.Id == id));
 
@@ -87,7 +89,7 @@ public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycA
         var context = await Context(op, id);
         Assert.False(context.CanDecide);
         Assert.True(context.ExceptionRequired);
-        Assert.Equal(3, context.Events.Count);
+        Assert.Equal(3, context.Events.Count(e => e.ActorType != Kyc.API.Contracts.V1.ActorType.SYSTEM || !Enum.TryParse<Kyc.API.Contracts.V1.AssessmentType>(e.CheckType, out _)));
     }
 
     [Fact]
@@ -105,8 +107,9 @@ public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycA
 
         await Refused(await admin.ReviewAsync(id, ReviewAction.APPROVE, evidence: await factory.CurrentEvidenceAsync(id)),
             HttpStatusCode.Conflict, "EXCEPTION_REQUIRED");
-        await Refused(await admin.ReviewAsync(id, ReviewAction.APPROVE_EXCEPTION, evidence: await factory.CurrentEvidenceAsync(id)),
-            HttpStatusCode.Conflict, "NO_EXCEPTION_PENDING");
+        var approver = await factory.ApproverAsync();
+        await Refused(await approver.ReviewAsync(id, ReviewAction.APPROVE_EXCEPTION, evidence: await factory.CurrentEvidenceAsync(id)),
+            HttpStatusCode.Forbidden, "FORBIDDEN");
         Assert.Equal(ReviewStatus.PENDING, (await Session(id)).ReviewStatus);
         Assert.Empty(await Events(id));
     }
@@ -152,11 +155,10 @@ public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycA
         // Still undecided: nothing is purged while the second approval is outstanding.
         Assert.False(await WithDb(db => db.CasePurges.AnyAsync(p => p.KycSessionId == id)));
 
-        await Refused(await admin.ReviewAsync(id, ReviewAction.APPROVE_EXCEPTION, evidence: refs), HttpStatusCode.Conflict, "SECOND_APPROVER_MUST_DIFFER");
-        await Refused(await admin.ReviewAsync(id, ReviewAction.REFUSE_EXCEPTION), HttpStatusCode.Conflict, "SECOND_APPROVER_MUST_DIFFER");
+        await Refused(await admin.ReviewAsync(id, ReviewAction.APPROVE_EXCEPTION, evidence: refs), HttpStatusCode.Forbidden, "FORBIDDEN");
+        await Refused(await admin.ReviewAsync(id, ReviewAction.REFUSE_EXCEPTION), HttpStatusCode.Forbidden, "FORBIDDEN");
         await Refused(await factory.RequestExceptionAsync(admin, id), HttpStatusCode.Conflict, "EXCEPTION_PENDING");
-        await Refused(await (await factory.ApproverAsync()).ReviewAsync(id, ReviewAction.APPROVE, evidence: refs),
-            HttpStatusCode.Conflict, "EXCEPTION_PENDING");
+        await Refused(await admin.ReviewAsync(id, ReviewAction.APPROVE, evidence: refs), HttpStatusCode.Conflict, "EXCEPTION_PENDING");
 
         var approver = await factory.ApproverAsync();
         Assert.False((await Context(approver, id)).PendingException!.RequestedByYou);
@@ -194,12 +196,18 @@ public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycA
         var old = await db.CapturedEvidence.FirstAsync(e => e.KycSessionId == sessionId && e.IsCurrent && e.EvidenceType == EvidenceType.DOCUMENT_FRONT);
         var page = new CapturedEvidence
         {
-            Id = Guid.NewGuid(), KycSessionId = sessionId, EvidenceType = old.EvidenceType, RequirementKey = requirementKey,
-            SideKey = requirementKey is null ? null : "FRONT", StorageKey = old.StorageKey + Guid.NewGuid().ToString("N"),
+            Id = Guid.NewGuid(), KycSessionId = sessionId, EvidenceType = old.EvidenceType, RequirementKey = requirementKey ?? old.RequirementKey,
+            SideKey = requirementKey is null ? old.SideKey : "FRONT", StorageKey = old.StorageKey + Guid.NewGuid().ToString("N"),
             ContentType = old.ContentType, SizeBytes = old.SizeBytes, Sha256 = old.Sha256, Attempt = old.Attempt + 1,
             IsCurrent = true, CapturedAt = DateTimeOffset.UtcNow,
         };
-        if (replacing) old.IsCurrent = false;
+        if (replacing)
+        {
+            old.IsCurrent = false;
+            // On a requirement session a recapture also moves the page's progress row to the new image.
+            foreach (var row in await db.SessionRequirementProgress.Where(p => p.KycSessionId == sessionId && p.CurrentEvidenceId == old.Id).ToListAsync())
+                row.CurrentEvidenceId = page.Id;
+        }
         db.CapturedEvidence.Add(page);
         await db.SaveChangesAsync();
         return page.Id;
@@ -235,8 +243,7 @@ public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycA
         await Refused(await admin.ReviewAsync(id, ReviewAction.REQUEST_EXCEPTION, ReviewSupport.ExceptionRationale,
             await factory.CurrentEvidenceAsync(id), "POLICY_EXCEPTION"), HttpStatusCode.BadRequest, "evidenceRefs");
         var held = (await factory.CurrentEvidenceAsync(id)).Where(e => e != orphan).ToList();
-        (await admin.ReviewAsync(id, ReviewAction.REQUEST_EXCEPTION, ReviewSupport.ExceptionRationale, held, "POLICY_EXCEPTION"))
-            .EnsureSuccessStatusCode();
+        (await factory.RequestExceptionAsync(admin, id, evidence: held)).EnsureSuccessStatusCode();
     }
 
     [Theory]
@@ -261,7 +268,7 @@ public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycA
 
         await Refused(await approver.ReviewAsync(id, ReviewAction.APPROVE_EXCEPTION, evidence: left),
             HttpStatusCode.Conflict, "ORIGINALS_UNAVAILABLE");
-        await Refused(await approver.ReviewAsync(id, ReviewAction.APPROVE, evidence: refs), HttpStatusCode.Conflict, "EXCEPTION_PENDING");
+        await Refused(await admin.ReviewAsync(id, ReviewAction.APPROVE, evidence: refs), HttpStatusCode.Conflict, "EXCEPTION_PENDING");
         (await approver.ReviewAsync(id, ReviewAction.REFUSE_EXCEPTION, "The selfie is no longer available")).EnsureSuccessStatusCode();
         await Refused(await admin.ReviewAsync(id, ReviewAction.APPROVE, evidence: left), HttpStatusCode.Conflict, "ORIGINALS_UNAVAILABLE");
         await Refused(await admin.ReviewAsync(id, ReviewAction.REQUEST_EXCEPTION, ReviewSupport.ExceptionRationale, left, "POLICY_EXCEPTION"),
@@ -329,15 +336,15 @@ public sealed class Ws8DecisionTests(KycApiFactory factory) : IClassFixture<KycA
         var admin = await Admin();
         var first = await factory.ApproverAsync();
         var second = await factory.ApproverAsync("approver2");
+        var other = await factory.StaffAsync("admin2", "TEST-ADMIN2", Roles.Administrator);
 
-        var requests = await Task.WhenAll(factory.RequestExceptionAsync(admin, id), factory.RequestExceptionAsync(first, id));
+        var requests = await Task.WhenAll(factory.RequestExceptionAsync(admin, id), factory.RequestExceptionAsync(other, id));
         Assert.Single(requests, r => r.IsSuccessStatusCode);
         Assert.Single(requests, r => r.StatusCode == HttpStatusCode.Conflict);
         Assert.Single(await Events(id), e => e.EventType == EventType.EXCEPTION_REQUESTED);
 
-        // Both clients that are not the requester approve at once.
-        var requester = (await Events(id)).Single(e => e.EventType == EventType.EXCEPTION_REQUESTED).ActorId;
-        var others = requester == (await UserId("admin")).ToString() ? new[] { first, second } : new[] { admin, second };
+        // Two approvers answer at once.
+        var others = new[] { first, second };
         var refs = await factory.CurrentEvidenceAsync(id);
         var approvals = await Task.WhenAll(others.Select(c => c.ReviewAsync(id, ReviewAction.APPROVE_EXCEPTION, evidence: refs)));
         Assert.Single(approvals, r => r.IsSuccessStatusCode);

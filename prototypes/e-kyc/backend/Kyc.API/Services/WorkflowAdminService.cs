@@ -43,6 +43,7 @@ public interface IWorkflowAdminService
     Task<WorkflowVersionDto> CreateWorkflowAsync(CreateWorkflowRequest request, AdminActor actor, CancellationToken ct);
     Task<WorkflowDefinitionDto> UpdateMetadataAsync(Guid definitionId, UpdateWorkflowMetadataRequest request, AdminActor actor, CancellationToken ct);
     Task<WorkflowVersionDto> SetRequirementsAsync(Guid versionId, SetRequirementsRequest request, AdminActor actor, CancellationToken ct);
+    Task<WorkflowVersionDto> SetRoutingAsync(Guid versionId, SetRoutingRequest request, AdminActor actor, CancellationToken ct);
     Task<WorkflowValidationReportDto> ValidateAsync(Guid versionId, CancellationToken ct);
     Task<WorkflowVersionDto> CloneAsync(Guid versionId, CloneWorkflowRequest request, AdminActor actor, CancellationToken ct);
     Task<WorkflowVersionDto> RetireAsync(Guid versionId, AdminActor actor, CancellationToken ct);
@@ -95,6 +96,8 @@ public sealed class WorkflowAdminService(IWorkflowRepository workflows, IAuditSe
             active.Stations.OrderBy(x => x.Sequence).Select(x => DefaultWorkflow.ToEntity(DefaultWorkflow.ToSnapshot(x))).ToList(),
             active.Requirements.OrderBy(x => x.DisplayOrder).Select(x => DefaultWorkflow.ToEntity(DefaultWorkflow.ToSnapshot(x))).ToList(),
             active.UsesRequirements, request.Notes);
+        draft.RoutingMode = active.RoutingMode;
+        draft.CompatibilityContract = active.CompatibilityContract;
         workflows.AddVersion(draft);
         audit.Record(actor, "WORKFLOW_DRAFT_CREATED", "WorkflowVersion", draft.Id.ToString(),
             new { basedOnVersion = active.VersionNumber }, new { versionNumber = draft.VersionNumber, draft.Notes });
@@ -221,6 +224,37 @@ public sealed class WorkflowAdminService(IWorkflowRepository workflows, IAuditSe
         return ToDto(version);
     }
 
+    /// <summary>
+    /// Sets the routing metadata of a draft, audited like every other draft change. Published versions are immutable, so this can never
+    /// reinterpret one. Setting IDENTIFY_AND_ROUTE also installs the single neutral identity requirement, because that is the only
+    /// requirement set a routed version may have.
+    /// </summary>
+    public async Task<WorkflowVersionDto> SetRoutingAsync(Guid versionId, SetRoutingRequest request, AdminActor actor, CancellationToken ct)
+    {
+        var version = await workflows.GetVersionAsync(versionId, ct) ?? throw new KeyNotFoundException("Workflow version not found.");
+        if (version.Status != WorkflowVersionStatus.DRAFT)
+            throw new WorkflowViolationException("VERSION_IMMUTABLE", "Published and retired versions cannot be edited. Create a draft first.");
+        var mode = string.IsNullOrWhiteSpace(request.RoutingMode) || request.RoutingMode == RoutingModes.None ? null : request.RoutingMode.Trim();
+        var contract = string.IsNullOrWhiteSpace(request.CompatibilityContract) ? null : request.CompatibilityContract.Trim();
+        var issues = new List<ValidationIssue>();
+        if (mode is not null && !RoutingModes.Supported.Contains(mode)) issues.Add(new("routingMode", $"Unsupported routing mode '{mode}'."));
+        if (contract is not null && !RoutingModes.SupportedContracts.Contains(contract)) issues.Add(new("compatibilityContract", $"Unsupported compatibility contract '{contract}'."));
+        if (issues.Count > 0) throw new RequestValidationException(issues);
+
+        var before = new { version.RoutingMode, version.CompatibilityContract, requirements = version.Requirements.Select(r => r.Key).ToList() };
+        version.RoutingMode = mode;
+        version.CompatibilityContract = contract;
+        if (mode == RoutingModes.IdentifyAndRoute)
+        {
+            workflows.ReplaceRequirements(version, [DefaultWorkflow.ToEntity(DefaultWorkflow.IdentityRequirement)]);
+            version.UsesRequirements = true;
+        }
+        audit.Record(actor, "WORKFLOW_ROUTING_UPDATED", "WorkflowVersion", version.Id.ToString(), before,
+            new { version.RoutingMode, version.CompatibilityContract, requirements = version.Requirements.Select(r => r.Key).ToList() });
+        await workflows.SaveChangesAsync(ct);
+        return ToDto(version);
+    }
+
     public async Task<WorkflowValidationReportDto> ValidateAsync(Guid versionId, CancellationToken ct)
     {
         var version = await workflows.GetVersionAsync(versionId, ct) ?? throw new KeyNotFoundException("Workflow version not found.");
@@ -246,6 +280,8 @@ public sealed class WorkflowAdminService(IWorkflowRepository workflows, IAuditSe
                 Description = source.WorkflowDefinition.Description, IsDefault = false,
             };
             draft = NewDraft(definition, 1, actor, source.Id, stations, reqs, source.UsesRequirements, request.Notes);
+            draft.RoutingMode = source.RoutingMode;
+            draft.CompatibilityContract = source.CompatibilityContract;
             definition.Versions.Add(draft);
             workflows.AddDefinition(definition);
         }
@@ -256,6 +292,8 @@ public sealed class WorkflowAdminService(IWorkflowRepository workflows, IAuditSe
                 throw new WorkflowViolationException("DRAFT_EXISTS", $"Draft version {existing.VersionNumber} already exists. Edit or discard it first.");
             draft = NewDraft(source.WorkflowDefinition, await workflows.GetMaxVersionNumberAsync(source.WorkflowDefinitionId, ct) + 1,
                 actor, source.Id, stations, reqs, source.UsesRequirements, request.Notes);
+            draft.RoutingMode = source.RoutingMode;
+            draft.CompatibilityContract = source.CompatibilityContract;
             draft.WorkflowDefinitionId = source.WorkflowDefinitionId;
             workflows.AddVersion(draft);
         }
@@ -309,7 +347,7 @@ public sealed class WorkflowAdminService(IWorkflowRepository workflows, IAuditSe
         if (version.UsesRequirements)
         {
             var result = WorkflowRequirementValidator.Validate(version.Requirements.Select(DefaultWorkflow.ToSnapshot).ToList(), stations,
-                allowAnySupported: version.WorkflowDefinition.Code == DefaultWorkflow.Code);
+                allowAnySupported: version.WorkflowDefinition.Code == DefaultWorkflow.Code, version.RoutingMode, version.CompatibilityContract);
             errors.AddRange(result.Errors);
             warnings.AddRange(result.Warnings);
         }
@@ -385,5 +423,5 @@ public sealed class WorkflowAdminService(IWorkflowRepository workflows, IAuditSe
         v.CreatedAt, v.PublishedAt, v.BasedOnVersionId, v.Status == WorkflowVersionStatus.DRAFT,
         v.Stations.OrderBy(s => s.Sequence).Select(ToDto).ToList(),
         v.UsesRequirements, v.WorkflowDefinition.IsDefault,
-        v.Requirements.OrderBy(r => r.DisplayOrder).Select(DefaultWorkflow.ToSnapshot).ToList());
+        v.Requirements.OrderBy(r => r.DisplayOrder).Select(DefaultWorkflow.ToSnapshot).ToList(), v.RoutingMode, v.CompatibilityContract);
 }
