@@ -12,6 +12,27 @@ This is a demonstration build. It does not verify anyone's identity.
 4. Document text is read locally and is not verified with the issuer.
 5. Document authenticity is not checked.
 
+## What this project is for
+
+A KYC onboarding workflow that is honest about what it cannot verify. The problem is not reading a document; it is making sure a missing, failed or simulated check can never turn into an approval.
+
+| Problem | Approach | Impact |
+|---|---|---|
+| A browser cannot be trusted to run a KYC flow | The server owns the workflow and picks the document route from the submitted page; idempotency keys, attempt limits, concurrency checks | Steps cannot be skipped or reordered; overlapping requests are tested and safe |
+| A failed or unavailable check must not become an approval | Fail-closed decision gate; unavailable, simulated or unapproved checks block; approval needs a second, independent approver | Today no case can be approved automatically, by design |
+| Evidence is sensitive | AES-GCM evidence storage, hashed session tokens, deletion of images, biometrics and identifiers after the final decision | Only the minimised decision and audit record remains |
+| Long-running work must survive crashes | SQL-backed task queue with leases, heartbeats, retries and an outbox | A worker crash neither loses nor duplicates work |
+| OCR is imperfect | Confidence bands with four outcomes: proceed, manual review, retry, reject | On 156 synthetic documents, 0 of 84 proceeded with a wrong identifier or date and 0 of 36 unsupported documents proceeded. A wrong non-critical field still proceeded in 10 of 84 (12%), the main open risk |
+
+OCR figures are synthetic-data results, not real-world accuracy.
+
+| Capability | State |
+|---|---|
+| OCR and field extraction, document detection, face detection, MRZ parsing, workflow, review, encryption, retention | Implemented |
+| Face matching, presentation-attack detection, issuer verification, authenticity checks, speech check | Not implemented; reported as unavailable, never as passed |
+
+Tests (2026-12-17): backend 1134, frontend 284 and AI service 1098 passed, 0 failed. CI runs them on every change to this folder.
+
 ## Reviews and approval
 
 Operators can comment and recommend. Only an administrator can decide. Approving a case that has a check which did not pass, which today means every case, needs a second and independent person who holds separate approval authority. No such account is created on first start: record the administrator's staff reference and create an approver with `launcher\ekyc.ps1 staff` (run `staff list` to see the accounts, then `staff set-person admin <reference>` and `staff create-approver <user> <reference> "<name>"`). Rejection needs one administrator, a reason category and an explanation.
